@@ -217,7 +217,7 @@ something to look at:
 | m0.2 | Windows reference: main menu, training mission in software and D3D6 — done 2026-11-07 |
 | m0.3 | RAVE probe on the PowerBook: engine features, CL8/555/4444 textures, two-pass lightmap, fog, alpha (screenshot read back from the draw buffer) — done 2026-11-07 |
 | m0.4 | World rep of the training mission decoded (`re/formats/wr.md`): host viewer draws the start view with textures and lightmaps next to thiefref — done 2026-11-07 |
-| m1.x | ThiefPPC starts on the PowerBook: interface PCX from `intrface.crf` with the game palette; a speech sample plays |
+| m1.x | ThiefPPC starts on the PowerBook: interface PCX from `intrface.crf` with the game palette; a speech sample plays — m1.1 done 2026-11-07 (stand-in startup) |
 | m2.x | German main menu like thiefref; intro movie (Indeo 5) |
 | m3.x | Training mission rendered in software (QEMU + PowerBook), walk through it |
 | m4.x | Training mission on RAVE (PowerBook), frame times against software |

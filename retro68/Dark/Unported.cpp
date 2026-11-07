@@ -1,0 +1,303 @@
+// Thief PPC: stand-ins for what is not reconstructed yet.
+//
+// WinMain (x:\prj\tech\winsrc\entrywin\entrywin.cpp, Dromed.exe 0x00652A60)
+// calls _AppMain (appcore), which builds the application aggregate and
+// every engine system (CoreEngineCreateObjects, init.cpp 0x0041C5A0:
+// application, display device, game shell, resource and loop managers,
+// ...), then runs the loop. Until those are reconstructed, this WinMain
+// does the m1.1 part with the reconstructed resource code: it opens
+// res\intrface.crf as a zip storage (namedres storezip/zipstrm), loads the
+// main menu picture MAIN.PCX with its palette (namedres pcx), shows it on
+// the DirectDraw primary surface and plays Garrett's first training line
+// from res\snd.crf, decoded by sndsrc's IMA ADPCM decoder, through
+// DirectSound. Escape, a click or the autotest's quit end it.
+
+#include <stdio.h>
+#include <string.h>
+
+#include "ddraw.h"
+#include "dsound.h"
+#include "win32.h"
+
+#include "filestrm.h"
+#include "imaadpcm.h"
+#include "pcx.h"
+#include "storezip.h"
+
+#define BOOT_WIDTH 640
+#define BOOT_HEIGHT 480
+#define BOOT_SECONDS 20
+
+// The resource system's allocator (IResMemOverride of the resource
+// manager): plain f_malloc / f_free.
+class cBootMem : public IResMemOverride {
+public:
+    long QueryInterface(const void *, void **object) { *object = this; return 0; }
+    ulong AddRef() { return 1; }
+    ulong Release() { return 1; }
+    void *Alloc(ulong size) { return f_malloc(size); }
+    void Free(void *block) { f_free(block); }
+};
+
+static cBootMem s_BootMem;
+
+// A .crf archive as a storage, NULL when it cannot be opened.
+static cZipStorage *OpenArchive(const char *path)
+{
+    cFileStream *file = new cFileStream(NULL);
+    cZipStorage *zip;
+
+    file->SetName(path);
+    if (!file->Open()) {
+        ThiefLogAlways("boot: cannot open %s", path);
+        file->Release();
+        return NULL;
+    }
+    zip = new cZipStorage(NULL, file, path);
+    file->Release();
+    return zip;
+}
+
+static void ShowPicture(IDirectDraw *directDraw)
+{
+    DDSURFACEDESC desc;
+    IDirectDrawSurface *primary = NULL;
+    cZipStorage *zip;
+    IStoreStream *stream;
+    grs_bitmap *bm;
+    uchar *palette;
+    unsigned short colours[256];
+    int rgb555 = ThiefDDrawIsRGB555(), i, x, y;
+
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DDSD_CAPS;
+    desc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+    if (directDraw->CreateSurface(&desc, &primary, NULL) != DD_OK) {
+        ThiefLogAlways("boot: no primary surface");
+        return;
+    }
+    zip = OpenArchive("res\\intrface.crf");
+    if (zip == NULL)
+        return;
+    stream = zip->OpenStream("MAIN.PCX", 0);
+    if (stream == NULL) {
+        ThiefLogAlways("boot: MAIN.PCX not in intrface.crf");
+        zip->Release();
+        return;
+    }
+    bm = ResPcxReadImage(stream, &s_BootMem);
+    palette = (uchar *)ResPcxReadPalette(stream, &s_BootMem);
+    stream->Close();
+    stream->Release();
+    zip->Release();
+    if (bm == NULL || palette == NULL) {
+        ThiefLogAlways("boot: MAIN.PCX unreadable (image %p palette %p)", (void *)bm, (void *)palette);
+        return;
+    }
+    ThiefLogAlways("boot: MAIN.PCX %dx%d type %d row %d", bm->w, bm->h, bm->type, bm->row);
+    for (i = 0; i < 256; ++i) {
+        unsigned r = palette[i * 3], g = palette[i * 3 + 1], b = palette[i * 3 + 2];
+
+        colours[i] = rgb555 ? (unsigned short)(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3))
+                            : (unsigned short)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+    }
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    if (primary->Lock(NULL, &desc, 0, NULL) == DD_OK) {
+        for (y = 0; y < bm->h && y < (int)desc.dwHeight; ++y) {
+            const uchar *from = bm->bits + y * bm->row;
+            unsigned short *to = (unsigned short *)((uchar *)desc.lpSurface + y * desc.lPitch);
+
+            for (x = 0; x < bm->w && x < (int)desc.dwWidth; ++x)
+                to[x] = colours[from[x]];
+        }
+        primary->Unlock(NULL);
+    }
+    s_BootMem.Free(palette);
+    s_BootMem.Free(bm);
+}
+
+static ushort LE16(const uchar *bytes)
+{
+    return (ushort)(bytes[0] | (bytes[1] << 8));
+}
+
+static ulong LE32(const uchar *bytes)
+{
+    return (ulong)bytes[0] | ((ulong)bytes[1] << 8) | ((ulong)bytes[2] << 16) | ((ulong)bytes[3] << 24);
+}
+
+static IDirectSoundBuffer *PlaySpeech(IDirectSound *directSound)
+{
+    cZipStorage *zip;
+    IStore *folder;
+    IStoreStream *stream;
+    uchar *wave, *data = NULL, *format = NULL;
+    long size, offset, dataBytes = 0;
+    ulong samples, block, blockAlign, perBlock, decoded = 0, state;
+    short *pcm;
+    WAVEFORMATEX pcmFormat;
+    DSBUFFERDESC desc;
+    IDirectSoundBuffer *buffer = NULL;
+    void *audio1, *audio2;
+    DWORD bytes1, bytes2;
+
+    zip = OpenArchive("res\\snd.crf");
+    if (zip == NULL)
+        return NULL;
+    folder = zip->GetSubstorage("Garrett\\German", 0);
+    stream = folder ? folder->OpenStream("garstrn1.wav", 0) : NULL;
+    if (stream == NULL) {
+        ThiefLogAlways("boot: Garrett\\German\\garstrn1.wav not in snd.crf");
+        if (folder)
+            folder->Release();
+        zip->Release();
+        return NULL;
+    }
+    size = stream->GetSize();
+    wave = (uchar *)f_malloc((size_t)size);
+    stream->Read(size, (char *)wave);
+    stream->Close();
+    stream->Release();
+    folder->Release();
+    zip->Release();
+    for (offset = 12; offset + 8 <= size; offset += 8 + ((LE32(wave + offset + 4) + 1) & ~1UL)) {
+        if (memcmp(wave + offset, "fmt ", 4) == 0)
+            format = wave + offset + 8;
+        else if (memcmp(wave + offset, "data", 4) == 0) {
+            data = wave + offset + 8;
+            dataBytes = (long)LE32(wave + offset + 4);
+        }
+    }
+    if (format == NULL || data == NULL || LE16(format) != 0x11 || LE16(format + 2) != 1) {
+        ThiefLogAlways("boot: garstrn1.wav is not mono IMA ADPCM");
+        f_free(wave);
+        return NULL;
+    }
+    blockAlign = LE16(format + 12);
+    perBlock = LE16(format + 18);
+    samples = (ulong)(dataBytes / (long)blockAlign) * perBlock;
+    if (dataBytes % (long)blockAlign > 4)
+        samples += (ulong)(dataBytes % (long)blockAlign - 4) * 2 + 1;
+    pcm = (short *)f_malloc(samples * 2);
+    for (block = 0; decoded < samples; ++block) {
+        ulong count = samples - decoded < perBlock ? samples - decoded : perBlock;
+
+        DecompressIMABlockPartial((short *)(data + block * blockAlign), pcm + decoded, (int)count, 1, &state);
+        decoded += count;
+    }
+    ThiefLogAlways("boot: garstrn1.wav %lu Hz, %lu samples in %lu blocks of %lu", LE32(format + 4), samples, block,
+                   blockAlign);
+    memset(&pcmFormat, 0, sizeof(pcmFormat));
+    pcmFormat.wFormatTag = WAVE_FORMAT_PCM;
+    pcmFormat.nChannels = 1;
+    pcmFormat.nSamplesPerSec = LE32(format + 4);
+    pcmFormat.wBitsPerSample = 16;
+    pcmFormat.nBlockAlign = 2;
+    pcmFormat.nAvgBytesPerSec = pcmFormat.nSamplesPerSec * 2;
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DSBCAPS_STATIC | DSBCAPS_CTRLVOLUME;
+    desc.dwBufferBytes = samples * 2;
+    desc.lpwfxFormat = &pcmFormat;
+    if (directSound->CreateSoundBuffer(&desc, &buffer, NULL) == DS_OK &&
+        buffer->Lock(0, samples * 2, &audio1, &bytes1, &audio2, &bytes2, 0) == DS_OK) {
+        uchar *to = (uchar *)audio1;
+        ulong i;
+
+        // DirectSound takes the Windows byte order.
+        for (i = 0; i < bytes1 / 2; ++i) {
+            to[i * 2] = (uchar)pcm[i];
+            to[i * 2 + 1] = (uchar)((ushort)pcm[i] >> 8);
+        }
+        buffer->Unlock(audio1, bytes1, audio2, bytes2);
+        buffer->Play(0, 0, 0);
+    } else {
+        ThiefLogAlways("boot: no sound buffer");
+    }
+    f_free(pcm);
+    f_free(wave);
+    return buffer;
+}
+
+static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message) {
+    case WM_KEYDOWN:
+        if (wParam == VK_ESCAPE)
+            PostMessageA(window, WM_CLOSE, 0, 0);
+        return 0;
+    case WM_LBUTTONDOWN:
+        PostMessageA(window, WM_CLOSE, 0, 0);
+        return 0;
+    case WM_CLOSE:
+        PostQuitMessage(0);
+        return 0;
+    }
+    return DefWindowProcA(window, message, wParam, lParam);
+}
+
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
+{
+    WNDCLASSA windowClass;
+    HWND window;
+    IDirectDraw *directDraw = NULL;
+    IDirectSound *directSound = NULL;
+    IDirectSoundBuffer *speech = NULL;
+    DWORD start, lastShown = 0;
+    MSG message;
+    int running = 1, positionLogged = 0;
+
+    ThiefLogAlways("boot: Thief PPC m1.1 (stand-in WinMain)");
+    memset(&windowClass, 0, sizeof(windowClass));
+    windowClass.lpfnWndProc = BootWindowProc;
+    windowClass.hInstance = instance;
+    windowClass.lpszClassName = "Thief";
+    RegisterClassA(&windowClass);
+    window = CreateWindowExA(0, "Thief", "Thief", WS_POPUP, 0, 0, BOOT_WIDTH, BOOT_HEIGHT, NULL, NULL, instance, NULL);
+    if (DirectDrawCreate(NULL, &directDraw, NULL) != DD_OK)
+        return 1;
+    directDraw->SetCooperativeLevel(window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN);
+    directDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 16, 0, 0);
+    ShowPicture(directDraw);
+    if (DirectSoundCreate(NULL, &directSound, NULL) == DS_OK) {
+        directSound->SetCooperativeLevel(window, DSSCL_PRIORITY);
+        speech = PlaySpeech(directSound);
+    }
+    start = GetTickCount();
+    while (running && GetTickCount() - start < BOOT_SECONDS * 1000) {
+        while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
+            if (message.message == WM_QUIT) {
+                running = 0;
+                break;
+            }
+            TranslateMessage(&message);
+            DispatchMessageA(&message);
+        }
+        // The game shows a frame per loop pass; the picture here does not
+        // change, so it is shown again every 100 ms (the autotest's "shot"
+        // takes the next picture shown).
+        if (speech != NULL && !positionLogged && GetTickCount() - start >= 1500) {
+            DWORD play = 0, write = 0, status = 0;
+
+            speech->GetCurrentPosition(&play, &write);
+            speech->GetStatus(&status);
+            ThiefLogAlways("boot: speech at byte %lu after 1.5 s, status 0x%lx", (unsigned long)play,
+                           (unsigned long)status);
+            positionLogged = 1;
+        }
+        if (GetTickCount() - lastShown >= 100) {
+            ThiefDDrawInvalidate();
+            lastShown = GetTickCount();
+        }
+        Sleep(10);
+    }
+    ThiefLogAlways("boot: done after %lu ms", (unsigned long)(GetTickCount() - start));
+    if (speech != NULL)
+        speech->Release();
+    if (directSound != NULL)
+        directSound->Release();
+    directDraw->Release();
+    return 0;
+}

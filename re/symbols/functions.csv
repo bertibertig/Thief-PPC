@@ -11025,9 +11025,9 @@ address,size,module,category,status,name
 0x005D1330,48,appagg.obj,tech,todo,_AppGetAggregated
 0x005D1360,48,appagg.obj,tech,todo,_AppSetAggregate
 0x005D1390,32,lgassert.obj,tech,todo,CritMsgSetHandler
-0x005D13B0,512,lgassert.obj,tech,todo,_CriticalMsg
+0x005D13B0,512,lgassert.obj,tech,reconstructed,_CriticalMsg
 0x005D15D0,432,lglog.obj,tech,todo,public: __thiscall sLGLog::sLGLog(void)
-0x005D1780,64,lglog.obj,tech,todo,_LogFmt
+0x005D1780,64,lglog.obj,tech,reconstructed,_LogFmt
 0x005D17C0,560,lglog.obj,tech,todo,"void __stdcall _LogDefaultLogger(char const *, char const *, unsigned int)"
 0x005D19F0,48,lglog.obj,tech,todo,_LogWriteMsgFileLine
 0x005D1A20,16,lglog.obj,tech,todo,LogGetIndent
@@ -11350,7 +11350,7 @@ address,size,module,category,status,name
 0x005DB690,16,grmalloc.obj,tech,todo,gr_set_malloc
 0x005DB6A0,16,grmalloc.obj,tech,todo,gr_set_free
 0x005DB6B0,80,bitmap.obj,tech,todo,gr_bm_type_to_flat
-0x005DB700,352,bitmap.obj,tech,todo,gr_init_bitmap
+0x005DB700,352,bitmap.obj,tech,reconstructed,gr_init_bitmap
 0x005DB860,32,bitmap.obj,tech,todo,gr_close_bitmap
 0x005DB880,256,bitmap.obj,tech,todo,gr_init_sub_bitmap_unsafe
 0x005DB980,48,bitmap.obj,tech,todo,gr_init_sub_bitmap
@@ -13486,15 +13486,15 @@ address,size,module,category,status,name
 0x00633240,16,sndseg.obj,tech,todo,public: virtual unsigned long __thiscall cSndSegment::BytesLeft(void)
 0x00633250,16,sndseg.obj,tech,todo,public: virtual unsigned long __thiscall cSndSegment::GetPosition(void)
 0x00633260,688,sndseg.obj,tech,todo,"public: virtual void * __thiscall cSndSegment::GetData(void *, unsigned long)"
-0x00633510,32,imaadpcm.obj,tech,todo,public: __thiscall IMAADPCM::IMAADPCM(void)
+0x00633510,32,imaadpcm.obj,tech,reconstructed,public: __thiscall IMAADPCM::IMAADPCM(void)
 0x00633530,0,imaadpcm.obj,tech,todo,public: virtual void * __thiscall IMAADPCM::`vector deleting dtor'(unsigned int)
 0x00633530,32,imaadpcm.obj,tech,todo,public: virtual void * __thiscall IMAADPCM::`scalar deleting dtor'(unsigned int)
-0x00633550,16,imaadpcm.obj,tech,todo,public: virtual __thiscall IMAADPCM::~IMAADPCM(void)
-0x00633560,32,imaadpcm.obj,tech,todo,"public: void __thiscall IMAADPCM::Init(int, int)"
-0x00633580,64,imaadpcm.obj,tech,todo,public: unsigned long __thiscall IMAADPCM::GetState(void)
-0x006335C0,64,imaadpcm.obj,tech,todo,public: void __thiscall IMAADPCM::SetState(unsigned long)
-0x00633600,240,imaadpcm.obj,tech,todo,"public: long __thiscall IMAADPCM::Decompress(char *, short *, long)"
-0x006336F0,192,imaadpcm.obj,tech,todo,DecompressIMABlockPartial
+0x00633550,16,imaadpcm.obj,tech,reconstructed,public: virtual __thiscall IMAADPCM::~IMAADPCM(void)
+0x00633560,32,imaadpcm.obj,tech,reconstructed,"public: void __thiscall IMAADPCM::Init(int, int)"
+0x00633580,64,imaadpcm.obj,tech,reconstructed,public: unsigned long __thiscall IMAADPCM::GetState(void)
+0x006335C0,64,imaadpcm.obj,tech,reconstructed,public: void __thiscall IMAADPCM::SetState(unsigned long)
+0x00633600,240,imaadpcm.obj,tech,reconstructed,"public: long __thiscall IMAADPCM::Decompress(char *, short *, long)"
+0x006336F0,192,imaadpcm.obj,tech,reconstructed,DecompressIMABlockPartial
 0x006337B0,32,refsys.obj,game,todo,ObjRefMalloc
 0x006337D0,32,refsys.obj,game,todo,ObjRefFree
 0x006337F0,192,refsys.obj,game,todo,ObjRefSystemInit
@@ -13926,9 +13926,9 @@ address,size,module,category,status,name
 0x006464A0,16,binrstyp.obj,tech,todo,public: virtual int __stdcall cBinaryResourceType::IsLegalExt(char const *)
 0x006464B0,64,binrstyp.obj,tech,todo,"public: virtual struct IRes * __stdcall cBinaryResourceType::CreateRes(struct IStore *, char const *, char const *, struct IResMemOverride **)"
 0x006464F0,32,binrstyp.obj,tech,todo,MakeBinaryResourceType
-0x00646510,112,pathutil.obj,tech,todo,"void __cdecl GetPathTop(char const *, char *, char const **)"
-0x00646580,176,pathutil.obj,tech,todo,"unsigned char __cdecl PathAndName(char const *, char *, char *)"
-0x00646630,112,pathutil.obj,tech,todo,"void __cdecl GetNormalizedPath(char const *, char **)"
+0x00646510,112,pathutil.obj,tech,reconstructed,"void __cdecl GetPathTop(char const *, char *, char const **)"
+0x00646580,176,pathutil.obj,tech,reconstructed,"unsigned char __cdecl PathAndName(char const *, char *, char *)"
+0x00646630,112,pathutil.obj,tech,reconstructed,"void __cdecl GetNormalizedPath(char const *, char **)"
 0x006466A0,96,search.obj,tech,todo,"public: virtual long __stdcall cSearchPath::QueryInterface(struct _GUID const &, void **)"
 0x00646700,48,search.obj,tech,todo,public: virtual unsigned long __stdcall cSearchPath::Release(void)
 0x00646730,96,search.obj,tech,todo,public: __thiscall cSearchPath::cSearchPath(struct IStoreManager *)
@@ -14033,11 +14033,11 @@ address,size,module,category,status,name
 0x006490F0,256,respall.obj,tech,todo,"public: virtual void * __stdcall cPaletteResource::LoadData(unsigned long *, unsigned long *, struct IResMemOverride *)"
 0x006491F0,720,tga.obj,tech,todo,"struct grs_bitmap * __cdecl ResTgaReadImage(struct IStoreStream *, struct IResMemOverride *)"
 0x006494C0,128,tga.obj,tech,todo,"void * __cdecl ResTgaReadPalette(struct IStoreStream *, struct IResMemOverride *)"
-0x00649540,80,pcx.obj,tech,todo,"unsigned char __cdecl PcxReadHeader(struct IStoreStream *, struct PCXHEAD *)"
-0x00649590,288,pcx.obj,tech,todo,"unsigned char __cdecl PcxReadRow(struct IStoreStream *, unsigned char *, short)"
-0x006496B0,304,pcx.obj,tech,todo,"unsigned char __cdecl PcxReadBody(struct IStoreStream *, unsigned char *, unsigned char, short, short, unsigned short, unsigned short)"
-0x006497E0,384,pcx.obj,tech,todo,"struct grs_bitmap * __cdecl ResPcxReadImage(struct IStoreStream *, struct IResMemOverride *)"
-0x00649960,144,pcx.obj,tech,todo,"void * __cdecl ResPcxReadPalette(struct IStoreStream *, struct IResMemOverride *)"
+0x00649540,80,pcx.obj,tech,reconstructed,"unsigned char __cdecl PcxReadHeader(struct IStoreStream *, struct PCXHEAD *)"
+0x00649590,288,pcx.obj,tech,reconstructed,"unsigned char __cdecl PcxReadRow(struct IStoreStream *, unsigned char *, short)"
+0x006496B0,304,pcx.obj,tech,reconstructed,"unsigned char __cdecl PcxReadBody(struct IStoreStream *, unsigned char *, unsigned char, short, short, unsigned short, unsigned short)"
+0x006497E0,384,pcx.obj,tech,reconstructed,"struct grs_bitmap * __cdecl ResPcxReadImage(struct IStoreStream *, struct IResMemOverride *)"
+0x00649960,144,pcx.obj,tech,reconstructed,"void * __cdecl ResPcxReadPalette(struct IStoreStream *, struct IResMemOverride *)"
 0x006499F0,1232,gif.obj,tech,todo,"unsigned char __cdecl ResUnpackImage(struct IStoreStream *, int, unsigned char *, struct ImageBlock *)"
 0x00649EC0,448,gif.obj,tech,todo,void __cdecl ResPutExtension(struct IStoreStream *)
 0x0064A080,368,gif.obj,tech,todo,"struct grs_bitmap * __cdecl ResGifReadImage(struct IStoreStream *, struct IResMemOverride *)"
@@ -14052,26 +14052,26 @@ address,size,module,category,status,name
 0x0064AA40,96,bmp.obj,tech,todo,"unsigned char __cdecl ResBmpReadHeader(struct IStoreStream *, struct BmpHead *, struct BmpInfo *)"
 0x0064AAA0,336,bmp.obj,tech,todo,"struct grs_bitmap * __cdecl ResBmpReadImage(struct IStoreStream *, struct IResMemOverride *)"
 0x0064ABF0,208,bmp.obj,tech,todo,"void * __cdecl ResBmpReadPalette(struct IStoreStream *, struct IResMemOverride *)"
-0x0064ACC0,64,storezip.obj,tech,todo,"public: __thiscall cNamedZipStream::cNamedZipStream(char const *, unsigned long, unsigned long, unsigned long, unsigned short)"
-0x0064AD00,224,storezip.obj,tech,todo,"public: __thiscall cZipSubstorage::cZipSubstorage(struct IStore *, char const *)"
+0x0064ACC0,64,storezip.obj,tech,reconstructed,"public: __thiscall cNamedZipStream::cNamedZipStream(char const *, unsigned long, unsigned long, unsigned long, unsigned short)"
+0x0064AD00,224,storezip.obj,tech,reconstructed,"public: __thiscall cZipSubstorage::cZipSubstorage(struct IStore *, char const *)"
 0x0064ADE0,0,storezip.obj,tech,todo,public: virtual void * __thiscall cZipSubstorage::`vector deleting dtor'(unsigned int)
 0x0064ADE0,32,storezip.obj,tech,todo,public: virtual void * __thiscall cZipSubstorage::`scalar deleting dtor'(unsigned int)
-0x0064AE00,416,storezip.obj,tech,todo,public: virtual __thiscall cZipSubstorage::~cZipSubstorage(void)
-0x0064AFA0,32,storezip.obj,tech,todo,public: virtual char const * __stdcall cZipSubstorage::GetFullPathName(void)
+0x0064AE00,416,storezip.obj,tech,reconstructed,public: virtual __thiscall cZipSubstorage::~cZipSubstorage(void)
+0x0064AFA0,32,storezip.obj,tech,reconstructed,public: virtual char const * __stdcall cZipSubstorage::GetFullPathName(void)
 0x0064AFC0,208,storezip.obj,tech,todo,"public: int __thiscall cZipSubstorage::EnumerateLevelHelper(char const *, struct IStore *, int (__cdecl *)(struct IStore *, char const *, void *), int, void *)"
 0x0064B090,48,storezip.obj,tech,todo,"int __cdecl EnumerateLevelCallback(struct IStore *, char const *, void *)"
-0x0064B0C0,272,storezip.obj,tech,todo,"public: virtual void __stdcall cZipSubstorage::EnumerateLevel(int (__cdecl *)(struct IStore *, char const *, void *), int, int, void *)"
+0x0064B0C0,272,storezip.obj,tech,reconstructed,"public: virtual void __stdcall cZipSubstorage::EnumerateLevel(int (__cdecl *)(struct IStore *, char const *, void *), int, int, void *)"
 0x0064B1D0,208,storezip.obj,tech,todo,"public: int __thiscall cZipSubstorage::EnumerateStreamsHelper(char const *, struct IStore *, int (__cdecl *)(struct IStore *, char const *, void *), int, void *)"
 0x0064B2A0,48,storezip.obj,tech,todo,"int __cdecl EnumerateStreamsCallback(struct IStore *, char const *, void *)"
 0x0064B2D0,304,storezip.obj,tech,todo,"public: virtual void __stdcall cZipSubstorage::EnumerateStreams(int (__cdecl *)(struct IStore *, char const *, void *), int, int, void *)"
-0x0064B400,416,storezip.obj,tech,todo,"public: virtual struct IStore * __stdcall cZipSubstorage::GetSubstorage(char const *, int)"
+0x0064B400,416,storezip.obj,tech,reconstructed,"public: virtual struct IStore * __stdcall cZipSubstorage::GetSubstorage(char const *, int)"
 0x0064B5A0,48,storezip.obj,tech,todo,private: void __thiscall cZipSubstorage::SetTopZip(class cZipStorage *)
-0x0064B5D0,336,storezip.obj,tech,todo,private: class cZipSubstorage * __thiscall cZipSubstorage::MakeSubstorage(char const *)
-0x0064B720,48,storezip.obj,tech,todo,public: virtual struct IStore * __stdcall cZipSubstorage::GetParent(void)
-0x0064B750,128,storezip.obj,tech,todo,public: virtual int __stdcall cZipSubstorage::StreamExists(char const *)
-0x0064B7D0,208,storezip.obj,tech,todo,"private: void __thiscall cZipSubstorage::AddStream(char const *, struct sDirFileRecord *)"
-0x0064B8A0,208,storezip.obj,tech,todo,"public: virtual struct IStoreStream * __stdcall cZipSubstorage::OpenStream(char const *, unsigned int)"
-0x0064B970,128,storezip.obj,tech,todo,"public: virtual void * __stdcall cZipSubstorage::BeginContents(char const *, unsigned int)"
+0x0064B5D0,336,storezip.obj,tech,reconstructed,private: class cZipSubstorage * __thiscall cZipSubstorage::MakeSubstorage(char const *)
+0x0064B720,48,storezip.obj,tech,reconstructed,public: virtual struct IStore * __stdcall cZipSubstorage::GetParent(void)
+0x0064B750,128,storezip.obj,tech,reconstructed,public: virtual int __stdcall cZipSubstorage::StreamExists(char const *)
+0x0064B7D0,208,storezip.obj,tech,reconstructed,"private: void __thiscall cZipSubstorage::AddStream(char const *, struct sDirFileRecord *)"
+0x0064B8A0,208,storezip.obj,tech,reconstructed,"public: virtual struct IStoreStream * __stdcall cZipSubstorage::OpenStream(char const *, unsigned int)"
+0x0064B970,128,storezip.obj,tech,reconstructed,"public: virtual void * __stdcall cZipSubstorage::BeginContents(char const *, unsigned int)"
 0x0064B9F0,208,storezip.obj,tech,todo,"public: virtual int __stdcall cZipSubstorage::Next(void *, char *)"
 0x0064BAC0,48,storezip.obj,tech,todo,public: virtual void __stdcall cZipSubstorage::EndContents(void *)
 0x0064BAF0,208,storezip.obj,tech,todo,"public: virtual void __stdcall cZipSubstorage::RegisterSubstorage(struct IStore *, char const *)"
@@ -14080,11 +14080,11 @@ address,size,module,category,status,name
 0x0064BD50,32,storezip.obj,tech,todo,public: virtual void __stdcall cZipSubstorage::SetDataStream(struct IStoreStream *)
 0x0064BD70,48,storezip.obj,tech,todo,public: virtual void __stdcall cZipSubstorage::DeclareContextRoot(int)
 0x0064BDA0,336,storezip.obj,tech,todo,public: virtual void __stdcall cZipSubstorage::Close(void)
-0x0064BEF0,592,storezip.obj,tech,todo,"public: __thiscall cZipStorage::cZipStorage(struct IStore *, struct IStoreStream *, char const *)"
+0x0064BEF0,592,storezip.obj,tech,reconstructed,"public: __thiscall cZipStorage::cZipStorage(struct IStore *, struct IStoreStream *, char const *)"
 0x0064C140,0,storezip.obj,tech,todo,public: virtual void * __thiscall cZipStorage::`vector deleting dtor'(unsigned int)
 0x0064C140,32,storezip.obj,tech,todo,public: virtual void * __thiscall cZipStorage::`scalar deleting dtor'(unsigned int)
-0x0064C160,64,storezip.obj,tech,todo,public: virtual __thiscall cZipStorage::~cZipStorage(void)
-0x0064C1A0,128,storezip.obj,tech,todo,public: struct IStoreStream * __thiscall cZipStorage::ReadyStreamAt(long)
+0x0064C160,64,storezip.obj,tech,reconstructed,public: virtual __thiscall cZipStorage::~cZipStorage(void)
+0x0064C1A0,128,storezip.obj,tech,reconstructed,public: struct IStoreStream * __thiscall cZipStorage::ReadyStreamAt(long)
 0x0064C220,16,storezip.obj,tech,todo,public: unsigned long __thiscall cZipStorage::LastModified(void)
 0x0064C230,16,storezip.obj,tech,todo,"[thunk]: public: virtual long __stdcall cStorageBase::QueryInterface`adjustor{4}'(struct _GUID const &, void **)"
 0x0064C240,16,storezip.obj,tech,todo,[thunk]: public: virtual unsigned long __stdcall cStorageBase::AddRef`adjustor{4}'(void)
@@ -14130,49 +14130,49 @@ address,size,module,category,status,name
 0x0064DA00,0,storbase.obj,tech,todo,public: virtual void * __thiscall cStorageBase::`vector deleting dtor'(unsigned int)
 0x0064DA00,32,storbase.obj,tech,todo,public: virtual void * __thiscall cStorageBase::`scalar deleting dtor'(unsigned int)
 0x0064DA20,16,storbase.obj,tech,todo,public: virtual __thiscall cStorageBase::~cStorageBase(void)
-0x0064DA30,160,storbase.obj,tech,todo,"public: virtual long __stdcall cStorageBase::QueryInterface(struct _GUID const &, void **)"
-0x0064DAD0,16,storbase.obj,tech,todo,public: virtual unsigned long __stdcall cStorageBase::AddRef(void)
-0x0064DAE0,32,storbase.obj,tech,todo,public: virtual unsigned long __stdcall cStorageBase::Release(void)
+0x0064DA30,160,storbase.obj,tech,reconstructed,"public: virtual long __stdcall cStorageBase::QueryInterface(struct _GUID const &, void **)"
+0x0064DAD0,16,storbase.obj,tech,reconstructed,public: virtual unsigned long __stdcall cStorageBase::AddRef(void)
+0x0064DAE0,32,storbase.obj,tech,reconstructed,public: virtual unsigned long __stdcall cStorageBase::Release(void)
 0x0064DB00,48,resutil.obj,tech,todo,ResBaseExtractCallback
 0x0064DB30,176,zipstrm.obj,tech,todo,public: __thiscall __cDynFunc__PkExplode::__cDynFunc__PkExplode(void)
 0x0064DBE0,176,zipstrm.obj,tech,todo,"unsigned int __cdecl PkExplodeReader(char *, unsigned int *, void *)"
 0x0064DC90,128,zipstrm.obj,tech,todo,"void __cdecl PkExplodeWriter(char *, unsigned int *, void *)"
 0x0064DD10,224,zipstrm.obj,tech,todo,"long __cdecl PkExplodeStreamToMem(struct IStoreStream *, void *, long, long)"
-0x0064DDF0,32,zipstrm.obj,tech,todo,"void * __cdecl ZAllocInterface(void *, unsigned int, unsigned int)"
-0x0064DE10,16,zipstrm.obj,tech,todo,"void __cdecl ZFreeInterface(void *, void *)"
-0x0064DE20,464,zipstrm.obj,tech,todo,"long __cdecl ZInflateStreamToMem(struct IStoreStream *, long, void *, long)"
-0x0064DFF0,96,zipstrm.obj,tech,todo,"public: virtual long __stdcall cZipStream::QueryInterface(struct _GUID const &, void **)"
-0x0064E050,160,zipstrm.obj,tech,todo,"public: __thiscall cZipStream::cZipStream(struct IStore *, class cZipStorage *, class cNamedZipStream *)"
+0x0064DDF0,32,zipstrm.obj,tech,reconstructed,"void * __cdecl ZAllocInterface(void *, unsigned int, unsigned int)"
+0x0064DE10,16,zipstrm.obj,tech,reconstructed,"void __cdecl ZFreeInterface(void *, void *)"
+0x0064DE20,464,zipstrm.obj,tech,reconstructed,"long __cdecl ZInflateStreamToMem(struct IStoreStream *, long, void *, long)"
+0x0064DFF0,96,zipstrm.obj,tech,reconstructed,"public: virtual long __stdcall cZipStream::QueryInterface(struct _GUID const &, void **)"
+0x0064E050,160,zipstrm.obj,tech,reconstructed,"public: __thiscall cZipStream::cZipStream(struct IStore *, class cZipStorage *, class cNamedZipStream *)"
 0x0064E0F0,0,zipstrm.obj,tech,todo,public: virtual void * __thiscall cZipStream::`vector deleting dtor'(unsigned int)
 0x0064E0F0,32,zipstrm.obj,tech,todo,public: virtual void * __thiscall cZipStream::`scalar deleting dtor'(unsigned int)
-0x0064E110,128,zipstrm.obj,tech,todo,public: virtual __thiscall cZipStream::~cZipStream(void)
-0x0064E190,208,zipstrm.obj,tech,todo,public: virtual void __stdcall cZipStream::SetName(char const *)
-0x0064E260,256,zipstrm.obj,tech,todo,public: virtual int __stdcall cZipStream::Open(void)
-0x0064E360,80,zipstrm.obj,tech,todo,public: virtual void __stdcall cZipStream::Close(void)
-0x0064E3B0,96,zipstrm.obj,tech,todo,public: virtual void __stdcall cZipStream::GetName(char **)
-0x0064E410,48,zipstrm.obj,tech,todo,public: virtual int __stdcall cZipStream::SetPos(long)
-0x0064E440,112,zipstrm.obj,tech,todo,"public: virtual long __stdcall cZipStream::ReadAbs(long, long, char *)"
-0x0064E4B0,16,zipstrm.obj,tech,todo,public: virtual long __stdcall cZipStream::GetSize(void)
-0x0064E4C0,96,zipstrm.obj,tech,todo,"public: virtual long __stdcall cZipStream::Read(long, char *)"
-0x0064E520,64,zipstrm.obj,tech,todo,public: virtual short __stdcall cZipStream::Getc(void)
-0x0064E560,160,zipstrm.obj,tech,todo,"public: virtual void __stdcall cZipStream::ReadBlocks(void *, long, long (__cdecl *)(void *, long, long, void *), void *)"
-0x0064E600,16,zipstrm.obj,tech,todo,public: virtual unsigned long __stdcall cZipStream::LastModified(void)
-0x0064E610,64,filestrm.obj,tech,todo,public: __thiscall cFileStream::cFileStream(struct IStore *)
+0x0064E110,128,zipstrm.obj,tech,reconstructed,public: virtual __thiscall cZipStream::~cZipStream(void)
+0x0064E190,208,zipstrm.obj,tech,reconstructed,public: virtual void __stdcall cZipStream::SetName(char const *)
+0x0064E260,256,zipstrm.obj,tech,reconstructed,public: virtual int __stdcall cZipStream::Open(void)
+0x0064E360,80,zipstrm.obj,tech,reconstructed,public: virtual void __stdcall cZipStream::Close(void)
+0x0064E3B0,96,zipstrm.obj,tech,reconstructed,public: virtual void __stdcall cZipStream::GetName(char **)
+0x0064E410,48,zipstrm.obj,tech,reconstructed,public: virtual int __stdcall cZipStream::SetPos(long)
+0x0064E440,112,zipstrm.obj,tech,reconstructed,"public: virtual long __stdcall cZipStream::ReadAbs(long, long, char *)"
+0x0064E4B0,16,zipstrm.obj,tech,reconstructed,public: virtual long __stdcall cZipStream::GetSize(void)
+0x0064E4C0,96,zipstrm.obj,tech,reconstructed,"public: virtual long __stdcall cZipStream::Read(long, char *)"
+0x0064E520,64,zipstrm.obj,tech,reconstructed,public: virtual short __stdcall cZipStream::Getc(void)
+0x0064E560,160,zipstrm.obj,tech,reconstructed,"public: virtual void __stdcall cZipStream::ReadBlocks(void *, long, long (__cdecl *)(void *, long, long, void *), void *)"
+0x0064E600,16,zipstrm.obj,tech,reconstructed,public: virtual unsigned long __stdcall cZipStream::LastModified(void)
+0x0064E610,64,filestrm.obj,tech,reconstructed,public: __thiscall cFileStream::cFileStream(struct IStore *)
 0x0064E650,0,filestrm.obj,tech,todo,public: virtual void * __thiscall cFileStream::`vector deleting dtor'(unsigned int)
 0x0064E650,32,filestrm.obj,tech,todo,public: virtual void * __thiscall cFileStream::`scalar deleting dtor'(unsigned int)
-0x0064E670,160,filestrm.obj,tech,todo,public: virtual __thiscall cFileStream::~cFileStream(void)
-0x0064E710,192,filestrm.obj,tech,todo,public: virtual void __stdcall cFileStream::SetName(char const *)
-0x0064E7D0,112,filestrm.obj,tech,todo,public: virtual int __stdcall cFileStream::Open(void)
-0x0064E840,48,filestrm.obj,tech,todo,public: virtual void __stdcall cFileStream::Close(void)
-0x0064E870,96,filestrm.obj,tech,todo,public: virtual void __stdcall cFileStream::GetName(char **)
-0x0064E8D0,48,filestrm.obj,tech,todo,public: virtual int __stdcall cFileStream::SetPos(long)
-0x0064E900,16,filestrm.obj,tech,todo,public: virtual long __stdcall cFileStream::GetPos(void)
-0x0064E910,96,filestrm.obj,tech,todo,"public: virtual long __stdcall cFileStream::ReadAbs(long, long, char *)"
-0x0064E970,144,filestrm.obj,tech,todo,public: virtual long __stdcall cFileStream::GetSize(void)
-0x0064EA00,112,filestrm.obj,tech,todo,"public: virtual long __stdcall cFileStream::Read(long, char *)"
-0x0064EA70,48,filestrm.obj,tech,todo,public: virtual short __stdcall cFileStream::Getc(void)
-0x0064EAA0,176,filestrm.obj,tech,todo,"public: virtual void __stdcall cFileStream::ReadBlocks(void *, long, long (__cdecl *)(void *, long, long, void *), void *)"
-0x0064EB50,16,filestrm.obj,tech,todo,public: virtual unsigned long __stdcall cFileStream::LastModified(void)
+0x0064E670,160,filestrm.obj,tech,reconstructed,public: virtual __thiscall cFileStream::~cFileStream(void)
+0x0064E710,192,filestrm.obj,tech,reconstructed,public: virtual void __stdcall cFileStream::SetName(char const *)
+0x0064E7D0,112,filestrm.obj,tech,reconstructed,public: virtual int __stdcall cFileStream::Open(void)
+0x0064E840,48,filestrm.obj,tech,reconstructed,public: virtual void __stdcall cFileStream::Close(void)
+0x0064E870,96,filestrm.obj,tech,reconstructed,public: virtual void __stdcall cFileStream::GetName(char **)
+0x0064E8D0,48,filestrm.obj,tech,reconstructed,public: virtual int __stdcall cFileStream::SetPos(long)
+0x0064E900,16,filestrm.obj,tech,reconstructed,public: virtual long __stdcall cFileStream::GetPos(void)
+0x0064E910,96,filestrm.obj,tech,reconstructed,"public: virtual long __stdcall cFileStream::ReadAbs(long, long, char *)"
+0x0064E970,144,filestrm.obj,tech,reconstructed,public: virtual long __stdcall cFileStream::GetSize(void)
+0x0064EA00,112,filestrm.obj,tech,reconstructed,"public: virtual long __stdcall cFileStream::Read(long, char *)"
+0x0064EA70,48,filestrm.obj,tech,reconstructed,public: virtual short __stdcall cFileStream::Getc(void)
+0x0064EAA0,176,filestrm.obj,tech,reconstructed,"public: virtual void __stdcall cFileStream::ReadBlocks(void *, long, long (__cdecl *)(void *, long, long, void *), void *)"
+0x0064EB50,16,filestrm.obj,tech,reconstructed,public: virtual unsigned long __stdcall cFileStream::LastModified(void)
 0x0064EB60,80,inflate.obj,tech,todo,inflateReset
 0x0064EBB0,80,inflate.obj,tech,todo,inflateEnd
 0x0064EC00,272,inflate.obj,tech,todo,inflateInit2_

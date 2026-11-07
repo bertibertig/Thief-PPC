@@ -1,0 +1,135 @@
+cmake_minimum_required(VERSION 3.10)
+project(ThiefPPC C CXX)
+
+# Path to the user's own game data (local.env, never committed).
+set(THIEF_INSTALL_DIR "" CACHE PATH "Thief Gold installation (res/, movies/, *.mis, ...)")
+option(THIEF_DEBUG_BUILD "Write ThiefPPC-Debug.log" ON)
+option(THIEF_PROFILE "Build the frame profiler and write THIEFPROF.csv" OFF)
+
+if(NOT CMAKE_SYSTEM_NAME MATCHES "RetroPPC")
+    message(FATAL_ERROR
+        "Use a Retro68 toolchain: -DCMAKE_TOOLCHAIN_FILE=.../powerpc-apple-macos/cmake/retroppc.toolchain.cmake")
+endif()
+
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/SDL2Classic.cmake)
+
+# The platform layer (from Siedler4-PPC): the Windows and DirectX APIs the
+# game calls. host.c is the Linux host build's shell and stays out.
+set(THIEF_PLATFORM_SOURCES
+    Platform/thief_trace.c
+    Platform/win32_file.c
+    Platform/win32_msg.c
+    Platform/win32_ini.c
+    Platform/win32_misc.c
+    Platform/win32_mapping.c
+    Platform/gdi_text.c
+    Platform/cursor.c
+    Platform/sdl.c
+    Platform/rave_mac.c
+    Platform/thief_autotest.c
+    Platform/thief_prof.c
+    Platform/sdl2_gl_stub.c
+)
+set(THIEF_PLATFORM_CXX_SOURCES
+    Platform/ddraw.cpp
+    Platform/dsound.cpp
+)
+# zlib 1.1.3, inflate only (namedres links zlib 1.1.2 in the original).
+set(THIEF_ZLIB_SOURCES
+    third_party/zlib-1.1.3/adler32.c
+    third_party/zlib-1.1.3/crc32.c
+    third_party/zlib-1.1.3/infblock.c
+    third_party/zlib-1.1.3/infcodes.c
+    third_party/zlib-1.1.3/inffast.c
+    third_party/zlib-1.1.3/inflate.c
+    third_party/zlib-1.1.3/inftrees.c
+    third_party/zlib-1.1.3/infutil.c
+    third_party/zlib-1.1.3/zutil.c
+)
+# The reconstructed tech libraries (x:\prj\tech\libsrc\<lib>), one file per
+# original source file. C modules are C, C++ modules C++ (CodeView
+# language column in re/symbols/modules.csv).
+set(THIEF_TECH_C_SOURCES
+    Tech/dev2d/bitmap.c
+)
+set(THIEF_TECH_CXX_SOURCES
+    Tech/lg/lgassert.cpp
+    Tech/lg/lglog.cpp
+    Tech/namedres/filestrm.cpp
+    Tech/namedres/pathutil.cpp
+    Tech/namedres/pcx.cpp
+    Tech/namedres/storezip.cpp
+    Tech/namedres/zipstrm.cpp
+    Tech/sndsrc/imaadpcm.cpp
+)
+# The reconstructed game (src\opt modules).
+set(THIEF_GAME_SOURCES
+    # Stand-ins for what is not reconstructed yet.
+    Dark/Unported.cpp
+)
+
+# Quoted includes only for project headers (-iquote), so Mac headers never
+# resolve to game headers of the same name; the Win32 stand-ins come last.
+set(THIEF_INCLUDE_OPTIONS
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.1.3"
+    "-idirafter;${CMAKE_CURRENT_SOURCE_DIR}/Platform/win32-include")
+set_source_files_properties(${THIEF_PLATFORM_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu99;-Wall;-Wextra;-Wno-unused-parameter")
+# The COM interfaces of DirectDraw and DirectSound are C++.
+set_source_files_properties(${THIEF_PLATFORM_CXX_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu++98;-Wall;-Wextra;-Wno-unused-parameter")
+set_source_files_properties(${THIEF_ZLIB_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "-std=gnu89;-O2;-w")
+# The original is MSVC 5/6 C and C++ (Latin-1 strings, 16-bit wchar_t).
+set_source_files_properties(${THIEF_TECH_C_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu99;-finput-charset=ISO-8859-1;-Wall;-Wno-unused-parameter")
+set_source_files_properties(${THIEF_TECH_CXX_SOURCES} ${THIEF_GAME_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu++98;-fshort-wchar;-finput-charset=ISO-8859-1;-Wall;-Wno-unused-parameter")
+
+add_application(ThiefPPC
+    ${THIEF_PLATFORM_SOURCES}
+    ${THIEF_PLATFORM_CXX_SOURCES}
+    ${THIEF_ZLIB_SOURCES}
+    ${THIEF_TECH_C_SOURCES}
+    ${THIEF_TECH_CXX_SOURCES}
+    ${THIEF_GAME_SOURCES}
+    Platform/thief_mac.r
+    CREATOR THFG
+)
+set_target_properties(ThiefPPC PROPERTIES
+    COMPILE_OPTIONS "-O2;-ffunction-sections"
+    LINK_FLAGS "-Wl,-gc-sections"
+)
+target_link_sdl2_classic(ThiefPPC)
+# HideMenuBar/ShowMenuBar (MenusLib, Mac OS 8.5 and later); the Display
+# Manager for display_mode=switch (DisplayLib).
+target_link_libraries(ThiefPPC MenusLib DisplayLib)
+# QuickDraw 3D RAVE for lgd3d (Platform/rave_mac.c), imported weakly: the
+# universal import library's member renamed to "<library>__weak.o", which
+# MakePEF turns into a weak import, so Macs without QuickDraw 3D start and
+# use the software renderer.
+find_library(THIEF_RAVE_IMPORT QuickDraw3DRAVELib)
+set(THIEF_RAVE_WEAK "${CMAKE_CURRENT_BINARY_DIR}/rave-weak/libQuickDraw3DRAVEWeak.a")
+add_custom_command(OUTPUT "${THIEF_RAVE_WEAK}"
+    COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_BINARY_DIR}/rave-weak"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/rave-weak"
+    COMMAND sh -c "cd rave-weak && \"$0\" x \"$1\" && for f in *.o; do mv \"$f\" \"\${f%.o}__weak.o\"; done && \"$0\" rcs libQuickDraw3DRAVEWeak.a *__weak.o"
+            "${CMAKE_AR}" "${THIEF_RAVE_IMPORT}"
+    DEPENDS "${THIEF_RAVE_IMPORT}"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+    VERBATIM)
+add_custom_target(ThiefRaveWeak DEPENDS "${THIEF_RAVE_WEAK}")
+add_dependencies(ThiefPPC ThiefRaveWeak)
+target_link_libraries(ThiefPPC "${THIEF_RAVE_WEAK}")
+target_compile_definitions(ThiefPPC PRIVATE THIEF_LANGUAGE_GERMAN=1)
+if(THIEF_PROFILE)
+    target_compile_definitions(ThiefPPC PRIVATE THIEF_PROFILE=1)
+endif()
+if(THIEF_DEBUG_BUILD)
+    target_compile_definitions(ThiefPPC PRIVATE THIEF_DEBUG_BUILD=1)
+endif()

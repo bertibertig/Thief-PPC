@@ -1,0 +1,7 @@
+# m1.1: the stand-in WinMain shows MAIN.PCX from intrface.crf with its
+# palette and plays Garrett/German/garstrn1.wav from snd.crf.
+wait 2000
+shot m11main
+log speech playing
+wait 6000
+quit

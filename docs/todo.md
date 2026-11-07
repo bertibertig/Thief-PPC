@@ -35,9 +35,43 @@
       RAVE probe; `autotest` waits for the game's script runner).
 - [x] Skills from Siedler4-PPC adapted (`thief-re`, `thief-build`,
       `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`).
-- [ ] Copy `Platform/` from Siedler4-PPC, rename `s4_*` (with
-      `s4_autotest.c`, `s4_prof.c`, `tools/os9-emu.sh`,
-      `tools/compare_screens.py`).
+- [x] Copy `Platform/` from Siedler4-PPC, rename `s4_*` (2026-11-07,
+      Phase 1 start).
+- [ ] Copy `tools/os9-emu.sh`, `tools/compare_screens.py`,
+      `tools/host_run.sh` from Siedler4-PPC.
+
+## Phase 1 — platform layer + host build
+
+- [x] `Platform/` from Siedler4-PPC (win32_*, ddraw, dsound, sdl.c,
+      autotest, profiler, trace, rave_mac, gdi_text, cursor), Siedler bits
+      removed; `retro68/CMakeLists.txt` builds `ThiefPPC.bin`.
+- [ ] sdl2macos9 as a git submodule (`retro68/third_party/sdl2macos9`,
+      laulandn/sdl2macos9 commit ecad0d6); for now `SDL2MACOS9_DIR` in
+      `local.env` points at Siedler4-PPC's checkout (the clone was blocked
+      in the 2026-11-07 session).
+- [x] namedres read path reconstructed: `filestrm`, `zipstrm` (zlib
+      inflate), `storezip` (central directory, substorages), `pathutil`,
+      `pcx`; sndsrc `imaadpcm`; lg `lgassert`/`lglog`; dev2d
+      `gr_init_bitmap` (part). Host test: MAIN.PCX and
+      `Garrett/German/garstrn1.wav` bit-exact against ffmpeg.
+- [x] m1.1 on the PowerBook (stand-in WinMain in `Dark/Unported.cpp`:
+      MAIN.PCX + speech sample, `tests/autotest/m1_1.txt`, 2026-11-07).
+      Not checked by ear (play position logged); no release yet.
+- [ ] Profile opening `snd.crf` (~4.2 s on the PowerBook for 4543
+      directory entries).
+- [ ] storezip: Enumerate*/content iterator, hash sets (cpptools
+      `cHashSet`), store manager (`storeman`, `storedir`, `defstfct`,
+      `zipstfct`), `cFileSpec`/`cFilePath` (cpptools).
+- [ ] 8-bit display: palettized DirectDraw surfaces (the software
+      renderer is 8-bit), CLUT on the Mac screen or palette conversion at
+      present.
+- [ ] Reconstruct the startup chain: `entrywin` WinMain → appcore
+      `_AppMain` → `init.cpp` CoreEngineCreateObjects/AppInit (retail
+      variant of `initedit.cpp`), comtools aggregates, lgalloc, config
+      (`config.obj`, `cfg.obj`), gameshell, dispdev, dev2d/g2, res/namedres
+      resource manager, sound/sndsrc on DirectSound, input.
+- [ ] Remove the boot stand-in once the real startup reaches the main
+      menu (Phase 2).
 
 ## Polish (final phase)
 

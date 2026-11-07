@@ -174,6 +174,40 @@ extra content later).
   `cScriptClassInstaller` instances (`g_TrapReleaseInstaller`), string
   names `FrobInvBegin`, `Hammerite`, `..\Books\`.
 
+## Startup and resource files (2026-11-07, Phase 1 / m1.1)
+
+- Startup chain: `WinMain` (`entrywin.cpp`, 0x00652A60) splits the
+  command line and calls `_AppMain` (appcore, 0x005DB5E0): application
+  aggregate, `AppCreateObjects`, `AppInit`, then the app's own
+  `_AppMain`. In DromEd these are `initedit.cpp` (editor); both call
+  `CoreEngineCreateObjects` (`init.cpp`, 0x0041C5A0: config from files and
+  command line, then about 40 aggregate members: application, display
+  device, game shell, script manager, gr2d, resource systems, loop
+  manager, UI, r3d, portal, input, properties/links/traits/objects, AI,
+  movie player, sim, quests, strings, voice-over, campaign, input binder,
+  async read queue, shared cache) and `CoreEngineAppInit` (0x0041CBE0:
+  screen mode from config, dispatch init, input binder).
+- `.crf` reading (namedres): `cZipStorage` (0x0064BEF0) reads the end
+  record at file size − 22 (no archive comment allowed), then every
+  central directory entry; folders become `cZipSubstorage` objects found
+  through `GetSubstorage("a\b")`. `cZipStream::Open` reads the whole
+  entry into memory (stored: plain read; Deflate: `ZInflateStreamToMem`,
+  raw inflate with zlib 1.1.2 and a 64 KB input buffer; implode through a
+  dynamic explode routine). Streams are COM-style `IStoreStream`
+  (SetPos 0x1C, Read 0x2C, GetSize 0x28; `storeapi.h`).
+- `pcx.cpp`: 8-bit (1 plane) or 24-bit (3 planes) RLE PCX, version 5,
+  origin 0,0; the bitmap header and pixels in one block from the
+  resource's allocator; palette = 768 bytes behind a 0x0C marker at size −
+  0x301.
+- `imaadpcm.cpp`: standard IMA ADPCM, low nibble first, 4-byte block
+  header; the state packs into 32 bits for partial block decodes.
+- `grs_bitmap` (dev2d): bits, type (2 flat8, 3 flat16, 5 flat24), align
+  (palette index), flags, w, h, row, wlog, hlog — 16 bytes.
+- PowerBook: opening `snd.crf` (4543 entries, 181 MB, all stored) takes
+  ~4.2 s in the debug build — one 46-byte read plus name read per entry
+  through `fseek`/`fread`. To be measured with the profiler before the
+  game loads sounds this way.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
