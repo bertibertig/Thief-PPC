@@ -71,9 +71,21 @@ Renderer modules found by name:
 - `miss*.mis`, `dark.gam`: LG tag files (header `xx xx xx xx 00 00 00 00
   01 00 00 00 …`); `.mis.dml` files are NewDark DML patches.
 
+### GOG launcher (`/home/brk/Games/Heroic/Thief/Launcher.exe`, checked 2026-11-07)
+
+Qt launcher (2026-06-26) that only picks the **edition**: "Thief The Dark
+Project" ("original edition ... original levels and item placement") or
+"Thief Gold" ("expanded edition"). Both play tasks in
+`goggame-1207658997.info` start `THIEF.EXE` in their own folder, and both
+are the same NewDark 1.27 file (MD5 5dfbbe86d803ebf38b720b9dfd8fd000, same
+as `game_data/THIEF.EXE`). No OldDark game exe anywhere in the GOG install;
+the only OldDark binaries are the DromEd builds under `tools/OldDark
+Installs`. The TDP folder holds the original Thief 1 mission set (possible
+extra content later).
+
 ## Open questions
 
-- Retail OldDark `THIEF.EXE` 1.37 available from the owner's CD?
+- Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
 - Does OldDark's software mode run in 8-bit only, or also 16-bit
   (`ptsurf16`)? Check in thiefref.
 - RAVE on the Rage LT Pro: CLUT8 textures, `kQABlend_OpenGL`, fog
