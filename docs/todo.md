@@ -56,7 +56,7 @@
       `Garrett/German/garstrn1.wav` bit-exact against ffmpeg.
 - [x] m1.1 on the PowerBook (stand-in WinMain in `Dark/Unported.cpp`:
       MAIN.PCX + speech sample, `tests/autotest/m1_1.txt`, 2026-11-07).
-      Not checked by ear (play position logged); no release yet.
+      Not checked by ear (play position logged); released as m1.1.
 - [ ] Profile opening `snd.crf` (~4.2 s on the PowerBook for 4543
       directory entries).
 - [ ] storezip: Enumerate*/content iterator, hash sets (cpptools
