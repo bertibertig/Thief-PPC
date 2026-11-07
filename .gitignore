@@ -38,3 +38,4 @@
 /.thiefref-out/
 /.host-out/
 __pycache__/
+/re/*.log

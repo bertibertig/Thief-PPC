@@ -83,10 +83,50 @@ the only OldDark binaries are the DromEd builds under `tools/OldDark
 Installs`. The TDP folder holds the original Thief 1 mission set (possible
 extra content later).
 
+## Symbols and Ghidra (2026-11-07, m0.1)
+
+- `tools/cv4_symbols.py` parses NB11: `sstModule` gives each module's code
+  contributions (segment, offset, size), `sstSrcModule` the source files
+  and line tables, `sstGlobalPub` the publics as `S_PUB32` records type
+  0x1009 (type index 4 bytes, offset 4, segment 2, length-prefixed name).
+  Segment 1 = `.text` (0x401000), 2 = `lgalloc` (0x66A000).
+- 15,000 code symbols; by category: game 9179 functions / 1575 KB, tech
+  3462 / 534 KB, Shock 1234 / 154 KB, editor (name heuristic) 730 /
+  144 KB, MSVC runtime 390 / 71 KB.
+- Ghidra 12.1.2 with the names applied before analysis: 16,210 functions.
+  The decompiler shows the source file of each function from the line
+  tables (`/* START-> r:\prj\campatch\skup\campatch\src\scrnmode.cpp */`).
+
+## Windows reference: OldDark under Proton (2026-11-07, m0.2)
+
+- DromEd 1.37 runs under GE-Proton 11-11 (wined3d) on Xvfb without DDFix.
+  The copy must not contain NewDark's `dinput.dll`, `THIEF.EXE`/`DromEd.exe`,
+  `darkdlgs.dll` or `patches/` (2012–2015 NewDark assets); `install.cfg`
+  without `patches`.
+- DromEd commands at start: `Dromed.cfg` `edit_script_StartUp
+  .\cmds\StartUp.cmd`. `main_menu` opens the game's front end
+  (`SwitchToMainMenuMode`, `drkmenu.cpp`); `load_file miss1.mis` +
+  `game_mode` start a mission in game mode.
+- Front end → mission crashes DromEd: assert "LGadDestroyBox: Cannot
+  erase an inactive gadget!" (gadget.c line 953), then an access violation
+  in `region_destroy` (0x005FB371, tech `region.obj`). Not investigated;
+  the reference starts missions directly.
+- Renderer selection `ScrnModeGetConfig` (`scrnmode.cpp`): config
+  `<prefix>screen_size`, `screen_depth`, `screen_flags`, `full_screen`,
+  `hardware` (prefix `game_`). `game_hardware 1` sets flags | 0xD,
+  `0` clears bit 2; without the variable the default keeps hardware on.
+- Hardware mode: 3.7 M `IDirect3DDevice3` calls in 45 s (wine ddraw trace);
+  software mode only initialises Direct3D. Software picture: point
+  sampled, own light tables; D3D: filtered.
+- D3D mode under wined3d: the locked door (keyhole) at the training
+  start is missing; software shows it. Open.
+- DromEd's software renderer for the editor needs 16-bit
+  (`edit_screen_depth 16`, Dromed.cfg comment).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
 - Does OldDark's software mode run in 8-bit only, or also 16-bit
-  (`ptsurf16`)? Check in thiefref.
+  (`ptsurf16`)? The reference runs it at 16-bit (`game_screen_depth 16`); 8-bit still to try.
 - RAVE on the Rage LT Pro: CLUT8 textures, `kQABlend_OpenGL`, fog
   (probe in Phase 0).

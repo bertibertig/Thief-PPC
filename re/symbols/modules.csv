@@ -1,0 +1,1793 @@
+imod,object,lib,category,code_bytes,functions,source_files,path
+1,hybtable.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hybtable.obj
+2,shkyorn.obj,,shock,944,5,scrpttyp.h shkyorn.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkyorn.obj
+3,shkwsett.obj,,shock,1584,5,shkwsett.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkwsett.obj
+4,shkvhot.obj,,shock,256,1,shkvhot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkvhot.obj
+5,shkutils.obj,,shock,1232,13,shkutils.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkutils.obj
+6,shktrait.obj,,shock,1888,6,shktrait.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shktrait.obj
+7,shkstats.obj,,shock,2448,6,shkstats.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkstats.obj
+8,shksndpr.obj,,shock,1408,20,comtools.h propert_.h prophash.h shksndpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shksndpr.obj
+9,shksloop.obj,,shock,576,0,shksloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shksloop.obj
+10,shkskill.obj,,shock,1920,5,shkskill.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkskill.obj
+11,shkscrpt.obj,,shock,4464,53,comtools.h scrpttyp.h shkscrpt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkscrpt.obj
+12,shkrsrch.obj,,shock,4800,12,scrpttyp.h shkrsrch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrsrch.obj
+13,shkrndov.obj,,shock,256,1,shkrndov.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrndov.obj
+14,shkrlup2.obj,,shock,192,0,shkrlup2.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrlup2.obj
+15,shkrloop.obj,,shock,288,0,shkrloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrloop.obj
+16,shkrep.obj,,shock,4640,37,comtools.h dataops_.h propert_.h prophash.h shkrep.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrep.obj
+17,shkrend.obj,,shock,272,3,shkrend.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrend.obj
+18,shkreact.obj,,shock,960,1,shkreact.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkreact.obj
+19,shkrdrov.obj,,shock,304,2,shkrdrbs.h shkrdrov.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkrdrov.obj
+20,shkradar.obj,,shock,288,2,shkradar.cpp shkrdrbs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkradar.obj
+21,shkpsisc.obj,,shock,512,6,comtools.h scrpttyp.h shkpsisc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsisc.obj
+22,shkpsipw.obj,,shock,624,7,shkpsipw.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsipw.obj
+23,shkpsipr.obj,,shock,4256,64,comtools.h dataops_.h propert_.h prophash.h shkprutl.h shkpsipr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsipr.obj
+24,shkpsiif.obj,,shock,2336,7,shkpsiif.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsiif.obj
+25,shkpsi.obj,,shock,2896,31,scrpttyp.h shkpsi.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsi.obj
+26,shkpsamp.obj,,shock,1632,5,shkpsamp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpsamp.obj
+27,shkproj.obj,,shock,2080,4,shkproj.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkproj.obj
+28,shkprop.obj,,shock,9648,125,comtools.h dataops_.h propert_.h prophash.h shkprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkprop.obj
+29,shkprjpr.obj,,shock,1536,24,comtools.h dataops_.h propert_.h prophash.h shkprjpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkprjpr.obj
+30,shkplpup.obj,,shock,304,2,shkplpup.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkplpup.obj
+31,shkplgun.obj,,shock,6512,41,shkplgun.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkplgun.obj
+32,shkplayr.obj,,shock,12752,134,comtools.h dataops_.h propert_.h prophash.h scrpttyp.h shkplayr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkplayr.obj
+33,shkpdoll.obj,,shock,1616,6,shkpdoll.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpdoll.obj
+34,shkpda.obj,,shock,2096,6,shkpda.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkpda.obj
+35,shkovrly.obj,,shock,2448,21,shkovrly.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkovrly.obj
+36,shkobjsc.obj,,shock,784,6,comtools.h scrptsrv.h scrpttyp.h shkobjsc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkobjsc.obj
+37,shknet.obj,,shock,16,1,shknet.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shknet.obj
+38,shkmusic.obj,,shock,272,3,shkmusic.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmusic.obj
+39,shkmulti.obj,,shock,2672,11,shkmulti.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmulti.obj
+40,shkmeter.obj,,shock,960,5,shkmeter.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmeter.obj
+41,shkmelpr.obj,,shock,64,1,shkmelpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmelpr.obj
+42,shkmelee.obj,,shock,1584,12,shkmelee.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmelee.obj
+43,shkmelab.obj,,shock,352,6,shkmelab.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmelab.obj
+44,shkmel_.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkmel_.obj
+45,shkloot.obj,,shock,1136,1,shkloot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkloot.obj
+46,shkloop.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkloop.obj
+47,shklooko.obj,,shock,2032,8,shklooko.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shklooko.obj
+48,shklinks.obj,,shock,208,2,shklinks.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shklinks.obj
+49,shklbox.obj,,shock,112,3,shklbox.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shklbox.obj
+50,shkkeypd.obj,,shock,1600,9,scrpttyp.h shkkeypd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkkeypd.obj
+51,shkkey.obj,,shock,288,2,shkkey.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkkey.obj
+52,shkinvpr.obj,,shock,2976,42,comtools.h propert_.h prophash.h shkinvpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkinvpr.obj
+53,shkinv.obj,,shock,4784,24,shkinv.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkinv.obj
+54,shkinit.obj,,shock,400,2,shkinit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkinit.obj
+55,shkiftul.obj,,shock,512,5,shkiftul.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkiftul.obj
+56,shkiface.obj,,shock,1456,8,shkiface.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkiface.obj
+57,shkhud.obj,,shock,1152,4,shkhud.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkhud.obj
+58,shkhrm.obj,,shock,5776,5,scrpttyp.h shkhrm.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkhrm.obj
+59,shkhazrd.obj,,shock,736,6,shkhazrd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkhazrd.obj
+60,shkhacks.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkhacks.obj
+61,shkgunpr.obj,,shock,11408,175,comtools.h dataops_.h propert_.h prophash.h shkgunpr.cpp shkprutl.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkgunpr.obj
+62,shkgun.obj,,shock,3392,21,scrpttyp.h shkgun.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkgun.obj
+63,shkguids.obj,,directx,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkguids.obj
+64,shkganpr.obj,,shock,1568,21,comtools.h dataops_.h propert_.h prophash.h shkganpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkganpr.obj
+65,shkgame.obj,,shock,4368,12,scrpttyp.h shkgame.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkgame.obj
+66,shkfsys.obj,,shock,720,7,scrpttyp.h shkfsys.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkfsys.obj
+67,shkfrob.obj,,shock,368,11,shkfrob.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkfrob.obj
+68,shkemail.obj,,shock,1904,6,shkemail.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkemail.obj
+69,shkedit.obj,,shock,800,4,shkedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkedit.obj
+70,shkdrprp.obj,,shock,96,3,shkdrprp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkdrprp.obj
+71,shkdmg.obj,,shock,960,7,shkdmg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkdmg.obj
+72,shkdmprp.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkdmprp.obj
+73,shkdlg.obj,,shock,352,2,shkdlg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkdlg.obj
+74,shkcyber.obj,,shock,208,2,shkcyber.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcyber.obj
+75,shkctrl.obj,,shock,1904,2,shkctrl.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkctrl.obj
+76,shkcs.obj,,shock,816,12,shkcs.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcs.obj
+77,shkcross.obj,,shock,128,3,shkcross.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcross.obj
+78,shkcret.obj,,shock,304,2,shkcret.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcret.obj
+79,shkcrdrd.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcrdrd.obj
+80,shkcont.obj,,shock,1744,10,shkcont.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcont.obj
+81,shkchat.obj,,shock,192,4,shkchat.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkchat.obj
+82,shkcharg.obj,,shock,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcharg.obj
+83,shkcam.obj,,shock,9360,44,dynarray.h shkcam.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkcam.obj
+84,shkbooko.obj,,shock,1024,5,shkbooko.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkbooko.obj
+85,shkarmpr.obj,,shock,1696,24,comtools.h dataops_.h propert_.h prophash.h shkarmpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkarmpr.obj
+86,shkarmor.obj,,shock,912,5,shkarmor.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkarmor.obj
+87,shkanmsp.obj,,shock,288,4,shkanmsp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkanmsp.obj
+88,shkammov.obj,,shock,960,6,shkammov.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkammov.obj
+89,shkalarm.obj,,shock,192,6,shkalarm.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkalarm.obj
+90,shkaitbs.obj,,shock,176,3,shkaitbs.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkaitbs.obj
+91,shkaigna.obj,,shock,1104,6,shkaigna.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkaigna.obj
+92,shkaigbs.obj,,shock,16,1,shkaigbs.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkaigbs.obj
+93,shkaicbs.obj,,shock,400,2,scrpttyp.h shkaicbs.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkaicbs.obj
+94,shkai.obj,,shock,272,3,shkai.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\shkai.obj
+95,daicam.obj,,game,224,4,daicam.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\daicam.obj
+96,daifrog.obj,,game,464,5,daifrog.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\daifrog.obj
+97,daielem.obj,,game,672,6,autolink.h daielem.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\daielem.obj
+98,darkai.obj,,game,3728,44,darkai.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\darkai.obj
+99,weapscpt.obj,,game,560,8,comtools.h scrpttyp.h weapscpt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weapscpt.obj
+100,vismeter.obj,,game,992,3,vismeter.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vismeter.obj
+101,statbar.obj,,game,752,6,statbar.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\statbar.obj
+102,metagame.obj,,game,2080,16,dynarray.h metagame.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\metagame.obj
+103,plyscrpt.obj,,game,544,7,comtools.h plyscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyscrpt.obj
+104,pickscrs.obj,,game,528,8,comtools.h pickscrs.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pickscrs.obj
+105,picklock.obj,,game,4496,40,comtools.h dataops_.h picklock.cpp propert_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\picklock.obj
+106,lootprop.obj,,game,1344,20,comtools.h lootprop.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lootprop.obj
+107,gadslide.obj,,game,1856,7,gadslide.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gadslide.obj
+108,eidosafp.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\eidosafp.obj
+109,drkwswd_.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkwswd_.obj
+110,drkwswd.obj,,game,4128,27,drkwswd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkwswd.obj
+111,drkwbow_.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkwbow_.obj
+112,drkwbow.obj,,game,5232,25,drkwbow.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkwbow.obj
+113,drkwbdy.obj,,game,368,6,drkwbdy.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkwbdy.obj
+114,drkvo.obj,,game,336,3,drkvo.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkvo.obj
+115,drkuiscr.obj,,game,1200,11,comtools.h drkuiscr.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkuiscr.obj
+116,drkuires.obj,,game,528,3,drkuires.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkuires.obj
+117,drkstats.obj,,game,1696,11,drkstats.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkstats.obj
+118,drksound.obj,,game,1520,3,drksound.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drksound.obj
+119,drkscrs.obj,,game,576,6,comtools.h drkscrs.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkscrs.obj
+120,drkscrpt.obj,,game,80,0,scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkscrpt.obj
+121,drksloop.obj,,game,592,0,drksloop.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drksloop.obj
+122,drksavui.obj,,game,5696,39,drksavui.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drksavui.obj
+123,drksave.obj,,game,2992,16,drksave.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drksave.obj
+124,drkrutil.obj,,game,320,4,drkrutil.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkrutil.obj
+125,drkrloop.obj,,game,176,0,drkrloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkrloop.obj
+126,drkreprt.obj,,game,3712,6,autolink.h drkreprt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkreprt.obj
+127,drkrend.obj,,game,448,3,drkrend.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkrend.obj
+128,drkreact.obj,,game,1008,1,drkreact.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkreact.obj
+129,drkpwups.obj,,game,1648,8,drkpwups.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkpwups.obj
+130,drkpwscr.obj,,game,480,6,comtools.h drkpwscr.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkpwscr.obj
+131,drkplinv.obj,,game,2672,23,drkplinv.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkplinv.obj
+132,drkpanl.obj,,game,2496,11,drkpanl.cpp dynarray.h dynarsrv.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkpanl.obj
+133,drkoptmn.obj,,game,27312,45,drkoptmn.cpp dynarray.h str.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkoptmn.obj
+134,drkinvui.obj,,game,10016,15,drkinvui.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkinvui.obj
+135,drkinvpr.obj,,game,336,7,drkinvpr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkinvpr.obj
+136,drkinvsc.obj,,game,512,7,comtools.h drkinvsc.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkinvsc.obj
+137,drkinv.obj,,game,1104,3,drkinv.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkinv.obj
+138,drkinit.obj,,game,400,2,drkinit.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkinit.obj
+139,drkmsg.obj,,game,864,5,drkmsg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkmsg.obj
+140,drkmiss.obj,,game,512,5,drkmiss.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkmiss.obj
+141,drkmislp.obj,,game,2880,18,drkmislp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkmislp.obj
+142,drkmenu.obj,,game,2592,15,drkmenu.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkmenu.obj
+143,drkloot.obj,,game,2320,4,drkloot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkloot.obj
+144,drkloop.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkloop.obj
+145,drklinks.obj,,game,256,2,drklinks.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drklinks.obj
+146,drkldout.obj,,game,7392,28,drkldout.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkldout.obj
+147,drkgoalr.obj,,game,432,4,drkgoalr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkgoalr.obj
+148,drkgame.obj,,game,2176,6,drkgame.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkgame.obj
+149,drkdiff.obj,,game,2112,3,drkdiff.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkdiff.obj
+150,drkdebrf.obj,,game,12032,43,drkdebrf.cpp dynarray.h stubfile.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkdebrf.obj
+151,drkcret.obj,,game,448,1,drkcret.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkcret.obj
+152,drkcolor.obj,,game,32,1,drkcolor.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkcolor.obj
+153,drkcmbat.obj,,game,2640,4,drkcmbat.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkcmbat.obj
+154,drkchkcd.obj,,game,1584,10,drkchkcd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkchkcd.obj
+155,drkbreth.obj,,game,2368,26,comtools.h dataops_.h drkbreth.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkbreth.obj
+156,drkbook.obj,,game,2848,10,drkbook.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkbook.obj
+157,drkamap.obj,,game,3056,27,comtools.h drkamap.cpp drkpanl.h propert_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drkamap.obj
+158,drk_bind.obj,,game,896,1,drk_bind.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drk_bind.obj
+159,bowscrpt.obj,,game,512,10,bowscrpt.cpp comtools.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bowscrpt.obj
+160,proptest.obj,,game,4576,3,proptest.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\proptest.obj
+161,proped.obj,,game,1360,14,proped.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\proped.obj
+162,otreeed.obj,,game,464,3,otreeed.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\otreeed.obj
+163,objed.obj,,game,1728,16,objed.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objed.obj
+164,linkedit.obj,,editor?,224,2,linkedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkedit.obj
+165,brprop.obj,,game,1296,18,brprop.cpp comtools.h propert_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brprop.obj
+166,motedit.obj,,editor?,1200,9,motedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motedit.obj
+167,mschyacc.obj,,game,2496,2,mschyacc.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mschyacc.obj
+168,mschlex.obj,,game,2048,3,mschlex.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mschlex.obj
+169,medplay.obj,,game,1376,7,medplay.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\medplay.obj
+170,medmenu.obj,,editor?,1536,13,medmenu.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\medmenu.obj
+171,mediface.obj,,game,736,4,mediface.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mediface.obj
+172,medflbox.obj,,game,1184,5,medflbox.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\medflbox.obj
+173,lgslider.obj,,game,1952,6,lgslider.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lgslider.obj
+174,vumanui.obj,,game,1776,12,vumanui.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vumanui.obj
+175,vslider.obj,,game,1856,11,vslider.c vslider.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vslider.obj
+176,vmwincfg.obj,,editor?,3696,12,vmwincfg.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vmwincfg.obj
+177,viewmgr.obj,,editor?,8224,61,viewmgr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\viewmgr.obj
+178,vbr_math.obj,,game,2128,13,vbr_math.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vbr_math.obj
+179,vbrush.obj,,editor?,5920,31,vbrush.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vbrush.obj
+180,userpnp.obj,,editor?,240,3,userpnp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\userpnp.obj
+181,undoredo.obj,,game,704,15,undoredo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\undoredo.obj
+182,uiedit.obj,,editor?,880,6,uiedit.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uiedit.obj
+183,txtrpal.obj,,game,1232,6,txtrpal.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\txtrpal.obj
+184,txtPnP.obj,,editor?,3040,10,txtPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\txtPnP.obj
+185,swaptool.obj,,game,816,6,swaptool.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\swaptool.obj
+186,swapregs.obj,,game,816,8,swapregs.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\swapregs.obj
+187,swappnp.obj,,editor?,688,11,swappnp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\swappnp.obj
+188,strprped.obj,,game,512,4,strprped.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\strprped.obj
+189,stupidui.obj,,game,448,4,stupidui.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stupidui.obj
+190,simpwrap.obj,,game,208,2,simpwrap.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simpwrap.obj
+191,scrpted.obj,,game,240,1,scrpted.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrpted.obj
+192,scrnedit.obj,,editor?,224,2,scrnedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrnedit.obj
+193,schyacc.obj,,game,4144,5,schyacc.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schyacc.obj
+194,schlex.obj,,game,1600,4,schlex.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schlex.obj
+195,schfile.obj,,game,1264,5,hshsttem.h schfile.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schfile.obj
+196,saveload.obj,,game,816,10,saveload.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\saveload.obj
+197,roomPnP.obj,,editor?,1168,5,roomPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomPnP.obj
+198,reprthlp.obj,,game,880,7,reprthlp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\reprthlp.obj
+199,report.obj,,game,3376,10,report.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\report.obj
+200,rendtest.obj,,editor?,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendtest.obj
+201,quesedit.obj,,editor?,1152,11,quesedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\quesedit.obj
+202,preload.obj,,game,576,3,preload.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\preload.obj
+203,primshap.obj,,game,1952,7,primshap.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\primshap.obj
+204,primal.obj,,game,1696,13,primal.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\primal.obj
+205,PnPtools.obj,,editor?,2704,25,PnPtools.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\PnPtools.obj
+206,pnpslide.obj,,editor?,2752,14,pnpslide.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pnpslide.obj
+207,phproped.obj,,game,480,3,phproped.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phproped.obj
+208,objPnP.obj,,editor?,976,5,objPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objPnP.obj
+209,objhistp.obj,,game,1344,3,objhistp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objhistp.obj
+210,objedit.obj,,editor?,2080,3,objedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objedit.obj
+211,namenum.obj,,game,2048,13,namenum.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\namenum.obj
+212,modalui.obj,,game,128,3,modalui.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\modalui.obj
+213,miscrprt.obj,,game,448,1,miscrprt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\miscrprt.obj
+214,lnktrait.obj,,game,1248,7,lnktrait.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lnktrait.obj
+215,linkdraw.obj,,editor?,1008,5,linkdraw.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkdraw.obj
+216,lightPnP.obj,,editor?,576,4,lightPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lightPnP.obj
+217,hilight.obj,,editor?,2016,9,hilight.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hilight.obj
+218,gridsnap.obj,,game,944,2,gridsnap.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gridsnap.obj
+219,gridPnP.obj,,editor?,400,4,gridPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gridPnP.obj
+220,gfhfrobs.obj,,game,1440,3,gfhfrobs.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gfhfrobs.obj
+221,gedmedmo.obj,,editor?,496,2,gedmedmo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gedmedmo.obj
+222,gedit.obj,,editor?,8080,60,gedit.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gedit.obj
+223,ged_undo.obj,,editor?,1120,4,ged_undo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_undo.obj
+224,ged_room.obj,,editor?,4512,17,ged_room.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_room.obj
+225,ged_rmap.obj,,editor?,352,3,ged_rmap.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_rmap.obj
+226,ged_rend.obj,,editor?,480,2,ged_rend.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_rend.obj
+227,ged_line.obj,,editor?,1472,8,ged_line.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_line.obj
+228,ged_csg.obj,,editor?,2688,15,ged_csg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ged_csg.obj
+229,fvaredit.obj,,editor?,528,1,fvaredit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fvaredit.obj
+230,flowpnp.obj,,editor?,752,4,flowpnp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\flowpnp.obj
+231,famedit.obj,,editor?,3040,2,famedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\famedit.obj
+232,edmedmo.obj,,game,1824,5,edmedmo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\edmedmo.obj
+233,editsave.obj,,editor?,2656,7,editsave.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editsave.obj
+234,editobj.obj,,editor?,2224,21,editobj.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editobj.obj
+235,editmode.obj,,editor?,1264,2,editmode.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editmode.obj
+236,editgeom.obj,,editor?,2384,17,editgeom.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editgeom.obj
+237,editbr.obj,,editor?,592,9,editbr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editbr.obj
+238,editapp.obj,,editor?,320,2,editapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\editapp.obj
+239,dragbox.obj,,editor?,3856,16,dragbox.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dragbox.obj
+240,doorblok.obj,,game,1424,4,doorblok.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\doorblok.obj
+241,cyclegad.obj,,game,3840,17,cyclegad.c cyclegad.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cyclegad.obj
+242,cvtbrush.obj,,editor?,640,5,cvtbrush.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cvtbrush.obj
+243,convpred.obj,,game,880,7,convpred.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\convpred.obj
+244,cmdbutts.obj,,game,944,4,cmdbutts.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cmdbutts.obj
+245,brushgfh.obj,,editor?,3856,16,brushgfh.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brushgfh.obj
+246,brundo.obj,,editor?,1088,10,brundo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brundo.obj
+247,brrend.obj,,editor?,8688,36,brrend.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brrend.obj
+248,brquery.obj,,editor?,304,3,brquery.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brquery.obj
+249,brobjpro.obj,,game,160,2,brobjpro.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brobjpro.obj
+250,brloop.obj,,game,1120,2,brloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brloop.obj
+251,brlist.obj,,editor?,1488,16,brlist.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brlist.obj
+252,brinfo.obj,,editor?,752,2,brinfo.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\brinfo.obj
+253,bldstair.obj,,game,1968,4,bldstair.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bldstair.obj
+254,autovbr.obj,,editor?,320,1,autovbr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\autovbr.obj
+255,areaPnP.obj,,editor?,2208,13,areaPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\areaPnP.obj
+256,arcmd.obj,,game,2784,12,arcmd.cpp comtools.h lnktrai_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\arcmd.obj
+257,alignPnP.obj,,editor?,1888,4,alignPnP.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\alignPnP.obj
+258,hep.obj,,game,384,7,hep.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hep.obj
+259,csgutil.obj,,editor?,688,10,csgutil.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgutil.obj
+260,csgmerge.obj,,editor?,5008,7,csgmerge.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgmerge.obj
+261,csgmedia.obj,,editor?,752,8,csgmedia.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgmedia.obj
+262,csgfind.obj,,editor?,1120,7,csgfind.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgfind.obj
+263,csgemit.obj,,editor?,9760,21,csgemit.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgemit.obj
+264,csgcube.obj,,editor?,336,1,csgcube.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgcube.obj
+265,csgclip.obj,,editor?,4192,7,csgclip.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgclip.obj
+266,csgcheck.obj,,editor?,384,4,csgcheck.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgcheck.obj
+267,csgbuild.obj,,editor?,1824,5,csgbuild.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgbuild.obj
+268,csgbbox.obj,,editor?,544,4,csgbbox.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgbbox.obj
+269,csgalloc.obj,,editor?,528,11,csgalloc.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csgalloc.obj
+270,csg.obj,,editor?,5648,29,csg.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\csg.obj
+271,bspdata.obj,,game,960,10,bspdata.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bspdata.obj
+272,portsky.obj,,game,624,4,portsky.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portsky.obj
+273,porthw.obj,,game,2480,7,porthw.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\porthw.obj
+274,portwatr.obj,,game,944,1,portwatr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portwatr.obj
+275,portpick.obj,,game,560,2,portpick.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portpick.obj
+276,portbg.obj,,game,1968,6,portbg.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portbg.obj
+277,portclip.obj,,game,4480,13,portclip.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portclip.obj
+278,portlit.obj,,game,6160,21,portlit.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portlit.obj
+279,ptdrawhw.obj,,game,11856,10,ptdrawhw.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ptdrawhw.obj
+280,portdraw.obj,,game,7520,25,portdraw.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portdraw.obj
+281,portal.obj,,game,13088,45,portal.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portal.obj
+282,pt_clut.obj,,game,528,1,pt_clut.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pt_clut.obj
+283,pt_mem.obj,,game,1728,4,pt_mem.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pt_mem.obj
+284,ptsurf16.obj,,game,1696,20,ptsurf16.asm,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ptsurf16.obj
+285,ptsurf.obj,,game,1840,20,ptsurf.asm,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ptsurf.obj
+286,surfaces.obj,,game,1216,2,surfaces.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\surfaces.obj
+287,portsurf.obj,,game,3168,10,portsurf.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portsurf.obj
+288,animlit.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\animlit.obj
+289,wrdbg.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrdbg.obj
+290,bspsphr.obj,,game,512,1,bspsphr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bspsphr.obj
+291,wrcast.obj,,game,5552,13,wrcast.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrcast.obj
+292,wrfunc.obj,,game,2800,12,wrfunc.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrfunc.obj
+293,netprops.obj,,game,2144,29,comtools.h dataops_.h netprops.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\netprops.obj
+294,netman.obj,,game,4864,30,comtools.h netman.cpp propert_.h proplist.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\netman.obj
+295,initedit.obj,,editor?,576,4,initedit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\initedit.obj
+296,crzombie.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crzombie.obj
+297,crsweel.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crsweel.obj
+298,crspidsm.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crspidsm.obj
+299,crspider.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crspider.obj
+300,crrope.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crrope.obj
+301,crplyarm.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crplyarm.obj
+302,crhumand.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crhumand.obj
+303,crfrog.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crfrog.obj
+304,crcutty.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crcutty.obj
+305,crcraymn.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crcraymn.obj
+306,crconsta.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crconsta.obj
+307,crburrik.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crburrik.obj
+308,crbugbst.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crbugbst.obj
+309,crbowarm.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crbowarm.obj
+310,crappa.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crappa.obj
+311,crjoint.obj,,game,384,4,crjoint.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crjoint.obj
+312,ccrhuman.obj,,game,176,2,ccrhuman.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ccrhuman.obj
+313,ccrcray.obj,,game,240,3,ccrcray.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ccrcray.obj
+314,ccrbug.obj,,game,496,6,ccrbug.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ccrbug.obj
+315,ccrappa.obj,,game,608,5,ccrappa.cpp ccrhuman.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ccrappa.obj
+316,crexp.obj,,game,1200,7,crexp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crexp.obj
+317,cretprop.obj,,game,5680,59,comtools.h cretprop.cpp dataops_.h propcary.h propert_.h propsprs.h tagdbin.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cretprop.obj
+318,creature.obj,,game,24384,99,creature.cpp creature.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\creature.obj
+319,crattach.obj,,game,1664,12,crattach.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\crattach.obj
+320,mskilset.obj,,game,1200,3,mskilset.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mskilset.obj
+321,mschutil.obj,,game,320,5,mschutil.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mschutil.obj
+322,motprop.obj,,game,7440,95,comtools.h dataops_.h motprop.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motprop.obj
+323,motset.obj,,game,7248,38,dynarray.h dynarsrv.h motset.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motset.obj
+324,motschem.obj,,game,1184,9,motschem.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motschem.obj
+325,motmngr.obj,,game,688,3,motmngr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motmngr.obj
+326,motdmnge.obj,,game,576,4,motdmnge.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motdmnge.obj
+327,motdesc.obj,,game,176,4,motdesc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motdesc.obj
+328,motdb.obj,,game,3200,19,dynarray.h motdb.cpp motdb.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\motdb.obj
+329,mvrutils.obj,,game,3040,14,mvrutils.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrutils.obj
+330,mvrsngle.obj,,game,1520,16,mvrsngle.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrsngle.obj
+331,mvrplyr.obj,,game,1040,11,mvrplyr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrplyr.obj
+332,mvrgloco.obj,,game,3424,14,mvrgloco.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrgloco.obj
+333,mvrgact.obj,,game,2192,16,mvrgact.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrgact.obj
+334,mvrflbow.obj,,game,1184,10,mmanuver.h mvrflbow.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrflbow.obj
+335,mvrflags.obj,,game,1104,5,mvrflags.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrflags.obj
+336,mvrcmbat.obj,,game,2768,23,mmanuver.h mvrcmbat.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mvrcmbat.obj
+337,mcoord.obj,,game,2080,37,mcoord.cpp mcoord.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mcoord.obj
+338,cerebllm.obj,,game,16,1,cerebllm.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cerebllm.obj
+339,phmoapi.obj,,game,1072,11,phmoapi.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmoapi.obj
+340,phmodata.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmodata.obj
+341,phmotion.obj,,game,1728,6,phmotion.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmotion.obj
+342,phystest.obj,,game,1488,6,phystest.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phystest.obj
+343,physloop.obj,,game,560,0,physloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\physloop.obj
+344,physcast.obj,,game,4160,8,physcast.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\physcast.obj
+345,physapi.obj,,game,24080,89,dynarray.h physapi.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\physapi.obj
+346,phutils.obj,,game,1296,6,phutils.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phutils.obj
+347,phtxtprp.obj,,game,416,4,phtxtprp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phtxtprp.obj
+348,phterr.obj,,game,912,4,phterr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phterr.obj
+349,phscrpt.obj,,game,928,13,comtools.h phscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phscrpt.obj
+350,phsubmod.obj,,game,176,3,phsubmod.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phsubmod.obj
+351,phreport.obj,,game,1904,5,phreport.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phreport.obj
+352,phref.obj,,game,1568,14,objupd.h phref.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phref.obj
+353,phppscpt.obj,,game,624,4,phppscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phppscpt.obj
+354,phmtscpt.obj,,game,432,4,phmtscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmtscpt.obj
+355,phmterr.obj,,game,4224,7,phmterr.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmterr.obj
+356,phmtprop.obj,,game,2384,26,comtools.h dataops_.h phmtprop.cpp propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmtprop.obj
+357,phprops.obj,,game,192,5,phprops.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phprops.obj
+358,phprop.obj,,game,14144,121,comtools.h dataops_.h phmod.h phprop.cpp propert_.h proplist.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phprop.obj
+359,phoprop.obj,,game,6288,62,comtools.h dataops_.h phoprop.cpp propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phoprop.obj
+360,phnet.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phnet.obj
+361,phmsg.obj,,game,4672,9,phmsg.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmsg.obj
+362,phmodutl.obj,,game,2288,17,phmodutl.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmodutl.obj
+363,phmodsph.obj,,game,8288,16,phmodsph.cpp phmodsph.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmodsph.obj
+364,phmods.obj,,game,5376,14,phmods.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmods.obj
+365,phmodobb.obj,,game,2240,19,phmodobb.cpp phmodobb.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmodobb.obj
+366,phmodbsp.obj,,game,304,10,phmodbsp.cpp phmodbsp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmodbsp.obj
+367,phmod.obj,,game,24720,81,dynarray.h dynarsrv.h hshsttem.h phmod.cpp phmod.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmod.obj
+368,phmedtr.obj,,game,304,2,phmedtr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phmedtr.obj
+369,phflist.obj,,game,208,1,phflist.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phflist.obj
+370,phdyn.obj,,game,736,5,phdyn.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phdyn.obj
+371,phctrl.obj,,game,2128,11,phctrl.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phctrl.obj
+372,phcore.obj,,game,58336,30,dynarray.h matrix.h phclsn.h phcore.cpp phdyn.h phmod.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phcore.obj
+373,phcontct.obj,,game,18464,60,dynarray.h hashpp.h hshpptem.h phcontct.cpp phcontct.h phmod.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phcontct.obj
+374,phclsn.obj,,game,4128,14,phclsn.cpp phterr.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phclsn.obj
+375,phclimb.obj,,game,9392,8,dynarray.h phclimb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\phclimb.obj
+376,objmedia.obj,,game,2576,4,hashset.h objmedia.cpp phmod.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objmedia.obj
+377,collprop.obj,,game,192,3,collprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\collprop.obj
+378,collide.obj,,game,704,5,collide.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\collide.obj
+379,trcachui.obj,,game,592,6,trcachui.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\trcachui.obj
+380,trcache.obj,,game,4128,27,hashset.h trcache.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\trcache.obj
+381,traitprp.obj,,game,144,2,traitprp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitprp.obj
+382,traitnul.obj,,game,160,7,traitnul.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitnul.obj
+383,traitman.obj,,game,4176,38,traitma_.h traitman.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitman.obj
+384,traitlnk.obj,,game,480,5,traitlnk.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitlnk.obj
+385,traitiid.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitiid.obj
+386,traitq.obj,,game,864,11,comtools.h dlist.h donorq_.h traitq.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traitq.obj
+387,trait.obj,,game,4624,41,dlist.h traisrch.h trait.cpp trait_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\trait.obj
+388,traisrch.obj,,game,432,6,traisrch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\traisrch.obj
+389,objquery.obj,,game,368,9,objquery.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objquery.obj
+390,nameprop.obj,,game,4240,27,comtools.h hshpptem.h nameprop.cpp propert_.h strprop_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\nameprop.obj
+391,donorq.obj,,game,672,19,donorq.cpp lnkquer_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\donorq.obj
+392,strprop.obj,,game,832,9,dataops_.h propert_.h strprop.cpp strprop_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\strprop.obj
+393,propsave.obj,,game,1040,4,propsave.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propsave.obj
+394,propobsv.obj,,game,64,2,propobsv.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propobsv.obj
+395,propnull.obj,,game,256,11,propnull.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propnull.obj
+396,propmix.obj,,game,1040,23,propmix.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propmix.obj
+397,propman.obj,,game,2576,26,hashset.h propman.cpp propman_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propman.obj
+398,propstor.obj,,game,14016,64,hshpptem.h proparry.h prophash.h proplist.h propsprs.h propstor.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propstor.obj
+399,propguid.obj,,directx,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propguid.obj
+400,propface.obj,,game,2912,26,comtools.h propert_.h propfac_.h propface.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propface.obj
+401,property.obj,,game,4736,41,property.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\property.obj
+402,propdb.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propdb.obj
+403,prcniter.obj,,game,176,1,prcniter.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\prcniter.obj
+404,relnull.obj,,game,144,6,relnull.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\relnull.obj
+405,relinver.obj,,game,1952,36,comtools.h relinver.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\relinver.obj
+406,relation.obj,,game,4144,40,relation.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\relation.obj
+407,querynul.obj,,game,192,5,querynul.cpp querynul.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\querynul.obj
+408,lnkquery.obj,,game,256,9,lnkquery.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lnkquery.obj
+409,proplink.obj,,game,1952,24,propert_.h proplink.cpp reldeleg.H,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\proplink.obj
+410,osetlnkq.obj,,game,1136,16,osetlnkq.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\osetlnkq.obj
+411,linkprop.obj,,game,1936,25,linkprop.cpp lnkquer_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkprop.obj
+412,linkqdb.obj,,game,144,2,linkqdb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkqdb.obj
+413,linkstor.obj,,game,4384,16,comtools.h hshpptem.h linkstor.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkstor.obj
+414,linkset.obj,,game,1040,15,linkset.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkset.obj
+415,linkman.obj,,game,9552,51,hashset.h hshpptem.h linkman.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkman.obj
+416,linkguid.obj,,directx,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkguid.obj
+417,linkdata.obj,,game,624,4,linkdata.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkdata.obj
+418,linkdb.obj,,game,768,16,linkdb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkdb.obj
+419,lnkbyobj.obj,,game,4528,30,hshpptem.h lnkbyobj.cpp lnkbyobj.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lnkbyobj.obj
+420,linkboth.obj,,game,4400,26,hshpptem.h linkboth.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkboth.obj
+421,linkarry.obj,,game,4064,37,linkarry.cpp linkarry.h lnkquer_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkarry.obj
+422,link.obj,,game,160,3,link.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\link.obj
+423,dataops.obj,,game,496,11,dataops.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dataops.obj
+424,bintrait.obj,,game,816,8,bintrait.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bintrait.obj
+425,stimuli.obj,,game,1168,22,stimuli.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimuli.obj
+426,stimul8r.obj,,game,2672,20,stimul8r.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimul8r.obj
+427,stimsrc.obj,,game,5472,63,dataops_.h stimqfct.h stimsrc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimsrc.obj
+428,stimsens.obj,,game,6112,70,dataops_.h stimsens.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimsens.obj
+429,stimguid.obj,,directx,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimguid.obj
+430,stimbase.obj,,game,64,1,stimbase.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\stimbase.obj
+431,ssrclife.obj,,game,496,3,ssrclife.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ssrclife.obj
+432,reaction.obj,,game,2768,21,dynarsrv.h hshpptem.h reaction.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\reaction.obj
+433,radiag8r.obj,,game,2720,20,radiag8r.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\radiag8r.obj
+434,propreac.obj,,game,1520,1,propreac.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propreac.obj
+435,propag8r.obj,,game,384,10,propag8r.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propag8r.obj
+436,propag8n.obj,,game,5552,47,dlist.h hashset.h hshpptem.h propag8n.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propag8n.obj
+437,pg8rnull.obj,,game,208,5,pg8rnull.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pg8rnull.obj
+438,periog8r.obj,,game,5616,31,comtools.h dlist.h dlisttem.h hshpptem.h periog8r.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\periog8r.obj
+439,mediag8r.obj,,game,1088,3,mediag8r.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mediag8r.obj
+440,frezreac.obj,,game,160,1,frezreac.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\frezreac.obj
+441,contag8r.obj,,game,3328,28,comtools.h contag8r.cpp dlist.h hshpptem.h prpag8r_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\contag8r.obj
+442,arloop.obj,,game,608,0,arloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\arloop.obj
+443,psndinst.obj,,game,14000,27,hshpptem.h psndinst.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\psndinst.obj
+444,psnd.obj,,game,9472,26,hshpptem.h psnd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\psnd.obj
+445,psndapi.obj,,game,1536,19,psndapi.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\psndapi.obj
+446,rportal.obj,,game,1504,9,rportal.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rportal.obj
+447,rooscrpt.obj,,game,448,3,rooscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rooscrpt.obj
+448,roomutil.obj,,game,3728,14,roomutil.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomutil.obj
+449,rooms.obj,,game,10784,24,hshpptem.h rooms.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rooms.obj
+450,roomprop.obj,,game,2464,42,comtools.h dataops_.h propert_.h roomprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomprop.obj
+451,roompa.obj,,game,1632,2,roompa.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roompa.obj
+452,roomloop.obj,,game,944,0,roomloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomloop.obj
+453,roomeax.obj,,game,1120,14,roomeax.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomeax.obj
+454,roomcore.obj,,game,2624,12,dynarray.h roomcore.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\roomcore.obj
+455,room.obj,,game,4160,17,dynarray.h dynarsrv.h room.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\room.obj
+456,sndscrpt.obj,,game,9520,39,comtools.h dynarray.h scrpttyp.h sndscrpt.cpp sndscrpt.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sndscrpt.obj
+457,sdesparm.obj,,game,1232,3,scrpttyp.h sdesparm.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sdesparm.obj
+458,quesscpt.obj,,game,864,10,comtools.h quesscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\quesscpt.obj
+459,pupscrpt.obj,,game,528,5,comtools.h pupscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pupscrpt.obj
+460,propscpt.obj,,game,3280,14,comtools.h multparm.h propscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\propscpt.obj
+461,objscrpt.obj,,game,1968,23,comtools.h objscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objscrpt.obj
+462,litscrpt.obj,,game,1248,10,comtools.h litscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\litscrpt.obj
+463,linkscpt.obj,,game,4352,27,comtools.h linkscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\linkscpt.obj
+464,engscrpt.obj,,game,624,6,comtools.h engscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\engscrpt.obj
+465,drscrpt.obj,,game,944,11,comtools.h drscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\drscrpt.obj
+466,dmgscrpt.obj,,game,1360,12,comtools.h dmgscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dmgscrpt.obj
+467,datascrs.obj,,game,784,9,comtools.h datascrs.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\datascrs.obj
+468,bodscrpt.obj,,game,384,3,bodscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bodscrpt.obj
+469,arscript.obj,,game,3264,22,arscript.cpp comtools.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\arscript.obj
+470,antxscpt.obj,,game,1760,5,antxscpt.cpp comtools.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\antxscpt.obj
+471,weapreac.obj,,game,576,2,weapreac.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weapreac.obj
+472,weapprop.obj,,game,608,16,weapprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weapprop.obj
+473,weapon.obj,,game,1744,15,weapon.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weapon.obj
+474,weaphit.obj,,game,1808,5,weaphit.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weaphit.obj
+475,weaphalo.obj,,game,2448,14,weaphalo.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weaphalo.obj
+476,weapcb.obj,,game,1536,4,scrpttyp.h weapcb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\weapcb.obj
+477,vocore.obj,,game,1024,14,vocore.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\vocore.obj
+478,twqscrpt.obj,,game,1424,6,scrpttyp.h twqscrpt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\twqscrpt.obj
+479,tweqrep.obj,,game,1472,2,tweqrep.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tweqrep.obj
+480,tweqprop.obj,,game,11456,166,comtools.h dataops_.h propert_.h tweqprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tweqprop.obj
+481,tweqctrl.obj,,game,6656,13,tweqctrl.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tweqctrl.obj
+482,quesreac.obj,,game,272,1,quesreac.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\quesreac.obj
+483,prjctile.obj,,game,2736,7,prjctile.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\prjctile.obj
+484,pick.obj,,game,1584,6,pick.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pick.obj
+485,panltool.obj,,game,720,7,panltool.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\panltool.obj
+486,lockscpt.obj,,game,432,4,comtools.h lockscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lockscpt.obj
+487,lockprop.obj,,game,5616,32,autolink.h comtools.h dataops_.h lockprop.cpp propert_.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lockprop.obj
+488,keysys.obj,,game,496,7,keysys.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\keysys.obj
+489,keyscpt.obj,,game,464,4,comtools.h keyscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\keyscpt.obj
+490,invrndpr.obj,,game,1584,23,comtools.h dataops_.h invrndpr.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\invrndpr.obj
+491,inv_rend.obj,,game,2336,14,inv_rend.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\inv_rend.obj
+492,invlimb.obj,,game,112,3,invlimb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\invlimb.obj
+493,frobctrl.obj,,game,3920,13,frobctrl.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\frobctrl.obj
+494,frobprop.obj,,game,1456,18,comtools.h frobprop.cpp propert_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\frobprop.obj
+495,engfeat.obj,,game,3760,26,comtools.h dataops_.h engfeat.cpp propert_.h prophash.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\engfeat.obj
+496,dumbprox.obj,,game,528,3,dumbprox.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dumbprox.obj
+497,doorrep.obj,,game,1920,4,doorrep.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\doorrep.obj
+498,doorprop.obj,,game,5648,58,comtools.h dataops_.h doorprop.cpp propert_.h proplist.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\doorprop.obj
+499,doorphys.obj,,game,7456,23,doorphys.cpp dynarray.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\doorphys.obj
+500,ctrast.obj,,game,1488,6,ctrast.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ctrast.obj
+501,contscrs.obj,,game,544,7,comtools.h contscrs.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\contscrs.obj
+502,contain.obj,,game,7072,36,contain.cpp contscrm.h dlist.h hshpptem.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\contain.obj
+503,atkscrpt.obj,,game,352,3,atkscrpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\atkscrpt.obj
+504,antxloop.obj,,game,2272,1,antxloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\antxloop.obj
+505,aiscrpt.obj,,game,3008,31,aiscrpt.cpp comtools.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiscrpt.obj
+506,aiscrabl.obj,,game,6240,30,aiscrabl.cpp aiscrm.h multparm.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiscrabl.obj
+507,aireport.obj,,game,2560,2,aireport.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aireport.obj
+508,aidebug.obj,,game,176,1,aidebug.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidebug.obj
+509,aidbgcmp.obj,,game,848,7,aidbgcmp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidbgcmp.obj
+510,aidbdraw.obj,,game,1984,4,aidbdraw.cpp fltang.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidbdraw.obj
+511,aisnsdev.obj,,game,288,1,aisnsdev.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aisnsdev.obj
+512,aisgtcst.obj,,game,3184,26,aisgtcst.cpp packflag.h propbool.h propfac_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aisgtcst.obj
+513,aibassns.obj,,game,14256,53,aibassns.cpp filevar.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibassns.obj
+514,aiaware.obj,,game,304,2,aiaware.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiaware.obj
+515,aiprutil.obj,,game,1408,20,aiprutil.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprutil.obj
+516,aiprrngd.obj,,game,7696,96,aiprrngd.cpp comtools.h dataops_.h propert_.h proplist.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprrngd.obj
+517,aiprops.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprops.obj
+518,aiprattr.obj,,game,2624,25,aiprattr.cpp comtools.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprattr.obj
+519,aiprdev.obj,,game,4688,66,aiprdev.cpp comtools.h dataops_.h propert_.h proplist.h propsto_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprdev.obj
+520,aiprcore.obj,,game,19392,257,aiprcore.cpp aiprops.h comtools.h dataops_.h propert_.h prophash.h propsto_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprcore.obj
+521,aiprconv.obj,,game,2048,31,aiprconv.cpp aiprops.h comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprconv.obj
+522,aiprabil.obj,,game,2256,31,aiprabil.cpp comtools.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiprabil.obj
+523,rpaths.obj,,game,3968,18,dynarray.h rpaths.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rpaths.obj
+524,rpathfnd.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rpathfnd.obj
+525,aipthzon.obj,,game,2960,12,aipathdb.h aipthzon.cpp dynarray.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthzon.obj
+526,aipthobb.obj,,game,1744,4,aipthobb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthobb.obj
+527,aipthloc.obj,,game,6416,12,aipthloc.cpp dynarray.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthloc.obj
+528,aipthfnd.obj,,game,4368,29,aipathdb.h aipthfnd.cpp dynarray.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthfnd.obj
+529,aipthedg.obj,,game,160,1,aipthedg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthedg.obj
+530,aipthdbg.obj,,editor?,9632,24,aipthdbg.cpp dynarray.h rpaths.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthdbg.obj
+531,aipthcst.obj,,game,1808,3,aipthcst.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipthcst.obj
+532,aipathdb.obj,,game,47856,58,aidist.h aipathdb.cpp aipathdb.h aipthbas.h dynarray.h hashset.h hshsttem.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipathdb.obj
+533,aipath.obj,,game,2880,21,aipath.cpp comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipath.obj
+534,aiwatch.obj,,game,4912,40,aiwatch.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiwatch.obj
+535,aithreat.obj,,game,1984,32,aithreat.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aithreat.obj
+536,aipatrol.obj,,game,3520,21,aipatrol.cpp dynarray.h scrptmsg.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aipatrol.obj
+537,ainoncbt.obj,,game,400,4,ainoncbt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ainoncbt.obj
+538,aincbdmg.obj,,game,928,11,aincbdmg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aincbdmg.obj
+539,ailisten.obj,,game,1808,31,ailisten.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ailisten.obj
+540,aiinvest.obj,,game,2400,18,aiinvest.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiinvest.obj
+541,aiidle.obj,,game,5232,47,aiidle.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiidle.obj
+542,aifreeze.obj,,game,1248,19,aifreeze.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aifreeze.obj
+543,aifollow.obj,,game,1120,12,aiactfol.h aifollow.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aifollow.obj
+544,aiflee.obj,,game,6288,40,aiflee.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiflee.obj
+545,aidefend.obj,,game,1184,12,aidefend.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidefend.obj
+546,aideath.obj,,game,864,7,aideath.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aideath.obj
+547,aicbtrsp.obj,,game,1488,27,aicbtrsp.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicbtrsp.obj
+548,aicnvabl.obj,,game,1680,23,aicnvabl.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicnvabl.obj
+549,aibdyrsp.obj,,game,1664,28,aibdyrsp.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibdyrsp.obj
+550,aialtrsp.obj,,game,1648,27,aialtrsp.cpp comtools.h dataops_.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aialtrsp.obj
+551,aiactwt.obj,,game,624,5,aiactwt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactwt.obj
+552,aiactwnd.obj,,game,2000,8,aiactwnd.cpp aiutils.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactwnd.obj
+553,aiactsnd.obj,,game,16,1,aiactsnd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactsnd.obj
+554,aiactseq.obj,,game,1168,4,aiactseq.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactseq.obj
+555,aiactrng.obj,,game,1424,6,aiactrng.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactrng.obj
+556,aiactori.obj,,game,976,4,aiactori.cpp dynarray.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactori.obj
+557,aiactps.obj,,game,6656,9,aiactori.h aiactps.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactps.obj
+558,aiactmrk.obj,,game,336,2,aiactmrk.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactmrk.obj
+559,aiactmov.obj,,game,768,5,aiactmov.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactmov.obj
+560,aiactmot.obj,,game,432,3,aiactmot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactmot.obj
+561,aiactloc.obj,,game,3136,9,aiactloc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactloc.obj
+562,aiactlch.obj,,game,1648,7,aiactlch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactlch.obj
+563,aiactjsc.obj,,game,976,3,aiactjsc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactjsc.obj
+564,aiactjs.obj,,game,224,3,aiactjs.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactjs.obj
+565,aiactjr.obj,,game,1760,3,aiactjr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactjr.obj
+566,aiactinv.obj,,game,2656,13,aiactinv.cpp aiactori.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactinv.obj
+567,aiactfrb.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactfrb.obj
+568,aiactfol.obj,,game,1280,3,aiactfol.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiactfol.obj
+569,aicamera.obj,,game,1920,16,aicamera.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicamera.obj
+570,aiturret.obj,,game,624,7,aiturret.cpp aiturret.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiturret.obj
+571,aisubcb.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aisubcb.obj
+572,aidev.obj,,game,3488,14,aidev.cpp aidev.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidev.obj
+573,aicombat.obj,,game,3408,22,aicombat.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicombat.obj
+574,aicdummy.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicdummy.obj
+575,aicbrngd.obj,,game,10480,28,aicbrngd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicbrngd.obj
+576,aicbhtoh.obj,,game,14960,26,aicbhtoh.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicbhtoh.obj
+577,aiwr.obj,,game,128,2,aiwr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiwr.obj
+578,aiutils.obj,,game,3760,19,aiutils.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiutils.obj
+579,aitrig.obj,,game,1536,12,aitrig.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aitrig.obj
+580,aiteams.obj,,game,64,1,aiteams.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiteams.obj
+581,aitagtyp.obj,,game,1184,6,aitagtyp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aitagtyp.obj
+582,aistun.obj,,game,3840,19,aistun.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aistun.obj
+583,aistdmrg.obj,,game,2272,7,aiapiiai.h aistdmrg.cpp fltang.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aistdmrg.obj
+584,aisound.obj,,game,8832,39,aisound.cpp comtools.h ctag.h dataops_.h dynarray.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aisound.obj
+585,ainet.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ainet.obj
+586,aimovsug.obj,,game,128,1,aimovsug.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aimovsug.obj
+587,aimovmot.obj,,game,2640,14,aimovmot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aimovmot.obj
+588,aimove.obj,,game,6800,27,aimove.cpp dynarray.h fltang.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aimove.obj
+589,aiman.obj,,game,10848,50,aiman.cpp comtools.h dynarray.h hshpptem.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiman.obj
+590,aiinform.obj,,game,6976,52,aiinform.cpp comtools.h dataops_.h dynarray.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiinform.obj
+591,aiground.obj,,game,128,1,aiground.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiground.obj
+592,aigoal.obj,,game,1728,11,aigoal.cpp aigoal.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aigoal.obj
+593,aidoormr.obj,,game,1952,11,aidist.h aidoormr.cpp fltang.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidoormr.obj
+594,aidetect.obj,,game,800,6,aidetect.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aidetect.obj
+595,aicpinit.obj,,game,512,2,aicpinit.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicpinit.obj
+596,aicnvrse.obj,,game,2096,21,aicnvrse.cpp comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicnvrse.obj
+597,aicnvman.obj,,game,2384,23,aicnvman.cpp aicnvman.h comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicnvman.obj
+598,aicmds.obj,,game,2816,3,aicmds.cpp dynarray.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aicmds.obj
+599,aibasmrg.obj,,game,112,1,aibasmrg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibasmrg.obj
+600,aibasctm.obj,,game,1200,20,aibascmp.h aibasctm.h comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibasctm.obj
+601,aibasbhv.obj,,game,7392,74,aibasbhv.cpp aibascmp.h aibasctm.h aibasmrg.h comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibasbhv.obj
+602,aibasact.obj,,game,1392,16,aibasact.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibasact.obj
+603,aibasabl.obj,,game,1632,29,aibasabl.cpp comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aibasabl.obj
+604,aiavoid.obj,,game,2112,22,aiavoid.cpp comtools.h dataops_.h dynarray.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aiavoid.obj
+605,ai.obj,,game,18848,87,ai.cpp aibasact.h comtools.h str.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ai.obj
+606,aie3bhv.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aie3bhv.obj
+607,aimplyr.obj,,game,672,9,aimplyr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aimplyr.obj
+608,aitest.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\aitest.obj
+609,wrloop.obj,,game,3280,5,wrloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrloop.obj
+610,wrcell.obj,,game,1680,4,wrcell.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrcell.obj
+611,wrbsp.obj,,game,6160,21,hshpptem.h wrbsp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\wrbsp.obj
+612,winui.obj,,game,80,2,winui.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\winui.obj
+613,version.obj,,game,80,3,version.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\version.obj
+614,uiloop.obj,,game,1232,0,uiloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uiloop.obj
+615,uigame.obj,,game,1312,12,uigame.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uigame.obj
+616,uiapp.obj,,game,512,7,uiapp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uiapp.obj
+617,uianim.obj,,game,1408,7,uianim.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uianim.obj
+618,uiamov.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\uiamov.obj
+619,textarch.obj,,game,1808,13,textarch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\textarch.obj
+620,texsave.obj,,game,816,3,texsave.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\texsave.obj
+621,texprop.obj,,game,128,1,texprop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\texprop.obj
+622,texmem.obj,,game,4064,26,texmem.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\texmem.obj
+623,testmode.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\testmode.obj
+624,testloop.obj,,game,160,2,testloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\testloop.obj
+625,tanimprp.obj,,game,1696,21,comtools.h dataops_.h propert_.h proplist.h tanimprp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tanimprp.obj
+626,tagremap.obj,,game,416,2,tagremap.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagremap.obj
+627,tagpatch.obj,,game,848,15,comtools.h tagpatch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagpatch.obj
+628,tagdbout.obj,,game,272,2,tagdbout.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagdbout.obj
+629,tagdbkst.obj,,game,1200,14,tagdbkst.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagdbkst.obj
+630,tagdbkey.obj,,game,272,1,tagdbkey.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagdbkey.obj
+631,tagdbin.obj,,game,224,1,tagdbin.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagdbin.obj
+632,tagdbdat.obj,,game,5664,30,dynarray.h tagdbdat.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\tagdbdat.obj
+633,subscrip.obj,,game,1392,11,hashset.h hshsttem.h subscrip.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\subscrip.obj
+634,status.obj,,editor?,960,12,status.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\status.obj
+635,starhack.obj,,game,1088,8,starhack.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\starhack.obj
+636,sprkprop.obj,,game,2160,18,comtools.h propert_.h sprkprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sprkprop.obj
+637,sphrcst.obj,,game,7600,3,sphrcst.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sphrcst.obj
+638,speech.obj,,game,8048,33,hshpptem.h speech.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\speech.obj
+639,spchvoc.obj,,game,1136,11,spchvoc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\spchvoc.obj
+640,spchprop.obj,,game,1888,30,comtools.h dataops_.h propert_.h prophash.h spchprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\spchprop.obj
+641,spchdom.obj,,game,880,9,spchdom.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\spchdom.obj
+642,sndprop.obj,,game,112,4,sndprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sndprop.obj
+643,sndloop.obj,,game,608,0,sndloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sndloop.obj
+644,sndgen.obj,,game,848,4,sndgen.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\sndgen.obj
+645,slitprop.obj,,game,640,5,slitprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\slitprop.obj
+646,simstate.obj,,game,224,6,simstate.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simstate.obj
+647,simpdmg.obj,,game,2768,27,simpdmg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simpdmg.obj
+648,simtime.obj,,game,1376,11,simtime.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simtime.obj
+649,simman.obj,,game,2432,24,comtools.h idispat_.h scrptmsg.h scrpttyp.h simman.cpp simscrm.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simman.obj
+650,simloop.obj,,game,128,0,simloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\simloop.obj
+651,scrptst.obj,,game,320,2,scrptst.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrptst.obj
+652,scrptprp.obj,,game,5472,42,comtools.h dataops_.h dlist.h propert_.h propsprs.h scrptpr_.h scrptprp.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrptprp.obj
+653,scrptcmd.obj,,game,1712,1,scrptcmd.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrptcmd.obj
+654,scrnovls.obj,,game,1184,4,scrnovls.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrnovls.obj
+655,scrnmode.obj,,game,2608,9,scrnmode.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrnmode.obj
+656,scrnman.obj,,game,2512,24,scrnman.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrnman.obj
+657,scrnloop.obj,,game,592,2,scrnloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scrnloop.obj
+658,schsamps.obj,,game,4992,18,hshpptem.h schsamps.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schsamps.obj
+659,schprop.obj,,game,3552,55,comtools.h dataops_.h propert_.h prophash.h schprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schprop.obj
+660,schmsg.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schmsg.obj
+661,schloop.obj,,game,192,0,schloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schloop.obj
+662,schema.obj,,game,7488,34,schema.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schema.obj
+663,schdb.obj,,game,880,7,schdb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\schdb.obj
+664,scalprop.obj,,game,1744,22,comtools.h dataops_.h propert_.h prophash.h scalprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\scalprop.obj
+665,rndflash.obj,,game,2800,37,comtools.h dataops_.h propert_.h proplist.h propsto_.h rndflash.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rndflash.obj
+666,resloop.obj,,game,208,2,resloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\resloop.obj
+667,resdata.obj,,game,432,5,resdata.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\resdata.obj
+668,resapp.obj,,game,960,2,resapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\resapp.obj
+669,reputil.obj,,game,48,1,reputil.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\reputil.obj
+670,rendptst.obj,,game,224,1,rendptst.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendptst.obj
+671,rendprop.obj,,game,3168,43,comtools.h dataops_.h propert_.h propfac_.h propsprs.h rendprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendprop.obj
+672,rendphys.obj,,game,1152,5,rendphys.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendphys.obj
+673,rendobj.obj,,game,10896,28,rendobj.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendobj.obj
+674,rendloop.obj,,game,2832,1,rendloop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rendloop.obj
+675,render.obj,,game,2528,17,render.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\render.obj
+676,r3app.obj,,game,240,1,r3app.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\r3app.obj
+677,questprp.obj,,game,1888,26,comtools.h propert_.h questprp.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\questprp.obj
+678,quesloop.obj,,game,720,2,quesloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\quesloop.obj
+679,quest.obj,,game,6544,43,comtools.h dlist.h hashset.h hshpptem.h hshsttem.h quest.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\quest.obj
+680,pupprop.obj,,game,1440,24,comtools.h dataops_.h propert_.h proplist.h pupprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pupprop.obj
+681,puppet.obj,,game,1648,21,multparm.h puppet.cpp scrptmsg.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\puppet.obj
+682,prompts.obj,,game,480,4,prompts.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\prompts.obj
+683,porthlpr.obj,,game,192,2,porthlpr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\porthlpr.obj
+684,portapp.obj,,game,624,3,portapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\portapp.obj
+685,plyrvmot.obj,,game,1712,6,plyrvmot.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyrvmot.obj
+686,plyrmov.obj,,game,1328,8,plyrmov.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyrmov.obj
+687,plyrmode.obj,,game,6448,50,dynarray.h plyrmode.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyrmode.obj
+688,plyrloop.obj,,game,2192,11,plyrloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyrloop.obj
+689,plyrhdlr.obj,,game,1888,14,plyrhdlr.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyrhdlr.obj
+690,plycbllm.obj,,game,2608,34,plycbllm.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plycbllm.obj
+691,plyablty.obj,,game,2240,27,dynarray.h plyablty.cpp plyablty.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\plyablty.obj
+692,playtest.obj,,game,2208,16,playtest.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\playtest.obj
+693,pickgame.obj,,game,592,1,pickgame.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pickgame.obj
+694,pgrpscpt.obj,,game,448,4,comtools.h pgrpscpt.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pgrpscpt.obj
+695,pgrpprop.obj,,game,9232,70,comtools.h dataops_.h pgrpprop.cpp propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pgrpprop.obj
+696,pgroup.obj,,game,13920,29,pgroup.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\pgroup.obj
+697,partprop.obj,,game,128,3,partprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\partprop.obj
+698,particle.obj,,game,528,6,particle.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\particle.obj
+699,panlmode.obj,,game,2448,24,comtools.h panlmode.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\panlmode.obj
+700,palmgr.obj,,game,1712,14,palmgr.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\palmgr.obj
+701,palette.obj,,game,320,4,palette.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\palette.obj
+702,ownprop.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ownprop.obj
+703,objtxtrp.obj,,game,4624,23,comtools.h hshpptem.h objtxtrp.cpp propert_.h strprop_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objtxtrp.obj
+704,objtool.obj,,game,480,2,objtool.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objtool.obj
+705,objsys.obj,,game,9760,64,objsys.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objsys.obj
+706,objshape.obj,,game,4656,12,objshape.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objshape.obj
+707,objproxy.obj,,game,1680,3,hshpptem.h objproxy.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objproxy.obj
+708,objlpars.obj,,game,3728,16,hshpptem.h objlpars.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objlpars.obj
+709,objremap.obj,,game,3200,9,hshpptem.h objremap.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objremap.obj
+710,objpos.obj,,game,6224,55,comtools.h dataops_.h objpos.cpp proparry.h propert_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objpos.obj
+711,objmodel.obj,,game,6128,27,objmodel.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objmodel.obj
+712,objloop.obj,,game,512,0,objloop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objloop.obj
+713,objlight.obj,,editor?,3712,16,objlight.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objlight.obj
+714,objcast.obj,,game,1264,2,objcast.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\objcast.obj
+715,namemap.obj,,game,1888,13,hashset.h namemap.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\namemap.obj
+716,mputil.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mputil.obj
+717,movie.obj,,game,304,2,movie.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\movie.obj
+718,meshatt.obj,,game,2640,32,comtools.h dataops_.h meshatt.cpp propert_.h proplist.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\meshatt.obj
+719,menus.obj,,game,4064,17,hshpptem.h menus.cpp str.h winmenu.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\menus.obj
+720,mnumprop.obj,,game,3520,8,mnumprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mnumprop.obj
+721,mnamprop.obj,,game,896,14,comtools.h mnamprop.cpp propert_.h propfac_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mnamprop.obj
+722,mlight.obj,,game,2272,8,mlight.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mlight.obj
+723,missrend.obj,,game,656,6,missrend.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\missrend.obj
+724,mipmap.obj,,game,1248,6,mipmap.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\mipmap.obj
+725,metasnd.obj,,game,816,8,metasnd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\metasnd.obj
+726,meshray.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\meshray.obj
+727,medmotn.obj,,game,352,1,medmotn.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\medmotn.obj
+728,main.obj,,game,400,13,allocovr.h main.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\main.obj
+729,loopapp.obj,,game,672,3,loopapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\loopapp.obj
+730,lresdisk.obj,,game,1408,6,lresdisk.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\lresdisk.obj
+731,litprop.obj,,game,7136,79,comtools.h dataops_.h litprop.cpp propert_.h prophash.h propsto_.h pstordel.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\litprop.obj
+732,killme.obj,,game,16,1,killme.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\killme.obj
+733,joypoll.obj,,game,1568,6,joypoll.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\joypoll.obj
+734,isdesced.obj,,game,224,2,isdesced.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\isdesced.obj
+735,imgsrc.obj,,game,560,9,comtools.h imgsrc.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\imgsrc.obj
+736,init.obj,,game,2144,5,init.cpp scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\init.obj
+737,inctab.obj,,game,3088,13,hshpptem.h inctab.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\inctab.obj
+738,inclex.obj,,game,1488,7,inclex.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\inclex.obj
+739,inc.obj,,game,832,1,inc.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\inc.obj
+740,hud.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hud.obj
+741,hpprop.obj,,game,400,5,hpprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hpprop.obj
+742,headmove.obj,,game,2192,14,headmove.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\headmove.obj
+743,hdskprop.obj,,game,2416,28,comtools.h dataops_.h hdskprop.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hdskprop.obj
+744,hchkthrd.obj,,game,224,1,hchkthrd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\hchkthrd.obj
+745,h2ocolor.obj,,game,4864,46,comtools.h dataops_.h h2ocolor.cpp propert_.h propfac_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\h2ocolor.obj
+746,goof.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\goof.obj
+747,gen_bind.obj,,game,3952,5,gen_bind.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gen_bind.obj
+748,gametool.obj,,game,560,7,gametool.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gametool.obj
+749,gamestr.obj,,game,6656,22,comtools.h gamestr.cpp hashset.h hshsttem.h str.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gamestr.obj
+750,gamescrn.obj,,game,96,3,gamescrn.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gamescrn.obj
+751,gamemode.obj,,game,2320,2,gamemode.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gamemode.obj
+752,gameinfo.obj,,game,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gameinfo.obj
+753,gameapp.obj,,game,752,3,gameapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\gameapp.obj
+754,fxspan.obj,,game,448,1,fxspan.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fxspan.obj
+755,fxdisk.obj,,game,1344,2,fxdisk.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fxdisk.obj
+756,fltang.obj,,game,96,1,fltang.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fltang.obj
+757,flowarch.obj,,game,3872,40,comtools.h dataops_.h flowarch.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\flowarch.obj
+758,flinder.obj,,game,960,1,flinder.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\flinder.obj
+759,filevar.obj,,game,1328,11,filevar.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\filevar.obj
+760,filemenu.obj,,game,1200,3,filemenu.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\filemenu.obj
+761,filetool.obj,,game,720,5,filetool.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\filetool.obj
+762,fcytagdb.obj,,game,1776,15,fcytagdb.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fcytagdb.obj
+763,fasprop.obj,,game,3296,46,comtools.h dataops_.h fasprop.cpp propert_.h propsprs.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fasprop.obj
+764,fas.obj,,game,400,3,fas.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\fas.obj
+765,family.obj,,game,5312,25,family.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\family.obj
+766,esndprop.obj,,game,3088,35,comtools.h dataops_.h esndprop.cpp propert_.h proplist.h propsto_.h pstordel.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\esndprop.obj
+767,esnd.obj,,game,4688,17,dynarray.h esnd.cpp hshpptem.h tagdbin.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\esnd.obj
+768,elitprop.obj,,game,1728,29,comtools.h dataops_.h elitprop.cpp lazyagg.h propert_.h prophash.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\elitprop.obj
+769,edittool.obj,,editor?,528,10,edittool.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\edittool.obj
+770,eosapp.obj,,game,608,8,eosapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\eosapp.obj
+771,dxwrndlg.obj,,game,768,2,dxwrndlg.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dxwrndlg.obj
+772,dxload.obj,,game,208,1,dxload.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dxload.obj
+773,dmgreact.obj,,game,384,1,dmgreact.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dmgreact.obj
+774,dmgprop.obj,,game,416,6,dmgprop.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dmgprop.obj
+775,dmgmodel.obj,,game,2848,28,comtools.h dmgmodel.cpp persist.h scrpttyp.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dmgmodel.obj
+776,dispatch.obj,,game,560,4,dispatch.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dispatch.obj
+777,diskfree.obj,,game,400,2,diskfree.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\diskfree.obj
+778,dbfile.obj,,game,5360,19,dbfile.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dbfile.obj
+779,dappsink.obj,,game,288,6,dappsink.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\dappsink.obj
+780,ctimer.obj,,game,240,3,ctimer.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ctimer.obj
+781,ctagset.obj,,game,576,3,ctagset.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ctagset.obj
+782,ctag.obj,,game,2816,14,ctag.cpp hashset.h hshsttem.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ctag.obj
+783,command.obj,,game,2832,13,command.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\command.obj
+784,cfgtool.obj,,game,1600,9,cfgtool.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cfgtool.obj
+785,cmdterm.obj,,editor?,2880,7,cmdterm.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\cmdterm.obj
+786,chainevt.obj,,game,32,1,chainevt.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\chainevt.obj
+787,campaign.obj,,game,1056,20,aggmemb.h campaign.cpp comtools.h idispat_.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\campaign.obj
+788,camguids.obj,,directx,0,0,,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\camguids.obj
+789,camera.obj,,game,1936,14,camera.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\camera.obj
+790,buttpanl.obj,,game,1344,15,buttpanl.cpp buttpanl.h comtools.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\buttpanl.obj
+791,bugterm.obj,,game,1856,7,bugterm.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\bugterm.obj
+792,biploop.obj,,game,704,0,biploop.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\biploop.obj
+793,basemode.obj,,game,96,1,basemode.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\basemode.obj
+794,backup.obj,,game,480,7,backup.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\backup.obj
+795,auxsnd.obj,,game,848,2,auxsnd.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\auxsnd.obj
+796,appsfx.obj,,game,6784,37,appsfx.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\appsfx.obj
+797,appname.obj,,game,48,1,appname.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\appname.obj
+798,ambprop.obj,,game,5776,76,ambprop.cpp comtools.h dataops_.h dynarray.h propcary.h propert_.h propsto_.h pstordel.h,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ambprop.obj
+799,ambient.obj,,game,3152,6,ambient.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\ambient.obj
+800,anim_txt.obj,,game,2320,14,anim_txt.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\anim_txt.obj
+801,animlgt.obj,,game,1184,6,animlgt.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\animlgt.obj
+802,2dapp.obj,,game,304,5,2dapp.c,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\2dapp.obj
+803,rand.obj,,game,576,6,rand.cpp,r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\rand.obj
+804,mprintf.obj,mprintf,tech,3952,23,mprintf.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mprintf\opt\mprintf.obj
+805,thrdtool.obj,lg,tech,1088,12,thrdtool.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\thrdtool.obj
+806,codewrit.obj,lg,tech,208,2,codewrit.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\codewrit.obj
+807,timings.obj,lg,tech,128,2,timings.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\timings.obj
+808,stack.obj,lg,tech,96,3,stack.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\stack.obj
+809,coremutx.obj,lg,tech,160,4,coremutx.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\coremutx.obj
+810,dpathdir.obj,lg,tech,512,3,dpathdir.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\dpathdir.obj
+811,tmpalloc.obj,lg,tech,240,5,tmpalloc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\tmpalloc.obj
+812,breakkey.obj,lg,tech,160,1,breakkey.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\breakkey.obj
+813,exit.obj,lg,tech,112,3,exit.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\exit.obj
+814,dbg.obj,lg,tech,288,3,dbg.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\dbg.obj
+815,datapath.obj,lg,tech,1664,8,datapath.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\datapath.obj
+816,lgsprntf.obj,lg,tech,2416,2,lgsprntf.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\lgsprntf.obj
+817,lglog.obj,lg,tech,1152,5,lglog.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\lglog.obj
+818,lgassert.obj,lg,tech,544,2,lgassert.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\lgassert.obj
+819,appagg.obj,lg,tech,96,2,appagg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\appagg.obj
+820,hashfns.obj,lg,tech,688,5,hashfns.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lg\opt\hashfns.obj
+821,membase.obj,lgalloc,tech,496,15,membase.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\membase.obj
+822,poolimp.obj,lgalloc,tech,448,5,poolimp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\poolimp.obj
+823,nullallc.obj,lgalloc,tech,48,0,nullallc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\nullallc.obj
+824,heap.obj,lgalloc,tech,1216,13,heap.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\heap.obj
+825,memtimer.obj,lgalloc,tech,2128,13,memtimer.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\memtimer.obj
+826,dbgalloc.obj,lgalloc,tech,2976,25,dbgalloc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\dbgalloc.obj
+827,primallc.obj,lgalloc,tech,2320,12,primallc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\primallc.obj
+828,allcguid.obj,lgalloc,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\allcguid.obj
+829,stdalloc.obj,lgalloc,tech,272,8,stdalloc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\stdalloc.obj
+830,multpool.obj,lgalloc,tech,1200,6,multpool.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\multpool.obj
+831,pool.obj,lgalloc,tech,112,4,pool.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\pool.obj
+832,memcore.obj,lgalloc,tech,1488,6,memcore.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\memcore.obj
+833,memall.obj,lgalloc,tech,48,1,memall.c,x:\prj\tech\obj\win32\v50\a611\libsrc\lgalloc\opt\memall.obj
+834,transasm.obj,matrix,tech,144,3,transasm.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\transasm.obj
+835,trans.obj,matrix,tech,240,4,trans.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\trans.obj
+836,matmatd.obj,matrix,tech,512,4,matmatd.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matmatd.obj
+837,matangd.obj,matrix,tech,1632,12,matangd.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matangd.obj
+838,matvecd.obj,matrix,tech,224,2,matvecd.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matvecd.obj
+839,vec2.obj,matrix,tech,96,1,vec2.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\vec2.obj
+840,vecang.obj,matrix,tech,96,1,vecang.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\vecang.obj
+841,vecvecd.obj,matrix,tech,432,7,vecvecd.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\vecvecd.obj
+842,matmat.obj,matrix,tech,1456,10,matmat.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matmat.obj
+843,matvec.obj,matrix,tech,384,4,matvec.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matvec.obj
+844,matang.obj,matrix,tech,1712,16,matang.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\matang.obj
+845,vecvec.obj,matrix,tech,1408,24,vecvec.c,x:\prj\tech\obj\win32\v50\a611\libsrc\matrix\opt\vecvec.obj
+846,fix_pow.obj,fix,tech,176,1,fix_pow.c,x:\prj\tech\obj\win32\v50\a611\libsrc\fix\opt\fix_pow.obj
+847,trigtab.obj,fix,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\fix\opt\trigtab.obj
+848,fix_asm.obj,fix,tech,512,14,fix_asm.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\fix\opt\fix_asm.obj
+849,fix.obj,fix,tech,48,1,fix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\fix\opt\fix.obj
+850,fixdiv.obj,fix,tech,160,6,fixdiv.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\fix\opt\fixdiv.obj
+851,array.obj,dstruct,tech,480,5,array.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dstruct\opt\array.obj
+852,hash.obj,dstruct,tech,1696,11,hash.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dstruct\opt\hash.obj
+853,rect.obj,dstruct,tech,320,4,rect.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dstruct\opt\rect.obj
+854,lllist.obj,dstruct,tech,32,1,lllist.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dstruct\opt\lllist.obj
+855,hheap.obj,dstruct,tech,496,5,hheap.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dstruct\opt\hheap.obj
+856,relocptr.obj,cpptools,tech,256,4,relocptr.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\relocptr.obj
+857,pdynarr.obj,cpptools,tech,32,1,pdynarr.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\pdynarr.obj
+858,splitpat.obj,cpptools,tech,1360,2,splitpat.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\splitpat.obj
+859,fnamutil.obj,cpptools,tech,2768,5,fnamutil.cpp str.h,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\fnamutil.obj
+860,filepath.obj,cpptools,tech,3808,21,filepath.cpp str.h,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\filepath.obj
+861,delmlist.obj,cpptools,tech,512,3,delmlist.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\delmlist.obj
+862,dynfunc.obj,cpptools,tech,112,2,dynfunc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\dynfunc.obj
+863,hashpp.obj,cpptools,tech,144,2,hashpp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\hashpp.obj
+864,filespec.obj,cpptools,tech,5280,30,filespec.cpp str.h,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\filespec.obj
+865,packflag.obj,cpptools,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\packflag.obj
+866,hashset.obj,cpptools,tech,1456,10,hashset.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\hashset.obj
+867,dlist.obj,cpptools,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\dlist.obj
+868,str.obj,cpptools,tech,2448,25,str.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\str.obj
+869,dynarray.obj,cpptools,tech,128,1,dynarray.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\cpptools\opt\dynarray.obj
+870,comconn.obj,comtools,tech,736,6,comconn.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\comtools\opt\comconn.obj
+871,pguidset.obj,comtools,directx,640,2,pguidset.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\comtools\opt\pguidset.obj
+872,interset.obj,comtools,tech,512,4,hshsttem.h interset.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\comtools\opt\interset.obj
+873,genagg.obj,comtools,tech,3248,26,genagg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\comtools\opt\genagg.obj
+874,genguid1.obj,compapis,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\compapis\opt\genguid1.obj
+875,appflags.obj,appcore,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\appcore\opt\appflags.obj
+876,appcore.obj,appcore,tech,320,3,appcore.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\appcore\opt\appcore.obj
+877,wappcore.obj,appcore,tech,1968,32,wappcore.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\appcore\opt\wappcore.obj
+878,mxlatch.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\mxlatch.obj
+879,rsdblt8.obj,dev2d,tech,928,3,rsdblt8.asm.text,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\rsdblt8.obj
+880,bank.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\bank.obj
+881,f16il.obj,dev2d,tech,240,3,f16il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16il.obj
+882,cstring.obj,dev2d,tech,208,3,cstring.asm.text,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\cstring.obj
+883,f16fl8il.obj,dev2d,tech,144,3,f16fl8il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16fl8il.obj
+884,rsdblt16.obj,dev2d,tech,416,6,rsdblt16.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\rsdblt16.obj
+885,f16f16c.obj,dev2d,tech,240,3,f16f16c.asm.text,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16f16c.obj
+886,f16set.obj,dev2d,tech,96,3,f16set.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16set.obj
+887,fl8pix8.obj,dev2d,tech,224,5,fl8pix8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8pix8.obj
+888,fl8mx.obj,dev2d,tech,704,2,fl8mx.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8mx.obj
+889,fl8mono.obj,dev2d,tech,688,5,fl8mono.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8mono.obj
+890,fl8fl8.obj,dev2d,tech,592,4,fl8fl8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8fl8.obj
+891,fl8rsd8.obj,dev2d,tech,64,1,fl8rsd8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8rsd8.obj
+892,fl8bk8.obj,dev2d,tech,1296,2,fl8bk8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8bk8.obj
+893,fl8vlin.obj,dev2d,tech,400,6,fl8vlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8vlin.obj
+894,fl8hlin.obj,dev2d,tech,416,6,fl8hlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8hlin.obj
+895,f16pix16.obj,dev2d,tech,256,4,f16pix16.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16pix16.obj
+896,f16pix8.obj,dev2d,tech,320,5,f16pix8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16pix8.obj
+897,genmonou.obj,dev2d,tech,448,2,genmonou.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genmonou.obj
+898,genbm.obj,dev2d,tech,64,1,genbm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genbm.obj
+899,f16mono.obj,dev2d,tech,688,5,f16mono.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16mono.obj
+900,genfl8u.obj,dev2d,tech,336,2,genfl8u.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genfl8u.obj
+901,f16fl8.obj,dev2d,tech,656,6,f16fl8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16fl8.obj
+902,f16f16.obj,dev2d,tech,496,3,f16f16.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16f16.obj
+903,genf16u.obj,dev2d,tech,304,2,genf16u.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genf16u.obj
+904,f16rsd8.obj,dev2d,tech,448,5,f16rsd8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16rsd8.obj
+905,f16vlin.obj,dev2d,tech,480,6,f16vlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16vlin.obj
+906,f16hlin.obj,dev2d,tech,416,6,f16hlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16hlin.obj
+907,fl8p16f.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8p16f.obj
+908,fl8p8f.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8p8f.obj
+909,fl8ubmf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8ubmf.obj
+910,fl8vlinf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8vlinf.obj
+911,fl8hlinf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8hlinf.obj
+912,f16p16f.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16p16f.obj
+913,f16p8f.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16p8f.obj
+914,f16ubmf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16ubmf.obj
+915,f16vlinf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16vlinf.obj
+916,f16hlinf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16hlinf.obj
+917,fl8pix.obj,dev2d,tech,144,6,fl8pix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8pix.obj
+918,fl8bm.obj,dev2d,tech,80,2,fl8bm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8bm.obj
+919,fl8lin.obj,dev2d,tech,96,4,fl8lin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8lin.obj
+920,lpix.obj,dev2d,tech,272,6,lpix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\lpix.obj
+921,f16pix.obj,dev2d,tech,208,8,f16pix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16pix.obj
+922,f16bm.obj,dev2d,tech,80,2,f16bm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16bm.obj
+923,f16lin.obj,dev2d,tech,96,4,f16lin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16lin.obj
+924,ddevblt.obj,dev2d,tech,208,2,ddevblt.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\ddevblt.obj
+925,fl8cnv.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fl8cnv.obj
+926,f16cnv.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\f16cnv.obj
+927,ddevcnv.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\ddevcnv.obj
+928,comdtab.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\comdtab.obj
+929,cominit.obj,dev2d,tech,176,3,cominit.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\cominit.obj
+930,stastk.obj,dev2d,tech,144,2,stastk.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\stastk.obj
+931,astring.obj,dev2d,tech,416,4,astring.c astring.h,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\astring.obj
+932,hflip.obj,dev2d,tech,112,1,hflip.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\hflip.obj
+933,init.obj,dev2d,tech,160,2,init.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\init.obj
+934,rsdunpck.obj,dev2d,tech,496,3,rsdunpck.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\rsdunpck.obj
+935,rsdcvt.obj,dev2d,tech,992,1,rsdcvt.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\rsdcvt.obj
+936,genmx.obj,dev2d,tech,256,1,genmx.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genmx.obj
+937,genmono.obj,dev2d,tech,256,1,genmono.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genmono.obj
+938,genfl8.obj,dev2d,tech,224,1,genfl8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genfl8.obj
+939,genf16.obj,dev2d,tech,240,1,genf16.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genf16.obj
+940,genrsd8.obj,dev2d,tech,1376,3,genrsd8.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genrsd8.obj
+941,comdfcn.obj,dev2d,tech,928,11,comdfcn.cc,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\comdfcn.obj
+942,grnull.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\grnull.obj
+943,genbmf.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\genbmf.obj
+944,valloc.obj,dev2d,tech,144,4,valloc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\valloc.obj
+945,gpix.obj,dev2d,tech,112,1,gpix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gpix.obj
+946,gdlin.obj,dev2d,tech,320,4,gdlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gdlin.obj
+947,gdgbm.obj,dev2d,tech,144,1,gdgbm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gdgbm.obj
+948,fcolor.obj,dev2d,tech,192,1,fcolor.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\fcolor.obj
+949,gpal.obj,dev2d,tech,304,2,gpal.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gpal.obj
+950,gdpix.obj,dev2d,tech,256,4,gdpix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gdpix.obj
+951,cpal.obj,dev2d,tech,608,4,cpal.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\cpal.obj
+952,screen.obj,dev2d,tech,464,3,screen.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\screen.obj
+953,smode.obj,dev2d,tech,368,4,smode.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\smode.obj
+954,tluctab.obj,dev2d,tech,224,1,tluctab.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\tluctab.obj
+955,clut16.obj,dev2d,tech,544,2,clut16.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\clut16.obj
+956,gdrect.obj,dev2d,tech,464,5,gdrect.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gdrect.obj
+957,gdbm.obj,dev2d,tech,352,2,gdbm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\gdbm.obj
+958,ltab.obj,dev2d,tech,640,1,ltab.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\ltab.obj
+959,pal16.obj,dev2d,tech,800,6,pal16.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\pal16.obj
+960,pal.obj,dev2d,tech,224,1,pal.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\pal.obj
+961,ipal.obj,dev2d,tech,2528,1,ipal.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\ipal.obj
+962,mode.obj,dev2d,tech,64,1,mode.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\mode.obj
+963,canvas.obj,dev2d,tech,1504,15,canvas.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\canvas.obj
+964,bitmap.obj,dev2d,tech,976,6,bitmap.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\bitmap.obj
+965,grd.obj,dev2d,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\grd.obj
+966,grmalloc.obj,dev2d,tech,32,2,grmalloc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dev2d\opt\grmalloc.obj
+967,clo816il.obj,g2,tech,624,5,clo816il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\clo816il.obj
+968,o816il.obj,g2,tech,464,5,o816il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\o816il.obj
+969,gen8il.obj,g2,tech,1088,4,gen8il.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gen8il.obj
+970,gen16il.obj,g2,tech,1120,4,gen16il.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gen16il.obj
+971,fl8lin.obj,g2,tech,1120,6,fl8lin.c fl8lin.h,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8lin.obj
+972,fl8fl8s.obj,g2,tech,880,8,fl8fl8s.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8fl8s.obj
+973,lo88.obj,g2,tech,592,1,lo88.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\lo88.obj
+974,o88.obj,g2,tech,208,1,o88.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\o88.obj
+975,co88.obj,g2,tech,96,1,co88.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\co88.obj
+976,r88.obj,g2,tech,432,2,r88.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\r88.obj
+977,scshell.obj,g2,tech,864,3,scshell.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\scshell.obj
+978,genfl8s.obj,g2,tech,288,2,genfl8s.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genfl8s.obj
+979,genrsds.obj,g2,tech,160,2,genrsds.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genrsds.obj
+980,lo816.obj,g2,tech,608,2,lo816.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\lo816.obj
+981,o816.obj,g2,tech,256,1,o816.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\o816.obj
+982,genfl8l.obj,g2,tech,400,2,genfl8l.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genfl8l.obj
+983,genf16l.obj,g2,tech,368,2,genf16l.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genf16l.obj
+984,genrsdtm.obj,g2,tech,64,1,genrsdtm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genrsdtm.obj
+985,genllmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genllmf.obj
+986,genlmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genlmf.obj
+987,fl8ulf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8ulf.obj
+988,fl8sf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8sf.obj
+989,fl8usf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8usf.obj
+990,fl8llmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8llmf.obj
+991,fl8lmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8lmf.obj
+992,gensf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gensf.obj
+993,genusf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genusf.obj
+994,f16llmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\f16llmf.obj
+995,f16lmf.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\f16lmf.obj
+996,genlm.obj,g2,tech,128,2,genlm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genlm.obj
+997,fl8l.obj,g2,tech,48,2,fl8l.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8l.obj
+998,fl8s.obj,g2,tech,192,4,fl8s.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8s.obj
+999,fl8sply.obj,g2,tech,208,1,fl8sply.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8sply.obj
+1000,fl8lm.obj,g2,tech,160,2,fl8lm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8lm.obj
+1001,fl8pm.obj,g2,tech,192,2,fl8pm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8pm.obj
+1002,genline.obj,g2,tech,608,2,genline.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genline.obj
+1003,gens.obj,g2,tech,160,4,gens.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gens.obj
+1004,genply.obj,g2,tech,128,1,genply.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genply.obj
+1005,gensply.obj,g2,tech,256,1,gensply.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gensply.obj
+1006,f16lm.obj,g2,tech,160,2,f16lm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\f16lm.obj
+1007,f16pm.obj,g2,tech,224,2,f16pm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\f16pm.obj
+1008,clip.obj,g2,tech,2336,2,clip.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\clip.obj
+1009,ptmap.obj,g2,tech,192,2,ptmap.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptmap.obj
+1010,o88bil.obj,g2,tech,240,6,o88bil.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\o88bil.obj
+1011,o88il.obj,g2,tech,400,5,o88il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\o88il.obj
+1012,co88il.obj,g2,tech,496,8,co88il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\co88il.obj
+1013,lo88il.obj,g2,tech,544,5,lo88il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\lo88il.obj
+1014,lo816il.obj,g2,tech,544,5,lo816il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\lo816il.obj
+1015,n88il.obj,g2,tech,480,18,n88il.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\n88il.obj
+1016,chkedges.obj,g2,tech,336,3,chkedges.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\chkedges.obj
+1017,gencnv.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\gencnv.obj
+1018,fl8cnv.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\fl8cnv.obj
+1019,f16cnv.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\f16cnv.obj
+1020,tf.obj,g2,tech,112,1,tf.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\tf.obj
+1021,permap.obj,g2,tech,608,3,permap.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\permap.obj
+1022,ptlinear.obj,g2,tech,432,9,ptlinear.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptlinear.obj
+1023,pt_grad.obj,g2,tech,1040,1,pt_grad.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\pt_grad.obj
+1024,ptmapper.obj,g2,tech,1600,18,ptmapper.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptmapper.obj
+1025,ptmap_n.obj,g2,tech,1808,38,ptmap_n.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptmap_n.obj
+1026,ptpersp.obj,g2,tech,880,12,ptpersp.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptpersp.obj
+1027,ptmap_8.obj,g2,tech,4048,38,ptmap_8.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptmap_8.obj
+1028,ptfloat.obj,g2,tech,304,6,ptfloat.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\ptfloat.obj
+1029,trigrad.obj,g2,tech,496,1,trigrad.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\trigrad.obj
+1030,tmapd.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\tmapd.obj
+1031,uvedge.obj,g2,tech,640,6,uvedge.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\uvedge.obj
+1032,uvgrad.obj,g2,tech,1312,9,uvgrad.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\uvgrad.obj
+1033,rastel.obj,g2,tech,960,1,rastel.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\rastel.obj
+1034,g2el.obj,g2,tech,368,1,g2el.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\g2el.obj
+1035,g2makewr.obj,g2,tech,128,1,g2makewr.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\g2makewr.obj
+1036,setdrv.obj,g2,tech,48,1,setdrv.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\setdrv.obj
+1037,point.obj,g2,tech,64,1,point.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\point.obj
+1038,tmsetup.obj,g2,tech,1008,16,tmsetup.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\tmsetup.obj
+1039,pt_duv.obj,g2,tech,1056,2,pt_duv.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\pt_duv.obj
+1040,clplin.obj,g2,tech,880,1,clplin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\clplin.obj
+1041,pt_map.obj,g2,tech,6912,9,pt_map.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\pt_map.obj
+1042,pt_main.obj,g2,tech,1856,6,pt_main.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\pt_main.obj
+1043,genrast.obj,g2,tech,1568,4,genrast.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\genrast.obj
+1044,g2d.obj,g2,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\g2d.obj
+1045,g2ov.obj,g2,tech,128,1,g2ov.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\g2ov.obj
+1046,g2circ.obj,g2,tech,176,3,g2circ.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\g2circ.obj
+1047,init.obj,g2,tech,192,3,init.c,x:\prj\tech\obj\win32\v50\a611\libsrc\g2\opt\init.obj
+1048,f16fl8t.obj,font,tech,288,1,f16fl8t.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\f16fl8t.obj
+1049,setup.obj,font,tech,176,1,setup.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\setup.obj
+1050,strwrap.obj,font,tech,272,2,strwrap.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\strwrap.obj
+1051,chrsiz.obj,font,tech,64,1,chrsiz.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\chrsiz.obj
+1052,strsiz.obj,font,tech,304,3,strsiz.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\strsiz.obj
+1053,str.obj,font,tech,368,1,str.c,x:\prj\tech\obj\win32\v50\a611\libsrc\font\opt\str.obj
+1054,cbchain.obj,dispdev,tech,208,1,cbchain.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\cbchain.obj
+1055,wddmode.obj,dispdev,tech,6272,24,wddmode.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wddmode.obj
+1056,wdisptls.obj,dispdev,tech,336,1,wdisptls.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdisptls.obj
+1057,wdspgshl.obj,dispdev,tech,80,2,wdspgshl.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdspgshl.obj
+1058,wdspmode.obj,dispdev,tech,64,3,wdspmode.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdspmode.obj
+1059,wdspprov.obj,dispdev,tech,160,7,wdspprov.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdspprov.obj
+1060,dispbase.obj,dispdev,tech,528,16,dispbase.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\dispbase.obj
+1061,wdispdd.obj,dispdev,tech,5424,23,wddmode.h wdispdd.cpp wdspmode.h,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdispdd.obj
+1062,wdispgdi.obj,dispdev,tech,4080,22,wdispgdi.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdispgdi.obj
+1063,wdisp.obj,dispdev,tech,5376,46,wdisp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdisp.obj
+1064,wdcreate.obj,dispdev,tech,192,2,wdcreate.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\wdcreate.obj
+1065,dddynf.obj,dispdev,tech,432,3,dddynf.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\dispdev\opt\dddynf.obj
+1066,cfg.obj,config,tech,48,2,cfg.c,x:\prj\tech\obj\win32\v50\a611\libsrc\config\opt\cfg.obj
+1067,config.obj,config,tech,5136,31,config.c,x:\prj\tech\obj\win32\v50\a611\libsrc\config\opt\config.obj
+1068,rescback.obj,res,tech,128,1,rescback.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\rescback.obj
+1069,resbuild.obj,res,tech,80,1,resbuild.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resbuild.obj
+1070,lzw.obj,res,tech,2192,12,lzw.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\lzw.obj
+1071,pkzip.obj,res,tech,720,4,pkzip.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\pkzip.obj
+1072,resload.obj,res,tech,688,3,resload.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resload.obj
+1073,res.obj,res,tech,400,3,res.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\res.obj
+1074,resthred.obj,res,tech,96,2,resthred.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resthred.obj
+1075,resfile.obj,res,tech,2192,12,resfile.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resfile.obj
+1076,resmem.obj,res,tech,752,9,resmem.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resmem.obj
+1077,resacc.obj,res,tech,1696,7,resacc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resacc.obj
+1078,refacc.obj,res,tech,2240,4,refacc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\refacc.obj
+1079,resagg.obj,res,tech,176,1,resagg.c,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resagg.obj
+1080,rescache.obj,res,tech,5472,36,hashset.h hshsttem.h rescache.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\rescache.obj
+1081,resguid.obj,res,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\res\opt\resguid.obj
+1082,joywin.obj,winsrc\input,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\joywin.obj
+1083,joyold.obj,winsrc\input,tech,768,3,joyold.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\joyold.obj
+1084,inperr.obj,winsrc\input,tech,32,1,inperr.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inperr.obj
+1085,kbsys.obj,winsrc\input,tech,1168,7,kbsys.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbsys.obj
+1086,joystick.obj,winsrc\input,tech,1680,13,joystick.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\joystick.obj
+1087,inpdynf.obj,winsrc\input,tech,160,2,inpdynf.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inpdynf.obj
+1088,kbshut.obj,winsrc\input,tech,32,1,kbshut.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbshut.obj
+1089,kbstart.obj,winsrc\input,tech,32,1,kbstart.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbstart.obj
+1090,defehand.obj,winsrc\input,tech,576,8,defehand.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\defehand.obj
+1091,inpcompo.obj,winsrc\input,tech,208,2,inpcompo.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inpcompo.obj
+1092,kbasctab.obj,winsrc\input,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbasctab.obj
+1093,recinput.obj,winsrc\input,tech,512,7,recinput.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\recinput.obj
+1094,kbcook.obj,winsrc\input,tech,816,2,kbcook.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbcook.obj
+1095,inpguid.obj,winsrc\input,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inpguid.obj
+1096,inpman.obj,winsrc\input,tech,1216,12,inpman.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inpman.obj
+1097,inpinit.obj,winsrc\input,tech,224,1,inpinit.c,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\inpinit.obj
+1098,mousesys.obj,winsrc\input,tech,2480,22,mousesys.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\mousesys.obj
+1099,kbcntry.obj,winsrc\input,tech,384,1,kbcntry.c,x:\prj\tech\obj\win32\v50\a611\winsrc\input\opt\kbcntry.obj
+1100,winput.obj,gameshel,tech,1664,10,winput.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\gameshel\opt\winput.obj
+1101,wgshelmt.obj,gameshel,tech,1792,17,wgshelmt.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\gameshel\opt\wgshelmt.obj
+1102,wgshell.obj,gameshel,tech,4288,41,wgshell.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\gameshel\opt\wgshell.obj
+1103,dxguid.obj,gameshel,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\gameshel\opt\dxguid.obj
+1104,wgscreat.obj,gameshel,tech,192,1,wgscreat.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\gameshel\opt\wgscreat.obj
+1105,tmrt.obj,timer,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\timer\opt\tmrt.obj
+1106,tmftab.obj,timer,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\timer\opt\tmftab.obj
+1107,tmwin32.obj,timer,tech,864,5,tmwin32.c,x:\prj\tech\obj\win32\v50\a611\libsrc\timer\opt\tmwin32.obj
+1108,rnd.obj,rnd,tech,128,3,rnd.c,x:\prj\tech\obj\win32\v50\a611\libsrc\rnd\opt\rnd.obj
+1109,recprmpt.obj,recorder,tech,48,1,recprmpt.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\recorder\opt\recprmpt.obj
+1110,rectempl.obj,recorder,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\recorder\opt\rectempl.obj
+1111,recorder.obj,recorder,tech,3424,12,recorder.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\recorder\opt\recorder.obj
+1112,vmouse.obj,ui,tech,48,1,vmouse.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\vmouse.obj
+1113,curdrw.obj,ui,tech,944,3,curdrw.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\curdrw.obj
+1114,slab.obj,ui,tech,160,4,slab.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\slab.obj
+1115,event.obj,ui,tech,5088,33,event.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\event.obj
+1116,hotkey.obj,ui,tech,384,5,hotkey.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\hotkey.obj
+1117,cursors.obj,ui,tech,2672,17,cursors.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\cursors.obj
+1118,region.obj,ui,tech,3360,32,region.c,x:\prj\tech\obj\win32\v50\a611\libsrc\ui\opt\region.obj
+1119,util2d.obj,gadget,tech,656,4,util2d.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\util2d.obj
+1120,uibutton.obj,gadget,tech,3632,15,uibutton.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\uibutton.obj
+1121,drawelem.obj,gadget,tech,5840,12,drawelem.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\drawelem.obj
+1122,guistyle.obj,gadget,tech,720,12,guistyle.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\guistyle.obj
+1123,gcompose.obj,gadget,tech,800,6,gcompose.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\gcompose.obj
+1124,gadblist.obj,gadget,tech,256,3,gadblist.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\gadblist.obj
+1125,gadtext.obj,gadget,tech,320,2,gadtext.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\gadtext.obj
+1126,gadget.obj,gadget,tech,13984,61,gadget.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\gadget.obj
+1127,uitexted.obj,gadget,tech,4176,12,uitexted.c,x:\prj\tech\obj\win32\v50\a611\libsrc\gadget\opt\uitexted.obj
+1128,fade.obj,sound,tech,880,18,fade.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\fade.obj
+1129,dsample.obj,sound,tech,4576,38,dsample.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\dsample.obj
+1130,sample.obj,sound,tech,4464,57,sample.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\sample.obj
+1131,mixer.obj,sound,tech,5344,47,mixer.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\mixer.obj
+1132,lgsndid.obj,sound,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\lgsndid.obj
+1133,dsnddynf.obj,sound,tech,320,4,dsnddynf.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\dsnddynf.obj
+1134,sndfmt.obj,sound,tech,1392,1,sndfmt.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\sndfmt.obj
+1135,dmixer.obj,sound,tech,3872,30,dmixer.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sound\opt\dmixer.obj
+1136,amalloc.obj,actmovie,tech,2896,38,amalloc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\actmovie\opt\amalloc.obj
+1137,imutil.obj,actmovie,tech,2176,13,imutil.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\actmovie\opt\imutil.obj
+1138,amguids.obj,actmovie,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\actmovie\opt\amguids.obj
+1139,getlgvid.obj,actmovie,tech,752,2,getlgvid.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\actmovie\opt\getlgvid.obj
+1140,actmovie.obj,actmovie,tech,6320,50,actmovie.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\actmovie\opt\actmovie.obj
+1141,odliids.obj,,directx,0,0,,retail\odliids.obj
+1142,strmif_i.obj,,directx,0,0,,retail\strmif_i.obj
+1143,cliptest.obj,r3d,tech,240,1,cliptest.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\cliptest.obj
+1144,primface.obj,r3d,tech,224,1,primface.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primface.obj
+1145,primpoly.obj,r3d,tech,512,8,primpoly.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primpoly.obj
+1146,primix.obj,r3d,tech,1120,8,primix.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primix.obj
+1147,clipclip.obj,r3d,tech,176,1,clipclip.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clipclip.obj
+1148,projfast.obj,r3d,tech,640,6,projfast.asm,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\projfast.obj
+1149,clipproj.obj,r3d,tech,336,1,clipproj.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clipproj.obj
+1150,clipunsc.obj,r3d,tech,224,1,clipunsc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clipunsc.obj
+1151,primconv.obj,r3d,tech,48,1,primconv.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primconv.obj
+1152,ixmgr.obj,r3d,tech,2016,16,ixmgr.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\ixmgr.obj
+1153,primfunc.obj,r3d,tech,352,2,primfunc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primfunc.obj
+1154,ctxtguts.obj,r3d,tech,352,5,ctxtguts.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\ctxtguts.obj
+1155,xfrmclip.obj,r3d,tech,224,2,xfrmclip.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\xfrmclip.obj
+1156,xfrmproj.obj,r3d,tech,320,3,xfrmproj.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\xfrmproj.obj
+1157,xfrmunsc.obj,r3d,tech,144,1,xfrmunsc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\xfrmunsc.obj
+1158,xfrmlin.obj,r3d,tech,272,2,xfrmlin.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\xfrmlin.obj
+1159,primnull.obj,r3d,tech,48,1,primnull.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primnull.obj
+1160,clipplan.obj,r3d,tech,240,3,clipplan.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clipplan.obj
+1161,primd3d.obj,r3d,tech,240,1,primd3d.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primd3d.obj
+1162,primg2.obj,r3d,tech,304,1,primg2.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primg2.obj
+1163,clipglob.obj,r3d,tech,4496,13,clipglob.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clipglob.obj
+1164,clip.obj,r3d,tech,160,7,clip.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\clip.obj
+1165,init.obj,r3d,tech,208,2,init.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\init.obj
+1166,prim.obj,r3d,tech,272,7,prim.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\prim.obj
+1167,primmisc.obj,r3d,tech,160,2,primmisc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\primmisc.obj
+1168,view.obj,r3d,tech,1360,11,view.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\view.obj
+1169,ctxtmang.obj,r3d,tech,608,8,ctxtmang.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\ctxtmang.obj
+1170,object.obj,r3d,tech,800,10,object.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\object.obj
+1171,frame.obj,r3d,tech,80,2,frame.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\frame.obj
+1172,xfrmglob.obj,r3d,tech,80,1,xfrmglob.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\xfrmglob.obj
+1173,space.obj,r3d,tech,2096,11,space.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\space.obj
+1174,block.obj,r3d,tech,272,2,block.c,x:\prj\tech\obj\win32\v50\a611\libsrc\r3d\opt\block.obj
+1175,star.obj,star,tech,1552,9,star.c,x:\prj\tech\obj\win32\v50\a611\libsrc\star\opt\star.obj
+1176,mploco.obj,mp,tech,176,1,mploco.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mploco.obj
+1177,mpvm.obj,mp,tech,1936,7,mpvm.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mpvm.obj
+1178,mpstack.obj,mp,tech,2048,9,mpstack.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mpstack.obj
+1179,mpupdate.obj,mp,tech,3616,8,mpupdate.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mpupdate.obj
+1180,mpmot.obj,mp,tech,1456,7,mpmot.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mpmot.obj
+1181,qt.obj,mp,tech,1872,11,qt.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\qt.obj
+1182,mpinit.obj,mp,tech,2016,16,mpinit.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mpinit.obj
+1183,mplist.obj,mp,tech,432,5,mplist.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mp\opt\mplist.obj
+1184,cbacks.obj,md,tech,768,1,cbacks.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\cbacks.obj
+1185,utils.obj,md,tech,80,1,utils.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\utils.obj
+1186,fancy.obj,md,tech,416,4,fancy.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\fancy.obj
+1187,scale.obj,md,tech,1056,2,scale.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\scale.obj
+1188,hitdet.obj,md,tech,1472,2,hitdet.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\hitdet.obj
+1189,light.obj,md,tech,16,1,light.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\light.obj
+1190,render.obj,md,tech,4064,24,render.c,x:\prj\tech\obj\win32\v50\a611\libsrc\md\opt\render.obj
+1191,pcxdump.obj,dump,tech,1008,2,pcxdump.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dump\opt\pcxdump.obj
+1192,filefind.obj,dump,tech,400,1,filefind.c,x:\prj\tech\obj\win32\v50\a611\libsrc\dump\opt\filefind.obj
+1193,vec2.obj,vec2,tech,480,4,vec2.c,x:\prj\tech\obj\win32\v50\a611\libsrc\vec2\opt\vec2.obj
+1194,prof.obj,prof,tech,560,3,prof.c,x:\prj\tech\obj\win32\v50\a611\libsrc\prof\opt\prof.obj
+1195,loopque.obj,darkloop,tech,144,1,loopque.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\loopque.obj
+1196,loopdisp.obj,darkloop,tech,6560,26,loopdisp.cpp loopdisp.h timings.h,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\loopdisp.obj
+1197,loopmode.obj,darkloop,tech,480,9,loopmode.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\loopmode.obj
+1198,loopman.obj,darkloop,tech,5328,43,loopman.cpp loopman.h,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\loopman.obj
+1199,loopfact.obj,darkloop,tech,1888,18,comtools.h hshsttem.h loopfact.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\loopfact.obj
+1200,gloopcli.obj,darkloop,tech,224,4,gloopcli.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\darkloop\opt\gloopcli.obj
+1201,texmgr.obj,lgd3d,tech,3312,2,texmgr.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\texmgr.obj
+1202,d6Prim_s.obj,lgd3d,tech,14704,63,d6Prim.h d6Prim_s.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Prim_s.obj
+1203,d6Render.obj,lgd3d,tech,928,9,d6Render.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Render.obj
+1204,d6Frame.obj,lgd3d,tech,3344,6,d6Frame.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Frame.obj
+1205,d6Sts_s.obj,lgd3d,tech,32272,61,d6States.h d6Sts_s.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Sts_s.obj
+1206,d6Intfc.obj,lgd3d,tech,2240,49,d6Intfc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Intfc.obj
+1207,lgd3d_g.obj,lgd3d,tech,2848,4,lgd3d_g.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\lgd3d_g.obj
+1208,d6Enum.obj,lgd3d,tech,1344,3,d6Enum.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\lgd3d\opt\d6Enum.obj
+1209,xformseg.obj,mm,tech,2880,4,xformseg.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mm\opt\xformseg.obj
+1210,sortpoly.obj,mm,tech,368,1,sortpoly.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mm\opt\sortpoly.obj
+1211,debug.obj,mm,tech,1072,2,debug.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mm\opt\debug.obj
+1212,render.obj,mm,tech,3792,18,render.c,x:\prj\tech\obj\win32\v50\a611\libsrc\mm\opt\render.obj
+1213,nullsrv.obj,script,game,464,5,comtools.h nullsrv.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\nullsrv.obj
+1214,scrptmod.obj,script,game,256,2,scrptmod.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\scrptmod.obj
+1215,smodinfo.obj,script,game,416,3,scrpttyp.h smodinfo.cpp,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\smodinfo.obj
+1216,scrobj.obj,script,game,2272,19,scrobj.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\scrobj.obj
+1217,multparm.obj,script,game,48,1,multparm.cpp,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\multparm.obj
+1218,persist.obj,script,game,1264,4,persist.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\persist.obj
+1219,scrptmsg.obj,script,game,736,6,scrptmsg.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\scrptmsg.obj
+1220,scrptman.obj,script,game,14256,78,dynarray.h hashset.h hshsttem.h scrobj.h scrptman.cpp scrpttyp.h,r:\prj\campatch\obj\win32\v50\a611\libsrc\script\opt\scrptman.obj
+1221,imaadpcm.obj,sndsrc,tech,672,9,imaadpcm.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\imaadpcm.obj
+1222,sndseg.obj,sndsrc,tech,1088,10,sndseg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\sndseg.obj
+1223,rezseg.obj,sndsrc,tech,160,6,rezseg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\rezseg.obj
+1224,fileseg.obj,sndsrc,tech,240,6,fileseg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\fileseg.obj
+1225,memseg.obj,sndsrc,tech,96,5,memseg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\memseg.obj
+1226,nrezseg.obj,sndsrc,tech,160,6,nrezseg.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\nrezseg.obj
+1227,refill.obj,sndsrc,tech,784,4,refill.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\refill.obj
+1228,playlist.obj,sndsrc,tech,3408,5,playlist.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\playlist.obj
+1229,sndsrcid.obj,sndsrc,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\sndsrcid.obj
+1230,sndsrc.obj,sndsrc,tech,928,15,sndsrc.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sndsrc\opt\sndsrc.obj
+1231,refsys.obj,ref,game,1712,17,refsys.c,r:\prj\campatch\obj\win32\v50\a611\libsrc\ref\opt\refsys.obj
+1232,sdesc.obj,sdesc,tech,3968,11,sdesc.c,x:\prj\tech\obj\win32\v50\a611\libsrc\sdesc\opt\sdesc.obj
+1233,sdestool.obj,sdesc,tech,3248,22,hshpptem.h sdestool.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\sdesc\opt\sdestool.obj
+1234,arqstrrd.obj,arq,tech,224,3,arqstrrd.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\arq\opt\arqstrrd.obj
+1235,arqreq.obj,arq,tech,928,8,arqreq.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\arq\opt\arqreq.obj
+1236,arqqueue.obj,arq,tech,944,5,arqqueue.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\arq\opt\arqqueue.obj
+1237,arqthred.obj,arq,tech,320,1,arqthred.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\arq\opt\arqthred.obj
+1238,arq.obj,arq,tech,1792,24,arq.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\arq\opt\arq.obj
+1239,ibmapper.obj,inputbnd,tech,21312,46,aatree.h ibmapper.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\inputbnd\opt\ibmapper.obj
+1240,inpguid.obj,inputbnd,directx,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\inputbnd\opt\inpguid.obj
+1241,inputbnd.obj,inputbnd,tech,1776,31,inputbnd.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\inputbnd\opt\inputbnd.obj
+1242,ibvarman.obj,inputbnd,tech,16160,39,aatree.h ibvarman.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\inputbnd\opt\ibvarman.obj
+1243,inffast.obj,namedres,tech,928,1,inffast.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\inffast.obj
+1244,infutil.obj,namedres,tech,320,1,infutil.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\infutil.obj
+1245,inftrees.obj,namedres,tech,1824,3,inftrees.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\inftrees.obj
+1246,infcodes.obj,namedres,tech,2048,3,infcodes.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\infcodes.obj
+1247,zutil.obj,namedres,tech,48,2,zutil.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\zutil.obj
+1248,adler32.obj,namedres,tech,304,1,adler32.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\adler32.obj
+1249,infblock.obj,namedres,tech,3712,4,infblock.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\infblock.obj
+1250,inflate.obj,namedres,tech,1584,4,inflate.c,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\inflate.obj
+1251,filestrm.obj,namedres,tech,1360,16,filestrm.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\filestrm.obj
+1252,zipstrm.obj,namedres,tech,2784,23,zipstrm.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\zipstrm.obj
+1253,resutil.obj,namedres,tech,48,1,resutil.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resutil.obj
+1254,storbase.obj,namedres,tech,1088,19,storbase.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\storbase.obj
+1255,storedir.obj,namedres,tech,4912,24,storedir.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\storedir.obj
+1256,defstfct.obj,namedres,tech,304,1,defstfct.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\defstfct.obj
+1257,storezip.obj,namedres,tech,5536,37,storezip.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\storezip.obj
+1258,bmp.obj,namedres,tech,640,3,bmp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\bmp.obj
+1259,cel.obj,namedres,tech,2000,7,cel.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\cel.obj
+1260,gif.obj,namedres,tech,2176,4,gif.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\gif.obj
+1261,pcx.obj,namedres,tech,1200,5,pcx.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\pcx.obj
+1262,tga.obj,namedres,tech,848,2,tga.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\tga.obj
+1263,respall.obj,namedres,tech,352,4,respall.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\respall.obj
+1264,restmpl.obj,namedres,tech,128,1,hshsttem.h,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\restmpl.obj
+1265,resstr.obj,namedres,tech,4608,41,resbase.h resbastm.h resstr.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resstr.obj
+1266,stdres.obj,namedres,tech,2528,27,resbastm.h,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\stdres.obj
+1267,search.obj,namedres,tech,3472,29,hshsttem.h search.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\search.obj
+1268,pathutil.obj,namedres,tech,400,3,pathutil.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\pathutil.obj
+1269,binrstyp.obj,namedres,tech,208,5,binrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\binrstyp.obj
+1270,storeman.obj,namedres,tech,2112,22,storeman.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\storeman.obj
+1271,zipstfct.obj,namedres,tech,496,5,hashset.h zipstfct.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\zipstfct.obj
+1272,resstat.obj,namedres,tech,1600,15,resstat.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resstat.obj
+1273,resarq.obj,namedres,tech,4256,26,hashset.h hshsttem.h resarq.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resarq.obj
+1274,resmanx.obj,namedres,tech,2240,10,resmanx.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resmanx.obj
+1275,resmanhs.obj,namedres,tech,2064,29,resmanhs.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resmanhs.obj
+1276,defresm.obj,namedres,tech,224,5,defresm.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\defresm.obj
+1277,resimage.obj,namedres,tech,1360,12,resbase.h resimage.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resimage.obj
+1278,palrstyp.obj,namedres,tech,320,5,palrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\palrstyp.obj
+1279,imgrstyp.obj,namedres,tech,320,5,imgrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\imgrstyp.obj
+1280,strrstyp.obj,namedres,tech,272,6,strrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\strrstyp.obj
+1281,sndrstyp.obj,namedres,tech,160,4,sndrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\sndrstyp.obj
+1282,fonrstyp.obj,namedres,tech,160,4,fonrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\fonrstyp.obj
+1283,mdlrstyp.obj,namedres,tech,112,4,mdlrstyp.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\mdlrstyp.obj
+1284,resman.obj,namedres,tech,8864,67,resman.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resman.obj
+1285,resids.obj,namedres,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\namedres\opt\resids.obj
+1286,msgdelay.obj,net,tech,32,0,msgdelay.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\net\opt\msgdelay.obj
+1287,net.obj,net,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\net\opt\net.obj
+1288,random.obj,random,tech,0,0,,x:\prj\tech\obj\win32\v50\a611\libsrc\random\opt\random.obj
+1289,vernum.obj,tagfile,tech,80,2,vernum.c,x:\prj\tech\obj\win32\v50\a611\libsrc\tagfile\opt\vernum.obj
+1290,memtfile.obj,tagfile,tech,1744,33,comtools.h memtfil_.h memtfile.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\tagfile\opt\memtfile.obj
+1291,tagfile.obj,tagfile,tech,3504,48,hashset.h tagfile.cpp,x:\prj\tech\obj\win32\v50\a611\libsrc\tagfile\opt\tagfile.obj
+1292,entrywin.obj,winsrc\entrywin,tech,112,1,entrywin.cpp,x:\prj\tech\obj\win32\v50\a611\winsrc\entrywin\opt\entrywin.obj
+1293,comdlg32.dll,,import,0,0,,comdlg32.dll
+1294,comdlg32.dll,,import,0,0,,comdlg32.dll
+1295,comdlg32.dll,,import,0,0,,comdlg32.dll
+1296,comdlg32.dll,,import,10,1,,comdlg32.dll
+1297,comdlg32.dll,,import,6,1,,comdlg32.dll
+1298,COMCTL32.dll,,import,0,0,,COMCTL32.dll
+1299,COMCTL32.dll,,import,0,0,,COMCTL32.dll
+1300,COMCTL32.dll,,import,0,0,,COMCTL32.dll
+1301,objidl_i_guid1.obj,,directx,0,0,,objidl_i_guid1.obj
+1302,cguid_i_guid0.obj,,directx,0,0,,cguid_i_guid0.obj
+1303,unknwn_i_guid0.obj,,directx,0,0,,unknwn_i_guid0.obj
+1304,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1305,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1306,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1307,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1308,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1309,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1310,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1311,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1312,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1313,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1314,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1315,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1316,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1317,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1318,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1319,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1320,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1321,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1322,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1323,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1324,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1325,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1326,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1327,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1328,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1329,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1330,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1331,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1332,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1333,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1334,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1335,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1336,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1337,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1338,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1339,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1340,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1341,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1342,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1343,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1344,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1345,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1346,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1347,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1348,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1349,KERNEL32.dll,,import,16,1,,KERNEL32.dll
+1350,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1351,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1352,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1353,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1354,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1355,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1356,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1357,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1358,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1359,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1360,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1361,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1362,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1363,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1364,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1365,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1366,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1367,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1368,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1369,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1370,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1371,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1372,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1373,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1374,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1375,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1376,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1377,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1378,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1379,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1380,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1381,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1382,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1383,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1384,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1385,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1386,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1387,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1388,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1389,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1390,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1391,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1392,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1393,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1394,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1395,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1396,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1397,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1398,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1399,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1400,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1401,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1402,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1403,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1404,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1405,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1406,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1407,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1408,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1409,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1410,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1411,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1412,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1413,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1414,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1415,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1416,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1417,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1418,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1419,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1420,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1421,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1422,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1423,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1424,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1425,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1426,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1427,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1428,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1429,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1430,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1431,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1432,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1433,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1434,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1435,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1436,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1437,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1438,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1439,KERNEL32.dll,,import,0,0,,KERNEL32.dll
+1440,USER32.dll,,import,0,0,,USER32.dll
+1441,USER32.dll,,import,0,0,,USER32.dll
+1442,USER32.dll,,import,0,0,,USER32.dll
+1443,USER32.dll,,import,0,0,,USER32.dll
+1444,USER32.dll,,import,0,0,,USER32.dll
+1445,USER32.dll,,import,0,0,,USER32.dll
+1446,USER32.dll,,import,0,0,,USER32.dll
+1447,USER32.dll,,import,0,0,,USER32.dll
+1448,USER32.dll,,import,0,0,,USER32.dll
+1449,USER32.dll,,import,0,0,,USER32.dll
+1450,USER32.dll,,import,0,0,,USER32.dll
+1451,USER32.dll,,import,0,0,,USER32.dll
+1452,USER32.dll,,import,0,0,,USER32.dll
+1453,USER32.dll,,import,0,0,,USER32.dll
+1454,USER32.dll,,import,0,0,,USER32.dll
+1455,USER32.dll,,import,0,0,,USER32.dll
+1456,USER32.dll,,import,0,0,,USER32.dll
+1457,USER32.dll,,import,0,0,,USER32.dll
+1458,USER32.dll,,import,0,0,,USER32.dll
+1459,USER32.dll,,import,0,0,,USER32.dll
+1460,USER32.dll,,import,0,0,,USER32.dll
+1461,USER32.dll,,import,0,0,,USER32.dll
+1462,USER32.dll,,import,0,0,,USER32.dll
+1463,USER32.dll,,import,0,0,,USER32.dll
+1464,USER32.dll,,import,0,0,,USER32.dll
+1465,USER32.dll,,import,0,0,,USER32.dll
+1466,USER32.dll,,import,0,0,,USER32.dll
+1467,USER32.dll,,import,0,0,,USER32.dll
+1468,USER32.dll,,import,0,0,,USER32.dll
+1469,USER32.dll,,import,0,0,,USER32.dll
+1470,USER32.dll,,import,0,0,,USER32.dll
+1471,USER32.dll,,import,0,0,,USER32.dll
+1472,USER32.dll,,import,0,0,,USER32.dll
+1473,USER32.dll,,import,0,0,,USER32.dll
+1474,USER32.dll,,import,0,0,,USER32.dll
+1475,USER32.dll,,import,0,0,,USER32.dll
+1476,USER32.dll,,import,0,0,,USER32.dll
+1477,USER32.dll,,import,0,0,,USER32.dll
+1478,USER32.dll,,import,0,0,,USER32.dll
+1479,USER32.dll,,import,0,0,,USER32.dll
+1480,USER32.dll,,import,0,0,,USER32.dll
+1481,USER32.dll,,import,0,0,,USER32.dll
+1482,USER32.dll,,import,0,0,,USER32.dll
+1483,USER32.dll,,import,0,0,,USER32.dll
+1484,USER32.dll,,import,0,0,,USER32.dll
+1485,USER32.dll,,import,0,0,,USER32.dll
+1486,USER32.dll,,import,0,0,,USER32.dll
+1487,USER32.dll,,import,0,0,,USER32.dll
+1488,USER32.dll,,import,0,0,,USER32.dll
+1489,USER32.dll,,import,0,0,,USER32.dll
+1490,USER32.dll,,import,0,0,,USER32.dll
+1491,USER32.dll,,import,0,0,,USER32.dll
+1492,USER32.dll,,import,0,0,,USER32.dll
+1493,USER32.dll,,import,0,0,,USER32.dll
+1494,USER32.dll,,import,0,0,,USER32.dll
+1495,USER32.dll,,import,0,0,,USER32.dll
+1496,USER32.dll,,import,0,0,,USER32.dll
+1497,USER32.dll,,import,0,0,,USER32.dll
+1498,USER32.dll,,import,0,0,,USER32.dll
+1499,USER32.dll,,import,0,0,,USER32.dll
+1500,USER32.dll,,import,0,0,,USER32.dll
+1501,USER32.dll,,import,0,0,,USER32.dll
+1502,USER32.dll,,import,0,0,,USER32.dll
+1503,USER32.dll,,import,0,0,,USER32.dll
+1504,USER32.dll,,import,0,0,,USER32.dll
+1505,USER32.dll,,import,0,0,,USER32.dll
+1506,USER32.dll,,import,0,0,,USER32.dll
+1507,USER32.dll,,import,0,0,,USER32.dll
+1508,USER32.dll,,import,0,0,,USER32.dll
+1509,USER32.dll,,import,0,0,,USER32.dll
+1510,GDI32.dll,,import,0,0,,GDI32.dll
+1511,GDI32.dll,,import,0,0,,GDI32.dll
+1512,GDI32.dll,,import,0,0,,GDI32.dll
+1513,GDI32.dll,,import,0,0,,GDI32.dll
+1514,GDI32.dll,,import,0,0,,GDI32.dll
+1515,GDI32.dll,,import,0,0,,GDI32.dll
+1516,GDI32.dll,,import,0,0,,GDI32.dll
+1517,GDI32.dll,,import,0,0,,GDI32.dll
+1518,GDI32.dll,,import,0,0,,GDI32.dll
+1519,GDI32.dll,,import,0,0,,GDI32.dll
+1520,GDI32.dll,,import,0,0,,GDI32.dll
+1521,GDI32.dll,,import,0,0,,GDI32.dll
+1522,GDI32.dll,,import,0,0,,GDI32.dll
+1523,GDI32.dll,,import,0,0,,GDI32.dll
+1524,GDI32.dll,,import,0,0,,GDI32.dll
+1525,GDI32.dll,,import,0,0,,GDI32.dll
+1526,GDI32.dll,,import,0,0,,GDI32.dll
+1527,GDI32.dll,,import,0,0,,GDI32.dll
+1528,GDI32.dll,,import,0,0,,GDI32.dll
+1529,WINMM.dll,,import,0,0,,WINMM.dll
+1530,WINMM.dll,,import,0,0,,WINMM.dll
+1531,WINMM.dll,,import,0,0,,WINMM.dll
+1532,WINMM.dll,,import,0,0,,WINMM.dll
+1533,WINMM.dll,,import,0,0,,WINMM.dll
+1534,WINMM.dll,,import,0,0,,WINMM.dll
+1535,WINMM.dll,,import,0,0,,WINMM.dll
+1536,WINMM.dll,,import,0,0,,WINMM.dll
+1537,WINMM.dll,,import,0,0,,WINMM.dll
+1538,WINMM.dll,,import,0,0,,WINMM.dll
+1539,WINMM.dll,,import,0,0,,WINMM.dll
+1540,WINMM.dll,,import,0,0,,WINMM.dll
+1541,WINMM.dll,,import,0,0,,WINMM.dll
+1542,WINMM.dll,,import,0,0,,WINMM.dll
+1543,WINMM.dll,,import,0,0,,WINMM.dll
+1544,WINMM.dll,,import,0,0,,WINMM.dll
+1545,WINMM.dll,,import,0,0,,WINMM.dll
+1546,WINMM.dll,,import,0,0,,WINMM.dll
+1547,ole32.dll,,import,0,0,,ole32.dll
+1548,ole32.dll,,import,0,0,,ole32.dll
+1549,ole32.dll,,import,0,0,,ole32.dll
+1550,ole32.dll,,import,0,0,,ole32.dll
+1551,ole32.dll,,import,0,0,,ole32.dll
+1552,ole32.dll,,import,0,0,,ole32.dll
+1553,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1554,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1555,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1556,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1557,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1558,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1559,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1560,ADVAPI32.dll,,import,0,0,,ADVAPI32.dll
+1561,delop.obj,,crt,16,1,,build\intel\mt_obj\delop.obj
+1562,putch.obj,,crt,0,0,,build\intel\mt_obj\putch.obj
+1563,initcon.obj,,crt,80,2,,build\intel\mt_obj\initcon.obj
+1564,mbtoupr.obj,,crt,160,1,,build\intel\mt_obj\mbtoupr.obj
+1565,fileno.obj,,crt,16,2,,build\intel\mt_obj\fileno.obj
+1566,flength.obj,,crt,176,2,,build\intel\mt_obj\flength.obj
+1567,tell.obj,,crt,32,2,,build\intel\mt_obj\tell.obj
+1568,eof.obj,,crt,192,2,,build\intel\mt_obj\eof.obj
+1569,strupr.obj,,crt,0,0,,build\intel\mt_obj\strupr.obj
+1570,getch.obj,,crt,528,3,,build\intel\mt_obj\getch.obj
+1571,chdir.obj,,crt,160,2,,build\intel\mt_obj\chdir.obj
+1572,mkdir.obj,,crt,48,2,,build\intel\mt_obj\mkdir.obj
+1573,strlwr.obj,,crt,384,2,,build\intel\mt_obj\strlwr.obj
+1574,aw_loc.obj,,crt,624,2,,build\intel\mt_obj\aw_loc.obj
+1575,constpow.obj,,crt,0,0,,..\build\intel\mt_obj\constpow.obj
+1576,setmode.obj,,crt,112,1,,build\intel\mt_obj\setmode.obj
+1577,ldexp.obj,,crt,0,0,,..\build\intel\mt_obj\ldexp.obj
+1578,strnicmp.obj,,crt,272,2,,build\intel\mt_obj\strnicmp.obj
+1579,xtoa.obj,,crt,288,6,,build\intel\mt_obj\xtoa.obj
+1580,lconv.obj,,crt,0,0,,build\intel\mt_obj\lconv.obj
+1581,inithelp.obj,,crt,432,1,,build\intel\mt_obj\inithelp.obj
+1582,strftime.obj,,crt,0,0,,build\intel\mt_obj\strftime.obj
+1583,tenpow.obj,,crt,848,2,,..\build\intel\mt_obj\tenpow.obj
+1584,strdup.obj,,crt,80,2,,build\intel\mt_obj\strdup.obj
+1585,txtmode.obj,,crt,0,0,,build\intel\mt_obj\txtmode.obj
+1586,chsize.obj,,crt,336,1,,build\intel\mt_obj\chsize.obj
+1587,mantold.obj,,crt,512,5,,..\build\intel\mt_obj\mantold.obj
+1588,lseeki64.obj,,crt,320,2,,build\intel\mt_obj\lseeki64.obj
+1589,stricmp.obj,,crt,208,4,,build\intel\mt_obj\stricmp.obj
+1590,crtmbox.obj,,crt,144,1,,build\intel\mt_obj\crtmbox.obj
+1591,wcslen.obj,,crt,32,1,,build\intel\mt_obj\wcslen.obj
+1592,cenvarg.obj,,crt,688,1,,build\intel\mt_obj\cenvarg.obj
+1593,dospawn.obj,,crt,656,1,,build\intel\mt_obj\dospawn.obj
+1594,mbschr.obj,,crt,208,1,,build\intel\mt_obj\mbschr.obj
+1595,getpath.obj,,crt,160,1,,build\intel\mt_obj\getpath.obj
+1596,ieeemisc.obj,,crt,160,1,,..\build\intel\mt_obj\ieeemisc.obj
+1597,87except.obj,,crt,288,1,,..\build\intel\mt_obj\87except.obj
+1598,x10fout.obj,,crt,912,1,,..\build\intel\mt_obj\x10fout.obj
+1599,getqloc.obj,,crt,0,0,,build\intel\mt_obj\getqloc.obj
+1600,nlsdata3.obj,,crt,0,0,,build\intel\mt_obj\nlsdata3.obj
+1601,initcoll.obj,,crt,0,0,,build\intel\mt_obj\initcoll.obj
+1602,initctyp.obj,,crt,704,1,,build\intel\mt_obj\initctyp.obj
+1603,initmon.obj,,crt,752,1,,build\intel\mt_obj\initmon.obj
+1604,initnum.obj,,crt,512,1,,build\intel\mt_obj\initnum.obj
+1605,inittime.obj,,crt,1904,1,,build\intel\mt_obj\inittime.obj
+1606,matherr.obj,,crt,0,0,,..\build\intel\mt_obj\matherr.obj
+1607,strgtold.obj,,crt,1936,1,,..\build\intel\mt_obj\strgtold.obj
+1608,ungetc.obj,,crt,144,1,,build\intel\mt_obj\ungetc.obj
+1609,llshl.obj,,crt,32,1,,build\intel\mt_obj\llshl.obj
+1610,mbtowc.obj,,crt,384,2,,build\intel\mt_obj\mbtowc.obj
+1611,days.obj,,crt,0,0,,build\intel\mt_obj\days.obj
+1612,wcstombs.obj,,crt,688,2,,build\intel\mt_obj\wcstombs.obj
+1613,setenv.obj,,crt,768,1,,build\intel\mt_obj\setenv.obj
+1614,aw_cmp.obj,,crt,768,1,,build\intel\mt_obj\aw_cmp.obj
+1615,ncommode.obj,,crt,0,0,,build\intel\mt_obj\ncommode.obj
+1616,open.obj,,crt,960,3,,build\intel\mt_obj\open.obj
+1617,osfinfo.obj,,crt,944,6,,build\intel\mt_obj\osfinfo.obj
+1618,ullrem.obj,,crt,128,1,,build\intel\mt_obj\ullrem.obj
+1619,ulldiv.obj,,crt,112,1,,build\intel\mt_obj\ulldiv.obj
+1620,wctomb.obj,,crt,240,2,,build\intel\mt_obj\wctomb.obj
+1621,isatty.obj,,crt,48,1,,build\intel\mt_obj\isatty.obj
+1622,_getbuf.obj,,crt,96,1,,build\intel\mt_obj\_getbuf.obj
+1623,crt0fp.obj,,crt,16,1,,build\intel\mt_obj\crt0fp.obj
+1624,_fptostr.obj,,crt,160,1,,build\intel\mt_obj\_fptostr.obj
+1625,intrncvt.obj,,crt,1312,12,,..\build\intel\mt_obj\intrncvt.obj
+1626,ftelli64.obj,,crt,544,2,,build\intel\mt_obj\ftelli64.obj
+1627,lseek.obj,,crt,256,3,,build\intel\mt_obj\lseek.obj
+1628,mbspbrk.obj,,crt,176,1,,build\intel\mt_obj\mbspbrk.obj
+1629,mbtolwr.obj,,crt,160,1,,build\intel\mt_obj\mbtolwr.obj
+1630,fullpath.obj,,crt,208,1,,build\intel\mt_obj\fullpath.obj
+1631,mbsrchr.obj,,crt,144,1,,build\intel\mt_obj\mbsrchr.obj
+1632,mbsicmp.obj,,crt,432,1,,build\intel\mt_obj\mbsicmp.obj
+1633,setvbuf.obj,,crt,224,1,,build\intel\mt_obj\setvbuf.obj
+1634,commit.obj,,crt,160,1,,build\intel\mt_obj\commit.obj
+1635,crt0msg.obj,,crt,544,2,,build\intel\mt_obj\crt0msg.obj
+1636,mbctype.obj,,crt,1296,2,,build\intel\mt_obj\mbctype.obj
+1637,aw_env.obj,,crt,352,1,,build\intel\mt_obj\aw_env.obj
+1638,stdargv.obj,,crt,688,1,,build\intel\mt_obj\stdargv.obj
+1639,stdenvp.obj,,crt,240,1,,build\intel\mt_obj\stdenvp.obj
+1640,ismbbyte.obj,,crt,96,1,,build\intel\mt_obj\ismbbyte.obj
+1641,read.obj,,crt,688,3,,build\intel\mt_obj\read.obj
+1642,access.obj,,crt,80,2,,build\intel\mt_obj\access.obj
+1643,spawnve.obj,,crt,624,1,,build\intel\mt_obj\spawnve.obj
+1644,spawnvpe.obj,,crt,496,1,,build\intel\mt_obj\spawnvpe.obj
+1645,adj_fdiv.obj,,crt,3472,22,,..\build\intel\mt_obj\adj_fdiv.obj
+1646,87cdisp.obj,,crt,624,5,,..\build\intel\mt_obj\87cdisp.obj
+1647,write.obj,,crt,656,3,,build\intel\mt_obj\write.obj
+1648,powhlp.obj,,crt,704,2,,..\build\intel\mt_obj\powhlp.obj
+1649,87tran.obj,,crt,528,7,,..\build\intel\mt_obj\87tran.obj
+1650,common.obj,,crt,400,9,,..\build\intel\mt_obj\common.obj
+1651,genexcep.obj,,crt,96,2,,..\build\intel\mt_obj\genexcep.obj
+1652,87disp.obj,,crt,464,19,,..\build\intel\mt_obj\87disp.obj
+1653,cfout.obj,,crt,336,2,,..\build\intel\mt_obj\cfout.obj
+1654,aw_map.obj,,crt,560,1,,build\intel\mt_obj\aw_map.obj
+1655,nlsdata2.obj,,crt,0,0,,build\intel\mt_obj\nlsdata2.obj
+1656,setlocal.obj,,crt,16,1,,build\intel\mt_obj\setlocal.obj
+1657,winsig.obj,,crt,0,0,,build\intel\mt_obj\winsig.obj
+1658,crt0init.obj,,crt,0,0,,build\intel\mt_obj\crt0init.obj
+1659,closeall.obj,,crt,160,1,,build\intel\mt_obj\closeall.obj
+1660,ioinit.obj,,crt,528,1,,build\intel\mt_obj\ioinit.obj
+1661,exsup3.obj,,crt,224,2,,build\intel\mt_obj\exsup3.obj
+1662,exsup.obj,,crt,240,7,,build\intel\mt_obj\exsup.obj
+1663,winxfltr.obj,,crt,592,1,,build\intel\mt_obj\winxfltr.obj
+1664,fpctrl.obj,,crt,192,4,,..\build\intel\mt_obj\fpctrl.obj
+1665,util.obj,,crt,432,3,,..\build\intel\mt_obj\util.obj
+1666,fpexcept.obj,,crt,2256,7,,..\build\intel\mt_obj\fpexcept.obj
+1667,frnd.obj,,crt,32,1,,..\build\intel\mt_obj\frnd.obj
+1668,cfin.obj,,crt,160,1,,..\build\intel\mt_obj\cfin.obj
+1669,llmul.obj,,crt,64,1,,build\intel\mt_obj\llmul.obj
+1670,aw_str.obj,,crt,720,2,,build\intel\mt_obj\aw_str.obj
+1671,_filbuf.obj,,crt,240,1,,build\intel\mt_obj\_filbuf.obj
+1672,input.obj,,crt,3616,1,,build\intel\mt_obj\input.obj
+1673,dtoxtime.obj,,crt,240,1,,build\intel\mt_obj\dtoxtime.obj
+1674,gmtime.obj,,crt,368,1,,build\intel\mt_obj\gmtime.obj
+1675,tzset.obj,,crt,1888,2,,build\intel\mt_obj\tzset.obj
+1676,timeset.obj,,crt,0,0,,build\intel\mt_obj\timeset.obj
+1677,wtombenv.obj,,crt,128,1,,build\intel\mt_obj\wtombenv.obj
+1678,mbsnbico.obj,,crt,64,1,,build\intel\mt_obj\mbsnbico.obj
+1679,_sftbuf.obj,,crt,256,2,,build\intel\mt_obj\_sftbuf.obj
+1680,stream.obj,,crt,224,1,,build\intel\mt_obj\stream.obj
+1681,_open.obj,,crt,464,1,,build\intel\mt_obj\_open.obj
+1682,_freebuf.obj,,crt,64,1,,build\intel\mt_obj\_freebuf.obj
+1683,close.obj,,crt,256,3,,build\intel\mt_obj\close.obj
+1684,mlock.obj,,crt,432,7,,build\intel\mt_obj\mlock.obj
+1685,output.obj,,crt,2752,1,,build\intel\mt_obj\output.obj
+1686,_flsbuf.obj,,crt,304,1,,build\intel\mt_obj\_flsbuf.obj
+1687,cmiscdat.obj,,crt,0,0,,build\intel\mt_obj\cmiscdat.obj
+1688,cvt.obj,,crt,1376,8,,..\build\intel\mt_obj\cvt.obj
+1689,testfdiv.obj,,crt,128,2,,..\build\intel\mt_obj\testfdiv.obj
+1690,fp8.obj,,crt,32,1,,build\intel\mt_obj\fp8.obj
+1691,tidtable.obj,,crt,432,4,,build\intel\mt_obj\tidtable.obj
+1692,abort.obj,,crt,0,0,,build\intel\mt_obj\abort.obj
+1693,fgetpos.obj,,crt,48,1,,build\intel\mt_obj\fgetpos.obj
+1694,fseek.obj,,crt,224,2,,build\intel\mt_obj\fseek.obj
+1695,ftell.obj,,crt,480,2,,build\intel\mt_obj\ftell.obj
+1696,rename.obj,,crt,64,1,,build\intel\mt_obj\rename.obj
+1697,getcwd.obj,,crt,480,5,,build\intel\mt_obj\getcwd.obj
+1698,drive.obj,,crt,80,1,,build\intel\mt_obj\drive.obj
+1699,tolower.obj,,crt,400,2,,build\intel\mt_obj\tolower.obj
+1700,dosmap.obj,,crt,160,3,,build\intel\mt_obj\dosmap.obj
+1701,stat.obj,,crt,1168,3,,build\intel\mt_obj\stat.obj
+1702,strcspn.obj,,crt,64,1,,build\intel\mt_obj\strcspn.obj
+1703,strspn.obj,,crt,64,1,,build\intel\mt_obj\strspn.obj
+1704,findfile.obj,,crt,784,4,,build\intel\mt_obj\findfile.obj
+1705,setbuf.obj,,crt,48,1,,build\intel\mt_obj\setbuf.obj
+1706,fflush.obj,,crt,448,4,,build\intel\mt_obj\fflush.obj
+1707,vsnprint.obj,,crt,112,1,,build\intel\mt_obj\vsnprint.obj
+1708,wincrt0.obj,,crt,528,2,,build\intel\mt_obj\wincrt0.obj
+1709,fread.obj,,crt,384,2,,build\intel\mt_obj\fread.obj
+1710,fscanf.obj,,crt,64,1,,build\intel\mt_obj\fscanf.obj
+1711,system.obj,,crt,192,1,,build\intel\mt_obj\system.obj
+1712,asctime.obj,,crt,304,1,,build\intel\mt_obj\asctime.obj
+1713,87fmod.obj,,crt,64,2,,..\build\intel\mt_obj\87fmod.obj
+1714,fwrite.obj,,crt,400,2,,build\intel\mt_obj\fwrite.obj
+1715,acos.obj,,crt,208,2,,..\build\intel\mt_obj\acos.obj
+1716,pow.obj,,crt,544,2,,..\build\intel\mt_obj\pow.obj
+1717,strstr.obj,,crt,128,1,,build\intel\mt_obj\strstr.obj
+1718,ceil.obj,,crt,256,1,,..\build\intel\mt_obj\ceil.obj
+1719,asin.obj,,crt,208,2,,..\build\intel\mt_obj\asin.obj
+1720,gcvt.obj,,crt,208,2,,build\intel\mt_obj\gcvt.obj
+1721,snprintf.obj,,crt,112,1,,build\intel\mt_obj\snprintf.obj
+1722,bsearch.obj,,crt,160,1,,build\intel\mt_obj\bsearch.obj
+1723,strtok.obj,,crt,240,1,,build\intel\mt_obj\strtok.obj
+1724,vsprintf.obj,,crt,112,1,,build\intel\mt_obj\vsprintf.obj
+1725,toupper.obj,,crt,400,2,,build\intel\mt_obj\toupper.obj
+1726,chkstk.obj,,crt,48,2,,build\intel\mt_obj\chkstk.obj
+1727,qsort.obj,,crt,576,1,,build\intel\mt_obj\qsort.obj
+1728,strncat.obj,,crt,304,1,,build\intel\mt_obj\strncat.obj
+1729,ieee87.obj,,crt,400,2,,..\build\intel\mt_obj\ieee87.obj
+1730,crt0dat.obj,,crt,368,5,,build\intel\mt_obj\crt0dat.obj
+1731,fgetc.obj,,crt,96,2,,build\intel\mt_obj\fgetc.obj
+1732,fputc.obj,,crt,128,2,,build\intel\mt_obj\fputc.obj
+1733,strtol.obj,,crt,688,1,,build\intel\mt_obj\strtol.obj
+1734,_file.obj,,crt,224,2,,build\intel\mt_obj\_file.obj
+1735,printf.obj,,crt,96,1,,build\intel\mt_obj\printf.obj
+1736,threadex.obj,,crt,368,2,,build\intel\mt_obj\threadex.obj
+1737,strpbrk.obj,,crt,64,1,,build\intel\mt_obj\strpbrk.obj
+1738,floor.obj,,crt,256,1,,..\build\intel\mt_obj\floor.obj
+1739,_ctype.obj,,crt,192,4,,build\intel\mt_obj\_ctype.obj
+1740,fprintf.obj,,crt,80,1,,build\intel\mt_obj\fprintf.obj
+1741,atof.obj,,crt,112,1,,build\intel\mt_obj\atof.obj
+1742,atox.obj,,crt,176,2,,build\intel\mt_obj\atox.obj
+1743,nlsdata1.obj,,crt,0,0,,build\intel\mt_obj\nlsdata1.obj
+1744,isctype.obj,,crt,160,1,,build\intel\mt_obj\isctype.obj
+1745,ctype.obj,,crt,0,0,,build\intel\mt_obj\ctype.obj
+1746,strncpy.obj,,crt,256,1,,build\intel\mt_obj\strncpy.obj
+1747,fgets.obj,,crt,144,1,,build\intel\mt_obj\fgets.obj
+1748,strncmp.obj,,crt,64,1,,build\intel\mt_obj\strncmp.obj
+1749,sscanf.obj,,crt,80,1,,build\intel\mt_obj\sscanf.obj
+1750,time.obj,,crt,304,1,,build\intel\mt_obj\time.obj
+1751,localtim.obj,,crt,496,1,,build\intel\mt_obj\localtim.obj
+1752,getenv.obj,,crt,192,2,,build\intel\mt_obj\getenv.obj
+1753,fputs.obj,,crt,96,1,,build\intel\mt_obj\fputs.obj
+1754,fopen.obj,,crt,96,2,,build\intel\mt_obj\fopen.obj
+1755,fclose.obj,,crt,176,2,,build\intel\mt_obj\fclose.obj
+1756,unlink.obj,,crt,48,1,,build\intel\mt_obj\unlink.obj
+1757,new.obj,,crt,16,1,,build\intel\mt_obj\new.obj
+1758,onexit.obj,,crt,240,3,,build\intel\mt_obj\onexit.obj
+1759,sprintf.obj,,crt,112,1,,build\intel\mt_obj\sprintf.obj
+1760,strchr.obj,,crt,208,2,,build\intel\mt_obj\strchr.obj
+1761,strrchr.obj,,crt,48,1,,build\intel\mt_obj\strrchr.obj
+1762,memmove.obj,,crt,832,1,,build\intel\mt_obj\memmove.obj
+1763,ftol.obj,,crt,48,1,,..\build\intel\mt_obj\ftol.obj
+1764,fpinit.obj,,crt,96,2,,..\build\intel\mt_obj\fpinit.obj
+1765,rand.obj,,crt,64,2,,build\intel\mt_obj\rand.obj
+1766,fileno.obj,,crt,0,0,,build\intel\st_obj\oldnames\fileno.obj
+1767,fileleng.obj,,crt,0,0,,build\intel\st_obj\oldnames\fileleng.obj
+1768,ltoa.obj,,crt,0,0,,build\intel\st_obj\oldnames\ltoa.obj
+1769,ultoa.obj,,crt,0,0,,build\intel\st_obj\oldnames\ultoa.obj
+1770,chsize.obj,,crt,0,0,,build\intel\st_obj\oldnames\chsize.obj
+1771,tell.obj,,crt,0,0,,build\intel\st_obj\oldnames\tell.obj
+1772,eof.obj,,crt,0,0,,build\intel\st_obj\oldnames\eof.obj
+1773,strupr.obj,,crt,0,0,,build\intel\st_obj\oldnames\strupr.obj
+1774,getch.obj,,crt,0,0,,build\intel\st_obj\oldnames\getch.obj
+1775,unlink.obj,,crt,0,0,,build\intel\st_obj\oldnames\unlink.obj
+1776,access.obj,,crt,0,0,,build\intel\st_obj\oldnames\access.obj
+1777,getcwd.obj,,crt,0,0,,build\intel\st_obj\oldnames\getcwd.obj
+1778,chdir.obj,,crt,0,0,,build\intel\st_obj\oldnames\chdir.obj
+1779,mkdir.obj,,crt,0,0,,build\intel\st_obj\oldnames\mkdir.obj
+1780,strlwr.obj,,crt,0,0,,build\intel\st_obj\oldnames\strlwr.obj
+1781,gcvt.obj,,crt,0,0,,build\intel\st_obj\oldnames\gcvt.obj
+1782,lseek.obj,,crt,0,0,,build\intel\st_obj\oldnames\lseek.obj
+1783,itoa.obj,,crt,0,0,,build\intel\st_obj\oldnames\itoa.obj
+1784,stat.obj,,crt,0,0,,build\intel\st_obj\oldnames\stat.obj
+1785,strdup.obj,,crt,0,0,,build\intel\st_obj\oldnames\strdup.obj
+1786,read.obj,,crt,0,0,,build\intel\st_obj\oldnames\read.obj
+1787,open.obj,,crt,0,0,,build\intel\st_obj\oldnames\open.obj
+1788,write.obj,,crt,0,0,,build\intel\st_obj\oldnames\write.obj
+1789,close.obj,,crt,0,0,,build\intel\st_obj\oldnames\close.obj
+1790,strnicmp.obj,,crt,0,0,,build\intel\st_obj\oldnames\strnicmp.obj
+1791,strcmpi.obj,,crt,0,0,,build\intel\st_obj\oldnames\strcmpi.obj
+1792,stricmp.obj,,crt,0,0,,build\intel\st_obj\oldnames\stricmp.obj

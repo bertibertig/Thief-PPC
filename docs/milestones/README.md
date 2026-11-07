@@ -1,0 +1,14 @@
+# Milestones
+
+One folder per milestone (docs/plan.md "Visible results"): what was shown,
+on which machine, with which build, and the screenshots.
+
+Screenshots show game content and are kept here by the owner's decision
+(private repository, 2026-11-07). They must be removed before the
+repository is ever made public.
+
+| Milestone | Date | Shown | Release |
+|---|---|---|---|
+| [m0.1](m0.1/) | 2026-11-07 | Code map of OldDark Thief Gold 1.37 from its own CodeView debug info: 15,000 functions in 1792 modules, Ghidra project with the original names | [m0.1](https://github.com/bertibertig/Thief-PPC/releases/tag/m0.1) |
+| [m0.2](m0.2/) | 2026-11-07 | Windows reference (OldDark under Proton): German main menu, difficulty screen, training mission in the software and the Direct3D 6 renderer | [m0.2](https://github.com/bertibertig/Thief-PPC/releases/tag/m0.2) |
+| [m0.3](m0.3/) | open | RAVE probe on the PowerBook: texture formats, two-pass lightmaps, fog, alpha (build ready, waiting for the Mac setup) | — |

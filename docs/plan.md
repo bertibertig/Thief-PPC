@@ -183,7 +183,7 @@ tools/               cv4_symbols.py, thiefref.sh, machw.py, os9-emu.sh,
 | Where | Renderer | Purpose |
 |---|---|---|
 | QEMU 9.2.2, DingusPPC 8.6 (no 3D) | software, always | functional smoke tests, 8.6 check before releases |
-| thiefref (OldDark under Proton) | software (`-nohw`/config) and D3D6 | pixel and behaviour reference for each mode |
+| thiefref (OldDark under Proton) | software (`game_hardware 0`) and D3D6 (`game_hardware 1`) | pixel and behaviour reference for each mode |
 | PowerBook G3 Lombard | software **and** RAVE | acceptance of both; RAVE only verified here, performance only measured here |
 
 Test levels as in Siedler: function level (x86 oracle, Unicorn), screen
@@ -191,16 +191,47 @@ level (same autotest script in thiefref, host build and Mac build,
 `compare_screens.py`), behaviour level (player position, AI states,
 object properties traced per frame), hardware acceptance (PowerBook).
 
+## Visible results (owner's decision 2026-11-07)
+
+As in Siedler4-PPC, every phase is split into milestones that each end in
+something to look at:
+
+- **Screenshots** of the milestone's scene on the PowerBook (and QEMU for
+  the software renderer), next to the reference picture of the same scene
+  (`thiefref`). They go into `docs/milestones/<m>/` with a README (machine,
+  build, commit, what is shown, measurements); all other test pictures
+  stay in the git-ignored `.thiefref-out/`, `.hw-out/`, `.emu-out/`. The
+  repository stays private while they are in it.
+- **Working build** of the milestone attached to a release of the private
+  repository (tag `m<phase>.<n>`), without game data.
+- A milestone counts only when it ran where it says (PowerBook for the
+  Mac builds).
+- **Test scene: the training mission** (`miss1.mis`, owner's decision
+  2026-11-07): it shows the single functions (movement, doors, keys,
+  lockpicks, sword, bow, light gem) one by one. Mission 2 and later only
+  after the training plays.
+
+| Milestone | What is shown |
+|---|---|
+| m0.1 | Code map from the CodeView debug info, Ghidra project with the original names — done 2026-11-07 |
+| m0.2 | Windows reference: main menu, training mission in software and D3D6 — done 2026-11-07 |
+| m0.3 | RAVE probe on the PowerBook: engine features, CL8/555/4444 textures, two-pass lightmap, fog, alpha (screenshot read back from the draw buffer) |
+| m1.x | ThiefPPC starts on the PowerBook: interface PCX from `intrface.crf` with the game palette; a speech sample plays |
+| m2.x | German main menu like thiefref; intro movie (Indeo 5) |
+| m3.x | Training mission rendered in software (QEMU + PowerBook), walk through it |
+| m4.x | Training mission on RAVE (PowerBook), frame times against software |
+| m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |
+
 ## Phases
 
 | Phase | Content | Exit criterion |
 |---|---|---|
-| 0 | **Foundations.** Repo, skills (copied/adapted from Siedler: `thief-re`, `thief-build`, `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`), MCPs. CodeView NB11 importer → Ghidra project + `functions.csv` for DromEd 1.37 and the OSMs; tag game vs. editor modules; library code (MSVC CRT, DirectX GUIDs, zlib) dropped from the work list. thiefref: OldDark under Proton reaching the German main menu and Mission 1 in software and D3D mode. Format inventory (CRF, TagFile, `.bin`, motions). RAVE probe on the PowerBook: CLUT8 textures, OpenGL blend, fog, texture memory. Ask the owner for the retail 1.37 `THIEF.EXE`. | thiefref runs Mission 1 in both modes; module map complete; RAVE capabilities known |
+| 0 | **Foundations.** **Milestones m0.1 (code map, done), m0.2 (reference, done), m0.3 (RAVE probe).** Repo, skills (copied/adapted from Siedler: `thief-re`, `thief-build`, `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`), MCPs. CodeView NB11 importer → Ghidra project + `functions.csv` for DromEd 1.37 and the OSMs; tag game vs. editor modules; library code (MSVC CRT, DirectX GUIDs, zlib) dropped from the work list. thiefref: OldDark under Proton with the German main menu and the training mission in software and D3D mode (m0.2 done). Format inventory (CRF, TagFile, `.bin`, motions). RAVE probe on the PowerBook: CLUT8 textures, OpenGL blend, fog, texture memory. Ask the owner for the retail 1.37 `THIEF.EXE`. | thiefref runs the training mission in both modes; module map complete; RAVE capabilities known on the PowerBook |
 | 1 | **Platform layer + host build** from Siedler4-PPC: Win32 subset, DirectDraw 8/16-bit, timers, config files (`*.cfg`, `.bnd`), CRF/zip reader, DirectSound on the Sound Manager with IMA ADPCM, DirectInput keyboard/mouse, autotest, profiler. Reconstruct `appcore`, `config`, `res`/`namedres`, `dispdev`, `dev2d`/`g2`. | m1.x: app starts on the PowerBook, shows an interface PCX with the game palette, plays a speech sample |
 | 2 | **Front end.** Main menu, options, mission briefings' still parts, load/save screens, books/strings (German), Indeo 5 movies (intro, briefings). | Main menu and intro movie match thiefref |
-| 3 | **World loading + software renderer.** TagFile/`.mis` loading, world rep (`wr*`), portal software renderer (8-bit, surface cache, light tables, sky, water), objects (`md` models, `rendobj`), camera; walk through Mission 1 without AI. | Mission 1 renders like thiefref software mode (QEMU + PowerBook) |
-| 4 | **RAVE renderer.** `lgd3d` on RAVE (fans, palettized or 16-bit textures, two-pass lightmaps, alpha, fog, z), `porthw`/`ptdrawhw`; measured against software on the same scenes. | Mission 1 on the PowerBook in RAVE mode matches thiefref D3D mode; frame times measured |
-| 5 | **Simulation.** Physics, player movement, AI (guards, senses, pathfinding), sound propagation, script services + reconstructed OSMs, inventory, HUD, objectives. | Missions 1–3 playable start to finish |
+| 3 | **World loading + software renderer.** TagFile/`.mis` loading, world rep (`wr*`), portal software renderer (8-bit, surface cache, light tables, sky, water), objects (`md` models, `rendobj`), camera; walk through the training mission without AI. | Training mission renders like thiefref software mode (QEMU + PowerBook) |
+| 4 | **RAVE renderer.** `lgd3d` on RAVE (fans, palettized or 16-bit textures, two-pass lightmaps, alpha, fog, z), `porthw`/`ptdrawhw`; measured against software on the same scenes. | Training mission on the PowerBook in RAVE mode matches thiefref D3D mode; frame times measured |
+| 5 | **Simulation.** Physics, player movement, AI (guards, senses, pathfinding), sound propagation, script services + reconstructed OSMs, inventory, HUD, objectives. | Training mission playable start to finish, then missions 2–3 |
 | 6 | **Full content + saves.** All missions incl. Gold missions, save/load compatible with OldDark Windows saves, cut scenes, credits. | Campaign completed once; a Windows save loads |
 | 7 | **Performance.** Target-machine tuning (texture mapper in PPC-friendly C, surface cache, model rendering, sound mixing), decide minimum Mac and default renderer. DingusPPC 8.6 check. | Playable frame rate on the PowerBook in both modes; minimum Mac confirmed |
 | 8 | **English** (needs English data; German GOG install only has `german/`) and polish. | — |
