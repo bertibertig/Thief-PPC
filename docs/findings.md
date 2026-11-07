@@ -123,10 +123,28 @@ extra content later).
 - DromEd's software renderer for the editor needs 16-bit
   (`edit_screen_depth 16`, Dromed.cfg comment).
 
+## RAVE on the PowerBook (2026-11-07, m0.3)
+
+- Engines: "ATI 3DRage QD3D Rave Engine" (vendor 1, id 4, texture memory
+  6,731,776; optional 0x3F07F2BE, optional2 0x1FD8, fast 0x3FDF) and
+  "Apple Software" (vendor 0, optional 0x3005E003, nothing fast).
+- ATI optional: Texture, TextureHQ, TextureColor, Blend, BlendAlpha,
+  ZSorted, OpenGL, BoundToDevice, CL4, CL8, BufferComposite, NoDither,
+  FogAlpha, FogDepth, Access{Texture,Bitmap,DrawBuffer,ZBuffer},
+  Clear{DrawBuffer,ZBuffer}; optional2 Busy, SwapBuffers, NonRelocatable,
+  NoCopy, PriorityBits, FlipOrigin, BitmapScale, DrawContextScale. The fast
+  mask lists MultiTextures, the optional mask does not: treat as no
+  multi-texturing.
+- QATextureNew ok for CL8 (with `QAColorTableNew(kQAColorTable_CL8_RGB32)`
+  + `QATextureBindColorTable`), RGB16, ARGB16, ARGB16_4444.
+- `kQABlend_OpenGL` with `kQATagGL_BlendSrc/Dst` takes the GL enum values
+  (DST_COLOR 0x0306, ZERO 0, SRC_ALPHA 0x0302, ONE_MINUS_SRC_ALPHA 0x0303).
+- Linear fog: `kQATag_FogStart/End` are in w (1/invW), not in z.
+- 640x480 double-buffered draw context; draw buffer RGB555 (pixel type 2),
+  rowBytes 1280; the four scenes took 1 tick to draw.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
 - Does OldDark's software mode run in 8-bit only, or also 16-bit
   (`ptsurf16`)? The reference runs it at 16-bit (`game_screen_depth 16`); 8-bit still to try.
-- RAVE on the Rage LT Pro: CLUT8 textures, `kQABlend_OpenGL`, fog
-  (probe in Phase 0).

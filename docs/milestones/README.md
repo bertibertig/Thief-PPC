@@ -11,4 +11,4 @@ repository is ever made public.
 |---|---|---|---|
 | [m0.1](m0.1/) | 2026-11-07 | Code map of OldDark Thief Gold 1.37 from its own CodeView debug info: 15,000 functions in 1792 modules, Ghidra project with the original names | [m0.1](https://github.com/bertibertig/Thief-PPC/releases/tag/m0.1) |
 | [m0.2](m0.2/) | 2026-11-07 | Windows reference (OldDark under Proton): German main menu, difficulty screen, training mission in the software and the Direct3D 6 renderer | [m0.2](https://github.com/bertibertig/Thief-PPC/releases/tag/m0.2) |
-| [m0.3](m0.3/) | open | RAVE probe on the PowerBook: texture formats, two-pass lightmaps, fog, alpha (build ready, waiting for the Mac setup) | — |
+| [m0.3](m0.3/) | 2026-11-07 | RAVE probe on the PowerBook (Rage LT Pro): CL8 textures, two-pass lightmaps, depth fog, alpha blending all work | [m0.3](https://github.com/bertibertig/Thief-PPC/releases/tag/m0.3) |

@@ -119,11 +119,11 @@ Known from Siedler for the PowerBook's "ATI 3DRage QD3D Rave Engine"
 bottom left (`kQATexture_FlipOrigin`), vertices snap to whole pixels and
 sampling is at pixel centres (shift u, v by half a texel gradient), RAVE
 does not clip (clip fans at the draw context), draw buffer read back is
-slow (~13 MB/s) so compose in video memory. To check in Phase 0 on the
-PowerBook (decoded tentatively from the flags, not yet tested): 8-bit
-CLUT textures (Thief's textures are palettized — saves the 16-bit
-expansion), OpenGL-style blend factors (`kQABlend_OpenGL`, needed for the
-multiplicative lightmap pass `DST_COLOR, ZERO`), depth fog. No
+slow (~13 MB/s) so compose in video memory. Tested on the PowerBook
+(m0.3, 2026-11-07): 8-bit CLUT textures (Thief's textures are palettized —
+no 16-bit expansion), OpenGL-style blend factors (`kQABlend_OpenGL`, the
+multiplicative lightmap pass `DST_COLOR, ZERO`), depth fog (start/end in
+w), ARGB1555/4444 alpha all work. No
 multi-texture on the Rage LT Pro → the original's two-pass lightmap path,
 which `lgd3d` already has for cards without multi-texture.
 
@@ -215,7 +215,7 @@ something to look at:
 |---|---|
 | m0.1 | Code map from the CodeView debug info, Ghidra project with the original names — done 2026-11-07 |
 | m0.2 | Windows reference: main menu, training mission in software and D3D6 — done 2026-11-07 |
-| m0.3 | RAVE probe on the PowerBook: engine features, CL8/555/4444 textures, two-pass lightmap, fog, alpha (screenshot read back from the draw buffer) |
+| m0.3 | RAVE probe on the PowerBook: engine features, CL8/555/4444 textures, two-pass lightmap, fog, alpha (screenshot read back from the draw buffer) — done 2026-11-07 |
 | m1.x | ThiefPPC starts on the PowerBook: interface PCX from `intrface.crf` with the game palette; a speech sample plays |
 | m2.x | German main menu like thiefref; intro movie (Indeo 5) |
 | m3.x | Training mission rendered in software (QEMU + PowerBook), walk through it |
@@ -226,7 +226,7 @@ something to look at:
 
 | Phase | Content | Exit criterion |
 |---|---|---|
-| 0 | **Foundations.** **Milestones m0.1 (code map, done), m0.2 (reference, done), m0.3 (RAVE probe).** Repo, skills (copied/adapted from Siedler: `thief-re`, `thief-build`, `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`), MCPs. CodeView NB11 importer → Ghidra project + `functions.csv` for DromEd 1.37 and the OSMs; tag game vs. editor modules; library code (MSVC CRT, DirectX GUIDs, zlib) dropped from the work list. thiefref: OldDark under Proton with the German main menu and the training mission in software and D3D mode (m0.2 done). Format inventory (CRF, TagFile, `.bin`, motions). RAVE probe on the PowerBook: CLUT8 textures, OpenGL blend, fog, texture memory. Ask the owner for the retail 1.37 `THIEF.EXE`. | thiefref runs the training mission in both modes; module map complete; RAVE capabilities known on the PowerBook |
+| 0 | **Foundations.** **Milestones m0.1 (code map, done), m0.2 (reference, done), m0.3 (RAVE probe, done 2026-11-07 on the PowerBook).** Repo, skills (copied/adapted from Siedler: `thief-re`, `thief-build`, `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`), MCPs. CodeView NB11 importer → Ghidra project + `functions.csv` for DromEd 1.37 and the OSMs; tag game vs. editor modules; library code (MSVC CRT, DirectX GUIDs, zlib) dropped from the work list. thiefref: OldDark under Proton with the German main menu and the training mission in software and D3D mode (m0.2 done). Format inventory (CRF, TagFile, `.bin`, motions). RAVE probe on the PowerBook: CLUT8 textures, OpenGL blend, fog, texture memory. Ask the owner for the retail 1.37 `THIEF.EXE`. | thiefref runs the training mission in both modes; module map complete; RAVE capabilities known on the PowerBook |
 | 1 | **Platform layer + host build** from Siedler4-PPC: Win32 subset, DirectDraw 8/16-bit, timers, config files (`*.cfg`, `.bnd`), CRF/zip reader, DirectSound on the Sound Manager with IMA ADPCM, DirectInput keyboard/mouse, autotest, profiler. Reconstruct `appcore`, `config`, `res`/`namedres`, `dispdev`, `dev2d`/`g2`. | m1.x: app starts on the PowerBook, shows an interface PCX with the game palette, plays a speech sample |
 | 2 | **Front end.** Main menu, options, mission briefings' still parts, load/save screens, books/strings (German), Indeo 5 movies (intro, briefings). | Main menu and intro movie match thiefref |
 | 3 | **World loading + software renderer.** TagFile/`.mis` loading, world rep (`wr*`), portal software renderer (8-bit, surface cache, light tables, sky, water), objects (`md` models, `rendobj`), camera; walk through the training mission without AI. | Training mission renders like thiefref software mode (QEMU + PowerBook) |

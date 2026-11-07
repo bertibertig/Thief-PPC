@@ -1,0 +1,19 @@
+Thief PPC RAVE probe (m0.3)
+engine "ATI 3DRage QD3D Rave Engine" vendor 1 id 4 texture memory 6731776
+  optional 0x3F07F2BE: Texture TextureHQ TextureColor Blend BlendAlpha ZSorted OpenGL BoundToDevice CL4 CL8 BufferComposite NoDither FogAlpha FogDepth AccessTexture AccessBitmap AccessDrawBuffer AccessZBuffer ClearDrawBuffer ClearZBuffer 
+  optional2 0x00001FD8: Busy SwapBuffers NonRelocatable NoCopy PriorityBits FlipOrigin BitmapScale DrawContextScale DrawContextNonRelocatable 
+  fast 0x00003FDF: Line Gouraud Texture TextureHQ Blend ZSorted CL4 CL8 FogAlpha FogDepth MultiTextures BitmapScale DrawContextScale 
+engine "Apple Software" vendor 0 id 0 texture memory 1967984
+  optional 0x3005E003: DeepZ Texture CL4 CL8 BufferComposite NoDither FogDepth ClearDrawBuffer ClearZBuffer 
+  optional2 0x00000000: 
+  fast 0x00000000: 
+draw context 640x480 double buffered: ok (error 0)
+texture CL8       : ok (error 0)
+texture RGB555    : ok (error 0)
+texture lightmap  : ok (error 0)
+texture ARGB4444  : ok (error 0)
+texture ARGB1555  : ok (error 0)
+drawing took 1 ticks
+draw buffer 640x480 rowbytes 1280 pixel type 2
+render end: error 0
+done

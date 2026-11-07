@@ -186,7 +186,7 @@ static void quad(TQADrawContext *dc, float cx, float cy, float zscale, float sha
     memset(v, 0, sizeof v);
     for (i = 0; i < 4; i++) {
         float w = pz[i] * zscale;
-        float sx = cx + px[i] * 140.0f / w * 2.0f;
+        float sx = cx + px[i] * 140.0f / w;
         float sy = cy - 40.0f + 120.0f / w;
         float u = (px[i] + 1) * 2.0f, vv = pz[i] * 1.5f;
         v[i].x = sx;
@@ -329,15 +329,16 @@ int main(void)
             QASetInt(dc, kQATag_Blend, kQABlend_PreMultiply);
         }
     }
-    /* 3 (bottom left): linear depth fog. */
+    /* 3 (bottom left): linear depth fog; start and end are in w (eye
+       distance), not in z (first run with 0.5/0.9 fogged everything). */
     if (t_555) {
         QASetInt(dc, kQATag_FogMode, kQAFogMode_Linear);
         QASetFloat(dc, kQATag_FogColor_a, 1.0f);
         QASetFloat(dc, kQATag_FogColor_r, 0.10f);
         QASetFloat(dc, kQATag_FogColor_g, 0.12f);
         QASetFloat(dc, kQATag_FogColor_b, 0.18f);
-        QASetFloat(dc, kQATag_FogStart, 0.5f);
-        QASetFloat(dc, kQATag_FogEnd, 0.9f);
+        QASetFloat(dc, kQATag_FogStart, 1.5f);
+        QASetFloat(dc, kQATag_FogEnd, 4.0f);
         QASetPtr(dc, kQATag_Texture, t_555);
         quad(dc, 160, 360, 1.0f, 1.0f, 1.0f);
         QASetInt(dc, kQATag_FogMode, kQAFogMode_None);

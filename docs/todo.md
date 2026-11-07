@@ -22,9 +22,10 @@
 - [ ] thiefref `run` scripts for the training (walk to the first door,
       pick up items) as the reference for m3/m5.
 - [ ] `re/formats/`: CRF, TagFile, `.bin` models, motions, string files.
-- [ ] m0.3: run the RAVE probe (`retro68/RaveProbe`, built) on the
-      PowerBook; needs a Thief FTP user/root and LaunchAPPLServer copy on
-      the Mac (owner), then `machines.json` entry `powerbook-g3-thief`.
+- [x] m0.3: RAVE probe on the PowerBook (FTP user `macthief`, machine
+      `powerbook-g3-thief`): CL8, two-pass lightmap, fog, alpha ok.
+- [ ] `tools/machw.py` + `mac-hw-test` skill for Thief (autotest runner
+      with shots), from Siedler4-PPC.
 - [ ] Skills from Siedler4-PPC adapted (`thief-re`, `thief-build`,
       `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`).
 - [ ] Copy `Platform/` from Siedler4-PPC, rename `s4_*`.
