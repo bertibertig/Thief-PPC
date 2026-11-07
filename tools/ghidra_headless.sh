@@ -20,7 +20,9 @@ GH="${GHIDRA_HOME:-/opt/ghidra}/support/analyzeHeadless"
 GAME="${THIEF_INSTALL_DIR:?set THIEF_INSTALL_DIR in local.env}"
 DROMED="${THIEF_OLDDARK_EXE:?set THIEF_OLDDARK_EXE in local.env}"
 PROJ="$ROOT_DIR/re/ghidra"
-MODULES=(Dromed.exe gen.osm convict.osm)
+MODULES=(Dromed.exe gen.osm convict.osm miss01.osm miss02.osm miss03.osm miss04.osm miss05.osm
+         miss06.osm miss07.osm miss09.osm miss10.osm miss11.osm miss12.osm miss13.osm
+         miss14.osm miss16.osm)
 mkdir -p "$PROJ"
 
 path_of() {

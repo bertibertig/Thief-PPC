@@ -143,6 +143,37 @@ extra content later).
 - 640x480 double-buffered draw context; draw buffer RGB555 (pixel type 2),
   rowBytes 1280; the four scenes took 1 tick to draw.
 
+## Mission data: world rep (2026-11-07, m0.4)
+
+- Tag files: header with TOC offset, version 0.1, 0xDEADBEEF at 0x10C;
+  chunks with a 24-byte header (name, version, zero). `re/formats/tagfile.md`.
+- `WR` v0.23 is loaded by a static function at 0x0045DA90 (size word,
+  `ReadWR`, `ReadWriteLight`, `load_csg_internal_database`), then
+  `texture_Load`. The CSG part is editor data the game does not need.
+  `tools/wrread.py` reads all 17 missions byte-exact. `re/formats/wr.md`.
+- `miss1.mis`: 1104 cells, 11,759 polygons (6067 drawn, 5700 portals),
+  76 texture ids, 327 KB of 8-bit lightmaps, 3512 BSP nodes, 139 static
+  lights, 904 CSG brushes.
+- Texture/lightmap coordinates from `draw_surface_texture_only` /
+  `draw_surface_lightmap_only` (`ptdrawhw.c`): tex axes with
+  non-orthogonal correction, `u_base/4096`, 64 texels per unit, lightmap 4
+  texels per unit; `two_to_n` table at 0x006EC39C. Animated lights have
+  their own lightmaps, added on top of the static one.
+- Start point: source of the `L$PlayerFac` link, position from
+  `P$Position` (22-byte entries: position, cell, hint, bank/pitch/heading
+  in 1/65536 turns).
+- Host viewer (`tools/wrview.py`) reproduces the thiefref start view of the
+  training mission apart from objects (door, torches).
+
+## OSM script modules (2026-11-07)
+
+- Ghidra imports of all 16 `.osm` (PE DLLs, base 0x10000000) next to
+  Dromed.exe. No CodeView; the decorated names come from the export
+  table and many fail Ghidra's label check (`?`/`@` characters) but stay
+  in the PE symbol list. Classes such as `cScr_DeployRope`,
+  `cScriptClassInstaller` instances (`g_TrapReleaseInstaller`), string
+  names `FrobInvBegin`, `Hammerite`, `..\Books\`.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

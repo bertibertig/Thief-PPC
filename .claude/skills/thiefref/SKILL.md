@@ -1,0 +1,70 @@
+---
+name: thiefref
+description: Run the original OldDark Thief Gold 1.37 engine (DromEd build, German GOG data) under Proton on a private, invisible Xvfb display via tools/thiefref.sh, in the software or the Direct3D 6 renderer, and drive it with keys/clicks/screenshots to see how the original behaves or looks. Use whenever a port feature must be compared with the original; never run the game on the user's desktop.
+---
+
+# Windows reference (OldDark Thief Gold under Proton)
+
+`tools/thiefref.sh start|shot|click|move|key|type|view|run|wine|log|status|stop|reset`
+(full help at the top of the script).
+
+## Setup (once)
+
+`local.env`: `THIEF_INSTALL_DIR` (GOG tree), `THIEF_OLDDARK_EXE`,
+`PROTON_DIR` (tested: GE-Proton 11-11), `THIEFREF_DIR` (prefix + game
+copy, outside the repo).
+
+## How it runs
+
+- Private Xvfb `:80` (Siedler uses `:79`, JA2 `:77`, Mana `:78`), size
+  `THIEFREF_RES` (default the game mode `THIEFREF_MODE`, 640x480).
+- The install tree is never written to: the game runs from
+  `$THIEFREF_DIR/game` (`cp -rs`), with NewDark's files removed and the
+  OldDark `Dromed.exe`, `DarkDlgs.dll`, configs as real copies. Wine's own
+  ddraw/dinput/dsound (`PROTON_USE_WINED3D=1`).
+- Configs written at every start: `install.cfg` (German, `res` only),
+  `user.cfg` (16-bit full screen, `game_hardware $THIEFREF_HW`,
+  `no_movies` unless `THIEFREF_MOVIES=1`).
+- Renderer: `THIEFREF_HW=0` software portal renderer (reference for
+  emulators and the PowerBook software path), `1` Direct3D 6 (reference
+  for RAVE). Always write the variable: without it DromEd defaults to
+  hardware.
+- Start commands: `THIEFREF_STARTUP` (DromEd commands separated by `;`,
+  written to `Cmds/StartUp.cmd`). Default `load_file miss1.mis;game_mode`
+  = the training mission; `main_menu` = the front end.
+- Sound into the PulseAudio null sink `thiefref_null` unless
+  `THIEFREF_AUDIO=1`.
+- Only the reference's own process is touched (path under
+  `THIEFREF_DIR`). Never stop, signal or screenshot a Thief/DromEd the
+  user runs (e.g. through Heroic).
+
+## Driving it
+
+```bash
+THIEFREF_HW=0 tools/thiefref.sh start
+sleep 25; tools/thiefref.sh shot .thiefref-out/training-sw.png   # then Read it
+tools/thiefref.sh key Escape       # xdotool key names; game binds in Default.bnd
+tools/thiefref.sh stop
+```
+
+- `shot` and Read before clicking somewhere new.
+- Screenshots stay in `.thiefref-out/` (git-ignored); only milestone
+  pictures go to `docs/milestones/`.
+- `wine CMD` runs tools in the same prefix; for short tools use
+  `$PROTON_DIR/files/bin/wine` with `WINEPREFIX=$THIEFREF_DIR/compatdata/pfx`
+  exported, never the user's `~/.wine`.
+
+## Known problems (docs/todo.md)
+
+- Front end → New Game → mission crashes DromEd (gadget assert,
+  `region_destroy`): start missions with `THIEFREF_STARTUP` instead.
+- D3D mode under wined3d: the keyhole door at the training start is
+  missing; the software mode shows it.
+- Movies: no Indeo 5 decoder in Proton; compare the port's movies with
+  ffmpeg's decode.
+
+## Status (2026-11-07)
+
+Working: German main menu, difficulty screen, training mission in both
+renderers at 640x480/16-bit (m0.2). Not yet: scripted walks (`run`
+scripts for the training), other resolutions, recorded sound.

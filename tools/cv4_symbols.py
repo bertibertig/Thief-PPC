@@ -7,7 +7,8 @@ the symbol tables the port works from:
                             object name, category, code bytes, functions,
                             source files (from the line tables)
   re/symbols/functions.csv  one row per public code symbol: address, size,
-                            module, category, status (todo/library/skip?),
+                            module, category, status (todo, todo-asm for
+                            x86 assembler modules, library, skip?),
                             name (C++ demangled)
   re/symbols/sources.csv    source file -> module, line count, address range
 
@@ -272,6 +273,14 @@ def main():
             return ranges[lo]
         return None
 
+    # Language of each module from its source files: the x86 assembler
+    # modules (texture mappers, surface cache, fixed point) are rewritten
+    # for the PowerPC, not reconstructed line by line.
+    for m in modules.values():
+        exts = {s[0].rsplit(".", 1)[-1].lower() for s in m["sources"]}
+        m["lang"] = "asm" if "asm" in exts else "c++" if "cpp" in exts else \
+            "c" if "c" in exts else ""
+
     pubs.sort()
     names = demangle_all([n for _, n, _ in pubs])
     rows = []
@@ -285,6 +294,8 @@ def main():
         status = "todo" if cat in ("game", "tech", "editor?", "other") else "library"
         if cat in ("shock", "editor?"):
             status = "skip?"
+        elif status == "todo" and m is not None and m["lang"] == "asm":
+            status = "todo-asm"
         # C++ names demangled (the signature is all the mangled form adds),
         # C names without underscore and @N.
         rows.append({
@@ -312,12 +323,13 @@ def main():
 
     with open(os.path.join(out_dir, "modules.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["imod", "object", "lib", "category", "code_bytes", "functions",
-                    "source_files", "path"])
+        w.writerow(["imod", "object", "lib", "category", "language", "code_bytes",
+                    "functions", "source_files", "path"])
         for m in sorted(modules.values(), key=lambda m: m["imod"]):
             srcs = sorted({s[0].replace("/", "\\").rsplit("\\", 1)[-1] for s in m["sources"]})
             w.writerow([m["imod"], m["name"].rsplit("\\", 1)[-1], tech_lib(m["name"]),
-                        m["cat"], m["code"], m.get("nfunc", 0), " ".join(srcs), m["name"]])
+                        m["cat"], m["lang"], m["code"], m.get("nfunc", 0), " ".join(srcs),
+                        m["name"]])
 
     with open(os.path.join(out_dir, "sources.csv"), "w", newline="") as f:
         w = csv.writer(f)
