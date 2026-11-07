@@ -1,0 +1,40 @@
+# Copyrighted game data: never in the repository (see AGENTS.md, "Game data").
+/game_data/
+/game_files/
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.osm
+*.crf
+*.mis
+*.gam
+*.cow
+*.sav
+*.avi
+*.AVI
+*.ax
+*.pcx
+*.bnd
+*.zip
+*.7z
+*.pdf
+*.img
+*.iso
+
+# Analysis databases (contain the disassembled game code)
+/re/ghidra/
+/re/rea/
+/re/decomp-out/
+
+# Machine-specific settings
+/local.env
+/machines.json
+
+# Build and test output
+/retro68/build*/
+/.emu-out/
+/.hw-out/
+/.thiefref-out/
+/.host-out/
+__pycache__/

@@ -1,0 +1,227 @@
+# Plan
+
+## Goal
+
+"Thief Gold" (Looking Glass Studios 1999, Dark Engine; German GOG
+release, `install.cfg` `language german`) as a native PowerPC application
+for Mac OS 8.6–9.2.2 that looks and plays like the Windows game, with
+**both renderers of the original**: the software renderer (every Mac,
+QEMU, DingusPPC) and the hardware renderer on **RAVE** (QuickDraw 3D
+Accelerator, real hardware only: PowerBook G3 Lombard).
+
+Same approach as the sister project Siedler4-PPC (`../Siedler4-PPC`,
+"Variante D"): the game is reconstructed from the Windows binaries into
+hand-written C/C++ on a Mac OS 9 implementation of the Windows/DirectX
+APIs it calls. No source code is used.
+
+## What `game_data/` contains (2026-11-07, details in findings.md)
+
+| Part | What it is | Use in the port |
+|---|---|---|
+| `THIEF.EXE` (4.7 MB, 2019-06-15, MSVC 9) | **NewDark 1.27** (TTLG community engine) — Direct3D 9 only, `d3dx9_43.dll`, OpenAL/DirectSound, SSE/MMX paths, FMSel, Squirrel scripts, ffmpeg.dll movies; **no software renderer** | Not the port base. Reference for gameplay only. |
+| `tools/OldDark Installs/Thief1 Gold 1.37 Dromed/Dromed.exe` (7.6 MB, 1999-09-23) | **OldDark** Dark Engine of Thief Gold 1.37 (the editor build: the full game plus DromEd), **with embedded CodeView NB11 debug info** (3.3 MB: 1792 object modules, 1179 with source line tables, ~13.5k public names, FPO) | **Port base** (see "Which engine") |
+| `tools/OldDark Installs/Thief1 1.33 Dromed/Dromed.exe` | Thief 1 1.33 DromEd, same kind of symbols | Cross-check |
+| `*.osm` (`gen.osm`, `convict.osm`, `missNN.osm`, 1999) | Original mission script modules (x86 DLLs, Looking Glass script services) | Reconstructed too (Phase 5), linked statically |
+| `res/*.crf` | Zip archives (Deflate; `snd.crf` 181 MB **stored**): PCX/GIF textures (8-bit palettized), `.bin` meshes/models, motions, German interface/books/strings | Read through a zip reader; `snd.crf` by seeking (no inflate) |
+| `snd.crf` WAVs | IMA ADPCM (Microsoft layout), mono 22.05 kHz, German speech | Decoded to the Sound Manager in software |
+| `movies/*.AVI` | **Indeo 5** (IV50) 320x240 15 fps, PCM u8 stereo 22.05 kHz | Indeo 5 decoder (Mana PPC already ports Indeo 4 from FFmpeg; Indeo 5 shares `ivi_common`) |
+| `miss*.mis`, `dark.gam`, `*.cow`, `.sav` | Tag files (LG "TagFile" format), 1999 originals; `*.mis.dml` are NewDark patches | Read field by field (little-endian); DML ignored like OldDark does |
+| `DromEd.exe` (root), `darkdlgs.dll`, `fmsel.dll`, `D3DX9_43.dll`, `OpenAL32.dll`, `ffmpeg.dll`, `lgvid.*`, `tools/` | NewDark editor and helpers | Out of scope |
+
+## Which engine: OldDark, not NewDark
+
+1. **Renderers.** OldDark has exactly the two renderers the port needs:
+   the portal software renderer (`portal.obj`, `portdraw.obj`, `ptmap*`,
+   `ptsurf.obj`/`ptsurf16.obj` surface cache, `pt_clut.obj` light tables,
+   `g2`/`dev2d` 8- and 16-bit canvases) and the Direct3D 6 hardware
+   renderer (`lgd3d`: `d6Prim_s`, `d6Render`, `d6Frame`, `d6Intfc`,
+   `d6Enum`; `porthw.obj`, `ptdrawhw.obj`). NewDark dropped software
+   rendering and needs Direct3D 9 (shaders, render targets) — nothing on a
+   G3 can provide that.
+2. **Hardware class.** OldDark was written for the requirements below
+   (Pentium 166, 32 MB, no 3D card required); NewDark needs several times
+   that.
+3. **Symbols.** The 1.37 DromEd carries CodeView NB11 debug info: every
+   function's name (C and mangled C++ signatures), its object module
+   (= source file name, e.g. `x:\prj\tech\libsrc\lgd3d\d6Frame.cpp`,
+   `...\campatch\obj\...\src\opt\portal.obj`) and line tables. This is far
+   more than Siedler IV had (RTTI and assert strings only): the module map
+   and `functions.csv` come straight out of the debug info.
+4. **Data.** The GOG mission and resource files are the 1999 originals
+   (OldDark loads them; NewDark adds DML patches on top).
+
+Consequence: the port reconstructs **Thief Gold 1.37 (OldDark)**. The
+retail `THIEF.EXE` 1.37 is not in `game_data/`; the game build is the
+DromEd code minus the editor modules (the retail exe was built from the
+same sources without `EDITOR`). Open: if the user has the original
+CD's `THIEF.EXE` 1.37, it becomes the exact reference for "which code is
+in the game" (Phase 0 question to the owner).
+
+## System requirements: Windows → PowerPC Mac
+
+Windows (box): minimum Pentium 166, 32 MB, 210 MB disk, SVGA 1 MB,
+DirectX 6 sound, 4x CD; recommended Pentium (II) 266, 64 MB, 230 MB,
+3D accelerator 4 MB, A3D/EAX sound, 8x CD.
+
+| | Windows | Comparable PowerPC Mac (performance class) | Port target (to be confirmed by measurement, Phase 8) |
+|---|---|---|---|
+| **Minimum** | Pentium 166, 32 MB, 1 MB SVGA, software renderer | **PowerPC 604e 180–200 MHz** (Power Macintosh 7300/8600/9600, clones) or 603e 240 MHz class; SPECint95 ~7 vs. ~4.7 for the P166, the margin pays for Mac OS 9 and C instead of the original's x86 assembler texture mappers | **G3 233 MHz** (Beige G3, iMac Rev. A), **64 MB** (Mac OS 9 itself needs ~20–30 MB), software renderer at 640x480 in 256 colours (the original's software mode is 8-bit) |
+| **Recommended** | Pentium II 266, 64 MB, 3D card 4 MB VRAM | **PowerPC G3 266–333 MHz with an ATI Rage Pro / Rage LT Pro (RAVE driver), 4–8 MB VRAM** (Beige G3 266, PowerBook G3 Wallstreet/Lombard, iMac 266/333) | **PowerBook G3 Lombard 333 MHz, Rage LT Pro 8 MB, 128 MB** (= acceptance machine), RAVE renderer 640x480/800x600 16-bit |
+
+- Sound: no A3D/EAX on the Mac. The original's 3D sound is its own
+  propagation through the room database plus pan/volume on DirectSound
+  buffers; the Sound Manager gives the same stereo result ("DirectX 6
+  compatible" level). EAX/A3D reverb is not reproduced.
+- The original's x86 inner loops (texture mapper, surface cache builder,
+  `fl8*`/`gen*` 2D blitters) are hand-written assembler (modules without
+  source lines in the debug info); on the Mac they become C written for
+  the PowerPC (no float→int in inner loops: `fctiwz` costs a store/load).
+- CD drive: not needed (GOG tree on the disk).
+
+## 3D API: what maps best onto RAVE
+
+Question from the owner: OpenGL, Direct3D or 3dfx Glide — which is the
+easiest to turn into RAVE?
+
+Facts from the binaries:
+
+- **Thief Gold (OldDark) has only Direct3D 6** (`IDirect3D3`,
+  `IDirect3DDevice3`, `IDirect3DViewport3`, `DrawPrimitive` with
+  `D3DTLVERTEX`) besides software. **No Glide and no OpenGL** backend
+  (no `glide2x`/`grGlide*`/`opengl32` anywhere in DromEd or the OSMs).
+  NewDark has only Direct3D 9.
+- `lgd3d` gets **screen-space vertices** from LG's own `r3d` transformer
+  (`r3s_point`, `LGD3D_tex_coord`) and only rasterizes: triangle fans
+  (`lgd3d_trifan`, `TrifanMTD` = multi-texture), points, lines; render
+  states for alpha, blend (`blend_normal`/`trans`/`multiply`), z
+  (`set_zcompare`, `set_zwrite`, `set_zbias`, `set_znearfar`), chroma
+  key, palettized textures (`enable_palette`, `set_pal_slot`: "8 bit
+  palettized or 15 or 16 bit RGB textures"), fog. Lightmaps either in one
+  multi-texture pass (`_draw_surface_multitexture`, `g_multitexture`) or
+  in a second pass multiplied onto the frame (`_draw_region_lightmap_only`,
+  `lgd3d_set_light_map_method`).
+
+Comparison in general:
+
+| API | Fit for RAVE | Why |
+|---|---|---|
+| **Direct3D 6, TLVERTEX path (Thief's)** | **Best** | Pre-transformed, pre-lit screen vertices (x, y, z, 1/w, colour, u, v) are exactly RAVE's `TQAVTexture`/`TQAVGouraud`; `DrawPrimitive` fans → `QADrawTriTexture`/`QASubmitVerticesTexture` + `QADrawTriMeshTexture`; render states → `QASetInt`/`QASetFloat` tags (`kQATag_ZFunction`, `kQATag_Blend`, `kQATag_TextureOp`, `kQATag_ChannelMask`, …). Siedler4-PPC already maps D3D7 TLVERTEX 1:1 onto RAVE without a wrapper layer (findings "Hardware landscape"). |
+| 3dfx Glide | Equally close in principle | Also a pure rasterizer with screen vertices and app-managed texture memory; but Thief has no Glide renderer, so there is nothing to port. |
+| OpenGL | Hardest | Matrix stack, transforms, lighting, state machine would have to be emulated on top of RAVE; Thief has no GL renderer either. Apple OpenGL directly instead of RAVE: Retro68 ships no OpenGL SDK, and the Rage LT Pro's driver of record on Mac OS 9 is RAVE (Siedler decision 2026-11-02). |
+
+**Decision: lgd3d's Direct3D 6 calls on RAVE**, as in Siedler4-PPC:
+`Platform/` provides only the RAVE device (draw context, texture upload,
+weak import of "QuickDraw(TM) 3D Accelerator"); the reconstructed
+`lgd3d` calls RAVE directly where it called `IDirect3DDevice3`.
+
+Known from Siedler for the PowerBook's "ATI 3DRage QD3D Rave Engine"
+(optional flags 0x3F07F2BE, 6.3 MB texture memory): texture origin is
+bottom left (`kQATexture_FlipOrigin`), vertices snap to whole pixels and
+sampling is at pixel centres (shift u, v by half a texel gradient), RAVE
+does not clip (clip fans at the draw context), draw buffer read back is
+slow (~13 MB/s) so compose in video memory. To check in Phase 0 on the
+PowerBook (decoded tentatively from the flags, not yet tested): 8-bit
+CLUT textures (Thief's textures are palettized — saves the 16-bit
+expansion), OpenGL-style blend factors (`kQABlend_OpenGL`, needed for the
+multiplicative lightmap pass `DST_COLOR, ZERO`), depth fog. No
+multi-texture on the Rage LT Pro → the original's two-pass lightmap path,
+which `lgd3d` already has for cards without multi-texture.
+
+Where RAVE has no hardware engine (QEMU, DingusPPC, Macs without a 3D
+card) `lgd3d_init` fails like it does on a PC without a 3D card, and the
+game uses the software renderer — the original's own fallback.
+
+## Lessons from Siedler4-PPC taken over
+
+| Siedler4-PPC lesson | Here |
+|---|---|
+| Variante D: reconstruct to hand-written C/C++, one file per original source file, original names; recompilation only as test oracle | Same. File names come from the CodeView module list instead of guesses. |
+| `game_files/` never in git; pre-commit hook; `local.env` for paths | Same, folder is `game_data/` (both names ignored). Hook copied. |
+| Platform layer from JA2/Mana/Siedler (Win32 subset, DirectDraw, timers, INI, autotest, profiler, host build) | Reuse `../Siedler4-PPC/retro68/Platform/` (win32_*, ddraw, dsound, rave_mac, s4_autotest/prof/trace → renamed). |
+| D3D TLVERTEX maps directly onto RAVE; RAVE quirks (flip origin, pixel snap, no clipping, slow read back) | Applied from day one in `lgd3d`. |
+| QEMU/DingusPPC always software; hardware renderer verified only on the PowerBook | Same testing rule (table below). |
+| Reference under Proton on a private Xvfb, never touch the user's own games | `thiefref` with the OldDark exe under Proton (`:80`), DirectDraw/D3D6 through wined3d; software and D3D mode. |
+| Real hardware via `classic-mac-hardware` MCP + `LaunchAPPL` through `machw.py` (MCP `execute_binary` drops after 45 s) | Same. |
+| Performance first (count per-frame copies; draw into the window buffer; measure on the PowerBook) | Same, more critical: a 3D game at 20+ fps. |
+| ~95 % goal, no rabbit holes; small deviations to the polish phase | Same. |
+| Milestones with screenshots in `docs/milestones/` and a private release per milestone | Same; repository stays private while screenshots are in it. |
+| Explicit byte swapping at every load site; never rely on struct layout | Same: tag files, `.bin` models, motions, saves. Saves stay compatible with Windows OldDark saves. |
+| Determinism: x87 vs. PPC float, MSVC `rand()` | Less strict than Siedler (no lockstep), but physics/AI use floats: compare traces, keep MSVC `rand()`. |
+| Ghidra + REA, symbols in `re/symbols/` | Plus a CodeView NB11 importer (`tools/cv4_symbols.py` → Ghidra script) as the first Phase 0 tool. |
+
+## Architecture
+
+```
+retro68/
+  Dark/              reconstructed game (OldDark 1.37), folders as in the
+                     debug info: src/ (game: portal, render, ai, physics,
+                     sound, script services, ui, …), editor modules left out
+  Tech/              x:\prj\tech\libsrc\*: lgd3d, r3d, g2, dev2d, portal
+                     helpers, res, namedres, tagfile, mp (motion), md
+                     (models), sound/sndsrc, input, gadget/ui, font,
+                     comtools, appcore, dispdev, timer, config, fix, …
+  Osm/               the mission script modules (gen, convict, missNN),
+                     linked statically, registered as on Windows
+  Platform/          Win32 subset, DirectDraw (8- and 16-bit), DirectSound
+                     on the Sound Manager (IMA ADPCM decode), DirectInput
+                     (keyboard/mouse), RAVE device, Indeo 5 + AVI reader,
+                     zip/CRF reader, autotest, profiler, trace;
+                     from Siedler4-PPC
+  third_party/       sdl2macos9 (submodule, as Siedler), zlib (inflate for
+                     .crf), Indeo 5 (from FFmpeg, LGPL, as Mana's Indeo 4)
+re/
+  symbols/           functions.csv from CodeView (name, module, address,
+                     size, status), types.h
+  formats/           CRF, TagFile (.mis/.gam/.sav/.cow), .bin models,
+                     motions, PCX/GIF, string files
+tools/               cv4_symbols.py, thiefref.sh, machw.py, os9-emu.sh,
+                     compare_screens.py, hooks/
+```
+
+## Renderers and testing
+
+| Where | Renderer | Purpose |
+|---|---|---|
+| QEMU 9.2.2, DingusPPC 8.6 (no 3D) | software, always | functional smoke tests, 8.6 check before releases |
+| thiefref (OldDark under Proton) | software (`-nohw`/config) and D3D6 | pixel and behaviour reference for each mode |
+| PowerBook G3 Lombard | software **and** RAVE | acceptance of both; RAVE only verified here, performance only measured here |
+
+Test levels as in Siedler: function level (x86 oracle, Unicorn), screen
+level (same autotest script in thiefref, host build and Mac build,
+`compare_screens.py`), behaviour level (player position, AI states,
+object properties traced per frame), hardware acceptance (PowerBook).
+
+## Phases
+
+| Phase | Content | Exit criterion |
+|---|---|---|
+| 0 | **Foundations.** Repo, skills (copied/adapted from Siedler: `thief-re`, `thief-build`, `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`), MCPs. CodeView NB11 importer → Ghidra project + `functions.csv` for DromEd 1.37 and the OSMs; tag game vs. editor modules; library code (MSVC CRT, DirectX GUIDs, zlib) dropped from the work list. thiefref: OldDark under Proton reaching the German main menu and Mission 1 in software and D3D mode. Format inventory (CRF, TagFile, `.bin`, motions). RAVE probe on the PowerBook: CLUT8 textures, OpenGL blend, fog, texture memory. Ask the owner for the retail 1.37 `THIEF.EXE`. | thiefref runs Mission 1 in both modes; module map complete; RAVE capabilities known |
+| 1 | **Platform layer + host build** from Siedler4-PPC: Win32 subset, DirectDraw 8/16-bit, timers, config files (`*.cfg`, `.bnd`), CRF/zip reader, DirectSound on the Sound Manager with IMA ADPCM, DirectInput keyboard/mouse, autotest, profiler. Reconstruct `appcore`, `config`, `res`/`namedres`, `dispdev`, `dev2d`/`g2`. | m1.x: app starts on the PowerBook, shows an interface PCX with the game palette, plays a speech sample |
+| 2 | **Front end.** Main menu, options, mission briefings' still parts, load/save screens, books/strings (German), Indeo 5 movies (intro, briefings). | Main menu and intro movie match thiefref |
+| 3 | **World loading + software renderer.** TagFile/`.mis` loading, world rep (`wr*`), portal software renderer (8-bit, surface cache, light tables, sky, water), objects (`md` models, `rendobj`), camera; walk through Mission 1 without AI. | Mission 1 renders like thiefref software mode (QEMU + PowerBook) |
+| 4 | **RAVE renderer.** `lgd3d` on RAVE (fans, palettized or 16-bit textures, two-pass lightmaps, alpha, fog, z), `porthw`/`ptdrawhw`; measured against software on the same scenes. | Mission 1 on the PowerBook in RAVE mode matches thiefref D3D mode; frame times measured |
+| 5 | **Simulation.** Physics, player movement, AI (guards, senses, pathfinding), sound propagation, script services + reconstructed OSMs, inventory, HUD, objectives. | Missions 1–3 playable start to finish |
+| 6 | **Full content + saves.** All missions incl. Gold missions, save/load compatible with OldDark Windows saves, cut scenes, credits. | Campaign completed once; a Windows save loads |
+| 7 | **Performance.** Target-machine tuning (texture mapper in PPC-friendly C, surface cache, model rendering, sound mixing), decide minimum Mac and default renderer. DingusPPC 8.6 check. | Playable frame rate on the PowerBook in both modes; minimum Mac confirmed |
+| 8 | **English** (needs English data; German GOG install only has `german/`) and polish. | — |
+
+## Risks
+
+- **Size.** DromEd 1.37 has ~13.5k public names including editor and
+  System Shock 2 (`shk*`) modules linked into the shared code base; the
+  game part is smaller but still larger than Siedler's S4_Main. The
+  debug info makes progress measurable from day one.
+- **Software renderer speed** on a G3 without the original's assembler:
+  8-bit portal renderer at 640x480 is the baseline (the original targeted
+  the same pixel rate on a P166); lower resolutions as an option.
+- **RAVE on the Rage LT Pro:** palettized textures, multiplicative blend
+  and fog are untested; fallbacks are 16-bit textures and the software
+  lightmap path (surface cache uploaded as textures, like Thief's own
+  `lgd3d_set_light_map_method` alternatives).
+- **OSM scripts** are separate DLLs with their own copy of library code;
+  only the script classes are reconstructed.
+- **Retail vs. editor build** differences (`#ifdef EDITOR`): if the retail
+  exe is not available, behaviour is checked against thiefref running
+  DromEd's game mode.
+- **Copyright:** no game code or data in the repository; reconstructed
+  code is original work; data is loaded from the user's installation.

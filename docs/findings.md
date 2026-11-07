@@ -1,0 +1,80 @@
+# Findings
+
+## Inventory of `game_data/` (2026-11-07)
+
+German GOG installation with NewDark 1.27 on top (`install.cfg`:
+`language german`, `resname_base .\patches+.\res`, `movie_path .\movies`).
+962 MB including editors and community tools.
+
+### Executables
+
+| File | Build | Notes |
+|---|---|---|
+| `THIEF.EXE` | PE32, 2019-06-15, MSVC 9 (`MSVCR90`) | NewDark 1.27. Loads `d3d9.dll`/`d3dx9_43.dll` dynamically ("Unable to locate or load d3d9.dll"), DirectSound or OpenAL (`openal32.dll`, `wrap_oal.dll`), `fmsel.dll`, `lgvid.dll` (ffmpeg movies). Prints `SIMD: SSE=%d , 3DNow=%d , MMX=%d`. No software renderer. |
+| `tools/OldDark Installs/Thief1 Gold 1.37 Dromed/Dromed.exe` | PE32, 1999-09-23 | OldDark 1.37 editor build. Imports only comdlg32, comctl32, kernel32, user32, gdi32, winmm, ole32, advapi32; `ddraw.dll`, `dsound.dll`, `dinput.dll`, `a3d.dll` loaded dynamically. Sections: `.text` 0x268670, `lgalloc` (code) 0x35B0, `.rdata`, `.data` 0x112400, `lgalloc_`. |
+| `tools/OldDark Installs/Thief1 1.33 Dromed/Dromed.exe` | PE32, 1999-01-19 | Thief 1 1.33 editor, same layout. |
+| `*.osm` | PE32 DLLs, 1999-09-26/29 | Script modules; imports kernel32/user32 only; Misc + FPO debug entries (no CodeView). `convict.osm` identical in size to the OldDark folder's copy. |
+
+### CodeView debug info in DromEd 1.37
+
+Debug directory at RVA 0x26E3C0: Misc (0x110), FPO (0x62180 bytes),
+CodeView at file offset 0x410A90, 0x336EEC bytes, signature `NB11`.
+
+Subsections: 1792 `sstModule`, 1179 `sstSrcModule` (line numbers),
+268 `sstAlignSym`, `sstGlobalPub` 1.7 MB, `sstGlobalTypes` 124 bytes
+(no type records), `sstFileIndex`, `sstLibraries`, `sstSegMap`.
+About 13.5k decorated names in the file.
+
+Module paths: game code `r:\prj\campatch\skup\campatch\obj\win32\v50\a611\src\opt\*.obj`
+(~800 modules, including ~93 System Shock 2 `shk*` modules of the shared
+code base), tech libraries `x:\prj\tech\libsrc\<lib>\...\opt\*.obj`
+(dev2d 89, g2 81, namedres 43, r3d 32, input 18, lg 16, …), MSVC CRT
+(`intel\mt_obj`), import stubs.
+
+Renderer modules found by name:
+
+- Software: `portal`, `portdraw`, `portsurf`, `ptsurf`, `ptsurf16`,
+  `pt_clut`, `pt_mem`, `ptmap`, `ptmap_8`, `ptmap_n`, `ptmapper`,
+  `ptpersp`, `ptlinear`, `ptfloat`, `pt_duv`, `pt_map`, `pt_main`,
+  `pt_grad`, `portsky`, `portwatr`, `portclip`, `portlit`, `portbg`;
+  2D: `fl8*`, `gen*`, `f16*`, `rsdblt8/16`, `tm*` (texture mapper setup).
+- Hardware: `lgd3d_g`, `d6Prim_s`, `d6Render`, `d6Frame`, `d6Sts_s`,
+  `d6Intfc`, `d6Enum`, `porthw`, `ptdrawhw`.
+
+### Direct3D use (OldDark)
+
+- Interfaces: `IDirect3D3`, `IDirect3DDevice3`, `IDirect3DViewport3`,
+  `IDirect3DMaterial3` (background) — Direct3D 6.
+- Vertices: `cD6Primitives::ReservePolySlots` returns `D3DTLVERTEX*`;
+  primitives are triangle fans (`lgd3d_trifan`, `TrifanMTD`,
+  `LitTrifanMTD`, `g2TrifanMTD`), points, lines; input `r3s_point`
+  (screen space from `r3d`) and `LGD3D_tex_coord`.
+- States: `lgd3d_blend_normal/trans/multiply`, `set_alpha`,
+  `set_chromakey`, `set_z*`, `set_zbias`, `set_texture_level`,
+  `enable_palette`/`set_pal_slot` (palettized textures), fog.
+- Lightmaps: `_draw_surface_multitexture` when `g_multitexture`
+  ("multitexture unavailable." otherwise), `_draw_region_lightmap_only`
+  second pass, `lgd3d_set_light_map_method`.
+- Error text: "Direct3D device does not support 8 bit palettized or 15
+  or 16 bit RGB textures".
+- No Glide, no OpenGL strings in DromEd 1.33/1.37 or the OSMs.
+
+### Data
+
+- `res/*.crf`: zip. `snd.crf` 181 MB, 4543 entries, all **stored**;
+  `fam.crf` (textures) Deflate, PCX + GIF; `obj.crf`/`mesh.crf` `.bin`
+  models; `intrface.crf`, `strings.crf`, `books.crf` only `german/`.
+- Sound sample: RIFF WAVE, IMA ADPCM (MS), mono, 22050 Hz.
+- Movies: AVI, Indeo 5 (`IV50`) 320x240 15 fps + PCM u8 stereo 22050 Hz
+  (intro, briefings B01–B18, cut scenes CS06/11/14, credits, death,
+  success).
+- `miss*.mis`, `dark.gam`: LG tag files (header `xx xx xx xx 00 00 00 00
+  01 00 00 00 …`); `.mis.dml` files are NewDark DML patches.
+
+## Open questions
+
+- Retail OldDark `THIEF.EXE` 1.37 available from the owner's CD?
+- Does OldDark's software mode run in 8-bit only, or also 16-bit
+  (`ptsurf16`)? Check in thiefref.
+- RAVE on the Rage LT Pro: CLUT8 textures, `kQABlend_OpenGL`, fog
+  (probe in Phase 0).
