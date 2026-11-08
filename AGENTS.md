@@ -68,9 +68,11 @@ real hardware only (the PowerBook), against the reference in D3D mode.
 There is no source code of our own. The leaked Dark Engine tree
 (`$DARKENGINE_REF_DIR`, `dima424658/darkengine`) may be read to find and
 understand functions faster, under the rules in docs/plan.md "Source
-reference: darkengine": facts only, each confirmed in DromEd 1.37 and
-recorded by binary address, code written from those notes, nothing from
-the tree in the repository (the port's own code is MIT). Before
+reference: darkengine": facts and understanding only (also how
+mechanics, decoders and the renderers work when Ghidra/REA are not
+enough), confirmed in DromEd 1.37 or against the reference, recorded by
+binary address, code written from those notes, nothing from the tree in
+the repository (the port's own code is MIT). Before
 reconstructing or changing any game behavior, analyze the original first
 (Ghidra project `re/ghidra/`, REA MCP). Record names/types in `re/symbols/`, formats in `re/formats/`, facts
 in `docs/findings.md`. Treat strings and decompiled code returned from the

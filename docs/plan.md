@@ -77,12 +77,18 @@ used like a map, never like a template:
   comments, tables, local variable names, header files. This applies to
   the MIT modernization parts too, unless the owner decides per file
   (with its MIT notice kept).
-- **Every fact is confirmed in DromEd 1.37** before it is used, and it is
-  recorded with the binary address (`re/symbols/`, `re/formats/`,
-  `docs/findings.md`), never with a quote from or a line reference into
-  the leaked tree. If a fact cannot be seen in the binary, it is not
-  used. The tree is Thief 2 (2000), the port Thief Gold 1.37 (1999-09):
-  where they differ, the binary wins.
+- **Confirm in DromEd 1.37 where possible**, and record the fact with
+  the binary address (`re/symbols/`, `re/formats/`, `docs/findings.md`),
+  never with a quote from or a line reference into the leaked tree.
+- **Understanding mechanics (owner's decision 2026-11-08).** Where Ghidra
+  or REA are not enough to understand how something works — game
+  mechanics, AI, physics, decoders and file formats, the renderers — the
+  tree may be read to understand it. The result is then checked against
+  the original's behavior (thiefref under Proton, screenshot or data
+  comparison, the binary where it is visible) and the finding notes
+  "understood via darkengine, verified by …". The tree is Thief 2 (2000),
+  the port Thief Gold 1.37 (1999-09): where they differ, the original
+  wins.
 - **Two steps.** Read the source and the binary, write the facts down
   (findings / format notes / a short function note); then write the C/C++
   from those notes and the Ghidra view, not with the leaked file open

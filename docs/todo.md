@@ -38,7 +38,7 @@
 - [x] darkengine (leaked Dark Engine source) evaluated as a reading
       reference, rules in plan.md (2026-11-08).
 - [x] `thief-re` skill: darkengine lookup step and no-copy rule.
-- [ ] `LICENSE` (MIT) for the port's own code, with the exclusions
+- [x] `LICENSE` (MIT) for the port's own code, with the exclusions
       (game data, milestone screenshots, nothing from the leaked tree).
 - [x] Copy `Platform/` from Siedler4-PPC, rename `s4_*` (2026-11-07,
       Phase 1 start).

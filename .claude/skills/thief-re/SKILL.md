@@ -51,7 +51,9 @@ retail 1.37 `THIEF.EXE` follows when the owner's CD arrives; NewDark
   $DARKENGINE_REF_DIR/src $DARKENGINE_REF_DIR/libsrc -iname 'portal.c'`)
   for names, types, constants and intent, then verify every detail
   against DromEd 1.37 (Thief 1 differences, binary wins) and record it
-  by binary address. Write the code from those notes and Ghidra, not
+  by binary address. When Ghidra/REA are not enough to understand a
+  mechanic, decoder or renderer, read it in the tree and verify the
+  result against thiefref. Write the code from those notes and Ghidra, not
   from the leaked file; nothing from the tree enters the repo (the port
   is MIT). Not in it: `d6*` lgd3d, Win32
   platform modules, Thief 1-only functions (`Rand250`).
