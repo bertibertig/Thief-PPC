@@ -73,31 +73,19 @@
   exit criterion m1.x; the tech libraries are reconstructed where the
   front end needs them).
 
-## Phase 2 — front end
+## Phase 2 — front end (closed 2026-11-08 without its exit criterion)
+
+Owner's decision 2026-11-08: Phase 2 closes after the config startup so
+that Phase 3 (world loading, training mission) can start. Main menu and
+intro movie (the exit criterion, m2.x) are not done; the front end moved
+to Phase 6, the startup's tech libraries to Phase 3, where the world
+loading and the renderer need them.
 
 - [x] config/cfg (33), dstruct `hash.c`, lg `hashfns` (strings),
       `datapath` (not `DatapathFDOpen`), cfgtool includes, pickgame,
       the config part of `CoreEngineCreateObjects` and
       `AppShutdownConfig` (2026-11-08; host test
       `tests/host/config_test.cpp`; PowerBook: 15 ms, m1.2 script passes).
-- [ ] cfgtool commands (`set_config`, `get_config`, `eval`, `ifdef`,
-      `ifndef`, `undef`) and `process_config_scripts`: need the command
-      system.
-- [ ] Is `cam.cfg` rewritten at exit on the Mac (atexit after the
-      shell's shutdown)? Seen on the host only.
-- [ ] Reconstruct the remaining tech libraries of the startup: appcore
-      (35 functions), res (95), the rest of namedres (432), dispdev
-      (150), dev2d (234, 18 asm), g2 (322, 198 asm).
-- [ ] Measure the 8→16-bit present on the PowerBook with the profiler
-      (full 640x480 frame); if it matters, a CLUT screen mode instead.
-- [ ] `LoadDirectInput` failing (no joystick) must leave the game
-      running: check when `input` is reconstructed.
-- [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
-      `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
-      `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
-- [ ] storezip: Enumerate*/content iterator, hash sets (cpptools
-      `cHashSet`), store manager (`storeman`, `storedir`, `defstfct`,
-      `zipstfct`), `cFileSpec`/`cFilePath` (cpptools).
 - [x] 8-bit display: palettized DirectDraw surfaces; an 8-bit primary is
       turned into the 16-bit window buffer through its palette at present
       (changed areas only). m1.2 on the PowerBook: pixel-identical to the
@@ -107,13 +95,64 @@
       messages, which the platform layer delivers. No DirectInput shim.
 - [x] `tools/host_run.sh`: the port as a 32-bit Linux program (host.c);
       m1.2 picture identical to the PowerBook's at 5 bits per channel.
-- [ ] Reconstruct the startup chain: `entrywin` WinMain → appcore
-      `_AppMain` → `init.cpp` CoreEngineCreateObjects/AppInit (retail
-      variant of `initedit.cpp`), comtools aggregates, lgalloc, config
-      (`config.obj`, `cfg.obj`), gameshell, dispdev, dev2d/g2, res/namedres
-      resource manager, sound/sndsrc on DirectSound, input.
+- [x] OldDark config files for the port's game root
+      (`tools/port_cfg.sh`; NewDark's `patches/` left out).
+
+## Phase 3 — world loading + software renderer
+
+First goal: the training mission's world rep (`miss1.mis`) loaded by the
+reconstructed code on the PowerBook, then drawn by the software renderer.
+The stand-in startup loads the mission directly (as thiefref does with
+`load_file miss1.mis`), not through the menus.
+
+- [ ] Tag files: `tagfile.obj` (48 functions, `ITagFile` over a
+      `.mis/.gam`), `tagdbin`/`tagdbout`; format in
+      `re/formats/tagfile.md`. Host test: every chunk of all 17 missions
+      and `dark.gam` read like `tools/tagfile.py`.
+- [ ] Database load: `dbfile.obj` (19: the mission/gamesys load, the
+      dispatch to the load clients), `filevar` (11); `default_gamesys`
+      (`dark.gam`) from the config.
+- [ ] World rep: `wrloop.obj` (`ReadWR` 0x0045D4B0, `ReadWriteLight`
+      0x0045D820, `FreeWR`, the static `WR` chunk loader 0x0045DA90),
+      `wrfunc` (12), the portal cell structures (`re/formats/wr.md`).
+      Host test: all 17 missions byte-exact at the chunk end, as
+      `tools/wrread.py`; `miss1.mis` 1104 cells, 11,759 polygons.
+- [ ] m3.1: `miss1.mis` world rep loaded on the PowerBook (counts and
+      load time in the log), then the start position (`L$PlayerFac`,
+      `P$Position`).
+- [ ] Textures: resource manager (res 95, rest of namedres 432: the
+      store manager, `storeman`/`storedir`/`defstfct`/`zipstfct`, the
+      Enumerate*/content iterator, cpptools `cHashSet`,
+      `cFileSpec`/`cFilePath`), `family` (25, `fam.crf`), `texmem` (26),
+      `txtrpal` (6).
+- [ ] Startup tech libraries for the screen: appcore (35, aggregate and
+      `_AppMain`), dispdev (150), dev2d (234, 18 asm), g2 (322, 198 asm);
+      then the real startup chain (`entrywin` WinMain → `_AppMain` →
+      CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
+      sound/sndsrc, input) replacing the stand-in WinMain.
+- [ ] Portal software renderer (8-bit, surface cache, light tables, sky,
+      water), objects (`md` models, `rendobj`), camera: m3.x, walk
+      through the training mission against thiefref software mode.
+- [ ] Measure the 8→16-bit present on the PowerBook with the profiler
+      (full 640x480 frame); if it matters, a CLUT screen mode instead.
+- [ ] Is `cam.cfg` rewritten at exit on the Mac (atexit after the
+      shell's shutdown)? Seen on the host only.
+- [ ] `LoadDirectInput` failing (no joystick) must leave the game
+      running: check when `input` is reconstructed.
+- [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
+      `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
+      `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
+
+## Phase 6 — front end (moved from Phase 2 on 2026-11-08)
+
+- [ ] m2.x: German main menu like thiefref, options, briefings' still
+      parts, load/save screens, books/strings, Indeo 5 movies (intro,
+      briefings, cut scenes).
+- [ ] cfgtool commands (`set_config`, `get_config`, `eval`, `ifdef`,
+      `ifndef`, `undef`) and `process_config_scripts`: need the command
+      system.
 - [ ] Remove the boot stand-in once the real startup reaches the main
-      menu (Phase 2).
+      menu.
 
 
 ## Polish (final phase)
