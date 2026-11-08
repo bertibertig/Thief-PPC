@@ -12,7 +12,8 @@ Accelerator, real hardware only: PowerBook G3 Lombard).
 Same approach as the sister project Siedler4-PPC (`../Siedler4-PPC`,
 "Variante D"): the game is reconstructed from the Windows binaries into
 hand-written C/C++ on a Mac OS 9 implementation of the Windows/DirectX
-APIs it calls. No source code is used.
+APIs it calls. The leaked Dark Engine source is a reading reference only
+(see "Source reference: darkengine"); no source code enters the port.
 
 ## What `game_data/` contains (2026-11-07, details in findings.md)
 
@@ -56,6 +57,53 @@ DromEd code minus the editor modules (the retail exe was built from the
 same sources without `EDITOR`). Open: if the user has the original
 CD's `THIEF.EXE` 1.37, it becomes the exact reference for "which code is
 in the game" (Phase 0 question to the owner).
+
+## Source reference: darkengine (owner's decision 2026-11-08)
+
+`dima424658/darkengine` (GitHub, checked out outside the repository at
+`$DARKENGINE_REF_DIR`, never a submodule): the Dark Engine source from the
+unauthorized 2010 leak (Thief 2 tree, `r:/t2repos/thief2`, up to 2000-03)
+plus a 2026 modernization (D3D11/OpenGL, SDL2, OpenAL, x64; MIT for the new
+parts only, the historical source has no licence).
+
+Goal: speed up the reverse engineering. The port's own code stays MIT
+and must not become a derivative of the leaked source, so the tree is
+used like a map, never like a template:
+
+- **Facts, not expression.** What may be taken from it: where to look
+  (which function does what), names (most are in the CodeView symbols
+  anyway), constants, struct field order and sizes, file-format layouts,
+  the idea of an algorithm. Not taken: code, its structure line by line,
+  comments, tables, local variable names, header files. This applies to
+  the MIT modernization parts too, unless the owner decides per file
+  (with its MIT notice kept).
+- **Every fact is confirmed in DromEd 1.37** before it is used, and it is
+  recorded with the binary address (`re/symbols/`, `re/formats/`,
+  `docs/findings.md`), never with a quote from or a line reference into
+  the leaked tree. If a fact cannot be seen in the binary, it is not
+  used. The tree is Thief 2 (2000), the port Thief Gold 1.37 (1999-09):
+  where they differ, the binary wins.
+- **Two steps.** Read the source and the binary, write the facts down
+  (findings / format notes / a short function note); then write the C/C++
+  from those notes and the Ghidra view, not with the leaked file open
+  beside it. Our own structure, naming of locals, comments and
+  PowerPC-oriented code.
+- Nothing from the tree in the repo, the commit messages or the issue
+  tracker: no files, snippets or quotes; file and function names only.
+- **Not covered by the tree:** the D3D6 `lgd3d` (`d6*` modules, replaced
+  by D3D11; the RAVE path comes from the binary), the Win32 `wdisp*`/
+  `wappcore`/`dsample` platform modules (own `Platform/`), the zlib
+  `inf*` modules, Thief 1-only functions (`Rand250`).
+- The original's x86 assembler (`g2` `ptmap*`, `dev2d` `fl8*`,
+  `r3d`/`matrix`/`star`; 50 `.asm` files) shows what the `todo-asm`
+  modules compute; the PowerPC C versions are written anew from that.
+
+Residual risk (no legal advice): reading leaked source can be argued to
+taint a reimplementation, and the decompilation of the binary is a grey
+area of its own; the rules above keep the port's code independent
+expression based on facts verified in the user's own copy of the game.
+The MIT licence covers only the port's own code, never game data or
+anything from the leaked tree.
 
 ## System requirements: Windows → PowerPC Mac
 

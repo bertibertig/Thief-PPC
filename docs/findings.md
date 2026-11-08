@@ -259,6 +259,25 @@ extra content later).
   a palette change). On the PowerBook the 8-bit MAIN.PCX is
   pixel-identical to m1.1's 16-bit conversion.
 
+## darkengine source tree vs. DromEd 1.37 (2026-11-08)
+
+- Repository `dima424658/darkengine` @ e876a44 (2026-11-05), 4653 files;
+  historical `src/` (game, `src\opt` counterpart) and `libsrc/` (tech
+  libs), `$Header` lines from the Thief 2 RCS tree (e.g. `version.c` 1.24,
+  2000-03-27). Background: plan.md "Source reference: darkengine".
+- Module coverage (1355 DromEd modules with code, matched by file name):
+  1082 have a source file. By code size: game 1.60 MB of 1.61 MB, editor
+  148 KB (all), Shock 157 KB, tech 384 KB of 546 KB. Missing tech: the
+  D3D6 `lgd3d` (`d6Sts_s` 32 KB, `d6Prim_s` 15 KB, `d6Frame`, `d6Intfc`,
+  `lgd3d_g`), the Win32 display/shell (`wddmode`, `wdispdd`, `wdisp`,
+  `wdispgdi`, `wgshell`, `wappcore`), `dsample`/`dmixer`, `actmovie`, the
+  zlib `inf*`, `filespec`/`filepath`/`fnamutil`, `stdres`, `texmgr`;
+  CRT (73 KB) none.
+- Cross-check: `libsrc/lgalloc/heap.h`/`heap.cpp` agree with our RE of
+  `cHeap` (magics 0x2D3F98A1/0x98A12D3F, minimum core 0x22000).
+- `Rand250` (`rand.obj`, 1.37) does not exist in the tree: Thief 1-only
+  code is missing, so absence in the tree proves nothing.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
