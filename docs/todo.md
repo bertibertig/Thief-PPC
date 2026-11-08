@@ -178,13 +178,41 @@ The stand-in startup loads the mission directly (as thiefref does with
       `where`, `cmd`, `hold`, `THIEFREF_AT`; port `ppc_mission`,
       `ppc_location`, script commands `goto`/`where`
       (`Dark/PortDebug.cpp`), `machw.py autotest --mission --at`.
-- [ ] Test hooks once the systems exist: the port's `goto` must move the
-      renderer's camera (Phase 3 renderer) and, in Phase 5, the player
+- [x] The port's `goto` moves the renderer's camera; free camera keys
+      in the game mode, script command `bench N` (2026-11-08).
+- [ ] Test hooks once the systems exist: the port's `goto` must move, in
+      Phase 5, the player
       object (as `THIEFREF_AT`); a port console for the original's
       commands (`add_hp`, `ai_aware_of_player`, ...) with the command
       system. More named positions per mission as the renderer and the
       training's segments need them (`thiefref.sh where NAME`).
-- [ ] Release m3.1 (private release with the build).
+- [ ] Release m3.1 and m3.2 (private releases with the build).
+- [x] m3.2: textures, software portal renderer, sky on the PowerBook
+      (2026-11-08, `tests/autotest/m3_2.txt`): `Dark/texmem.cpp`
+      (TXLIST, FAMILY, `fam.crf` through the zip storage, family palette
+      slots, mip levels), `portal.cpp` (traversal, octagon regions,
+      topological sort), `portdraw.cpp` (`compute_mip`,
+      `compute_tmapping`, mapper, background cube), `portsurf.cpp`
+      (16-bit light tables, surface cache). 40–44 ms per frame on the
+      PowerBook; same picture as the host build.
+- [ ] Renderer colours against thiefref (mean difference 14–41 per pixel):
+      the reference's in-game channel values are not 16-bit values, so
+      its light tables or present differ from `gr_compute_ltab816`
+      rows; decide 8-bit vs 16-bit software mode in 1.37 (findings "Open
+      questions"), then the palette (family `full` vs DARKPAL: DARKPAL
+      is closer in `hall_east`, `full` is what the code says).
+- [ ] Animated lights: every animated lightmap is added at full
+      brightness (`compute_lightmap` scales by the light's current level,
+      animlgt not reconstructed).
+- [ ] Renderer parts not done: objects (`md`, `rendobj`), water and haze
+      cluts (`pt_medium_*_clut`, ids 247/248), polygon flags beyond
+      `RENDER_DOESNT_LIGHT`, cell motion (`portal_cell_motion`), the star
+      sky, a surface 240+ pixels falls back to the raw texture as in 1.37
+      (no coarser mip), the 2-pixel surface border (the port clamps).
+- [ ] Renderer speed: the mapper is plain C (divide every 16 pixels);
+      textures' inverse palettes take most of the 1.3 s texture load
+      (build once per palette, or a faster nearest-colour search); world
+      rep load measured at 1.6 s in the m3.2 run (294 ms in m3.1): check.
 - [ ] Textures: resource manager (res 95, rest of namedres 432: the
       store manager, `storeman`/`storedir`/`defstfct`/`zipstfct`, the
       Enumerate*/content iterator (cpptools `cHashSet` exists),
@@ -195,9 +223,8 @@ The stand-in startup loads the mission directly (as thiefref does with
       then the real startup chain (`entrywin` WinMain → `_AppMain` →
       CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
       sound/sndsrc, input) replacing the stand-in WinMain.
-- [ ] Portal software renderer (8-bit, surface cache, light tables, sky,
-      water), objects (`md` models, `rendobj`), camera: m3.x, walk
-      through the training mission against thiefref software mode.
+- [ ] Objects (`md` models, `rendobj`), then walk through the training
+      mission against thiefref software mode (m3.x).
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game

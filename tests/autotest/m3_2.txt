@@ -1,0 +1,39 @@
+# m3.2: the training mission drawn by the software portal renderer
+# (portal.cpp, portdraw.cpp, portsurf.cpp, texmem.cpp) at the test
+# positions of tests/locations/miss1.txt, the same as
+#   tools/thiefref.sh goto NAME; tools/thiefref.sh shot
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_2.txt --mission 1
+# Each goto logs the frame's time and numbers ("render: frame ..."); bench
+# turns the camera once around (frame time with cached and new surfaces).
+timeout 300
+wait 3000
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m3_2_start_room
+goto 2.000,0.000,8.100,180.0,0.0,0.0
+wait 1500
+shot m3_2_hall_east
+goto -55.000,0.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m3_2_cross_room
+goto -120.000,75.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m3_2_big_hall
+goto -140.000,220.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m3_2_archery_yard
+goto 0.000,270.000,26.600,90.0,0.0,0.0
+wait 1500
+shot m3_2_sky_view
+goto -180.000,280.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m3_2_wood_room
+goto 28.50,6.50,5.60,208.1,0.0,0.0
+bench 72
+wait 45000
+goto -140.00,220.00,5.60,180.0,0.0,0.0
+bench 72
+wait 45000
+mark m3_2 done
+quit

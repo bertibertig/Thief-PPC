@@ -3,8 +3,9 @@
 // The original loads a mission through the database (dbfile.cpp
 // dbLoad/dbLoadTagFile 0x0040B170: the tag file opened by name through
 // the datapath, then a load message to every database client: the world
-// rep (wrloop.cpp), the object system, properties, links, ...). Of those
-// clients only the world rep is reconstructed. This stand-in opens the
+// rep (wrloop.cpp), the textures (texsave.cpp), the object system,
+// properties, links, ...). Of those clients the world rep and the texture
+// list are reconstructed. This stand-in opens the
 // mission with the reconstructed tag file library, hands it to the world
 // rep loader and reads the player start the way the object system would
 // find it: the PlayerFactory link's source (L$PlayerFac) and its position
@@ -17,7 +18,9 @@
 
 #include "cfgtool.h"
 #include "PortDebug.h"
+#include "portal.h"
 #include "tagfile.h"
+#include "texmem.h"
 #include "wrdb.h"
 
 // The player start: the PlayerFactory link's source object and its
@@ -60,7 +63,7 @@ static int ReadPlayerStart(ITagFile *file, sPortDebugCamera *camera)
     return FALSE;
 }
 
-int StandInLoadMission(int mission)
+int StandInLoadMission(int mission, cZipStorage *fam)
 {
     char name[16], path[256];
     ITagFile *file;
@@ -92,6 +95,9 @@ int StandInLoadMission(int mission)
     }
     ThiefLogAlways("mission: world rep %d cells, %d polygons (%d rendered, %d portals), %d BSP nodes in %lu ms",
                    wr_num_cells, polys, render, portals, g_wrBspTreeSize, (unsigned long)(GetTickCount() - start));
+    // texture_Load (texsave.cpp 0x00459640), another database client.
+    portal_flush_surfaces();
+    TexmemLoadMission(file, fam);
     if (ReadPlayerStart(file, &camera))
         PortDebugSetCamera(&camera, "player start");
     else

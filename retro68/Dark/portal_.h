@@ -1,0 +1,63 @@
+// Thief PPC: what the parts of the software portal renderer share
+// (portal.cpp: traversal and clip regions, portdraw.cpp: polygons and the
+// mapper, portsurf.cpp: light tables and the surface cache).
+#ifndef PORTAL__H
+#define PORTAL__H
+
+#include "portal.h"
+#include "grs.h"
+
+// A clip region (portclip.c): an octagon, the bounds of x, y, x+y and
+// x-y in screen pixels.
+struct sPortalClip {
+    float lo[4], hi[4];
+};
+
+// A point in camera space (x right, y down, z forward) and on the screen.
+struct sPortalPoint {
+    float x, y, z;
+    float sx, sy;
+};
+
+#define PORTAL_MAX_VERTS 64
+
+// Polygon flags (wrdb.h).
+#define PORTAL_BLOCKS_VISION_FLAG 1
+#define RENDER_DOESNT_LIGHT 4
+
+// The frame's camera (portal.cpp).
+extern mxs_vector portal_camera_loc;
+extern float portal_cx, portal_cy, portal_focal;
+extern int portal_width, portal_height;
+extern ushort *portal_screen;
+extern int portal_screen_row;      // in pixels
+extern sPortalStats portal_stats;
+extern ulong portal_frame;
+
+void portal_to_camera(const mxs_vector *world, sPortalPoint *point);
+void portal_dir_to_camera(const mxs_vector *world, mxs_vector *camera);
+
+// portdraw.cpp: the polygons of one cell, back to front.
+void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip);
+// Near-plane clip of a camera-space polygon, then projection; returns
+// the vertex count (0: nothing in front of the camera).
+int portal_clip_near(int n, const sPortalPoint *in, sPortalPoint *out);
+void portal_mip_setup(void);
+
+// portsurf.cpp
+// The 16-bit light tables of the palette slots (texmem.h): light row ×
+// palette index.
+typedef ushort tPortalLtab[16][256];
+extern tPortalLtab *portal_ltab816;
+struct sPortalSurface {
+    ushort *bits;
+    short w, h;
+    short mip;
+    ulong frame;
+};
+// The lit surface of a polygon at a mip level, NULL when it does not fit
+// the cache (the original then draws the raw texture).
+sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt, grs_bitmap *texture, int mip);
+void portal_surface_frame(void);
+
+#endif

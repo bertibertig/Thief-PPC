@@ -418,8 +418,61 @@ extra content later).
   The training's start position (6.0) is in the air: the player falls to
   3.8 (eye 5.6).
 
+## Software portal renderer and textures (2026-11-08, m3.2)
+
+- Textures: `TXLIST` 1.0 is u32 block size, u32 texture count, u32 token
+  count, 16-byte tokens ("fam", family names), then 20 bytes per
+  texture: 4 one-based token numbers (0 ends) and a 16-byte name
+  (texture 0 "null" has no tokens). `FAMILY` 1.0 is `blockHeader`
+  (u32 size per entry 24, u32 count 18), the first entry the sky's name
+  (`nsky` in miss1). Texture paths are `fam\<family>\<name>.pcx` in
+  `fam.crf` (folders found case-insensitively through
+  `GetSubstorage`). Texture PCX files carry DARKPAL's palette; every
+  family's `full.pcx` (all the same in Thief Gold) is a warmer one, and
+  the 16-bit surfaces are lit through the light table of the texture's
+  palette slot (`grd_ltab816_list[texture->align]`).
+- Sky (`portbg.c` background cube, `family_load_sky` 0x00410D10): texture
+  ids 250-255 are the faces `<sky>t b e n w s`. East is +y, north -x,
+  west -y, south +x. One u unit spans a face, mapped with the face's
+  width. `nsky` has no bottom face. Polygons with texture 249 or without
+  a texture show the cube. Matches thiefref in all directions.
+- Texture mapping (`compute_tmapping`): anchor vertex − (u_base/4096)·u −
+  (v_base/4096)·v. For a lit surface it also adds +(base_u/4)·u and
+  +(base_v/4)·v. One u unit is 64 >> mip texels for every texture size,
+  so the texel density is the same everywhere. A lightmap texel covers
+  64 >> (mip+2) texels.
+- Lit surfaces in 16 bits (`get_cached_surface` 0x00547550,
+  `pt16_surfbuild_*` 0x005488F0-0x00548F90): the four corner bytes of a
+  lightmap texel, interpolated down the rows and then across. Light row
+  = (value << 5) >> 9 = lightmap / 16, in a 24-row table (`palmgr` 0x3000
+  bytes: 16 dark rows colour × row / 15, 8 bright rows) of which the
+  terrain uses rows 0-15. Lightmaps larger than 17 only warn in 1.37 (miss1
+  has 40 and 50). A surface wider or higher than 240 pixels is not cached:
+  the raw texture is drawn (the later "coarser mip" fix is not in 1.37).
+- `compute_mip` (0x0054CFB0) in 1.37 is the slow variant (distance minus
+  2·texture_mag·(1 − cos), foreshortening clamped to 0.6, premul = zoom ·
+  width / 128 · 1.9, thresholds 1, 1/2, 1/4, 1/8). Zoom 1 is a 90-degree
+  horizontal field of view; the port's pictures line up with thiefref's
+  to the pixel.
+- Traversal (`portal.c`): `examine_portals` counts each visible
+  outgoing portal into its destination, unless the destination already
+  points back. `select_next_region` takes an active cell with no
+  unexplored entries. `add_region` unites clip regions and moves an
+  explored cell back to the unexplored ones. The cells are drawn in
+  reverse order. Backface test: the camera on the inside of the plane
+  (distance > 0).
+- Colours: thiefref's in-game pictures have at most about 256 colours
+  each but 795 over seven views, and channel values (3, 4, 5, 6, ...) no
+  RGB555/565 screen gives. The menus' 16-bit pictures match exactly.
+  Neither the family palette nor DARKPAL, nor colour × row / 15 at full
+  precision, explains them. See "Open questions".
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
 - Does OldDark's software mode run in 8-bit only, or also 16-bit
-  (`ptsurf16`)? The reference runs it at 16-bit (`game_screen_depth 16`); 8-bit still to try.
+  (`ptsurf16`)? The reference runs it at 16-bit (`game_screen_depth 16`),
+  but its in-game channel values are not 16-bit values (m3.2). The port
+  renders 16-bit through `gr_compute_ltab816` rows with the family
+  palette. Still to try: thiefref at `game_screen_depth 8`, and a
+  capture of the screen surface from inside the game.

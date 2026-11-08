@@ -98,6 +98,10 @@ set(THIEF_GAME_SOURCES
     Dark/main.cpp
     Dark/movie.cpp
     Dark/pickgame.cpp
+    Dark/portal.cpp
+    Dark/portdraw.cpp
+    Dark/portsurf.cpp
+    Dark/texmem.cpp
     Dark/wrbsp.cpp
     Dark/wrfunc.cpp
     Dark/wrloop.cpp

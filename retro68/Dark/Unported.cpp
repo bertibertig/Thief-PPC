@@ -12,10 +12,11 @@
 // UnportedMenu.cpp, drawn from res\intrface.crf), the mission's flags
 // from MISSFLAG.STR and its briefing movie (movie.cpp through the
 // platform movie player), then the mission (UnportedMission.cpp: world
-// rep and player start through the reconstructed loaders; drawing it is
-// Phase 3's renderer). ppc_mission (PortDebug.h) goes straight to a
-// mission.
+// rep, textures and player start through the reconstructed loaders),
+// drawn by the software portal renderer from a free camera. ppc_mission
+// (PortDebug.h) goes straight to a mission.
 
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -29,8 +30,10 @@
 #include "filestrm.h"
 #include "init.h"
 #include "movie.h"
+#include "portal.h"
 #include "PortDebug.h"
 #include "storezip.h"
+#include "texmem.h"
 #include "UnportedMenu.h"
 #include "UnportedMission.h"
 
@@ -187,28 +190,133 @@ static void PlayIntro(void)
     PushMovieOrBookMode("intro");
 }
 
-// The game mode until the renderer exists: a black screen, the window's
-// messages (Escape or a click closes it) and the test hooks' script
-// commands (goto, where), which the shell runs while messages are pumped.
-static void StandInGameMode(void)
+// The game mode until the loop modes, the player and physics exist: the
+// software portal renderer (portal.cpp) draws the world from the test
+// camera (PortDebug.h), which the keys move freely: Up/Down walk, Left/
+// Right turn, R/F rise and fall, PageUp/PageDown look up and down, Shift
+// runs. The window's messages (Escape or a click closes it) and the test
+// hooks' script commands (goto, where) are handled while messages are
+// pumped. A frame is drawn every time round, like the game's loop; after
+// each goto and every 64 frames its numbers are logged.
+static int KeyDown(int key)
+{
+    return (GetAsyncKeyState(key) & 0x8000) != 0;
+}
+
+static void StandInGameMode(IDirectDraw *directDraw)
 {
     MSG message;
-    DDBLTFX fx;
+    DDSURFACEDESC desc;
+    IDirectDrawSurface *offscreen = NULL;
+    sPortDebugCamera camera;
+    sPortalStats stats;
+    ulong serial = (ulong)-1, newSerial, frames = 0, frameTime = 0, benchTime = 0;
+    DWORD last = GetTickCount(), now, start;
+    int first = TRUE, bench, benchTotal, benchCells = 0, benchPolys = 0, benchSurfaces = 0;
 
-    if (s_pPrimary != NULL) {
-        memset(&fx, 0, sizeof(fx));
-        fx.dwSize = sizeof(fx);
-        s_pPrimary->Blt(NULL, NULL, NULL, DDBLT_COLORFILL | DDBLT_WAIT, &fx);
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
+    desc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN;
+    desc.dwWidth = BOOT_WIDTH;
+    desc.dwHeight = BOOT_HEIGHT;
+    if (s_pPrimary == NULL || PortDebugCamera() == NULL ||
+        directDraw->CreateSurface(&desc, &offscreen, NULL) != DD_OK ||
+        !portal_render_init(BOOT_WIDTH, BOOT_HEIGHT, ThiefDDrawIsRGB555())) {
+        ThiefLogAlways("boot: no renderer (palette, camera or surface missing)");
+        offscreen = NULL;
     }
-    ThiefLogAlways("boot: game mode stand-in (no renderer yet), Escape quits");
+    ThiefLogAlways("boot: game mode stand-in: software renderer, free camera (arrows walk/turn, R/F up/down, "
+                   "PageUp/PageDown look, Shift runs), Escape quits");
     for (;;) {
         while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
-            if (message.message == WM_QUIT)
+            if (message.message == WM_QUIT) {
+                if (offscreen)
+                    offscreen->Release();
                 return;
+            }
             TranslateMessage(&message);
             DispatchMessageA(&message);
         }
-        Sleep(10);
+        if (offscreen == NULL) {
+            Sleep(10);
+            continue;
+        }
+        now = GetTickCount();
+        newSerial = PortDebugCameraSerial();
+        camera = *PortDebugCamera();
+        {
+            float dt = (now - last) * 0.001f, speed = KeyDown(VK_SHIFT) ? 40.0f : 15.0f, walk = 0, rise = 0;
+            const float toRad = 3.14159265f / 180.0f;
+
+            if (dt > 0.2f)
+                dt = 0.2f;
+            if (KeyDown(VK_LEFT))
+                camera.heading += 90.0f * dt;
+            if (KeyDown(VK_RIGHT))
+                camera.heading -= 90.0f * dt;
+            if (KeyDown(VK_PRIOR))
+                camera.pitch -= 60.0f * dt;
+            if (KeyDown(VK_NEXT))
+                camera.pitch += 60.0f * dt;
+            if (camera.pitch > 89.0f)
+                camera.pitch = 89.0f;
+            if (camera.pitch < -89.0f)
+                camera.pitch = -89.0f;
+            if (KeyDown(VK_UP))
+                walk += speed * dt;
+            if (KeyDown(VK_DOWN))
+                walk -= speed * dt;
+            if (KeyDown('R'))
+                rise += speed * dt;
+            if (KeyDown('F'))
+                rise -= speed * dt;
+            camera.pos.x += walk * (float)cos(camera.heading * toRad);
+            camera.pos.y += walk * (float)sin(camera.heading * toRad);
+            camera.pos.z += rise;
+            if (camera.heading >= 360.0f)
+                camera.heading -= 360.0f;
+            if (camera.heading < 0.0f)
+                camera.heading += 360.0f;
+            // bench N: a whole turn in N frames.
+            if ((bench = PortDebugBenchFrames(&benchTotal)) > 0) {
+                camera.heading += 360.0f / benchTotal;
+                if (bench == benchTotal)
+                    benchTime = benchCells = benchPolys = benchSurfaces = 0;
+            }
+            if (memcmp(&camera, PortDebugCamera(), sizeof(camera)) != 0)
+                PortDebugMoveCamera(&camera);
+        }
+        last = now;
+        memset(&desc, 0, sizeof(desc));
+        desc.dwSize = sizeof(desc);
+        if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
+            continue;
+        start = GetTickCount();
+        portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);
+        offscreen->Unlock(NULL);
+        s_pPrimary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);
+        frameTime += GetTickCount() - start;
+        ++frames;
+        if (bench > 0) {
+            benchTime += GetTickCount() - start;
+            benchCells += stats.cells;
+            benchPolys += stats.polys;
+            benchSurfaces += stats.surfaces;
+            PortDebugBenchFrame();
+            if (bench == 1)
+                ThiefLogAlways("bench: %d frames, average %lu ms (%.1f fps), %d cells, %d polygons, %d surfaces built per "
+                               "frame", benchTotal, benchTime / benchTotal,
+                               benchTime ? benchTotal * 1000.0 / benchTime : 0.0, benchCells / benchTotal,
+                               benchPolys / benchTotal, benchSurfaces / benchTotal);
+        }
+        if (first || serial != newSerial || (frames & 63) == 0)
+            ThiefLogAlways("render: frame %lu in %lu ms (avg %lu): cell %d, %d cells, %d polygons, %d surfaces built, "
+                           "camera %.2f %.2f %.2f %.1f %.1f", frames, (unsigned long)(GetTickCount() - start),
+                           frameTime / frames, stats.cell, stats.cells, stats.polys, stats.surfaces, camera.pos.x,
+                           camera.pos.y, camera.pos.z, camera.heading, camera.pitch);
+        first = FALSE;
+        serial = newSerial;
     }
 }
 
@@ -293,8 +401,16 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
         // State 7: the loading mode, then the mission. The difficulty
         // reaches the quest data with the database load (Phase 3).
         ThiefLogAlways("boot: difficulty %d, loading miss%d.mis", difficulty, mission);
-        if (StandInLoadMission(mission))
-            StandInGameMode();
+        // The game palette (pal.crf) and the texture families (fam.crf).
+        if ((zip = OpenArchive("pal.crf")) != NULL) {
+            TexmemLoadPalette(zip);
+            zip->Release();
+        }
+        zip = OpenArchive("fam.crf");
+        if (StandInLoadMission(mission, zip))
+            StandInGameMode(directDraw);
+        if (zip)
+            zip->Release();
     }
     ThiefLogAlways("boot: done");
     if (directSound != NULL)

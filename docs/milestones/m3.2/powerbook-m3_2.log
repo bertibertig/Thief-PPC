@@ -1,0 +1,109 @@
+      7 Thief PPC startup (language german)
+     69 shell: Control Strip hidden
+    193 shell: window surface format SDL_PIXELFORMAT_RGB555
+    235 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    243 autotest: start script=m3_2.txt commands=31
+    256 boot: Thief PPC m2 (stand-in WinMain)
+    262 boot: CreateDark (not reconstructed)
+    275 boot: config read in 15 ms
+    279 boot: config game = "dark"
+    283 boot: config dark = ""
+    293 boot: config default_gamesys = "dark.gam"
+    298 boot: config language = "german"
+    302 boot: config resname_base = ".\res"
+    306 boot: config load_path = ".\"
+    310 boot: config include_path undefined
+    314 boot: config movie_path = ".\movies"
+    317 boot: config script_module_path = ".\"
+    321 boot: config game_screen_size undefined
+    325 boot: config game_screen_depth undefined
+    329 boot: config game_hardware undefined
+    333 boot: config sfx_channels undefined
+    336 boot: config skip_starting_checks undefined
+    340 debug: ppc_mission 1 (no intro, menus, briefing)
+    344 win32: window "Thief" 640x480 style 0x80000000
+    348 ddraw: display mode 640x480x16
+    388 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    407 ddraw: surface 640x480x16 caps 0x200
+    412 dsound: created (16 channels)
+    418 boot: strings.crf not in resname_base
+    422 boot: MISSFLAG.STR not in strings.crf
+    426 boot: difficulty 0, loading miss1.mis
+    431 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    435 boot: .\res\pal.crf directory read in 5 ms
+    441 texmem: game palette in 0 ms
+    447 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    472 boot: .\res\fam.crf directory read in 26 ms
+    480 mission: miss1.mis opened in 3 ms
+    776 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+    781 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 297 ms
+   1920 texmem: sky nsky, 5 of 6 faces, palette slot 0
+   1924 texmem: 74 of 75 textures, 2 palettes in 1138 ms
+   1930 mission: player start is object 5
+   1935 camera (player start): 28.50 6.50 7.80  208.1 0.0 0.0  cell 750
+   1960 ddraw: surface 640x480x16 caps 0x840
+   1965 boot: game mode stand-in: software renderer, free camera (arrows walk/turn, R/F up/down, PageUp/PageDown look, Shift runs), Escape quits
+   2157 render: frame 1 in 98 ms (avg 98): cell 750, 52 cells, 137 polygons, 137 surfaces built, camera 28.50 6.50 7.80 208.1 0.0
+   5056 camera (goto): 28.50 6.50 5.60  208.1 0.0 0.0  cell 750
+   5061 autotest: goto 28.500,6.500,5.600,208.1,0.0,0.0
+   5120 render: frame 34 in 50 ms (avg 46): cell 750, 52 cells, 135 polygons, 14 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+   6874 autotest: shot m3_2_start_room.bmp
+   6883 camera (goto): 2.00 0.00 8.10  180.0 0.0 0.0  cell 842
+   6893 autotest: goto 2.000,0.000,8.100,180.0,0.0,0.0
+   6976 render: frame 52 in 72 ms (avg 46): cell 842, 51 cells, 145 polygons, 145 surfaces built, camera 2.00 0.00 8.10 180.0 0.0
+   7998 render: frame 64 in 41 ms (avg 45): cell 842, 51 cells, 145 polygons, 0 surfaces built, camera 2.00 0.00 8.10 180.0 0.0
+   8752 autotest: shot m3_2_hall_east.bmp
+   8760 camera (goto): -55.00 0.00 5.60  180.0 0.0 0.0  cell 940
+   8764 autotest: goto -55.000,0.000,5.600,180.0,0.0,0.0
+   8866 render: frame 71 in 93 ms (avg 45): cell 940, 62 cells, 167 polygons, 167 surfaces built, camera -55.00 0.00 5.60 180.0 0.0
+  10563 autotest: shot m3_2_cross_room.bmp
+  10572 camera (goto): -120.00 75.00 5.60  90.0 0.0 0.0  cell 629
+  10576 autotest: goto -120.000,75.000,5.600,90.0,0.0,0.0
+  10645 render: frame 89 in 60 ms (avg 45): cell 629, 20 cells, 51 polygons, 51 surfaces built, camera -120.00 75.00 5.60 90.0 0.0
+  12370 autotest: shot m3_2_big_hall.bmp
+  12378 camera (goto): -140.00 220.00 5.60  180.0 0.0 0.0  cell 1102
+  12383 autotest: goto -140.000,220.000,5.600,180.0,0.0,0.0
+  12449 render: frame 108 in 57 ms (avg 44): cell 1102, 18 cells, 66 polygons, 60 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  14248 autotest: shot m3_2_archery_yard.bmp
+  14257 camera (goto): 0.00 270.00 26.60  90.0 0.0 0.0  cell 14
+  14261 autotest: goto 0.000,270.000,26.600,90.0,0.0,0.0
+  14301 render: frame 128 in 31 ms (avg 43): cell 14, 3 cells, 5 polygons, 4 surfaces built, camera 0.00 270.00 26.60 90.0 0.0
+  16091 autotest: shot m3_2_sky_view.bmp
+  16100 camera (goto): -180.00 280.00 5.60  90.0 0.0 0.0  cell 346
+  16104 autotest: goto -180.000,280.000,5.600,90.0,0.0,0.0
+  16175 render: frame 150 in 62 ms (avg 41): cell 346, 26 cells, 59 polygons, 59 surfaces built, camera -180.00 280.00 5.60 90.0 0.0
+  17927 autotest: shot m3_2_wood_room.bmp
+  17943 camera (goto): 28.50 6.50 5.60  208.1 0.0 0.0  cell 750
+  17948 autotest: goto 28.50,6.50,5.60,208.1,0.0,0.0
+  17956 bench: 72 frames, one turn
+  17960 autotest: bench 72
+  18048 render: frame 169 in 78 ms (avg 41): cell 750, 71 cells, 153 polygons, 153 surfaces built, camera 28.50 6.50 5.60 213.1 0.0
+  20090 render: frame 192 in 35 ms (avg 41): cell 750, 21 cells, 37 polygons, 3 surfaces built, camera 28.50 6.50 5.60 328.1 0.0
+  24025 bench: 72 frames, average 40 ms (24.8 fps), 34 cells, 73 polygons, 4 surfaces built per frame
+  25453 render: frame 256 in 45 ms (avg 41): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  31151 render: frame 320 in 45 ms (avg 41): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  36911 render: frame 384 in 45 ms (avg 42): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  43025 render: frame 448 in 44 ms (avg 42): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  48729 render: frame 512 in 44 ms (avg 42): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  54439 render: frame 576 in 46 ms (avg 43): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  60138 render: frame 640 in 45 ms (avg 43): cell 750, 52 cells, 135 polygons, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  63036 camera (goto): -140.00 220.00 5.60  180.0 0.0 0.0  cell 1102
+  63041 autotest: goto -140.00,220.00,5.60,180.0,0.0,0.0
+  63049 bench: 72 frames, one turn
+  63053 autotest: bench 72
+  63120 render: frame 673 in 58 ms (avg 43): cell 1102, 21 cells, 69 polygons, 63 surfaces built, camera -140.00 220.00 5.60 185.0 0.0
+  65889 render: frame 704 in 52 ms (avg 43): cell 1102, 51 cells, 172 polygons, 9 surfaces built, camera -140.00 220.00 5.60 340.0 0.0
+  69413 bench: 72 frames, average 44 ms (22.4 fps), 27 cells, 103 polygons, 6 surfaces built per frame
+  71374 render: frame 768 in 37 ms (avg 43): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  76660 render: frame 832 in 38 ms (avg 42): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  81886 render: frame 896 in 37 ms (avg 42): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  87173 render: frame 960 in 38 ms (avg 42): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  92412 render: frame 1024 in 38 ms (avg 41): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+  97637 render: frame 1088 in 37 ms (avg 41): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+ 102911 render: frame 1152 in 38 ms (avg 41): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+ 108098 autotest: mark m3_2 done
+ 108107 autotest: result=pass failures=0 shots=7 frames=1218
+ 108115 shell: test finished; closing the game
+ 108157 render: frame 1216 in 38 ms (avg 41): cell 1102, 18 cells, 66 polygons, 0 surfaces built, camera -140.00 220.00 5.60 180.0 0.0
+ 108211 boot: done
+ 108215 shell: WinMain returned 0

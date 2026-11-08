@@ -3,12 +3,16 @@
 #include "PortDebug.h"
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "config.h"
 #include "thief_autotest.h"
 
 static sPortDebugCamera s_Camera;
 static int s_bCameraSet;
+static ulong s_nCameraSerial;
+static int s_nBenchFrames, s_nBenchTotal;
 
 int PortDebugParseLocation(const char *text, sPortDebugCamera *camera)
 {
@@ -32,12 +36,37 @@ void PortDebugSetCamera(const sPortDebugCamera *camera, const char *why)
 
     s_Camera = *camera;
     s_bCameraSet = TRUE;
+    ++s_nCameraSerial;
     loc.vec = camera->pos;
     loc.cell = -1;
     loc.hint = -1;
     // The same text as tools/thiefcam.py show, plus the cell.
     ThiefLogAlways("camera (%s): %.2f %.2f %.2f  %.1f %.1f %.1f  cell %d", why, camera->pos.x, camera->pos.y,
                    camera->pos.z, camera->heading, camera->pitch, camera->bank, ComputeCellForLocation(&loc));
+}
+
+void PortDebugMoveCamera(const sPortDebugCamera *camera)
+{
+    s_Camera = *camera;
+    s_bCameraSet = TRUE;
+}
+
+int PortDebugBenchFrames(int *total)
+{
+    if (total)
+        *total = s_nBenchTotal;
+    return s_nBenchFrames;
+}
+
+void PortDebugBenchFrame(void)
+{
+    if (s_nBenchFrames > 0)
+        --s_nBenchFrames;
+}
+
+ulong PortDebugCameraSerial(void)
+{
+    return s_nCameraSerial;
 }
 
 const sPortDebugCamera *PortDebugCamera(void)
@@ -69,6 +98,11 @@ static int GameCommand(const char *command, const char *argument)
         if (!PortDebugParseLocation(argument, &camera))
             return FALSE;
         PortDebugSetCamera(&camera, "goto");
+        return TRUE;
+    }
+    if (strcmp(command, "bench") == 0) {
+        s_nBenchTotal = s_nBenchFrames = atoi(argument);
+        ThiefLogAlways("bench: %d frames, one turn", s_nBenchFrames);
         return TRUE;
     }
     if (strcmp(command, "where") == 0) {

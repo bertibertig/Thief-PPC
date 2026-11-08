@@ -17,6 +17,11 @@
 //
 //   goto X,Y,Z[,H,P,B]   move the camera there
 //   where                log the camera and its cell
+//   bench N              turn the camera once around in N frames and log
+//                        the frames' average time (game mode)
+//
+// In the game mode the arrow keys walk and turn the camera freely
+// (Unported.cpp); goto puts it back on a test position.
 #ifndef PORTDEBUG_H
 #define PORTDEBUG_H
 
@@ -37,6 +42,15 @@ int PortDebugStartLocation(sPortDebugCamera *camera);
 void PortDebugSetCamera(const sPortDebugCamera *camera, const char *why);
 // NULL until a mission is loaded.
 const sPortDebugCamera *PortDebugCamera(void);
+// Moves the camera without logging (the game mode's free camera).
+void PortDebugMoveCamera(const sPortDebugCamera *camera);
+// Counts PortDebugSetCamera calls (goto, start): the game mode logs the
+// next frame's numbers after each.
+ulong PortDebugCameraSerial(void);
+// Frames of a running bench command still to draw (the game mode turns
+// the camera by 360/N degrees per frame and calls PortDebugBenchFrame).
+int PortDebugBenchFrames(int *total);
+void PortDebugBenchFrame(void);
 // "x,y,z[,h,p,b]": TRUE when at least the position was there.
 int PortDebugParseLocation(const char *text, sPortDebugCamera *camera);
 
