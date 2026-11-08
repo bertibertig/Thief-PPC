@@ -230,9 +230,9 @@ address,size,module,category,status,name
 0x00408CD0,160,cfgtool.obj,game,todo,ifdef_config_cmd
 0x00408D70,160,cfgtool.obj,game,todo,ifndef_config_cmd
 0x00408E10,128,cfgtool.obj,game,todo,undef_config_cmd
-0x00408E90,272,cfgtool.obj,game,todo,process_config_includes
+0x00408E90,272,cfgtool.obj,game,reconstructed,process_config_includes
 0x00408FA0,144,cfgtool.obj,game,todo,process_config_scripts
-0x00409030,160,cfgtool.obj,game,todo,find_file_in_config_path
+0x00409030,160,cfgtool.obj,game,reconstructed,find_file_in_config_path
 0x004090D0,128,command.obj,game,todo,CommandRegister
 0x00409150,160,command.obj,game,todo,CommandFind
 0x004091F0,32,command.obj,game,todo,CommandFindString
@@ -748,7 +748,7 @@ address,size,module,category,status,name
 0x0041C5A0,1600,init.obj,game,todo,CoreEngineCreateObjects
 0x0041CBE0,208,init.obj,game,todo,CoreEngineAppInit
 0x0041CCB0,80,init.obj,game,todo,CoreEngineAppExit
-0x0041CD00,128,init.obj,game,todo,void __cdecl AppShutdownConfig(void)
+0x0041CD00,128,init.obj,game,reconstructed,void __cdecl AppShutdownConfig(void)
 0x0041CD80,224,imgsrc.obj,game,todo,CreateBitmapImageSource
 0x0041CE60,16,imgsrc.obj,game,todo,public: virtual void * __stdcall cBitmapImageSource::Lock(void)
 0x0041CE70,0,imgsrc.obj,game,todo,public: virtual void * __thiscall cBitmapImageSource::`vector deleting dtor'(unsigned int)
@@ -1353,7 +1353,7 @@ address,size,module,category,status,name
 0x00436680,0,pgrpscpt.obj,game,todo,public: virtual void * __thiscall cPGroupSrv::`vector deleting dtor'(unsigned int)
 0x00436680,32,pgrpscpt.obj,game,todo,public: virtual void * __thiscall cPGroupSrv::`scalar deleting dtor'(unsigned int)
 0x00436710,96,pgrpscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IPGroupScriptService, &struct _GUID const IID_IPGroupScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x00436770,592,pickgame.obj,game,todo,AppSelectGame
+0x00436770,592,pickgame.obj,game,reconstructed,AppSelectGame
 0x004369C0,96,playtest.obj,game,todo,void __cdecl dump_alloc_cap(void)
 0x00436A20,16,playtest.obj,game,todo,void __cdecl dump_heap_stats(void)
 0x00436A30,16,playtest.obj,game,todo,void __cdecl dump_heap_modules(void)
@@ -11017,8 +11017,8 @@ address,size,module,category,status,name
 0x005D0E50,368,mprintf.obj,tech,todo,_mprint
 0x005D0FC0,112,mprintf.obj,tech,todo,mprintf
 0x005D1030,80,mprintf.obj,tech,todo,mprint
-0x005D1080,64,hashfns.obj,tech,todo,HashString
-0x005D10C0,112,hashfns.obj,tech,todo,HashStringCaseless
+0x005D1080,64,hashfns.obj,tech,reconstructed,HashString
+0x005D10C0,112,hashfns.obj,tech,reconstructed,HashStringCaseless
 0x005D1130,304,hashfns.obj,tech,todo,HashGUID
 0x005D1260,112,hashfns.obj,tech,todo,HashPtr
 0x005D12D0,96,hashfns.obj,tech,todo,HashThing
@@ -11033,14 +11033,14 @@ address,size,module,category,status,name
 0x005D1A20,16,lglog.obj,tech,todo,LogGetIndent
 0x005D1A30,32,lgsprntf.obj,tech,todo,lg_sprintf
 0x005D1A50,2080,lgsprntf.obj,tech,todo,lg_vsprintf
-0x005D23A0,64,datapath.obj,tech,todo,DatapathFree
-0x005D23E0,256,datapath.obj,tech,todo,DatapathOpen
+0x005D23A0,64,datapath.obj,tech,reconstructed,DatapathFree
+0x005D23E0,256,datapath.obj,tech,reconstructed,DatapathOpen
 0x005D24E0,352,datapath.obj,tech,todo,DatapathFDOpen
-0x005D2640,448,datapath.obj,tech,todo,DatapathFind
-0x005D2800,192,datapath.obj,tech,todo,DatapathAdd
-0x005D28C0,176,datapath.obj,tech,todo,DatapathAddDir
-0x005D2970,32,datapath.obj,tech,todo,DatapathLastPath
-0x005D2990,144,datapath.obj,tech,todo,DatapathCopy
+0x005D2640,448,datapath.obj,tech,reconstructed,DatapathFind
+0x005D2800,192,datapath.obj,tech,reconstructed,DatapathAdd
+0x005D28C0,176,datapath.obj,tech,reconstructed,DatapathAddDir
+0x005D2970,32,datapath.obj,tech,reconstructed,DatapathLastPath
+0x005D2990,144,datapath.obj,tech,reconstructed,DatapathCopy
 0x005D2A20,48,dbg.obj,tech,todo,DbgReportError
 0x005D2A50,96,dbg.obj,tech,todo,DbgHandle
 0x005D2AB0,144,dbg.obj,tech,todo,DbgHandleC
@@ -11921,39 +11921,39 @@ address,size,module,category,status,name
 0x005F0790,32,wddmode.obj,tech,todo,public: virtual void __thiscall cOffVideoDDModeOps::DoFlush(void)
 0x005F07B0,368,wddmode.obj,tech,todo,public: virtual int __thiscall cOffVideoDDModeOps::DoLock(struct grs_drvcap *)
 0x005F0920,64,wddmode.obj,tech,todo,public: virtual int __thiscall cOffVideoDDModeOps::DoUnlock(void)
-0x005F0960,96,config.obj,tech,todo,alloc_filename_rec
-0x005F09C0,16,config.obj,tech,todo,ref_filename_rec
-0x005F09D0,32,config.obj,tech,todo,free_filename_rec
-0x005F09F0,80,config.obj,tech,todo,fdgets
-0x005F0A40,16,config.obj,tech,todo,config_hashfunc
-0x005F0A50,32,config.obj,tech,todo,config_equfunc
-0x005F0A70,32,config.obj,tech,todo,config_compare
-0x005F0A90,272,config.obj,tech,todo,config_set_raw_value
-0x005F0BA0,240,config.obj,tech,todo,config_parse_line
-0x005F0C90,64,config.obj,tech,todo,config_init
-0x005F0CD0,96,config.obj,tech,todo,config_set_priority
-0x005F0D30,160,config.obj,tech,todo,config_get_origin
-0x005F0DD0,304,config.obj,tech,todo,config_set_from_file
-0x005F0F00,288,config.obj,tech,todo,config_read_file
-0x005F1020,272,config.obj,tech,todo,config_write_line
-0x005F1130,80,config.obj,tech,todo,config_write_iter
-0x005F1180,128,config.obj,tech,todo,split_fname
-0x005F1200,64,config.obj,tech,todo,config_write_to_same_file
-0x005F1240,784,config.obj,tech,todo,config_write_file
-0x005F1550,240,config.obj,tech,todo,config_set_value
-0x005F1640,160,config.obj,tech,todo,config_set_single_value
-0x005F16E0,576,config.obj,tech,todo,config_get_value
-0x005F1920,64,config.obj,tech,todo,config_get_single_value
-0x005F1960,112,config.obj,tech,todo,config_get_raw
-0x005F19D0,48,config.obj,tech,todo,config_get_raw_all_iter
-0x005F1A00,64,config.obj,tech,todo,config_get_raw_all
-0x005F1A40,400,config.obj,tech,todo,config_parse_commandline
-0x005F1BD0,112,config.obj,tech,todo,config_unset
-0x005F1C40,64,config.obj,tech,todo,config_shutdown
-0x005F1C80,16,config.obj,tech,todo,config_set_writable_table
-0x005F1C90,224,config.obj,tech,todo,config_default_writable
-0x005F1D70,16,cfg.obj,tech,todo,real_simple_readfunc
-0x005F1D80,32,cfg.obj,tech,todo,config_load
+0x005F0960,96,config.obj,tech,reconstructed,alloc_filename_rec
+0x005F09C0,16,config.obj,tech,reconstructed,ref_filename_rec
+0x005F09D0,32,config.obj,tech,reconstructed,free_filename_rec
+0x005F09F0,80,config.obj,tech,reconstructed,fdgets
+0x005F0A40,16,config.obj,tech,reconstructed,config_hashfunc
+0x005F0A50,32,config.obj,tech,reconstructed,config_equfunc
+0x005F0A70,32,config.obj,tech,reconstructed,config_compare
+0x005F0A90,272,config.obj,tech,reconstructed,config_set_raw_value
+0x005F0BA0,240,config.obj,tech,reconstructed,config_parse_line
+0x005F0C90,64,config.obj,tech,reconstructed,config_init
+0x005F0CD0,96,config.obj,tech,reconstructed,config_set_priority
+0x005F0D30,160,config.obj,tech,reconstructed,config_get_origin
+0x005F0DD0,304,config.obj,tech,reconstructed,config_set_from_file
+0x005F0F00,288,config.obj,tech,reconstructed,config_read_file
+0x005F1020,272,config.obj,tech,reconstructed,config_write_line
+0x005F1130,80,config.obj,tech,reconstructed,config_write_iter
+0x005F1180,128,config.obj,tech,reconstructed,split_fname
+0x005F1200,64,config.obj,tech,reconstructed,config_write_to_same_file
+0x005F1240,784,config.obj,tech,reconstructed,config_write_file
+0x005F1550,240,config.obj,tech,reconstructed,config_set_value
+0x005F1640,160,config.obj,tech,reconstructed,config_set_single_value
+0x005F16E0,576,config.obj,tech,reconstructed,config_get_value
+0x005F1920,64,config.obj,tech,reconstructed,config_get_single_value
+0x005F1960,112,config.obj,tech,reconstructed,config_get_raw
+0x005F19D0,48,config.obj,tech,reconstructed,config_get_raw_all_iter
+0x005F1A00,64,config.obj,tech,reconstructed,config_get_raw_all
+0x005F1A40,400,config.obj,tech,reconstructed,config_parse_commandline
+0x005F1BD0,112,config.obj,tech,reconstructed,config_unset
+0x005F1C40,64,config.obj,tech,reconstructed,config_shutdown
+0x005F1C80,16,config.obj,tech,reconstructed,config_set_writable_table
+0x005F1C90,224,config.obj,tech,reconstructed,config_default_writable
+0x005F1D70,16,cfg.obj,tech,reconstructed,real_simple_readfunc
+0x005F1D80,32,cfg.obj,tech,reconstructed,config_load
 0x005F1E00,0,rescache.obj,tech,todo,public: virtual void * __thiscall cResSharedCache::`vector deleting dtor'(unsigned int)
 0x005F1E00,64,rescache.obj,tech,todo,public: virtual void * __thiscall cResSharedCache::`scalar deleting dtor'(unsigned int)
 0x005F1E40,144,rescache.obj,tech,todo,_ResSharedCacheCreate
@@ -14672,17 +14672,17 @@ address,size,module,category,status,name
 0x00664749,0,transasm.obj,tech,todo-asm,mx_trans_mul_vec_asm
 0x00664749,119,transasm.obj,tech,todo-asm,mx_trans_mul_vec_
 0x006647C0,176,fix_pow.obj,tech,todo,fix_pow
-0x00664870,32,hash.obj,tech,todo,hashlog2
-0x00664890,112,hash.obj,tech,todo,expmod
-0x00664900,96,hash.obj,tech,todo,is_fermat_prime
-0x00664960,240,hash.obj,tech,todo,hash_init
-0x00664A50,144,hash.obj,tech,todo,hash_copy
-0x00664AE0,672,hash.obj,tech,todo,hash_set
-0x00664D80,112,hash.obj,tech,todo,hash_insert
-0x00664DF0,64,hash.obj,tech,todo,hash_delete
-0x00664E30,80,hash.obj,tech,todo,hash_lookup
-0x00664E80,80,hash.obj,tech,todo,hash_iter
-0x00664ED0,64,hash.obj,tech,todo,hash_destroy
+0x00664870,32,hash.obj,tech,reconstructed,hashlog2
+0x00664890,112,hash.obj,tech,reconstructed,expmod
+0x00664900,96,hash.obj,tech,reconstructed,is_fermat_prime
+0x00664960,240,hash.obj,tech,reconstructed,hash_init
+0x00664A50,144,hash.obj,tech,reconstructed,hash_copy
+0x00664AE0,672,hash.obj,tech,reconstructed,hash_set
+0x00664D80,112,hash.obj,tech,reconstructed,hash_insert
+0x00664DF0,64,hash.obj,tech,reconstructed,hash_delete
+0x00664E30,80,hash.obj,tech,reconstructed,hash_lookup
+0x00664E80,80,hash.obj,tech,reconstructed,hash_iter
+0x00664ED0,64,hash.obj,tech,reconstructed,hash_destroy
 0x00664F10,96,array.obj,tech,todo,array_init
 0x00664F70,160,array.obj,tech,todo,array_grow
 0x00665010,112,array.obj,tech,todo,array_newelem

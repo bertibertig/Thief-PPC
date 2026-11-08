@@ -15,6 +15,23 @@ typedef unsigned short ushort;
 typedef unsigned int uint;
 typedef unsigned long ulong;
 
+// lg's bool is one byte in C as well (C++ has its own).
+#ifndef __cplusplus
+typedef unsigned char bool;
+#endif
+#ifndef TRUE
+#define TRUE 1
+#define FALSE 0
+#endif
+
+// x:\prj\tech\h\error.h: the tech libraries' result codes.
+typedef short errtype;
+#define OK ((errtype)0)
+#define ERR_NULL ((errtype)5)
+#define ERR_NOEFFECT ((errtype)6)
+#define ERR_NOMEM ((errtype)7)
+#define ERR_FOPEN ((errtype)8)
+
 // lgalloc's malloc/free (function pointers at 0x00792900 / 0x00792908 in
 // Dromed.exe, set to the CRT's). The C library's malloc is lgalloc in the
 // port too (Dark/main.cpp, Tech/lgalloc).

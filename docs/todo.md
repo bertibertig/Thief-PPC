@@ -75,9 +75,19 @@
 
 ## Phase 2 — front end
 
-- [ ] Reconstruct the tech libraries of the startup: appcore (35
-      functions), config/cfg (33), res (95), the rest of namedres (432),
-      dispdev (150), dev2d (234, 18 asm), g2 (322, 198 asm).
+- [x] config/cfg (33), dstruct `hash.c`, lg `hashfns` (strings),
+      `datapath` (not `DatapathFDOpen`), cfgtool includes, pickgame,
+      the config part of `CoreEngineCreateObjects` and
+      `AppShutdownConfig` (2026-11-08; host test
+      `tests/host/config_test.cpp`; PowerBook: 15 ms, m1.2 script passes).
+- [ ] cfgtool commands (`set_config`, `get_config`, `eval`, `ifdef`,
+      `ifndef`, `undef`) and `process_config_scripts`: need the command
+      system.
+- [ ] Is `cam.cfg` rewritten at exit on the Mac (atexit after the
+      shell's shutdown)? Seen on the host only.
+- [ ] Reconstruct the remaining tech libraries of the startup: appcore
+      (35 functions), res (95), the rest of namedres (432), dispdev
+      (150), dev2d (234, 18 asm), g2 (322, 198 asm).
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game
@@ -108,4 +118,7 @@
 
 ## Polish (final phase)
 
-(empty)
+- `HashString` uses the port's own permutation table (findings "Config
+  startup"): hash table iteration order differs from Windows.
+- `config_set_value`/`config_set_single_value` floats: `%.10g` instead
+  of MSVC `_gcvt` (which writes "1." for 1.0).

@@ -23,8 +23,12 @@
 #include "dsound.h"
 #include "win32.h"
 
+#include "cfgtool.h"
+#include "config.h"
+#include "drkinit.h"
 #include "filestrm.h"
 #include "imaadpcm.h"
+#include "init.h"
 #include "pcx.h"
 #include "storezip.h"
 
@@ -45,12 +49,27 @@ public:
 
 static cBootMem s_BootMem;
 
-// A .crf archive as a storage, NULL when it cannot be opened.
-static cZipStorage *OpenArchive(const char *path)
+// drkinit.c 0x005923A0 (CreateDark: CreateDarkStuff, the damage model,
+// inventory, AI services) is not reconstructed yet.
+extern "C" void CreateDark(void)
+{
+    ThiefLogAlways("boot: CreateDark (not reconstructed)");
+}
+
+// A .crf archive (found through the config's resname_base, ".\patches+.\res"
+// in install.cfg) as a storage, NULL when it cannot be opened.
+static cZipStorage *OpenArchive(const char *name)
 {
     cFileStream *file = new cFileStream(NULL);
     cZipStorage *zip;
     DWORD start = GetTickCount();
+    char path[256];
+
+    if (!find_file_in_config_path(path, name, "resname_base")) {
+        ThiefLogAlways("boot: %s not in resname_base", name);
+        file->Release();
+        return NULL;
+    }
 
     file->SetName(path);
     if (!file->Open()) {
@@ -103,7 +122,7 @@ static void ShowPicture(IDirectDraw *directDraw)
         ThiefLogAlways("boot: no primary surface");
         return;
     }
-    zip = OpenArchive("res\\intrface.crf");
+    zip = OpenArchive("intrface.crf");
     if (zip == NULL)
         return;
     stream = zip->OpenStream("MAIN.PCX", 0);
@@ -177,7 +196,7 @@ static IDirectSoundBuffer *PlaySpeech(IDirectSound *directSound)
     void *audio1, *audio2;
     DWORD bytes1, bytes2;
 
-    zip = OpenArchive("res\\snd.crf");
+    zip = OpenArchive("snd.crf");
     if (zip == NULL)
         return NULL;
     folder = zip->GetSubstorage("Garrett\\German", 0);
@@ -272,8 +291,31 @@ static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam,
     return DefWindowProcA(window, message, wParam, lParam);
 }
 
-int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
+// The config variables the coming startup steps read, as the startup
+// sees them after CoreEngineCreateObjects' config part.
+static void LogConfig(void)
 {
+    static const char *const vars[] = {
+        "game", "dark", "default_gamesys", "language", "resname_base", "load_path", "include_path",
+        "movie_path", "script_module_path", "game_screen_size", "game_screen_depth",
+        "game_hardware", "sfx_channels", "skip_starting_checks",
+    };
+    char value[80];
+    unsigned i;
+
+    for (i = 0; i < sizeof(vars) / sizeof(vars[0]); ++i) {
+        if (config_get_raw(vars[i], value, sizeof(value)))
+            ThiefLogAlways("boot: config %s = \"%s\"", vars[i], value);
+        else
+            ThiefLogAlways("boot: config %s undefined", vars[i]);
+    }
+}
+
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
+{
+    static char empty[1];
+    const char *argv[32];
+    int argc = 1;
     WNDCLASSA windowClass;
     HWND window;
     IDirectDraw *directDraw = NULL;
@@ -283,7 +325,17 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     MSG message;
     int running = 1, positionLogged = 0, dimmed = 0;
 
-    ThiefLogAlways("boot: Thief PPC m1.2 (stand-in WinMain)");
+    ThiefLogAlways("boot: Thief PPC m2 (stand-in WinMain)");
+    // entrywin.cpp WinMain (0x00652A60): up to 30 space-separated
+    // arguments after an empty program name, then _AppMain, which reaches
+    // CoreEngineCreateObjects through AppCreateObjects.
+    argv[0] = empty;
+    for (argv[1] = strtok(commandLine, " "); argv[argc] != NULL && argc <= 30;)
+        argv[++argc] = strtok(NULL, " ");
+    start = GetTickCount();
+    CoreEngineCreateObjects(argc, argv);
+    ThiefLogAlways("boot: config read in %lu ms", (unsigned long)(GetTickCount() - start));
+    LogConfig();
     memset(&windowClass, 0, sizeof(windowClass));
     windowClass.lpfnWndProc = BootWindowProc;
     windowClass.hInstance = instance;

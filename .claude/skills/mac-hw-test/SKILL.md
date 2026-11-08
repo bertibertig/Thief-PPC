@@ -38,6 +38,11 @@ log and the PNG before reporting.
 
 ## The game: scripted autotest (Phase 1+)
 
+The game root on the Mac holds `res/` and the port's config files
+(Phase 2): write them with `tools/port_cfg.sh DIR` (OldDark install.cfg
+and cam.cfg, user.cfg, the user's dark.cfg) and upload each to `/` with
+`upload_file`. Never upload NewDark's `patches/` or the GOG install.cfg.
+
 ```sh
 python3 tools/machw.py autotest tests/autotest/smoke.txt \
   --build retro68/build-german-debug [--capture 75]

@@ -278,6 +278,45 @@ extra content later).
 - `Rand250` (`rand.obj`, 1.37) does not exist in the tree: Thief 1-only
   code is missing, so absence in the tree proves nothing.
 
+## Config startup (2026-11-08, Phase 2)
+
+- `CoreEngineCreateObjects` (init.cpp 0x0041C5A0) starts with the config:
+  `config_init`; `cam.cfg` with priority 6 (`app_read_cfg` 0x0041C9E0);
+  `pick_game` (0x0041CB00): `AppSelectGame(game)`, `prog.cfg`, then
+  `<game>.cfg` (`dark.cfg`) through `include_path`; then
+  `process_config_includes("include_")` and (DromEd only)
+  `("editor_include_")`; then the command line; `atexit(AppShutdownConfig)`
+  rewrites `cam.cfg` at exit (`write_func` 0x0041CD30: variables from
+  cam.cfg or without a file of origin; the writable table at 0x007B4AD0
+  is empty).
+- `config_load` reads with priority 0xFFFFFFFE, the command line sets
+  0xFFFFFFFF; priority 0 (transient) and 0xFFFFFFFF are never written.
+  `AppSelectGame` (pickgame.cpp 0x00436770) copies every `dark_<var>` to a
+  transient `<var>` (so `dark_include_install_cfg` becomes an
+  `include_` variable), defines `dark`, and calls `CreateDark` from the
+  game table (0x00696838: dark, shock, default dark).
+- Element: name 51 bytes, value 80 (79 characters), priority, file
+  record (refcounted name). Quirks kept: `config_get_value` with
+  `*cnt <= 0` returns no values; `"3 ,4"` yields an empty token (0)
+  between 3 and 4; the temporary file of `config_write_file` is the name
+  with its first character replaced by `_` (`_am.cfg`).
+  Changed: `config_write_file` drops the rewritten variables' file
+  references (via `config_unset`) although the table it restores still
+  uses them; the port only removes them from the table.
+- `dstruct` hash tables: open addressing, prime sizes (trial division up
+  to 900, else a Fermat test with 30 `rand()` witnesses), probe step
+  2^(hash mod log2 size), grow at > 80 %. `HashString`/`HashStringCaseless`
+  are two interleaved Pearson hashes over a 256-entry permutation table in
+  .data (0x00790978) that no generator reproduces; the port uses its own
+  permutation. Lookups are unaffected; only iteration order differs.
+- The GOG `install.cfg` is NewDark's (`resname_base .\patches+.\res`,
+  NewDark archives in `patches/` that lack e.g. MAIN.PCX in their
+  `intrface.crf`), and `cam.cfg` carries NewDark display settings. The
+  port's game root gets OldDark configs like thiefref's
+  (`tools/port_cfg.sh`: install.cfg, cam.cfg, user.cfg; dark.cfg is the
+  user's); `patches/` is left out.
+- PowerBook: the config part of the startup takes 15 ms (host 1 ms).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

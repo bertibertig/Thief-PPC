@@ -51,9 +51,14 @@ set(THIEF_ZLIB_SOURCES
 # original source file. C modules are C, C++ modules C++ (CodeView
 # language column in re/symbols/modules.csv).
 set(THIEF_TECH_C_SOURCES
+    Tech/config/cfg.c
+    Tech/config/config.c
     Tech/dev2d/bitmap.c
+    Tech/dstruct/hash.c
 )
 set(THIEF_TECH_CXX_SOURCES
+    Tech/lg/datapath.cpp
+    Tech/lg/hashfns.cpp
     Tech/lg/lgassert.cpp
     Tech/lgalloc/heap.cpp
     Tech/lgalloc/membase.cpp
@@ -71,8 +76,13 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/sndsrc/imaadpcm.cpp
 )
 # The reconstructed game (src\opt modules).
+set(THIEF_GAME_C_SOURCES
+    Dark/cfgtool.c
+)
 set(THIEF_GAME_SOURCES
+    Dark/init.cpp
     Dark/main.cpp
+    Dark/pickgame.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
 )
@@ -81,6 +91,9 @@ set(THIEF_GAME_SOURCES
 # resolve to game headers of the same name; the Win32 stand-ins come last.
 set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/config"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dstruct"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgalloc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
@@ -96,7 +109,7 @@ set_source_files_properties(${THIEF_PLATFORM_CXX_SOURCES} PROPERTIES
 set_source_files_properties(${THIEF_ZLIB_SOURCES} PROPERTIES
     COMPILE_OPTIONS "-std=gnu89;-O2;-w")
 # The original is MSVC 5/6 C and C++ (Latin-1 strings, 16-bit wchar_t).
-set_source_files_properties(${THIEF_TECH_C_SOURCES} PROPERTIES
+set_source_files_properties(${THIEF_TECH_C_SOURCES} ${THIEF_GAME_C_SOURCES} PROPERTIES
     COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu99;-finput-charset=ISO-8859-1;-Wall;-Wno-unused-parameter")
 set_source_files_properties(${THIEF_TECH_CXX_SOURCES} ${THIEF_GAME_SOURCES} PROPERTIES
     COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu++98;-fshort-wchar;-finput-charset=ISO-8859-1;-Wall;-Wno-unused-parameter")
@@ -107,6 +120,7 @@ add_application(ThiefPPC
     ${THIEF_ZLIB_SOURCES}
     ${THIEF_TECH_C_SOURCES}
     ${THIEF_TECH_CXX_SOURCES}
+    ${THIEF_GAME_C_SOURCES}
     ${THIEF_GAME_SOURCES}
     Platform/thief_mac.r
     CREATOR THFG
