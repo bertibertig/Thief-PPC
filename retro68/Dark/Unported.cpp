@@ -10,8 +10,10 @@
 // main menu picture MAIN.PCX with its palette (namedres pcx), shows it in
 // an 8-bit display mode as the game does (an offscreen surface blitted to
 // the palettized primary; m1.2 dims and restores the palette once) and
-// plays Garrett's first training line
-// from res\snd.crf, decoded by sndsrc's IMA ADPCM decoder, through
+// plays Garrett's line at a locked door (Garrett\German\GAR003.WAV: "Die
+// ist abgeschlossen. Vielleicht bekomme ich sie mit dem Dietrich auf.
+// Bestimmt aber mit dem passenden Schluessel."; m1.1 and m1.2 played
+// garstrn1.wav, a strain noise, not speech) from res\snd.crf, decoded by sndsrc's IMA ADPCM decoder, through
 // DirectSound. Escape, a click or the autotest's quit end it.
 
 #include <stdio.h>
@@ -179,9 +181,9 @@ static IDirectSoundBuffer *PlaySpeech(IDirectSound *directSound)
     if (zip == NULL)
         return NULL;
     folder = zip->GetSubstorage("Garrett\\German", 0);
-    stream = folder ? folder->OpenStream("garstrn1.wav", 0) : NULL;
+    stream = folder ? folder->OpenStream("GAR003.WAV", 0) : NULL;
     if (stream == NULL) {
-        ThiefLogAlways("boot: Garrett\\German\\garstrn1.wav not in snd.crf");
+        ThiefLogAlways("boot: Garrett\\German\\GAR003.WAV not in snd.crf");
         if (folder)
             folder->Release();
         zip->Release();
@@ -203,7 +205,7 @@ static IDirectSoundBuffer *PlaySpeech(IDirectSound *directSound)
         }
     }
     if (format == NULL || data == NULL || LE16(format) != 0x11 || LE16(format + 2) != 1) {
-        ThiefLogAlways("boot: garstrn1.wav is not mono IMA ADPCM");
+        ThiefLogAlways("boot: GAR003.WAV is not mono IMA ADPCM");
         f_free(wave);
         return NULL;
     }
@@ -219,7 +221,7 @@ static IDirectSoundBuffer *PlaySpeech(IDirectSound *directSound)
         DecompressIMABlockPartial((short *)(data + block * blockAlign), pcm + decoded, (int)count, 1, &state);
         decoded += count;
     }
-    ThiefLogAlways("boot: garstrn1.wav %lu Hz, %lu samples in %lu blocks of %lu", LE32(format + 4), samples, block,
+    ThiefLogAlways("boot: GAR003.WAV %lu Hz, %lu samples in %lu blocks of %lu", LE32(format + 4), samples, block,
                    blockAlign);
     memset(&pcmFormat, 0, sizeof(pcmFormat));
     pcmFormat.wFormatTag = WAVE_FORMAT_PCM;

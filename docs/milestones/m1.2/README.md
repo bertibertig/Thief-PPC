@@ -13,7 +13,16 @@ is set back:
 
 ![The same picture at 50 % palette brightness](powerbook-main-dimmed.png)
 
-Garrett's training line from `snd.crf` plays as in m1.1.
+Correction (2026-11-08, after listening on the PowerBook): the sample of
+m1.1 and of the first m1.2 build, `Garrett/German/garstrn1.wav`, is a
+strain noise ("strn"), not speech. The stand-in now plays
+`Garrett/German/GAR003.WAV` (5.8 s), Garrett at a locked door: *"Die ist
+abgeschlossen. Vielleicht bekomme ich sie mit dem Dietrich auf. Bestimmt
+aber mit dem passenden Schlüssel."* The text comes from a local
+faster-whisper transcription of ffmpeg's decoding, and the port's decoder
+gives the same 127,125 samples as ffmpeg (`tests/host/imaadpcm_test.cpp`).
+On the PowerBook it plays at byte 68,399 after 1.5 s, which is the right
+rate.
 
 New since m1.1:
 

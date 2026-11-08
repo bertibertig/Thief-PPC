@@ -55,7 +55,9 @@
       `Garrett/German/garstrn1.wav` bit-exact against ffmpeg.
 - [x] m1.1 on the PowerBook (stand-in WinMain in `Dark/Unported.cpp`:
       MAIN.PCX + speech sample, `tests/autotest/m1_1.txt`, 2026-11-07).
-      Not checked by ear (play position logged); released as m1.1.
+      Not checked by ear (play position logged); released as m1.1. The
+      owner listened on the PowerBook (2026-11-08): `garstrn1.wav` is a
+      strain noise; the stand-in now plays the spoken `GAR003.WAV`.
 - [x] Opening `snd.crf`: 4.2 s → 255 ms on the PowerBook (2026-11-08):
       `cFileStream` read cache, lgalloc instead of Retro68's
       one-`NewPtr`-per-`malloc` (findings "Allocator").

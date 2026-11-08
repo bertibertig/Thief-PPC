@@ -1,5 +1,6 @@
 # m1.1: the stand-in WinMain shows MAIN.PCX from intrface.crf with its
-# palette and plays Garrett/German/garstrn1.wav from snd.crf.
+# palette and plays Garrett/German/garstrn1.wav from snd.crf (a strain
+# noise; since 2026-11-08 the stand-in plays the spoken GAR003.WAV).
 wait 2000
 shot m11main
 log speech playing

@@ -10,6 +10,9 @@ the autotest's `shot` on the Mac (RGB555). The menu's buttons are
 separate PCX files (`MAINA_*`, `MAINB_*`, `MAINC_*`) that the front
 end (Phase 2) draws on top.
 
+(Correction 2026-11-08: `garstrn1.wav` turned out to be a strain noise,
+not speech; m1.2 plays the spoken `GAR003.WAV` instead.)
+
 At the same time Garrett's first training line
 `Garrett/German/garstrn1.wav` (IMA ADPCM, mono, 22,050 Hz, 62,037
 samples) is read from `res/snd.crf`, decoded by the reconstructed

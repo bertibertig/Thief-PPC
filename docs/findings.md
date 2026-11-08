@@ -199,6 +199,13 @@ extra content later).
   origin 0,0; the bitmap header and pixels in one block from the
   resource's allocator; palette = 768 bytes behind a 0x0C marker at size −
   0x301.
+- `snd.crf` `Garrett/German/` (286 files): `GARM<mm><nn>` are mission
+  lines, `GAR<nnn>` general remarks, `GARC*` cut scenes; `garstrn`,
+  `garclim`, `garcoug`, `gardie`, `garoof_`, `gargrun`, ... are noises
+  (strain, climbing, coughing, death, hits), not speech (`garstrn1.wav`
+  is a strain noise, 2026-11-08). `GAR003.WAV`: *"Die ist abgeschlossen.
+  Vielleicht bekomme ich sie mit dem Dietrich auf. Bestimmt aber mit dem
+  passenden Schlüssel."*
 - `imaadpcm.cpp`: standard IMA ADPCM, low nibble first, 4-byte block
   header; the state packs into 32 bits for partial block decodes.
 - `grs_bitmap` (dev2d): bits, type (2 flat8, 3 flat16, 5 flat24), align
