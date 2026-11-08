@@ -273,7 +273,7 @@ something to look at:
 | m0.4 | World rep of the training mission decoded (`re/formats/wr.md`): host viewer draws the start view with textures and lightmaps next to thiefref — done 2026-11-07 |
 | m1.x | ThiefPPC starts on the PowerBook: interface PCX from `intrface.crf` with the game palette; a speech sample plays — m1.1 done 2026-11-07 (stand-in startup); m1.2 done 2026-11-08 (8-bit palettized display, lgalloc, `snd.crf` in 255 ms) |
 | m2.x | German main menu like thiefref; intro movie (Indeo 5) — m2.1 done 2026-11-08 on the PowerBook with a stand-in menu (intro, main menu, New Game, briefing B01 into the training); the reconstructed front end follows in Phase 6 |
-| m3.1 | World rep of the training mission loaded by the reconstructed code on the PowerBook (cells, polygons, start position in the log) |
+| m3.1 | World rep of the training mission loaded by the reconstructed code on the PowerBook (cells, polygons, start position in the log) — done 2026-11-08 (294 ms; test positions and teleport hooks in reference and port) |
 | m3.x | Training mission rendered in software (QEMU + PowerBook), walk through it |
 | m4.x | Training mission on RAVE (PowerBook), frame times against software |
 | m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |

@@ -15,8 +15,16 @@ set -euo pipefail
 #   tools/thiefref.sh move X Y          move the mouse
 #   tools/thiefref.sh key KEY...        xdotool key names (Escape, Return, alt+g)
 #   tools/thiefref.sh type TEXT         type text
+#   tools/thiefref.sh hold KEY SECONDS  hold a key (walking: w, a, s, d)
 #   tools/thiefref.sh view              live read-only window for watching
 #   tools/thiefref.sh run SCRIPT        drive the running game from a script
+#   tools/thiefref.sh cmd TEXT          DromEd console command (":" key), e.g.
+#                                       "add_hp 0", "ai_aware_of_player"
+#   tools/thiefref.sh goto LOC          free camera to a test position
+#                                       (tools/thiefcam.py: name, "start" or
+#                                       x,y,z[,heading,pitch,bank])
+#   tools/thiefref.sh where [NAME]      print the camera position; with NAME
+#                                       add it to tests/locations/<mission>.txt
 #   tools/thiefref.sh wine CMD...       run a program in the reference prefix
 #   tools/thiefref.sh status|log|stop|reset
 #
@@ -28,7 +36,10 @@ set -euo pipefail
 # game_mode"; "main_menu" for the front end), THIEFREF_AUDIO=1 to hear the game (default: PulseAudio null
 # sink thiefref_null), THIEFREF_MOVIES=1 to play the AVI movies (default
 # off: no Indeo 5 decoder under Proton; the port's movies are compared with
-# ffmpeg's decode instead).
+# ffmpeg's decode instead). THIEFREF_MISSION (default miss1) is the mission
+# goto/where/THIEFREF_AT refer to; THIEFREF_AT=LOC starts the player there
+# (the game copy's mission gets a moved player start, tools/thiefcam.py
+# patch; unset restores the original).
 
 ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 . "$ROOT_DIR/tools/local-env.sh"
@@ -43,6 +54,8 @@ RES="${THIEFREF_RES:-$MODE}"
 HW="${THIEFREF_HW:-0}"
 STARTUP="${THIEFREF_STARTUP:-load_file miss1.mis;game_mode}"
 OUT_DIR="${THIEFREF_OUT_DIR:-$ROOT_DIR/.thiefref-out}"
+MISSION="${THIEFREF_MISSION:-miss1}"
+AT="${THIEFREF_AT:-}"
 GAME="$WORK/game"
 
 export STEAM_COMPAT_DATA_PATH="$WORK/compatdata"
@@ -109,6 +122,16 @@ editor_include_dromed_cfg dromed.cfg
 dark_include_install_cfg install.cfg
 trait_cache_flags 2
 EOF
+    # Test position: the player start of the game copy's mission moved
+    # (real file), or the symlink to the original restored.
+    local mis; mis=$(find "$GAME" -maxdepth 1 -iname "$MISSION.mis" | head -1)
+    [[ -n "$mis" ]] || die "no $MISSION.mis in $GAME"
+    if [[ -n "$AT" ]]; then
+        python3 "$ROOT_DIR/tools/thiefcam.py" patch "$(find "$GAME_SRC" -maxdepth 1 -iname "$MISSION.mis" | head -1)" \
+            "$AT" -o "$mis.tmp" && mv "$mis.tmp" "$mis"
+    elif [[ ! -L "$mis" ]]; then
+        ln -sf "$(find "$GAME_SRC" -maxdepth 1 -iname "$MISSION.mis" | head -1)" "$mis"
+    fi
     # Commands DromEd runs at start (Dromed.cfg: edit_script_StartUp).
     tr ';' '\n' <<<"$STARTUP" | sed 's/^ *//' >"$GAME/cmds/StartUp.cmd"
 }
@@ -175,10 +198,40 @@ cmd_view() {
     echo "thiefref: viewer started (pid $!)"
 }
 
+# DromEd's console (Default.bnd: "all bind : edit_command"): one command line.
+cmd_console() {
+    running || die "not running"
+    xd key --delay 80 colon
+    sleep 0.4
+    xd type --delay 40 -- "$*"
+    xd key --delay 80 Return
+}
+
+cmd_goto() {
+    local loc=${1:?goto LOC}
+    python3 "$ROOT_DIR/tools/thiefcam.py" cam "$GAME_SRC/$MISSION.mis" "$loc" -o "$GAME/goto.cam" >/dev/null ||
+        die "unknown position $loc"
+    cmd_console "player_cam_load goto.cam"
+    echo "thiefref: camera at $loc ($(python3 "$ROOT_DIR/tools/thiefcam.py" show "$GAME/goto.cam"))"
+}
+
+cmd_where() {
+    rm -f "$GAME/where.cam"
+    cmd_console "player_cam_save where.cam"
+    for _ in $(seq 30); do [[ -s "$GAME/where.cam" ]] && break; sleep 0.1; done
+    [[ -s "$GAME/where.cam" ]] || die "player_cam_save wrote nothing (game mode?)"
+    if [[ -n "${1:-}" ]]; then
+        python3 "$ROOT_DIR/tools/thiefcam.py" add "$MISSION" "$1" "$GAME/where.cam" "${@:2}"
+    else
+        python3 "$ROOT_DIR/tools/thiefcam.py" show "$GAME/where.cam"
+    fi
+}
+
 cmd_run() {
     # Script lines ('#' starts a comment):
     #   wait SECONDS | key KEY... | click X Y [BUTTON] | move X Y
     #   type TEXT | shot NAME.png (relative to THIEFREF_OUT_DIR) | log TEXT
+    #   cmd TEXT (console) | goto LOC | where [NAME] | hold KEY SECONDS
     local script=$1 cmd rest
     running || die "not running"
     [[ -f "$script" ]] || die "no script $script"
@@ -194,6 +247,10 @@ cmd_run() {
             type) xd type --delay 60 -- "$rest" ;;
             shot) cmd_shot "$OUT_DIR/$rest" >/dev/null; echo "thiefref: shot $OUT_DIR/$rest" ;;
             log) echo "thiefref: $rest" ;;
+            cmd) cmd_console "$rest" ;;
+            hold) set -- $rest; xd keydown "$1"; sleep "$2"; xd keyup "$1" ;;
+            goto) cmd_goto $rest ;;
+            where) cmd_where $rest ;;
             *) die "unknown script command: $cmd" ;;
         esac
     done <"$script"
@@ -223,10 +280,14 @@ case "${1:-}" in
     type) running || die "not running"; shift; xd type --delay 60 -- "$*" ;;
     view) cmd_view ;;
     run) shift; cmd_run "$1" ;;
+    cmd) shift; cmd_console "$*" ;;
+    hold) running || die "not running"; xd keydown "$2"; sleep "$3"; xd keyup "$2" ;;
+    goto) shift; running || die "not running"; cmd_goto "$@" ;;
+    where) shift; running || die "not running"; cmd_where "$@" ;;
     wine) shift; start_x; setup_prefix; set_audio; pwine "$@" ;;
     log) tail -n "${2:-60}" "$WORK/proton.log" ;;
     status) if running; then echo "Xvfb $DISP up"; p=$(ref_pids); [[ -n "$p" ]] && echo "Dromed.exe pid $p" || echo "Dromed.exe not running"; else echo "stopped"; fi ;;
     stop) cmd_stop ;;
     reset) cmd_stop; rm -rf "$GAME"; echo "thiefref: game copy removed (prefix kept)" ;;
-    *) sed -n '4,27p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *) sed -n '4,39p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

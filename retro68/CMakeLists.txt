@@ -66,8 +66,10 @@ set(THIEF_TECH_C_SOURCES
     Tech/config/config.c
     Tech/dev2d/bitmap.c
     Tech/dstruct/hash.c
+    Tech/tagfile/vernum.c
 )
 set(THIEF_TECH_CXX_SOURCES
+    Tech/cpptools/hashset.cpp
     Tech/lg/datapath.cpp
     Tech/lg/hashfns.cpp
     Tech/lg/lgassert.cpp
@@ -85,6 +87,7 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/namedres/storezip.cpp
     Tech/namedres/zipstrm.cpp
     Tech/sndsrc/imaadpcm.cpp
+    Tech/tagfile/tagfile.cpp
 )
 # The reconstructed game (src\opt modules).
 set(THIEF_GAME_C_SOURCES
@@ -95,9 +98,15 @@ set(THIEF_GAME_SOURCES
     Dark/main.cpp
     Dark/movie.cpp
     Dark/pickgame.cpp
+    Dark/wrbsp.cpp
+    Dark/wrfunc.cpp
+    Dark/wrloop.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
     Dark/UnportedMenu.cpp
+    Dark/UnportedMission.cpp
+    # The port's test hooks (no original counterpart).
+    Dark/PortDebug.cpp
 )
 
 # Quoted includes only for project headers (-iquote), so Mac headers never
@@ -106,12 +115,14 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/config"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/cpptools"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dstruct"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgalloc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/tagfile"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.1.3"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo"
     "-idirafter;${CMAKE_CURRENT_SOURCE_DIR}/Platform/win32-include")

@@ -380,6 +380,44 @@ extra content later).
 - `cam.cfg` is rewritten at exit on the Mac too (`skip_intro` appears
   after the first run with the intro).
 
+## World rep loading and test positions (2026-11-08, m3.1)
+
+- Tag file reader (`tagfile.cpp` 0x00651590–0x00652330): the header must
+  carry 0xDEADBEEF and a file version not newer than 0.1 (0x0069B9B0);
+  the table of contents goes into a `cHashSet` keyed by the tag (101
+  buckets, `HashString` of the label); `OpenBlock` refuses a block newer
+  than the caller's version and returns the block's own. Writing
+  (`TagFileWrite`) is not reconstructed yet.
+- `cHashSetBase` (cpptools `hashset.cpp`): chained, bucket count from
+  `NextPrime` (odd, not divisible by 3, 5, 7), resize to three times the
+  items when there are more than twice as many as buckets. Vtable: 0x08
+  IsEqual, 0x0C GetKey, 0x10 Hash, 0x14 CopyNode.
+- WR chunk handler 0x0045DA90: only version 0.23 is accepted (WrVersion
+  0x006B3990 and AcceptWrVersion 0x006B3998 are both 0.23). The arena
+  for the world rep (0x0045D770) is reset to size 0 before each load, so
+  every block comes from `operator new`.
+- In-memory `PortalCell` (0x54 bytes) offsets in `Dark/wrdb.h`; the BSP
+  node's first word carries the flags in its top byte (x86 byte +3:
+  0x01 leaf, 0x04 plane reversed), the rest is the parent index.
+  `ComputeCellForLocation` (0x00544E00): the location's hint, then the
+  BSP walk (0x00544E90), each checked against all planes of the cell
+  (inside: distance >= 0.0, 0x0068CEE0).
+- Light tables: 0x300 static and 0x20 dynamic `mls_multi_light` records
+  of 0x28 bytes (location, direction, brightness, inner, outer, radius:
+  ten floats). `miss7.mis` has 8218 animated light/cell pairs, more than
+  the 8192 of older Dark builds; the port keeps room for 16384.
+- Cells: at most 6000 per mission (`miss9.mis`); the training has 1104.
+  PowerBook: `miss1.mis` read in 294 ms, opened in 4 ms.
+- Test positions: DromEd has `player_cam_save`/`player_cam_load` (camera
+  file "%x %x %x %x %x %x": float bits of x, y, z, then bank, pitch,
+  heading in 1/65536 turns; loading detaches the camera) and
+  `move_game_camera x,y,z`; the console opens with ":" in game mode
+  (Default.bnd). The player's eye is 1.8 above the object position
+  (`PLAYER_HEAD_POS` in the source tree: half the height 6 minus the
+  radius 1.2; measured in thiefref: object 3.8, eye 5.62 at `big_hall`).
+  The training's start position (6.0) is in the air: the player falls to
+  3.8 (eye 5.6).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

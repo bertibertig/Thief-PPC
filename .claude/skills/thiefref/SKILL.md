@@ -48,6 +48,32 @@ tools/thiefref.sh stop
 ```
 
 - `shot` and Read before clicking somewhere new.
+
+## Single places of a mission (test positions)
+
+Named positions per mission in `tests/locations/<mission>.txt` (eye x y z,
+heading pitch bank in degrees; `start` is the player start), handled by
+`tools/thiefcam.py` (`list miss1`, `line miss1 NAME`). The port reaches
+the same positions (`machw.py autotest --mission 1 --at NAME`).
+
+```bash
+tools/thiefref.sh goto big_hall            # free camera (player_cam_load), instant
+tools/thiefref.sh goto -55,0,5.6,180,0,0   # or coordinates
+tools/thiefref.sh where                    # camera position (player_cam_save)
+tools/thiefref.sh where stairs_top a note  # add it as a named position
+THIEFREF_HW=0 THIEFREF_AT=big_hall tools/thiefref.sh start   # player starts there
+tools/thiefref.sh hold w 1.5               # walk (keydown/keyup)
+tools/thiefref.sh cmd add_hp 0             # any DromEd console command
+```
+
+- `goto` detaches the camera (render comparisons; the player stays);
+  `THIEFREF_AT` moves the player start in the game copy's mission
+  (physics, AI, scripts from there; the player falls to the floor).
+  Without `THIEFREF_AT` the next start restores the original mission.
+- Useful console commands (`cmd`): `add_hp 0` (full health),
+  `ai_aware_of_player` / `ai_sleep_all` (AI off), `show_stats`,
+  `player_cam_control 3` (camera back on the player).
+- `run` scripts take `cmd`, `goto`, `where`, `hold` as well.
 - Screenshots stay in `.thiefref-out/` (git-ignored); only milestone
   pictures go to `docs/milestones/`.
 - `wine CMD` runs tools in the same prefix; for short tools use
@@ -63,8 +89,8 @@ tools/thiefref.sh stop
 - Movies: no Indeo 5 decoder in Proton; compare the port's movies with
   ffmpeg's decode.
 
-## Status (2026-11-07)
+## Status (2026-11-08)
 
 Working: German main menu, difficulty screen, training mission in both
-renderers at 640x480/16-bit (m0.2). Not yet: scripted walks (`run`
-scripts for the training), other resolutions, recorded sound.
+renderers at 640x480/16-bit (m0.2); test positions, teleports, console
+commands and walking (m3.1). Not yet: other resolutions, recorded sound.

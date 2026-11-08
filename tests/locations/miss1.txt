@@ -1,0 +1,11 @@
+# Test positions in the training mission (miss1.mis) for thiefref and the
+# port: name x y z heading pitch bank (camera/eye, degrees; heading 0 = +x,
+# 90 = +y). "start" is always the player start. tools/thiefcam.py,
+# tools/thiefref.sh goto/where, the port's start_location.
+start_room       28.50 6.50 5.60  208.1 0.0 0.0  # start room after landing, keyhole door ahead
+hall_east         2.00 0.00 8.10  180.0 0.0 0.0  # panelled corridor west of the start, lantern
+cross_room      -55.00 0.00 5.60  180.0 0.0 0.0  # dark stone room, stained glass windows
+big_hall       -120.00 75.00 5.60  90.0 0.0 0.0  # large dark hall north of the west corridor
+archery_yard   -140.00 220.00 5.60 180.0 0.0 0.0  # open yard: sky, targets, brick walls
+sky_view          0.00 270.00 26.60 90.0 0.0 0.0  # nothing but sky (sky renderer)
+wood_room      -180.00 280.00 5.60  90.0 0.0 0.0  # wooden room, skylight

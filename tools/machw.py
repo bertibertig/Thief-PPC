@@ -3,6 +3,8 @@
 
     machw.py call TOOL '{"json": "args"}' [TOOL ARGS ...]   # raw MCP tool calls
     machw.py autotest tests/autotest/smoke.txt              # scripted run
+             [--mission N] [--at LOC]                       # straight into a
+                                                            # mission/position
     machw.py run BINARY.bin [--fetch FILE ...]              # run a test app,
                                                             # fetch its outputs
 
@@ -168,6 +170,16 @@ def run_autotest(args):
     if len(script_name) > 31:
         sys.exit("script name must fit HFS (31 characters)")
     overrides = [tuple(item.split("=", 1)) for item in args.set]
+    # Test hooks (Dark/PortDebug.h): the game's command line.
+    switches = []
+    if args.mission:
+        switches.append(f"ppc_mission={args.mission}")
+    if args.at:
+        line = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "thiefcam.py"), "line",
+                               f"miss{args.mission or 1}", args.at], capture_output=True, text=True, check=True)
+        switches.append(f"ppc_location={line.stdout.strip()}")
+    if switches:
+        overrides.append(("command_line", " ".join(switches)))
     os.makedirs(args.out, exist_ok=True)
     for name in os.listdir(args.out):
         if name.endswith((".png", ".log", ".csv", ".mp4")):
@@ -261,6 +273,10 @@ def main():
     autotest.add_argument("--out", default=os.path.join(ROOT, ".hw-out"))
     autotest.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                           help="extra options.cfg entries, e.g. skip_intros=1")
+    autotest.add_argument("--mission", type=int, default=0,
+                          help="straight into mission N (ppc_mission, Dark/PortDebug.h)")
+    autotest.add_argument("--at", metavar="LOC",
+                          help="camera at a test position after loading (tools/thiefcam.py name or x,y,z,h,p,b)")
     autotest.add_argument("--capture", type=int, default=0, metavar="SECONDS",
                           help="record the Cam Link in parallel")
     autotest.add_argument("--video-device", default="/dev/video0")

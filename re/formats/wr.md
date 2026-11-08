@@ -101,6 +101,10 @@ plane pair becomes a pointer into the cell's planes.
 
 `num_light` (u32), `num_dyn` (u32), 0x300 × 0x28 bytes static lights,
 0x20 × 0x28 dynamic lights, `n` (u32), `n` × (cell u16, light u16).
+A light record is `mls_multi_light`: location, direction (3 f32 each),
+brightness, inner, outer, radius (f32). `n` is up to 8218 (`miss7.mis`).
+The game's loader stops here (the port reads it in
+`Dark/wrloop.cpp`, in-memory layout in `Dark/wrdb.h`).
 
 ## CSG database (editor only)
 

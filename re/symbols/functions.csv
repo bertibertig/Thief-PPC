@@ -246,7 +246,7 @@ address,size,module,category,status,name
 0x00409A20,288,command.obj,game,todo,CommandParseStringArgs
 0x00409B40,128,command.obj,game,todo,CommandRunScript
 0x00409BC0,32,command.obj,game,todo,CommandInit
-0x00409C70,16,ctag.obj,game,todo,protected: virtual struct tHashSetNode__* __thiscall cHashSetBase::CopyNode(struct tHashSetNode__*) const
+0x00409C70,16,ctag.obj,game,reconstructed,protected: virtual struct tHashSetNode__* __thiscall cHashSetBase::CopyNode(struct tHashSetNode__*) const
 0x00409C80,0,ctag.obj,game,todo,public: virtual void * __thiscall cTagRecordHash::`vector deleting dtor'(unsigned int)
 0x00409C80,576,ctag.obj,game,todo,public: virtual void * __thiscall cTagRecordHash::`scalar deleting dtor'(unsigned int)
 0x00409EC0,288,ctag.obj,game,todo,public: void __thiscall cTag::ToString(class cAnsiStr *) const
@@ -256,7 +256,7 @@ address,size,module,category,status,name
 0x0040A140,224,ctag.obj,game,todo,public: char const * __thiscall cTag::GetEnumValue(void) const
 0x0040A220,64,ctag.obj,game,todo,public: char const * __thiscall cTag::GetType(void) const
 0x0040A260,320,ctag.obj,game,todo,"private: class cTagRecord * __thiscall cTag::GetOrMakeRecord(char const *, int)"
-0x0040A3A0,144,ctag.obj,game,todo,protected: struct tHashSetHandle __thiscall cHashSetBase::FindIndex(struct tHashSetKey__*) const
+0x0040A3A0,144,ctag.obj,game,reconstructed,protected: struct tHashSetHandle __thiscall cHashSetBase::FindIndex(struct tHashSetKey__*) const
 0x0040A430,384,ctag.obj,game,todo,"private: int __thiscall cTag::GetOrMakeEnum(class cTagRecord *, char const *)"
 0x0040A5B0,256,ctag.obj,game,todo,"public: virtual void __thiscall cHashSet<class cTagRecord *, char const *, class cCaselessStringHashFuncs>::DestroyAll(void)"
 0x0040A6B0,48,ctag.obj,game,todo,public: void * __thiscall cAnsiStr::`scalar deleting dtor'(unsigned int)
@@ -2386,23 +2386,23 @@ address,size,module,category,status,name
 0x0045B0E0,16,version.obj,game,todo,VersionString
 0x0045B0F0,48,winui.obj,game,todo,winui_GetYorN
 0x0045B120,32,winui.obj,game,todo,winui_Text
-0x0045B230,240,wrbsp.obj,game,todo,void __cdecl ClearExtraPlanes(void)
-0x0045B320,112,wrbsp.obj,game,todo,"struct PortalPlane * __cdecl AddExtraPlane(struct mxs_vector, float)"
+0x0045B230,240,wrbsp.obj,game,reconstructed,void __cdecl ClearExtraPlanes(void)
+0x0045B320,112,wrbsp.obj,game,reconstructed,"struct PortalPlane * __cdecl AddExtraPlane(struct mxs_vector, float)"
 0x0045B390,176,wrbsp.obj,game,todo,"struct PortalPlane * __cdecl FindPlaneInCell(struct mxs_vector *, float, int)"
 0x0045B440,224,wrbsp.obj,game,todo,"int __cdecl FindPortalPlaneRec(struct mxs_vector *, float, struct bsp_node *, struct PortalPlane **, int *)"
 0x0045B520,288,wrbsp.obj,game,todo,"int __cdecl FindPortalPlane(struct bsp_node *, struct PortalPlane **, int *)"
 0x0045B640,128,wrbsp.obj,game,todo,"unsigned int __cdecl wrBspLeafCreate(unsigned int, int)"
 0x0045B6C0,208,wrbsp.obj,game,todo,"unsigned int __cdecl wrBspNodeCreate(struct bsp_node *, int, unsigned int)"
-0x0045B790,176,wrbsp.obj,game,todo,unsigned int __cdecl wrBspFindLeaf(int)
-0x0045B840,128,wrbsp.obj,game,todo,wrBspTreeRefCells
+0x0045B790,176,wrbsp.obj,game,reconstructed,unsigned int __cdecl wrBspFindLeaf(int)
+0x0045B840,128,wrbsp.obj,game,reconstructed,wrBspTreeRefCells
 0x0045B8C0,432,wrbsp.obj,game,todo,wrBspTreeCopy
-0x0045BA70,80,wrbsp.obj,game,todo,wrBspTreeDeallocate
+0x0045BA70,80,wrbsp.obj,game,reconstructed,wrBspTreeDeallocate
 0x0045BAC0,272,wrbsp.obj,game,todo,void __cdecl wrBspTreeDumpRec(unsigned int)
 0x0045BBD0,16,wrbsp.obj,game,todo,wrBspTreeDump
 0x0045BBE0,96,wrbsp.obj,game,todo,wrBspTreeAddPostSplit
 0x0045BC40,848,wrbsp.obj,game,todo,wrBspTreeApplyPostSplits
 0x0045BF90,1088,wrbsp.obj,game,todo,wrBspTreeWrite
-0x0045C3D0,480,wrbsp.obj,game,todo,wrBspTreeRead
+0x0045C3D0,480,wrbsp.obj,game,reconstructed,wrBspTreeRead
 0x0045C5B0,192,wrbsp.obj,game,todo,"protected: int __thiscall cHashTable<long, struct sCellPlane, class cHashTableFunctions<long>>::find_elem(long const &, int *) const"
 0x0045C670,672,wrbsp.obj,game,todo,"public: short __thiscall cHashTable<long, struct sCellPlane, class cHashTableFunctions<long>>::Insert(long const &, struct sCellPlane const &)"
 0x0045C910,0,wrbsp.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, struct sCellPlane, class cHashTableFunctions<long>>::`vector deleting dtor'(unsigned int)"
@@ -2411,11 +2411,11 @@ address,size,module,category,status,name
 0x0045C970,832,wrcell.obj,game,todo,wr_stats
 0x0045CCB0,16,wrcell.obj,game,todo,wr_mono_stats
 0x0045CCC0,800,wrcell.obj,game,todo,wr_check_cells
-0x0045CFE0,192,wrloop.obj,game,todo,"unsigned long __cdecl ReadWriteNonPtrPortalCell(void (__cdecl *)(void *, unsigned int, unsigned int), struct PortalCell *)"
-0x0045D0A0,448,wrloop.obj,game,todo,FreeWR
+0x0045CFE0,192,wrloop.obj,game,reconstructed,"unsigned long __cdecl ReadWriteNonPtrPortalCell(void (__cdecl *)(void *, unsigned int, unsigned int), struct PortalCell *)"
+0x0045D0A0,448,wrloop.obj,game,reconstructed,FreeWR
 0x0045D260,592,wrloop.obj,game,todo,"unsigned long __cdecl WriteWR(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x0045D4B0,880,wrloop.obj,game,todo,"void __cdecl ReadWR(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x0045D820,624,wrloop.obj,game,todo,"void __cdecl ReadWriteLight(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x0045D4B0,880,wrloop.obj,game,reconstructed,"void __cdecl ReadWR(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x0045D820,624,wrloop.obj,game,reconstructed,"void __cdecl ReadWriteLight(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0045DCB0,16,aimplyr.obj,game,todo,public: virtual char const * __stdcall cAITestMotionPlayer::GetName(void)
 0x0045DCC0,32,aimplyr.obj,game,todo,public: virtual void __stdcall cAITestMotionPlayer::ConnectAbility(unsigned int **)
 0x0045DCE0,32,aimplyr.obj,game,todo,public: virtual void __stdcall cAITestMotionPlayer::SetControl(int)
@@ -6577,7 +6577,7 @@ address,size,module,category,status,name
 0x004FCB00,96,collprop.obj,game,todo,ObjGetCollisionType
 0x004FCB60,32,collprop.obj,game,todo,ObjSetCollisionType
 0x004FCB80,2304,objmedia.obj,game,todo,ObjMediaTrans
-0x004FD480,96,objmedia.obj,game,todo,protected: struct tHashSetNode__* __thiscall cHashSetBase::Search(struct tHashSetKey__*) const
+0x004FD480,96,objmedia.obj,game,reconstructed,protected: struct tHashSetNode__* __thiscall cHashSetBase::Search(struct tHashSetKey__*) const
 0x004FD4E0,144,objmedia.obj,game,todo,public: class cPhysDynData * __thiscall cPhysModel::GetDynamics(int) const
 0x004FD570,32,objmedia.obj,game,todo,PortalMediumToObjMedium
 0x004FD590,112,phclimb.obj,game,todo,PhysObjIsClimbing
@@ -7862,10 +7862,10 @@ address,size,module,category,status,name
 0x00544DD0,16,netprops.obj,game,todo,"[thunk]: public: virtual void * __thiscall cSpecificProperty<struct IHostObjIDProperty, &struct _GUID const IID_IHostObjIDProperty, struct sHostObjID *, class cSparseHashPropertyStore<class cHostObjIDOps>>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x00544DE0,16,netprops.obj,game,todo,[thunk]: public: virtual void * __thiscall cHostObjIDProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00544DF0,16,netprops.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IHostObjIDProperty, &struct _GUID const IID_IHostObjIDProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x00544E00,288,wrfunc.obj,game,todo,ComputeCellForLocation
-0x00544F20,48,wrfunc.obj,game,todo,PortalDistPointFromPlane
-0x00544F50,48,wrfunc.obj,game,todo,PortalTestLocationInsidePlane
-0x00544F80,80,wrfunc.obj,game,todo,PortalTestInCell
+0x00544E00,288,wrfunc.obj,game,reconstructed,ComputeCellForLocation
+0x00544F20,48,wrfunc.obj,game,reconstructed,PortalDistPointFromPlane
+0x00544F50,48,wrfunc.obj,game,reconstructed,PortalTestLocationInsidePlane
+0x00544F80,80,wrfunc.obj,game,reconstructed,PortalTestInCell
 0x00544FD0,192,wrfunc.obj,game,todo,PortalMovePointInsideCell
 0x00545090,800,wrfunc.obj,game,todo,PortalComputeBoundingSphere
 0x005453B0,448,wrfunc.obj,game,todo,portal_crosses_bbox
@@ -11207,14 +11207,14 @@ address,size,module,category,status,name
 0x005D5FB0,112,str.obj,tech,todo,"public: void __cdecl cAnsiStr::FmtStr(char const *, ...)"
 0x005D6090,48,hashset.obj,tech,todo,public: static void * __cdecl sHashSetChunk::operator new(unsigned int)
 0x005D60C0,48,hashset.obj,tech,todo,"public: static void __cdecl sHashSetChunk::operator delete(void *, unsigned int)"
-0x005D60F0,112,hashset.obj,tech,todo,public: __thiscall cHashSetBase::cHashSetBase(unsigned int)
-0x005D6160,96,hashset.obj,tech,todo,public: virtual __thiscall cHashSetBase::~cHashSetBase(void)
-0x005D61C0,96,hashset.obj,tech,todo,public: void __thiscall cHashSetBase::SetEmpty(void)
-0x005D6220,128,hashset.obj,tech,todo,private: struct tHashSetNode__* __thiscall cHashSetBase::ScanNext(struct tHashSetHandle &) const
-0x005D62A0,192,hashset.obj,tech,todo,protected: struct tHashSetNode__* __thiscall cHashSetBase::Insert(struct tHashSetNode__*)
-0x005D6360,80,hashset.obj,tech,todo,protected: struct tHashSetNode__* __thiscall cHashSetBase::RemoveByHandle(struct tHashSetHandle const &)
-0x005D63B0,480,hashset.obj,tech,todo,public: void __thiscall cHashSetBase::Resize(unsigned int)
-0x005D6590,64,hashset.obj,tech,todo,protected: static unsigned int __fastcall cHashSetBase::NextPrime(unsigned int)
+0x005D60F0,112,hashset.obj,tech,reconstructed,public: __thiscall cHashSetBase::cHashSetBase(unsigned int)
+0x005D6160,96,hashset.obj,tech,reconstructed,public: virtual __thiscall cHashSetBase::~cHashSetBase(void)
+0x005D61C0,96,hashset.obj,tech,reconstructed,public: void __thiscall cHashSetBase::SetEmpty(void)
+0x005D6220,128,hashset.obj,tech,reconstructed,private: struct tHashSetNode__* __thiscall cHashSetBase::ScanNext(struct tHashSetHandle &) const
+0x005D62A0,192,hashset.obj,tech,reconstructed,protected: struct tHashSetNode__* __thiscall cHashSetBase::Insert(struct tHashSetNode__*)
+0x005D6360,80,hashset.obj,tech,reconstructed,protected: struct tHashSetNode__* __thiscall cHashSetBase::RemoveByHandle(struct tHashSetHandle const &)
+0x005D63B0,480,hashset.obj,tech,reconstructed,public: void __thiscall cHashSetBase::Resize(unsigned int)
+0x005D6590,64,hashset.obj,tech,reconstructed,protected: static unsigned int __fastcall cHashSetBase::NextPrime(unsigned int)
 0x005D65D0,48,filespec.obj,tech,todo,public: __thiscall cFileSpec::cFileSpec(class cFileSpec const &)
 0x005D6600,96,filespec.obj,tech,todo,public: __thiscall cFileSpec::cFileSpec(char const *)
 0x005D6660,176,filespec.obj,tech,todo,"public: __thiscall cFileSpec::cFileSpec(class cFilePath const &, char const *)"
@@ -13323,7 +13323,7 @@ address,size,module,category,status,name
 0x0062D1D0,0,scrptman.obj,game,todo,public: virtual void * __thiscall cScriptMan::`vector deleting dtor'(unsigned int)
 0x0062D1D0,32,scrptman.obj,game,todo,public: virtual void * __thiscall cScriptMan::`scalar deleting dtor'(unsigned int)
 0x0062D1F0,352,scrptman.obj,game,todo,public: virtual __thiscall cScriptMan::~cScriptMan(void)
-0x0062D350,32,scrptman.obj,game,todo,protected: struct tHashSetNode__* __thiscall cHashSetBase::GetFirst(struct tHashSetHandle &) const
+0x0062D350,32,scrptman.obj,game,reconstructed,protected: struct tHashSetNode__* __thiscall cHashSetBase::GetFirst(struct tHashSetHandle &) const
 0x0062D370,256,scrptman.obj,game,todo,public: virtual long __stdcall cScriptMan::GameInit(void)
 0x0062D470,176,scrptman.obj,game,todo,public: virtual long __stdcall cScriptMan::GameEnd(void)
 0x0062D520,32,scrptman.obj,game,todo,public: virtual long __stdcall cScriptMan::SetModuleDatapath(struct Datapath const *)
@@ -14192,34 +14192,34 @@ address,size,module,category,status,name
 0x00651060,48,inftrees.obj,tech,todo,inflate_trees_fixed
 0x00651090,320,infutil.obj,tech,todo,inflate_flush
 0x006511D0,928,inffast.obj,tech,todo,inflate_fast
-0x00651590,16,tagfile.obj,tech,todo,protected: virtual struct tHashSetKey__* __thiscall TagFileTable::GetKey(struct tHashSetNode__*) const
+0x00651590,16,tagfile.obj,tech,reconstructed,protected: virtual struct tHashSetKey__* __thiscall TagFileTable::GetKey(struct tHashSetNode__*) const
 0x006515A0,112,tagfile.obj,tech,todo,public: void __thiscall TagFileTable::Write(struct _iobuf *)
-0x00651610,80,tagfile.obj,tech,todo,public: virtual __thiscall TagFileTable::~TagFileTable(void)
-0x00651660,0,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileTable::`vector deleting dtor'(unsigned int)
-0x00651660,32,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileTable::`scalar deleting dtor'(unsigned int)
-0x00651680,160,tagfile.obj,tech,todo,public: void __thiscall TagFileTable::Read(struct _iobuf *)
-0x00651720,96,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileBase::QueryInterface(struct _GUID const &, void **)"
-0x00651780,16,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall TagFileBase::AddRef(void)
-0x00651790,48,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall TagFileBase::Release(void)
-0x006517C0,80,tagfile.obj,tech,todo,public: virtual __thiscall TagFileBase::~TagFileBase(void)
-0x00651810,0,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileBase::`vector deleting dtor'(unsigned int)
-0x00651810,32,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileBase::`scalar deleting dtor'(unsigned int)
-0x00651830,16,tagfile.obj,tech,todo,public: virtual struct VersionNum const * __stdcall TagFileBase::GetVersion(void)
-0x00651840,112,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall TagFileBase::BlockSize(struct _TagFileTag const *)
-0x006518B0,16,tagfile.obj,tech,todo,public: virtual struct _TagFileTag const * __stdcall TagFileBase::CurrentBlock(void)
-0x006518C0,128,tagfile.obj,tech,todo,protected: void __thiscall TagFileBase::SetCurBlock(struct _TagFileTag const *)
-0x00651940,144,tagfile.obj,tech,todo,"protected: int __thiscall TagFileBase::PrepSeek(unsigned long &, enum TagFileSeekMode)"
-0x006519D0,128,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileBase::Seek(unsigned long, enum TagFileSeekMode)"
-0x00651A50,32,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall TagFileBase::Tell(void)
-0x00651A70,32,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall TagFileBase::TellFromEnd(void)
-0x00651A90,96,tagfile.obj,tech,todo,"public: virtual long __stdcall cTagIter::QueryInterface(struct _GUID const &, void **)"
-0x00651AF0,16,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall cTagIter::AddRef(void)
-0x00651B00,48,tagfile.obj,tech,todo,public: virtual unsigned long __stdcall cTagIter::Release(void)
-0x00651B30,64,tagfile.obj,tech,todo,public: virtual struct ITagFileIter * __stdcall TagFileBase::Iterate(void)
-0x00651B70,48,tagfile.obj,tech,todo,public: virtual long __stdcall cTagIter::Start(void)
-0x00651BA0,32,tagfile.obj,tech,todo,public: virtual long __stdcall cTagIter::Next(void)
-0x00651BC0,0,tagfile.obj,tech,todo,public: virtual void * __thiscall cTagIter::`vector deleting dtor'(unsigned int)
-0x00651BC0,32,tagfile.obj,tech,todo,public: virtual void * __thiscall cTagIter::`scalar deleting dtor'(unsigned int)
+0x00651610,80,tagfile.obj,tech,reconstructed,public: virtual __thiscall TagFileTable::~TagFileTable(void)
+0x00651660,0,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileTable::`vector deleting dtor'(unsigned int)
+0x00651660,32,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileTable::`scalar deleting dtor'(unsigned int)
+0x00651680,160,tagfile.obj,tech,reconstructed,public: void __thiscall TagFileTable::Read(struct _iobuf *)
+0x00651720,96,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileBase::QueryInterface(struct _GUID const &, void **)"
+0x00651780,16,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall TagFileBase::AddRef(void)
+0x00651790,48,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall TagFileBase::Release(void)
+0x006517C0,80,tagfile.obj,tech,reconstructed,public: virtual __thiscall TagFileBase::~TagFileBase(void)
+0x00651810,0,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileBase::`vector deleting dtor'(unsigned int)
+0x00651810,32,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileBase::`scalar deleting dtor'(unsigned int)
+0x00651830,16,tagfile.obj,tech,reconstructed,public: virtual struct VersionNum const * __stdcall TagFileBase::GetVersion(void)
+0x00651840,112,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall TagFileBase::BlockSize(struct _TagFileTag const *)
+0x006518B0,16,tagfile.obj,tech,reconstructed,public: virtual struct _TagFileTag const * __stdcall TagFileBase::CurrentBlock(void)
+0x006518C0,128,tagfile.obj,tech,reconstructed,protected: void __thiscall TagFileBase::SetCurBlock(struct _TagFileTag const *)
+0x00651940,144,tagfile.obj,tech,reconstructed,"protected: int __thiscall TagFileBase::PrepSeek(unsigned long &, enum TagFileSeekMode)"
+0x006519D0,128,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileBase::Seek(unsigned long, enum TagFileSeekMode)"
+0x00651A50,32,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall TagFileBase::Tell(void)
+0x00651A70,32,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall TagFileBase::TellFromEnd(void)
+0x00651A90,96,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall cTagIter::QueryInterface(struct _GUID const &, void **)"
+0x00651AF0,16,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall cTagIter::AddRef(void)
+0x00651B00,48,tagfile.obj,tech,reconstructed,public: virtual unsigned long __stdcall cTagIter::Release(void)
+0x00651B30,64,tagfile.obj,tech,reconstructed,public: virtual struct ITagFileIter * __stdcall TagFileBase::Iterate(void)
+0x00651B70,48,tagfile.obj,tech,reconstructed,public: virtual long __stdcall cTagIter::Start(void)
+0x00651BA0,32,tagfile.obj,tech,reconstructed,public: virtual long __stdcall cTagIter::Next(void)
+0x00651BC0,0,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall cTagIter::`vector deleting dtor'(unsigned int)
+0x00651BC0,32,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall cTagIter::`scalar deleting dtor'(unsigned int)
 0x00651BE0,144,tagfile.obj,tech,todo,public: __thiscall TagFileWrite::TagFileWrite(char const *)
 0x00651C70,0,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileWrite::`vector deleting dtor'(unsigned int)
 0x00651C70,32,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileWrite::`scalar deleting dtor'(unsigned int)
@@ -14227,19 +14227,19 @@ address,size,module,category,status,name
 0x00651D40,416,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileWrite::OpenBlock(struct _TagFileTag const *, struct VersionNum *)"
 0x00651EE0,112,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileWrite::Write(char const *, int)"
 0x00651F50,32,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileWrite::Move(char *, int)"
-0x00651F70,288,tagfile.obj,tech,todo,public: __thiscall TagFileRead::TagFileRead(char const *)
-0x00652090,0,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileRead::`vector deleting dtor'(unsigned int)
-0x00652090,32,tagfile.obj,tech,todo,public: virtual void * __thiscall TagFileRead::`scalar deleting dtor'(unsigned int)
-0x006520B0,16,tagfile.obj,tech,todo,public: virtual __thiscall TagFileRead::~TagFileRead(void)
-0x006520C0,224,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileRead::OpenBlock(struct _TagFileTag const *, struct VersionNum *)"
-0x006521A0,32,tagfile.obj,tech,todo,public: virtual long __stdcall TagFileRead::CloseBlock(void)
-0x006521C0,96,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileRead::Read(char *, int)"
-0x00652220,16,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileRead::Write(char const *, int)"
-0x00652230,32,tagfile.obj,tech,todo,"public: virtual long __stdcall TagFileRead::Move(char *, int)"
-0x00652250,96,tagfile.obj,tech,todo,"public: static struct ITagFile * __cdecl TagFileBase::Open(char const *, enum TagFileOpenMode)"
-0x006522B0,32,tagfile.obj,tech,todo,TagFileOpen
-0x006522D0,96,tagfile.obj,tech,todo,"protected: virtual int __thiscall cHashSet<struct TagTableEntry *, struct _TagFileTag const *, struct TagHashFunctions>::IsEqual(struct tHashSetKey__*, struct tHashSetKey__*) const"
-0x00652330,16,tagfile.obj,tech,todo,"protected: virtual unsigned int __thiscall cHashSet<struct TagTableEntry *, struct _TagFileTag const *, struct TagHashFunctions>::Hash(struct tHashSetKey__*) const"
+0x00651F70,288,tagfile.obj,tech,reconstructed,public: __thiscall TagFileRead::TagFileRead(char const *)
+0x00652090,0,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileRead::`vector deleting dtor'(unsigned int)
+0x00652090,32,tagfile.obj,tech,reconstructed,public: virtual void * __thiscall TagFileRead::`scalar deleting dtor'(unsigned int)
+0x006520B0,16,tagfile.obj,tech,reconstructed,public: virtual __thiscall TagFileRead::~TagFileRead(void)
+0x006520C0,224,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileRead::OpenBlock(struct _TagFileTag const *, struct VersionNum *)"
+0x006521A0,32,tagfile.obj,tech,reconstructed,public: virtual long __stdcall TagFileRead::CloseBlock(void)
+0x006521C0,96,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileRead::Read(char *, int)"
+0x00652220,16,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileRead::Write(char const *, int)"
+0x00652230,32,tagfile.obj,tech,reconstructed,"public: virtual long __stdcall TagFileRead::Move(char *, int)"
+0x00652250,96,tagfile.obj,tech,reconstructed,"public: static struct ITagFile * __cdecl TagFileBase::Open(char const *, enum TagFileOpenMode)"
+0x006522B0,32,tagfile.obj,tech,reconstructed,TagFileOpen
+0x006522D0,96,tagfile.obj,tech,reconstructed,"protected: virtual int __thiscall cHashSet<struct TagTableEntry *, struct _TagFileTag const *, struct TagHashFunctions>::IsEqual(struct tHashSetKey__*, struct tHashSetKey__*) const"
+0x00652330,16,tagfile.obj,tech,reconstructed,"protected: virtual unsigned int __thiscall cHashSet<struct TagTableEntry *, struct _TagFileTag const *, struct TagHashFunctions>::Hash(struct tHashSetKey__*) const"
 0x00652340,112,memtfile.obj,tech,todo,public: virtual __thiscall cMemTagTable::~cMemTagTable(void)
 0x006523B0,0,memtfile.obj,tech,todo,public: virtual void * __thiscall cMemTagTable::`vector deleting dtor'(unsigned int)
 0x006523B0,32,memtfile.obj,tech,todo,public: virtual void * __thiscall cMemTagTable::`scalar deleting dtor'(unsigned int)
@@ -14273,8 +14273,8 @@ address,size,module,category,status,name
 0x00652980,0,memtfile.obj,tech,todo,public: virtual void * __thiscall cMemFileFactory::`vector deleting dtor'(unsigned int)
 0x00652980,48,memtfile.obj,tech,todo,public: virtual void * __thiscall cMemFileFactory::`scalar deleting dtor'(unsigned int)
 0x006529B0,96,memtfile.obj,tech,todo,"public: virtual long __stdcall cCTUnaggregated<struct ITagFileIter, &struct _GUID const IID_ITagFileIter, 0>::QueryInterface(struct _GUID const &, void **)"
-0x00652A10,48,vernum.obj,tech,todo,VersionNum2String
-0x00652A40,32,vernum.obj,tech,todo,VersionNumsCompare
+0x00652A10,48,vernum.obj,tech,reconstructed,VersionNum2String
+0x00652A40,32,vernum.obj,tech,reconstructed,VersionNumsCompare
 0x00652A60,112,entrywin.obj,tech,todo,WinMain
 0x00652AD0,6,comdlg32.dll,import,library,GetOpenFileNameA
 0x00652AD6,10,comdlg32.dll,import,library,GetSaveFileNameA

@@ -11,7 +11,10 @@
 // skip_intro, the main menu and New Game screen (stand-in in
 // UnportedMenu.cpp, drawn from res\intrface.crf), the mission's flags
 // from MISSFLAG.STR and its briefing movie (movie.cpp through the
-// platform movie player). Loading the mission is Phase 3.
+// platform movie player), then the mission (UnportedMission.cpp: world
+// rep and player start through the reconstructed loaders; drawing it is
+// Phase 3's renderer). ppc_mission (PortDebug.h) goes straight to a
+// mission.
 
 #include <stdio.h>
 #include <string.h>
@@ -26,8 +29,10 @@
 #include "filestrm.h"
 #include "init.h"
 #include "movie.h"
+#include "PortDebug.h"
 #include "storezip.h"
 #include "UnportedMenu.h"
+#include "UnportedMission.h"
 
 #define BOOT_WIDTH 640
 #define BOOT_HEIGHT 480
@@ -182,6 +187,31 @@ static void PlayIntro(void)
     PushMovieOrBookMode("intro");
 }
 
+// The game mode until the renderer exists: a black screen, the window's
+// messages (Escape or a click closes it) and the test hooks' script
+// commands (goto, where), which the shell runs while messages are pumped.
+static void StandInGameMode(void)
+{
+    MSG message;
+    DDBLTFX fx;
+
+    if (s_pPrimary != NULL) {
+        memset(&fx, 0, sizeof(fx));
+        fx.dwSize = sizeof(fx);
+        s_pPrimary->Blt(NULL, NULL, NULL, DDBLT_COLORFILL | DDBLT_WAIT, &fx);
+    }
+    ThiefLogAlways("boot: game mode stand-in (no renderer yet), Escape quits");
+    for (;;) {
+        while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
+            if (message.message == WM_QUIT)
+                return;
+            TranslateMessage(&message);
+            DispatchMessageA(&message);
+        }
+        Sleep(10);
+    }
+}
+
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
 {
     static char empty[1];
@@ -207,6 +237,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
     CoreEngineCreateObjects(argc, argv);
     ThiefLogAlways("boot: config read in %lu ms", (unsigned long)(GetTickCount() - start));
     LogConfig();
+    PortDebugInit();
+    mission = PortDebugMission();
     memset(&windowClass, 0, sizeof(windowClass));
     windowClass.lpfnWndProc = BootWindowProc;
     windowClass.hInstance = instance;
@@ -237,7 +269,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
     // cMissionLoopClient::OnFrame (drkmislp.cpp 0x00591440) state 1: the
     // intro unless skip_intro, which it then sets unless always_play_intro
     // (cam.cfg keeps it, so the intro plays once).
-    if (!config_get_raw("skip_intro", NULL, 0)) {
+    if (mission == 0 && !config_get_raw("skip_intro", NULL, 0)) {
         PushMovieOrBookMode("intro");
         if (!config_get_raw("always_play_intro", NULL, 0))
             config_set_string("skip_intro", "");
@@ -245,7 +277,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
     // State 2: the main menu and the New Game screen (stand-in); Start
     // Training resets the mission loop to mission 1, Skip Training to 2
     // (states 3 and 4: sim reset, no select_missions).
-    if (s_pPrimary != NULL && (zip = OpenArchive("intrface.crf")) != NULL) {
+    if (mission == 0 && s_pPrimary != NULL && (zip = OpenArchive("intrface.crf")) != NULL) {
         mission = StandInMenus(directDraw, s_pPrimary, zip, PlayIntro, &difficulty);
         zip->Release();
     }
@@ -256,10 +288,13 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
         // briefing B<nn> unless no_briefing.
         flags = LoadFlags(mission);
         sprintf(name, "B%02d", mission);
-        if (!(flags & 2))
+        if (!(flags & 2) && PortDebugMission() == 0)
             PushMovieOrBookMode(name);
-        // State 7: the loading mode, then the mission (Phase 3).
-        ThiefLogAlways("boot: difficulty %d; loading miss%d.mis is Phase 3 (not reconstructed)", difficulty, mission);
+        // State 7: the loading mode, then the mission. The difficulty
+        // reaches the quest data with the database load (Phase 3).
+        ThiefLogAlways("boot: difficulty %d, loading miss%d.mis", difficulty, mission);
+        if (StandInLoadMission(mission))
+            StandInGameMode();
     }
     ThiefLogAlways("boot: done");
     if (directSound != NULL)

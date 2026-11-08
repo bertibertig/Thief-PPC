@@ -55,6 +55,12 @@ restores the normal `options.cfg`. Exit code 0 only on `result=pass`.
 The script runner comes with the platform layer from Siedler4-PPC
 (`s4_autotest.c` → `thief_autotest.c`); keep scripts in `tests/autotest/`.
 
+Straight into a mission at a test position (port's test hooks,
+`Dark/PortDebug.h`; positions from `tests/locations/`): `--mission 1
+--at big_hall` sets `command_line=ppc_mission=1 ppc_location=...`;
+scripts can use `goto x,y,z,h,p,b` and `where`. The mission files
+(`miss1.mis`) must be in the Mac's game root (uploaded 2026-11-08).
+
 Comparison with the original: the same state in `thiefref` (software for
 the software path, `THIEFREF_HW=1` for RAVE), then
 `tools/compare_screens.py WIN.png MAC.png OUT` (to be copied from

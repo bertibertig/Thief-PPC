@@ -31,6 +31,10 @@
  *   timeout <s>          watchdog, quits with result=timeout (default 600)
  *   quit                 end the test and quit the game
  *
+ * Other commands go to the game's handler (ThiefAutotestSetGameCommands):
+ * the port's test hooks in Dark/PortDebug.cpp (goto, where), the same
+ * names as tools/thiefref.sh uses for the reference.
+ *
  * Screen checks (expect/waitfor in JA2) follow once the game's screens are
  * reconstructed. The end of the script behaves like "quit". */
 
@@ -73,6 +77,7 @@ static SDL_Keycode gHeldKey = SDLK_UNKNOWN;
 static Uint32 gReleaseTicks;
 static char gPendingShot[32];
 static int gPendingPointer;
+static int (*gGameCommand)(const char *command, const char *argument);
 
 static void AutotestLog(const char *format, ...)
 {
@@ -395,9 +400,18 @@ static int RunCommand(char *line)
         gNextLine = gLineCount;
         return 1;
     }
+    if (gGameCommand != NULL && gGameCommand(command, argument)) {
+        AutotestLog("%s %s", command, argument);
+        return 0;
+    }
     ++gFailures;
     AutotestLog("FAIL bad command '%s %s'", command, argument);
     return 0;
+}
+
+void ThiefAutotestSetGameCommands(int (*handler)(const char *command, const char *argument))
+{
+    gGameCommand = handler;
 }
 
 void ThiefAutotestStep(void)

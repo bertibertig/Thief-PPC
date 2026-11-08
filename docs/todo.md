@@ -149,24 +149,45 @@ reconstructed code on the PowerBook, then drawn by the software renderer.
 The stand-in startup loads the mission directly (as thiefref does with
 `load_file miss1.mis`), not through the menus.
 
-- [ ] Tag files: `tagfile.obj` (48 functions, `ITagFile` over a
-      `.mis/.gam`), `tagdbin`/`tagdbout`; format in
-      `re/formats/tagfile.md`. Host test: every chunk of all 17 missions
-      and `dark.gam` read like `tools/tagfile.py`.
+- [x] Tag files, read side: `tagfile.cpp` (TagFileRead, TagFileBase,
+      cTagIter, TagFileTable), `vernum.c`, cpptools `hashset.cpp`
+      (2026-11-08). Host test `tests/host/wr_test.cpp`: every block of
+      all 17 missions and `dark.gam` read like `tools/tagfile.py`.
+- [ ] Tag files, write side (`TagFileWrite`, saves) and `tagdbin`/
+      `tagdbout`; `cHashSetBase` chain links from lgalloc's pools once
+      `pool.cpp` is reconstructed.
 - [ ] Database load: `dbfile.obj` (19: the mission/gamesys load, the
       dispatch to the load clients), `filevar` (11); `default_gamesys`
-      (`dark.gam`) from the config.
-- [ ] World rep: `wrloop.obj` (`ReadWR` 0x0045D4B0, `ReadWriteLight`
-      0x0045D820, `FreeWR`, the static `WR` chunk loader 0x0045DA90),
-      `wrfunc` (12), the portal cell structures (`re/formats/wr.md`).
-      Host test: all 17 missions byte-exact at the chunk end, as
-      `tools/wrread.py`; `miss1.mis` 1104 cells, 11,759 polygons.
-- [ ] m3.1: `miss1.mis` world rep loaded on the PowerBook (counts and
-      load time in the log), then the start position (`L$PlayerFac`,
-      `P$Position`).
+      (`dark.gam`) from the config. The stand-in
+      (`Dark/UnportedMission.cpp`) calls the world rep loader directly and
+      reads the player start from `L$PlayerFac`/`P$Position`.
+- [x] World rep: `wrloop` read side (`ReadWR`, `ReadWriteNonPtrPortalCell`,
+      `ReadWriteLight`, `FreeWR`, the `WR` chunk loader), `wrbsp` read side
+      (`wrBspTreeRead`, extra planes, `wrBspTreeRefCells`,
+      `wrBspFindLeaf`), `wrfunc` cell lookup (`ComputeCellForLocation`,
+      `PortalTestInCell`) (2026-11-08). Host test: all 17 missions match
+      `tools/wrread.py`, start cells match a brute-force plane test.
+- [ ] `wrfunc` rest (`PortalMovePointInsideCell`, bounding spheres,
+      `PortalCellsInArea`, vision blocking); the calls the loader leaves
+      out (surface cache, object refs, dynamic/animated lights, water,
+      families, `texture_Load`, the BRLIST/room loader 0x004066F0).
+- [x] m3.1: `miss1.mis` world rep loaded on the PowerBook in 294 ms,
+      player start in cell 750 (2026-11-08, `tests/autotest/m3_1.txt`).
+- [x] Test positions and teleports for single places (2026-11-08):
+      `tests/locations/miss1.txt`, `tools/thiefcam.py`; thiefref `goto`,
+      `where`, `cmd`, `hold`, `THIEFREF_AT`; port `ppc_mission`,
+      `ppc_location`, script commands `goto`/`where`
+      (`Dark/PortDebug.cpp`), `machw.py autotest --mission --at`.
+- [ ] Test hooks once the systems exist: the port's `goto` must move the
+      renderer's camera (Phase 3 renderer) and, in Phase 5, the player
+      object (as `THIEFREF_AT`); a port console for the original's
+      commands (`add_hp`, `ai_aware_of_player`, ...) with the command
+      system. More named positions per mission as the renderer and the
+      training's segments need them (`thiefref.sh where NAME`).
+- [ ] Release m3.1 (private release with the build).
 - [ ] Textures: resource manager (res 95, rest of namedres 432: the
       store manager, `storeman`/`storedir`/`defstfct`/`zipstfct`, the
-      Enumerate*/content iterator, cpptools `cHashSet`,
+      Enumerate*/content iterator (cpptools `cHashSet` exists),
       `cFileSpec`/`cFilePath`), `family` (25, `fam.crf`), `texmem` (26),
       `txtrpal` (6).
 - [ ] Startup tech libraries for the screen: appcore (35, aggregate and

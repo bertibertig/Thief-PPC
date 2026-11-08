@@ -23,6 +23,9 @@ int ThiefAutotestWantsPointer(void);
 void ThiefAutotestShutdown(void);
 int ThiefAutotestActive(void);
 int ThiefAutotestShouldQuit(void);
+/* The game's own script commands: the handler returns 1 when it knew the
+   command (Dark/PortDebug.cpp). */
+void ThiefAutotestSetGameCommands(int (*handler)(const char *command, const char *argument));
 
 
 #ifdef __cplusplus

@@ -1,0 +1,103 @@
+// Thief PPC: stand-in for loading a mission (Phase 3, m3.1).
+//
+// The original loads a mission through the database (dbfile.cpp
+// dbLoad/dbLoadTagFile 0x0040B170: the tag file opened by name through
+// the datapath, then a load message to every database client: the world
+// rep (wrloop.cpp), the object system, properties, links, ...). Of those
+// clients only the world rep is reconstructed. This stand-in opens the
+// mission with the reconstructed tag file library, hands it to the world
+// rep loader and reads the player start the way the object system would
+// find it: the PlayerFactory link's source (L$PlayerFac) and its position
+// property (P$Position, re/formats/tagfile.md). Then the test camera goes
+// to the start, or to ppc_location (PortDebug.cpp).
+
+#include "UnportedMission.h"
+
+#include <stdio.h>
+
+#include "cfgtool.h"
+#include "PortDebug.h"
+#include "tagfile.h"
+#include "wrdb.h"
+
+// The player start: the PlayerFactory link's source object and its
+// position (obj s32, size u32, then position 3 f32, cell s16, hint s16,
+// bank, pitch, heading u16).
+static int ReadPlayerStart(ITagFile *file, sPortDebugCamera *camera)
+{
+    static const TagFileTag linkTag = { "L$PlayerFac" }, posTag = { "P$Position" };
+    VersionNum version = { 0x7FFF, 0 };
+    long source, obj, size;
+
+    if (file->OpenBlock(&linkTag, &version) != 0)
+        return FALSE;
+    TagFileReadLE32(file); // link id
+    source = TagFileReadLE32(file);
+    file->CloseBlock();
+    version.major = 0x7FFF;
+    if (file->OpenBlock(&posTag, &version) != 0)
+        return FALSE;
+    while (file->TellFromEnd() >= 8) {
+        obj = TagFileReadLE32(file);
+        size = TagFileReadLE32(file);
+        if (obj == source && size >= 22) {
+            camera->pos.x = TagFileReadFloat(file);
+            camera->pos.y = TagFileReadFloat(file);
+            // The camera is the player's head: PLAYER_HEAD_POS (physapi.h,
+            // half the height 6 minus the radius 1.2) above the object.
+            camera->pos.z = TagFileReadFloat(file) + 1.8f;
+            TagFileReadLE32(file); // cell, hint
+            camera->bank = (ushort)TagFileReadLE16(file) * 360.0f / 65536.0f;
+            camera->pitch = (ushort)TagFileReadLE16(file) * 360.0f / 65536.0f;
+            camera->heading = (ushort)TagFileReadLE16(file) * 360.0f / 65536.0f;
+            file->CloseBlock();
+            ThiefLogAlways("mission: player start is object %ld", source);
+            return TRUE;
+        }
+        file->Seek((ulong)size, kTagSeekFromHere);
+    }
+    file->CloseBlock();
+    return FALSE;
+}
+
+int StandInLoadMission(int mission)
+{
+    char name[16], path[256];
+    ITagFile *file;
+    DWORD start;
+    sPortDebugCamera camera;
+    int i, polys = 0, render = 0, portals = 0;
+
+    sprintf(name, "miss%d.mis", mission);
+    // dbLoad finds the file through the datapath of load_path.
+    if (!find_file_in_config_path(path, name, "load_path"))
+        strcpy(path, name);
+    start = GetTickCount();
+    file = TagFileOpen(path, kTagOpenRead);
+    if (file == NULL) {
+        ThiefLogAlways("mission: cannot open %s", path);
+        return FALSE;
+    }
+    ThiefLogAlways("mission: %s opened in %lu ms", path, (unsigned long)(GetTickCount() - start));
+    start = GetTickCount();
+    if (!WrLoadFromTagFile(file)) {
+        ThiefLogAlways("mission: no world rep in %s", path);
+        file->Release();
+        return FALSE;
+    }
+    for (i = 0; i < wr_num_cells; ++i) {
+        polys += wr_cell[i]->num_polys;
+        render += wr_cell[i]->num_render_polys;
+        portals += wr_cell[i]->num_portal_polys;
+    }
+    ThiefLogAlways("mission: world rep %d cells, %d polygons (%d rendered, %d portals), %d BSP nodes in %lu ms",
+                   wr_num_cells, polys, render, portals, g_wrBspTreeSize, (unsigned long)(GetTickCount() - start));
+    if (ReadPlayerStart(file, &camera))
+        PortDebugSetCamera(&camera, "player start");
+    else
+        ThiefLogAlways("mission: no player start");
+    file->Release();
+    if (PortDebugStartLocation(&camera))
+        PortDebugSetCamera(&camera, "ppc_location");
+    return TRUE;
+}

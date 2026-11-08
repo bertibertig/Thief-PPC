@@ -1,0 +1,24 @@
+    337 debug: ppc_mission 1 (no intro, menus, briefing)
+    341 debug: ppc_location -120.00,75.00,5.60,90.0,0.0,0.0
+    433 boot: difficulty 0, loading miss1.mis
+    442 mission: miss1.mis opened in 4 ms
+    735 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+    740 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 294 ms
+    746 mission: player start is object 5
+    750 camera (player start): 28.50 6.50 7.80  208.1 0.0 0.0  cell 750
+    761 camera (ppc_location): -120.00 75.00 5.60  90.0 0.0 0.0  cell 629
+    771 boot: game mode stand-in (no renderer yet), Escape quits
+   3824 camera (where): -120.00 75.00 5.60  90.0 0.0 0.0  cell 629
+   3837 camera (goto): 2.00 0.00 8.10  180.0 0.0 0.0  cell 842
+   3848 camera (where): 2.00 0.00 8.10  180.0 0.0 0.0  cell 842
+   3860 camera (goto): -140.00 220.00 5.60  180.0 0.0 0.0  cell 1102
+   3872 camera (goto): 9999.00 0.00 0.00  0.0 0.0 0.0  cell -1
+   3913 boot: done
+t=10 f=0 start script=m3_1.txt commands=9
+t=3590 f=2 where 
+t=3601 f=2 goto 2.00,0.00,8.10,180,0,0
+t=3613 f=2 where 
+t=3625 f=2 goto -140,220,5.6,180,0,0
+t=3637 f=2 goto 9999,0,0
+t=3645 f=2 mark m3_1 done
+t=3662 f=2 result=pass failures=0 shots=0 frames=2

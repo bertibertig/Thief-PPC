@@ -109,6 +109,7 @@ def read_wr(path):
     light_this = r.raw(0x28 * 0x20)
     (num_anim_map,) = r.take("I")
     anim_map = [r.take("2H") for _ in range(num_anim_map)]
+    light_end = r.p - start  # where the game's loader stops reading
     # load_csg_internal_database 0x00556600 (csg.c, editor only): per cell one
     # brush face id per rendered polygon, then brushes, faces, references
     (csg_cells,) = r.take("I")
@@ -123,7 +124,8 @@ def read_wr(path):
     return {"version": chunk["version"], "cells": cells, "extra_planes": extra_planes,
             "bsp": bsp, "num_light": num_light, "num_dyn": num_dyn,
             "anim_light_to_cell": anim_map, "csg_brushes": num_brushes,
-            "brush_faces": brfaces, "data_size": data_size, "end": r.p, "chunk_end": r.end}
+            "brush_faces": brfaces, "data_size": data_size, "end": r.p, "chunk_end": r.end,
+            "light_end": light_end, "size": chunk["size"]}
 
 
 def main():

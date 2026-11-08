@@ -9,11 +9,14 @@
  *                    is closed after THIEF_HOST_SECONDS, or at
  * THIEF_HOST_SHOT_AT  this many seconds
  * THIEF_HOST_ESCAPE_AT  Escape is pressed (and released 0.2 s later)
+ * THIEF_HOST_ARGS     the game's command line (options.cfg command_line= on
+ *                    the Mac), e.g. "ppc_mission=1 ppc_location=..."
  * THIEF_HOST_SCRIPT   input script, one command per line ('#' comments):
  *                    wait <ms>, move <x> <y>, click <x> <y> (game picture
  *                    coordinates), key <Escape|Return|Space|letter>,
- *                    shot <file.bmp> [pointer]; the window closes at its
- *                    end
+ *                    shot <file.bmp> [pointer], the game's commands
+ *                    (goto, where: Dark/PortDebug.cpp); the window closes
+ *                    at its end
  */
 
 #include <stdarg.h>
@@ -108,6 +111,13 @@ static void WriteShot(const char *path, int pointer)
 /* THIEF_HOST_SCRIPT: the subset of the autotest commands (thief_autotest.c)
    the host needs to walk through the menus. */
 static FILE *gScript;
+static int (*gGameCommand)(const char *command, const char *argument);
+
+/* The game's own script commands (thief_autotest.h; Dark/PortDebug.cpp). */
+void ThiefAutotestSetGameCommands(int (*handler)(const char *command, const char *argument))
+{
+    gGameCommand = handler;
+}
 static DWORD gScriptWait;
 static UINT gKeyUp;
 static DWORD gKeyUpAt;
@@ -197,7 +207,7 @@ static void ScriptStep(void)
             if (flag != NULL)
                 *flag++ = 0;
             WriteShot(argument, flag != NULL && strcmp(flag, "pointer") == 0);
-        } else {
+        } else if (gGameCommand == NULL || !gGameCommand(command, argument)) {
             ThiefLog("host script: unknown command %s", command);
         }
     }
@@ -269,6 +279,8 @@ int main(void)
 
     if (!ThiefPlatformInitialize())
         return 1;
+    if (getenv("THIEF_HOST_ARGS"))
+        ThiefSetCommandLine(getenv("THIEF_HOST_ARGS"));
     result = WinMain((HINSTANCE)1, NULL, GetCommandLineA(), SW_SHOWNORMAL);
     ThiefLog("host: WinMain returned %d", result);
     ThiefPlatformShutdown();

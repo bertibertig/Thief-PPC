@@ -1,0 +1,15 @@
+# m3.1: the training mission's world rep loaded by the reconstructed code
+# (tagfile, wrloop, wrbsp, wrfunc). Run with
+#   tools/machw.py autotest tests/autotest/m3_1.txt --mission 1 --at big_hall
+# The log must show the load (cells, polygons, time), the player start in
+# cell 750 and ppc_location (big_hall) in cell 629; the test camera
+# commands move it (same positions as tools/thiefref.sh goto).
+timeout 120
+wait 3000
+where
+goto 2.00,0.00,8.10,180,0,0
+where
+goto -140,220,5.6,180,0,0
+goto 9999,0,0
+mark m3_1 done
+quit
