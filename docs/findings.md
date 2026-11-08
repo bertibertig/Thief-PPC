@@ -375,6 +375,9 @@ extra content later).
   hovered 148,255,82, selected 255,255,66) are not in either panel's
   palette. (The game mode's software renderer is 8-bit, see "DirectX use
   and the 8-bit display".)
+- Pointer: CURSOR.PCX (20x20, index 0 transparent, tip at the top left)
+  with its own palette (`cDarkPanel::CursorPalette` 0x0059C500 loads
+  `cursor` as a palette from `intrface`).
 - `cam.cfg` is rewritten at exit on the Mac too (`skip_intro` appears
   after the first run with the intro).
 

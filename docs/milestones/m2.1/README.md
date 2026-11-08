@@ -29,10 +29,12 @@ What is reconstructed and what stands in:
 - **Menus** (stand-in, `Dark/UnportedMenu.cpp`): drawn from the original
   resources the way `cDarkPanel` lays them out: panel picture, `*R.BIN`
   rectangles, German strings, FONTAA36/FONTAA20 on a 16-bit canvas, the
-  main menu's animations and logo, hover and selection colours. Not yet
-  the original's code: colours from thiefref screenshots, linear coverage
-  blending, the platform's pointer instead of CURSOR.PCX, and only the
-  buttons on the way into a mission work (docs/todo.md Phase 2 "Open").
+  main menu's animations and logo, hover and selection colours, and the
+  game's mouse pointer (CURSOR.PCX with its own palette, drawn over the
+  panel; a move refreshes only its old and new squares). Not yet the
+  original's code: colours from thiefref screenshots, linear coverage
+  blending, and only the buttons on the way into a mission work
+  (docs/todo.md Phase 2 "Open").
 
 Machine: PowerBook G3 Lombard 333 MHz, Mac OS 9.2.2, build
 `retro68/build-german-debug`:

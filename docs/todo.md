@@ -108,6 +108,9 @@ libraries moved to Phase 3, the reconstructed front end to Phase 6.
 - [x] m2.1: stand-in main menu and New Game screen (`Dark/UnportedMenu.cpp`)
       from MAIN/NEWGAME.PCX, `*R.BIN` rects, `german\*.STR`, the MAINM.STR
       animations and the German logo, FONTAA36/20 on a 16-bit canvas;
+      the game's pointer (CURSOR.PCX with its own palette, as
+      `cDarkPanel::CursorPalette` 0x0059C500 loads it; the platform's
+      Windows-cursor pointer has no images for Thief);
       "Training Anfangen" (mission 1) and "Training überspringen"
       (mission 2) with the difficulty. PowerBook autotests
       `m2_menu.txt`, `m2_movies.txt` pass.
@@ -123,8 +126,6 @@ Open (what the m2.1 stand-ins leave out; the reconstruction is Phase 6):
       style (`uiGameLoadStyle`, default style 0x00780A40, `panel_`
       colours); coverage levels blended linearly, not through the font
       library's tluc16 tables (`flat16_flat8_tluc16_ubitmap`).
-- [ ] Game cursor (CURSOR.PCX, `cDarkPanel::CursorPalette`): the
-      platform's pointer is shown instead.
 - [ ] Main menu: Spiel laden, Optionen, Das Team do nothing; New Game:
       Optionen does nothing.
 - [ ] The difficulty is only logged: it must reach the quest data

@@ -14,6 +14,7 @@
 // The canvas is 16-bit as in the original (font_setup gives these fonts
 // the flat16 translucent blitter, and thiefref's text colours are not in
 // the panels' palettes): the 8-bit pictures go through their palette.
+// The pointer is CURSOR.PCX drawn over the canvas.
 // Not the original's: the text colours are taken from thiefref
 // screenshots (normal, hovered, selected) instead of the panel style, the
 // coverage levels are blended linearly instead of through the font
@@ -303,13 +304,47 @@ static void ConvertBitmap(const uchar *from, int fromRow, int width, int height,
     }
 }
 
-// The canvas into the primary through a 16-bit offscreen surface.
-static void Show(IDirectDraw *directDraw, IDirectDrawSurface *primary)
+// The mouse pointer: CURSOR.PCX with its own palette
+// (cDarkPanel::CursorPalette 0x0059C500), index 0 transparent, the tip at
+// its top left corner; drawn over the canvas, never into it.
+static grs_bitmap *s_pCursor;
+static ushort s_aCursorPixel[256];
+static int s_nMouseX = SCREEN_WIDTH / 2, s_nMouseY = SCREEN_HEIGHT / 2;
+
+static void CursorRect(RECT *rect)
+{
+    rect->left = s_nMouseX;
+    rect->top = s_nMouseY;
+    rect->right = s_pCursor ? s_nMouseX + s_pCursor->w : s_nMouseX;
+    rect->bottom = s_pCursor ? s_nMouseY + s_pCursor->h : s_nMouseY;
+    if (rect->right > SCREEN_WIDTH)
+        rect->right = SCREEN_WIDTH;
+    if (rect->bottom > SCREEN_HEIGHT)
+        rect->bottom = SCREEN_HEIGHT;
+}
+
+// An area of the canvas (NULL: all of it) with the pointer into the
+// primary through a 16-bit offscreen surface.
+static void Show(IDirectDraw *directDraw, IDirectDrawSurface *primary, const RECT *part)
 {
     static IDirectDrawSurface *offscreen;
     DDSURFACEDESC desc;
-    int y;
+    RECT area = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT }, pointer;
+    int x, y;
 
+    if (part != NULL) {
+        area = *part;
+        if (area.left < 0)
+            area.left = 0;
+        if (area.top < 0)
+            area.top = 0;
+        if (area.right > SCREEN_WIDTH)
+            area.right = SCREEN_WIDTH;
+        if (area.bottom > SCREEN_HEIGHT)
+            area.bottom = SCREEN_HEIGHT;
+        if (area.left >= area.right || area.top >= area.bottom)
+            return;
+    }
     if (offscreen == NULL) {
         memset(&desc, 0, sizeof(desc));
         desc.dwSize = sizeof(desc);
@@ -324,10 +359,20 @@ static void Show(IDirectDraw *directDraw, IDirectDrawSurface *primary)
     desc.dwSize = sizeof(desc);
     if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
         return;
-    for (y = 0; y < SCREEN_HEIGHT; ++y)
-        memcpy((uchar *)desc.lpSurface + y * desc.lPitch, s_aCanvas + y * SCREEN_WIDTH, SCREEN_WIDTH * 2);
+    for (y = area.top; y < area.bottom; ++y)
+        memcpy((uchar *)desc.lpSurface + y * desc.lPitch + area.left * 2, s_aCanvas + y * SCREEN_WIDTH + area.left,
+               (size_t)(area.right - area.left) * 2);
+    CursorRect(&pointer);
+    for (y = pointer.top > area.top ? pointer.top : area.top; s_pCursor && y < pointer.bottom && y < area.bottom; ++y) {
+        const uchar *source = s_pCursor->bits + (y - s_nMouseY) * s_pCursor->row;
+        ushort *to = (ushort *)((uchar *)desc.lpSurface + y * desc.lPitch);
+
+        for (x = pointer.left > area.left ? pointer.left : area.left; x < pointer.right && x < area.right; ++x)
+            if (source[x - s_nMouseX] != 0)
+                to[x] = s_aCursorPixel[source[x - s_nMouseX]];
+    }
     offscreen->Unlock(NULL);
-    primary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);
+    primary->BltFast((DWORD)area.left, (DWORD)area.top, offscreen, &area, DDBLTFAST_WAIT);
 }
 
 static void SetPalette(void)
@@ -438,6 +483,21 @@ static int RunPanel(IDirectDraw *directDraw, IDirectDrawSurface *primary, sMenuA
             case WM_LBUTTONDOWN:
                 x = (short)LOWORD(message.lParam);
                 y = (short)HIWORD(message.lParam);
+                if (x != s_nMouseX || y != s_nMouseY) {
+                    RECT before, after;
+
+                    CursorRect(&before);
+                    s_nMouseX = x;
+                    s_nMouseY = y;
+                    CursorRect(&after);
+                    // Only the pointer's old and new squares, unless the
+                    // whole panel is redrawn anyway.
+                    if (!dirty) {
+                        Show(directDraw, primary, &before);
+                        Show(directDraw, primary, &after);
+                        shown = GetTickCount();
+                    }
+                }
                 for (i = buttonCount - 1; i >= 0 && !Inside(&texts[buttons[i]].rect, x, y); --i)
                     ;
                 if (i != hover) {
@@ -479,7 +539,7 @@ static int RunPanel(IDirectDraw *directDraw, IDirectDrawSurface *primary, sMenuA
                     colour = 2;
                 DrawText(&texts[i], colour);
             }
-            Show(directDraw, primary);
+            Show(directDraw, primary, NULL);
             dirty = 0;
         }
         Sleep(10);
@@ -532,10 +592,21 @@ int StandInMenus(IDirectDraw *directDraw, IDirectDrawSurface *primary, cZipStora
     static const int newButtons[] = { 1, 2, 3, 4, 5, 6, 7 };
     sMenuText texts[8];
     sMenuAnim anims[4];
-    int animCount = 0, choice, mission = -1;
+    int animCount = 0, choice, mission = -1, i;
+    uchar cursorPalette[768];
+    POINT position;
 
     if (!LoadFont(zip, "FONTAA36.FON", &s_aFont[0]) || !LoadFont(zip, "FONTAA20.FON", &s_aFont[1]))
         return 0;
+    s_bRGB555 = ThiefDDrawIsRGB555();
+    memset(cursorPalette, 0, sizeof(cursorPalette));
+    s_pCursor = ReadPcx(zip, NULL, "CURSOR.PCX", cursorPalette);
+    for (i = 0; i < 256; ++i)
+        s_aCursorPixel[i] = Pack(cursorPalette[i * 3], cursorPalette[i * 3 + 1], cursorPalette[i * 3 + 2]);
+    if (GetCursorPos(&position)) {
+        s_nMouseX = (int)position.x;
+        s_nMouseY = (int)position.y;
+    }
     *difficulty = 0;
     while (mission < 0) {
         // cMainMenu::OnButtonList (0x00590B50).
@@ -573,6 +644,9 @@ int StandInMenus(IDirectDraw *directDraw, IDirectDrawSurface *primary, cZipStora
             ThiefLogAlways("menu: %s is not reconstructed", mainKeys[choice]);
         }
     }
+    if (s_pCursor != NULL)
+        s_Mem.Free(s_pCursor);
+    s_pCursor = NULL;
     f_free(s_aFont[0].data);
     f_free(s_aFont[1].data);
     memset(s_aFont, 0, sizeof(s_aFont));
