@@ -117,8 +117,8 @@ libraries moved to Phase 3, the reconstructed front end to Phase 6.
 
 Open (what the m2.1 stand-ins leave out; the reconstruction is Phase 6):
 
-- [ ] Movie sound not checked by ear on the PowerBook (the channel
-      opens, buffers are queued).
+- [x] Movie sound checked by ear on the PowerBook by the owner
+      (2026-11-08): plays correctly.
 - [ ] Movie frame rate: about 10 % of the frames dropped on the
       PowerBook (debug build); profile the decoder (Mana PPC's Indeo 4
       tuning) and the YUV conversion.

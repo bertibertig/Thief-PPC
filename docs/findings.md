@@ -341,10 +341,9 @@ extra content later).
 - Port: `Platform/thief_movie.cpp` (avi.c, FFmpeg 4.3's Indeo 5 decoder,
   YUV 4:1:0 to RGB555/565 doubled into the 8-bit primary's 16-bit
   shadow, Sound Manager channel). PowerBook (debug build): intro 421 of
-  466 frames shown in 31 s (44 dropped), B01 285 of 311; the sound was not
-  checked by ear. The movie shows in 16-bit colour on the 8-bit screen
-  (the original's renderer drew into the 8-bit canvas through
-  DirectShow's colour conversion).
+  466 frames shown in 31 s (44 dropped), B01 285 of 311; the sound plays
+  correctly (checked by ear by the owner). The movie and the menus run
+  on a 16-bit screen (see "Main menu and New Game panels").
 
 ## Main menu and New Game panels (2026-11-08, m2.1)
 

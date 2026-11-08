@@ -47,8 +47,8 @@ python3 tools/machw.py autotest tests/autotest/m2_movies.txt  # after uploading 
 Verified:
 
 - **PowerBook**: both autotests `result=pass`. Intro 423 of 466 frames
-  shown in 31 s (42 dropped), B01 290 of 310; the movie sound channel
-  opens, but the sound was not checked by ear. Main menu about 11 frames
+  shown in 31 s (42 dropped), B01 290 of 310; the owner listened to the
+  movie sound on the PowerBook: it plays correctly. Main menu about 11 frames
   per second while the animations run.
 - **Host** (`tools/host_run.sh`) against thiefref (m0.2): the New Game
   screen differs in 0.07 % of the pixels (mean difference 0.11); the main
