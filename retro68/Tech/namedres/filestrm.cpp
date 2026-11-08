@@ -5,10 +5,32 @@
 // (FileSpecJoin) until cpptools is reconstructed; the files are opened
 // with the C library as in the original, through the port's Windows path
 // mapping (thief_crt.h).
+//
+// Port deviation for speed: the original seeks before every Read and asks
+// ftell after it, relying on the CRT's buffer. Through Retro68's newlib
+// every small read became a File Manager call (the snd.crf directory scan,
+// three small reads per entry, took 4.2 s on the PowerBook). The port
+// reads the file unbuffered and keeps its own read cache of
+// FILESTREAM_CACHE_SIZE bytes; reads at least that large bypass it.
 
 #include "filestrm.h"
 
 #include "thief_crt.h"
+
+#define FILESTREAM_CACHE_SIZE 0x4000
+
+// Port: put the file at m_nPos unless it is there already.
+static int SeekTo(FILE *file, long *filePos, long position)
+{
+    if (*filePos == position)
+        return 1;
+    if (fseek(file, position, SEEK_SET) != 0) {
+        *filePos = -1;
+        return 0;
+    }
+    *filePos = position;
+    return 1;
+}
 
 // cFilePath(store path) + name, as cFileSpec::GetNameString returns it.
 static char *FileSpecJoin(const char *path, const char *name)
@@ -29,7 +51,8 @@ static char *FileSpecJoin(const char *path, const char *name)
 
 // Dromed.exe 0x0064E610
 cFileStream::cFileStream(IStore *store)
-    : m_nRefs(1), m_pStore(store), m_pFile(NULL), m_pFileSpec(NULL), m_nPos(0), m_nOpenCount(0)
+    : m_nRefs(1), m_pStore(store), m_pFile(NULL), m_pFileSpec(NULL), m_nPos(0), m_nOpenCount(0),
+      m_nFilePos(-1), m_pCache(NULL), m_nCacheStart(0), m_nCacheLength(0)
 {
     if (store != NULL)
         store->AddRef();
@@ -55,6 +78,7 @@ cFileStream::~cFileStream()
         f_free(m_pFileSpec);
         m_pFileSpec = NULL;
     }
+    f_free(m_pCache);
 }
 
 // The unaggregated COM base (cCTUnaggregated in the original).
@@ -103,7 +127,10 @@ int cFileStream::Open()
         f_free(name);
         if (m_pFile == NULL)
             return 0;
+        setvbuf(m_pFile, NULL, _IONBF, 0);
         m_nPos = 0;
+        m_nFilePos = 0;
+        m_nCacheLength = 0;
     }
     ++m_nOpenCount;
     return 1;
@@ -128,10 +155,10 @@ void cFileStream::GetName(char **name)
 // Dromed.exe 0x0064E8D0
 int cFileStream::SetPos(long position)
 {
-    if (m_pFile == NULL)
+    if (m_pFile == NULL || position < 0)
         return 0;
     m_nPos = position;
-    return fseek(m_pFile, position, SEEK_SET) == 0;
+    return 1;
 }
 
 // Dromed.exe 0x0064E900
@@ -140,16 +167,25 @@ long cFileStream::GetPos()
     return m_nPos;
 }
 
+// Port: bytes from the file itself at position, past the cache.
+long cFileStream::ReadRaw(long position, long bytes, char *buffer)
+{
+    long read;
+
+    if (!SeekTo(m_pFile, &m_nFilePos, position))
+        return 0;
+    read = (long)fread(buffer, 1, (size_t)bytes, m_pFile);
+    m_nFilePos = position + read;
+    return read;
+}
+
 // Dromed.exe 0x0064E910
 long cFileStream::ReadAbs(long start, long end, char *buffer)
 {
-    size_t bytes;
-
-    if (m_pFile == NULL || fseek(m_pFile, start, SEEK_SET) != 0)
+    if (m_pFile == NULL || start < 0)
         return -1;
-    bytes = fread(buffer, 1, (size_t)(end + 1 - start), m_pFile);
-    m_nPos = (long)bytes + start;
-    return (long)bytes;
+    m_nPos = start;
+    return Read(end + 1 - start, buffer);
 }
 
 // Dromed.exe 0x0064E970. Without an open file it opens one to measure.
@@ -178,23 +214,53 @@ long cFileStream::GetSize()
 // Dromed.exe 0x0064EA00
 long cFileStream::Read(long bytes, char *buffer)
 {
-    size_t read;
+    long done = 0;
 
     if (m_pFile == NULL || bytes <= 0)
         return -1;
-    fseek(m_pFile, m_nPos, SEEK_SET);
-    read = fread(buffer, 1, (size_t)bytes, m_pFile);
-    m_nPos = ftell(m_pFile);
-    return (long)read;
+    while (bytes > 0) {
+        long offset = m_nPos - m_nCacheStart, part;
+
+        if (offset >= 0 && offset < m_nCacheLength) {
+            part = m_nCacheLength - offset;
+            if (part > bytes)
+                part = bytes;
+            memcpy(buffer, m_pCache + offset, (size_t)part);
+        } else if (bytes >= FILESTREAM_CACHE_SIZE) {
+            part = ReadRaw(m_nPos, bytes, buffer);
+            if (part <= 0)
+                break;
+        } else {
+            if (m_pCache == NULL && (m_pCache = (char *)f_malloc(FILESTREAM_CACHE_SIZE)) == NULL)
+                return ReadRaw(m_nPos, bytes, buffer);
+            m_nCacheStart = m_nPos;
+            m_nCacheLength = ReadRaw(m_nPos, FILESTREAM_CACHE_SIZE, m_pCache);
+            if (m_nCacheLength <= 0) {
+                m_nCacheLength = 0;
+                break;
+            }
+            continue;
+        }
+        m_nPos += part;
+        buffer += part;
+        bytes -= part;
+        done += part;
+    }
+    return done;
 }
 
 // Dromed.exe 0x0064EA70
 short cFileStream::Getc()
 {
+    char c;
+
     if (m_pFile == NULL)
         return -1;
-    ++m_nPos;
-    return (short)fgetc(m_pFile);
+    if (Read(1, &c) != 1) {
+        ++m_nPos;
+        return -1;
+    }
+    return (uchar)c;
 }
 
 // Dromed.exe 0x0064EAA0
@@ -205,10 +271,10 @@ void cFileStream::ReadBlocks(void *buffer, long blockSize, tStoreStreamBlockCall
 
     if (m_pFile == NULL)
         return;
-    fseek(m_pFile, m_nPos, SEEK_SET);
     do {
-        long read = (long)fread(buffer, 1, (size_t)blockSize, m_pFile);
+        long read = ReadRaw(m_nPos, blockSize, (char *)buffer);
 
+        m_nPos += read;
         if (read < blockSize)
             done = 1;
         if (callback != NULL) {
@@ -218,7 +284,6 @@ void cFileStream::ReadBlocks(void *buffer, long blockSize, tStoreStreamBlockCall
         }
         ++block;
     } while (!done);
-    m_nPos = ftell(m_pFile);
 }
 
 // Dromed.exe 0x0064EB50: cFileSpec::GetModificationTime. Not used by the

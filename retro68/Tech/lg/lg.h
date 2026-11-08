@@ -16,8 +16,8 @@ typedef unsigned int uint;
 typedef unsigned long ulong;
 
 // lgalloc's malloc/free (function pointers at 0x00792900 / 0x00792908 in
-// Dromed.exe). The port uses the C library's until lgalloc is
-// reconstructed.
+// Dromed.exe, set to the CRT's). The C library's malloc is lgalloc in the
+// port too (Dark/main.cpp, Tech/lgalloc).
 #define f_malloc(size) malloc(size)
 #define f_free(block) free(block)
 

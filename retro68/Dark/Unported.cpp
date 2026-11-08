@@ -46,6 +46,7 @@ static cZipStorage *OpenArchive(const char *path)
 {
     cFileStream *file = new cFileStream(NULL);
     cZipStorage *zip;
+    DWORD start = GetTickCount();
 
     file->SetName(path);
     if (!file->Open()) {
@@ -55,6 +56,7 @@ static cZipStorage *OpenArchive(const char *path)
     }
     zip = new cZipStorage(NULL, file, path);
     file->Release();
+    ThiefLogAlways("boot: %s directory read in %lu ms", path, (unsigned long)(GetTickCount() - start));
     return zip;
 }
 

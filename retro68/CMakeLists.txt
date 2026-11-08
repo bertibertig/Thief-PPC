@@ -28,6 +28,7 @@ set(THIEF_PLATFORM_SOURCES
     Platform/rave_mac.c
     Platform/thief_autotest.c
     Platform/thief_prof.c
+    Platform/thief_mem.c
     Platform/sdl2_gl_stub.c
 )
 set(THIEF_PLATFORM_CXX_SOURCES
@@ -54,6 +55,13 @@ set(THIEF_TECH_C_SOURCES
 )
 set(THIEF_TECH_CXX_SOURCES
     Tech/lg/lgassert.cpp
+    Tech/lgalloc/heap.cpp
+    Tech/lgalloc/membase.cpp
+    Tech/lgalloc/memcore.cpp
+    Tech/lgalloc/multpool.cpp
+    Tech/lgalloc/poolimp.cpp
+    Tech/lgalloc/primallc.cpp
+    Tech/lgalloc/stdalloc.cpp
     Tech/lg/lglog.cpp
     Tech/namedres/filestrm.cpp
     Tech/namedres/pathutil.cpp
@@ -64,6 +72,7 @@ set(THIEF_TECH_CXX_SOURCES
 )
 # The reconstructed game (src\opt modules).
 set(THIEF_GAME_SOURCES
+    Dark/main.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
 )
@@ -73,6 +82,7 @@ set(THIEF_GAME_SOURCES
 set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgalloc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"

@@ -57,8 +57,15 @@
 - [x] m1.1 on the PowerBook (stand-in WinMain in `Dark/Unported.cpp`:
       MAIN.PCX + speech sample, `tests/autotest/m1_1.txt`, 2026-11-07).
       Not checked by ear (play position logged); released as m1.1.
-- [ ] Profile opening `snd.crf` (~4.2 s on the PowerBook for 4543
-      directory entries).
+- [x] Opening `snd.crf`: 4.2 s → 255 ms on the PowerBook (2026-11-08):
+      `cFileStream` read cache, lgalloc instead of Retro68's
+      one-`NewPtr`-per-`malloc` (findings "Allocator").
+- [x] lgalloc reconstructed (`membase`, `stdalloc`, `heap`, `poolimp`,
+      `multpool`, `primallc`, `memcore`; CRT override in `Dark/main.cpp`);
+      host stress test `tests/host/lgalloc_test.cpp`.
+- [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
+      `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
+      `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
 - [ ] storezip: Enumerate*/content iterator, hash sets (cpptools
       `cHashSet`), store manager (`storeman`, `storedir`, `defstfct`,
       `zipstfct`), `cFileSpec`/`cFilePath` (cpptools).

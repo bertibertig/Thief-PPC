@@ -21,6 +21,13 @@ extern "C" {
 void ThiefLog(const char *format, ...);
 void ThiefLogAlways(const char *format, ...);
 
+/* Raw memory for the bottom of lgalloc's chain (thief_mem.c): NewPtr
+   blocks on the Mac, the C library's on the host. */
+void *ThiefSysAlloc(unsigned long size);
+void *ThiefSysRealloc(void *block, unsigned long size);
+void ThiefSysFree(void *block);
+unsigned long ThiefSysSize(void *block);
+
 /* Little-endian fields of the game's data files and save games. */
 static inline unsigned short ThiefReadLE16(const void *source)
 {

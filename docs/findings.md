@@ -203,10 +203,39 @@ extra content later).
   header; the state packs into 32 bits for partial block decodes.
 - `grs_bitmap` (dev2d): bits, type (2 flat8, 3 flat16, 5 flat24), align
   (palette index), flags, w, h, row, wlog, hlog — 16 bytes.
-- PowerBook: opening `snd.crf` (4543 entries, 181 MB, all stored) takes
-  ~4.2 s in the debug build — one 46-byte read plus name read per entry
-  through `fseek`/`fread`. To be measured with the profiler before the
-  game loads sounds this way.
+- PowerBook: opening `snd.crf` (4543 entries, 181 MB, all stored) took
+  ~4.2 s in the debug build of m1.1. Measured split (2026-11-08):
+  `cFileStream` seeks before and `ftell`s after every read, and every
+  seek through Retro68's newlib was a File Manager call; with that gone
+  (own 16 KB read cache, `filestrm.cpp`) still 1.6 s, nearly all in
+  Retro68's `malloc` (one `NewPtr` per block, slow with thousands of
+  blocks in the heap: three blocks per directory entry). With lgalloc
+  in place: **255 ms**; `intrface.crf` 58 ms. Name lookup (linked lists
+  instead of the original hash sets) costs ~170 ms of it.
+
+## Allocator: lgalloc (2026-11-08)
+
+- `main.obj` contains `allocovr.h`: the CRT's `malloc`, `free`,
+  `realloc`, `calloc`, `_msize`, `_heap_init` (0x0066A010 ..) all go to
+  `g_pMalloc`; `operator new`/`delete` call `malloc`/`free`. So every
+  allocation of the game is lgalloc's.
+- `HeapInit` (memcore, 0x0066A470) builds a chain from `lg.ini`
+  `[Allocator]` (UseExternal 0, Heap 1, MultiPool 1, Timings 0, Debug 2 →
+  off). The shipped `lg.ini` has no such section, so the chain is
+  `cPrimaryMalloc` (cap 32 MB, page function, peak) → `cMultiPool` →
+  `cHeap` → `cStdAlloc` (a Win32 `HeapCreate` heap).
+- `cMultiPool`: requests up to 1 KB from 256 table entries (one per 4
+  bytes); one pool per entry up to 64 bytes, then pools cover 8, 16, 32,
+  64, 128 bytes. Each block has a 4-byte size header (user blocks are
+  4-byte aligned). `cPoolAllocator` threads ~2 KB blocks
+  (0x800 / element size elements) from `cPoolCore`, a bump allocator in
+  64 MB of reserved address space that is never freed.
+- `cHeap`: first fit on core blocks of at least 0x22000 bytes; 16-byte
+  headers (size, previous block, magic 0x2D3F98A1 free / 0x98A12D3F
+  used); requests below 32 KB get 1/16 slack; a split needs more than
+  1 KB left over. `Realloc` frees the old block even when the new
+  allocation failed; `DoMinimize` does not decrement the free core count
+  (both kept).
 
 ## Open questions
 

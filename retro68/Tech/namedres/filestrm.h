@@ -34,6 +34,13 @@ private:
     char *m_pFileSpec;  // +0x10 (a cFileSpec in the original)
     long m_nPos;        // +0x14
     int m_nOpenCount;   // +0x18
+
+    // Port: the read cache (see filestrm.cpp).
+    long ReadRaw(long position, long bytes, char *buffer);
+    long m_nFilePos;    // where m_pFile stands, -1 unknown
+    char *m_pCache;
+    long m_nCacheStart;
+    long m_nCacheLength;
 };
 
 #endif

@@ -14873,52 +14873,52 @@ address,size,module,category,status,name
 0x00669580,160,mbtoupr.obj,crt,library,_mbctoupper
 0x00669620,32,initcon.obj,crt,library,__initconin
 0x00669640,48,initcon.obj,crt,library,__termcon
-0x0066A000,16,main.obj,game,todo,LGAllocOverride
-0x0066A010,32,main.obj,game,todo,malloc
-0x0066A030,32,main.obj,game,todo,free
-0x0066A050,32,main.obj,game,todo,realloc
-0x0066A070,48,main.obj,game,todo,calloc
+0x0066A000,16,main.obj,game,reconstructed,LGAllocOverride
+0x0066A010,32,main.obj,game,reconstructed,malloc
+0x0066A030,32,main.obj,game,reconstructed,free
+0x0066A050,32,main.obj,game,reconstructed,realloc
+0x0066A070,48,main.obj,game,reconstructed,calloc
 0x0066A0A0,16,main.obj,game,todo,_heapchk
 0x0066A0B0,32,main.obj,game,todo,_heapmin
-0x0066A0D0,32,main.obj,game,todo,_msize
+0x0066A0D0,32,main.obj,game,reconstructed,_msize
 0x0066A0F0,32,main.obj,game,todo,malloc_db
 0x0066A110,32,main.obj,game,todo,free_db
 0x0066A130,32,main.obj,game,todo,realloc_db
-0x0066A150,16,main.obj,game,todo,_heap_init
+0x0066A150,16,main.obj,game,reconstructed,_heap_init
 0x0066A160,48,main.obj,game,todo,AppMain
 0x0066A190,48,memall.obj,tech,todo,CallocNorm
 0x0066A1C0,688,memcore.obj,tech,todo,void __cdecl AllocMutexTerm(void)
-0x0066A470,576,memcore.obj,tech,todo,HeapInit
-0x0066A6B0,32,memcore.obj,tech,todo,AllocSetPageFunc
-0x0066A6D0,48,memcore.obj,tech,todo,AllocGetLimits
-0x0066A700,32,memcore.obj,tech,todo,AllocSetAllocCap
+0x0066A470,576,memcore.obj,tech,reconstructed,HeapInit
+0x0066A6B0,32,memcore.obj,tech,reconstructed,AllocSetPageFunc
+0x0066A6D0,48,memcore.obj,tech,reconstructed,AllocGetLimits
+0x0066A700,32,memcore.obj,tech,reconstructed,AllocSetAllocCap
 0x0066A720,112,memcore.obj,tech,todo,AllocPickAllocCap
-0x0066A790,32,multpool.obj,tech,todo,public: __thiscall cMultiPool::cMultiPool(void)
-0x0066A7B0,704,multpool.obj,tech,todo,public: void __thiscall cMultiPool::Init(void)
-0x0066AA70,80,multpool.obj,tech,todo,public: virtual void * __stdcall cMultiPool::Alloc(unsigned long)
-0x0066AAC0,256,multpool.obj,tech,todo,"public: virtual void * __stdcall cMultiPool::Realloc(void *, unsigned long)"
-0x0066ABC0,64,multpool.obj,tech,todo,public: virtual void __stdcall cMultiPool::Free(void *)
-0x0066AC00,64,multpool.obj,tech,todo,public: virtual unsigned long __stdcall cMultiPool::GetSize(void *)
-0x0066AC40,32,stdalloc.obj,tech,todo,public: __thiscall cStdAlloc::cStdAlloc(void)
-0x0066AC60,32,stdalloc.obj,tech,todo,public: void __thiscall cStdAlloc::Init(void)
-0x0066AC80,32,stdalloc.obj,tech,todo,public: virtual void * __stdcall cStdAlloc::Alloc(unsigned long)
-0x0066ACA0,32,stdalloc.obj,tech,todo,"public: virtual void * __stdcall cStdAlloc::Realloc(void *, unsigned long)"
-0x0066ACC0,32,stdalloc.obj,tech,todo,public: virtual void __stdcall cStdAlloc::Free(void *)
-0x0066ACE0,32,stdalloc.obj,tech,todo,public: virtual unsigned long __stdcall cStdAlloc::GetSize(void *)
-0x0066AD00,32,stdalloc.obj,tech,todo,public: virtual void __stdcall cStdAlloc::HeapMinimize(void)
-0x0066AD20,48,stdalloc.obj,tech,todo,public: virtual long __stdcall cStdAlloc::VerifyHeap(void)
-0x0066AD70,32,primallc.obj,tech,todo,public: __thiscall cPrimaryMalloc::cPrimaryMalloc(void)
-0x0066AD90,288,primallc.obj,tech,todo,public: virtual void * __stdcall cPrimaryMalloc::Alloc(unsigned long)
-0x0066AEB0,400,primallc.obj,tech,todo,"public: virtual void * __stdcall cPrimaryMalloc::Realloc(void *, unsigned long)"
-0x0066B040,128,primallc.obj,tech,todo,public: virtual void __stdcall cPrimaryMalloc::Free(void *)
-0x0066B0C0,128,primallc.obj,tech,todo,public: virtual unsigned long __stdcall cPrimaryMalloc::GetSize(void *)
-0x0066B140,112,primallc.obj,tech,todo,public: virtual int __stdcall cPrimaryMalloc::DidAlloc(void *)
-0x0066B1B0,112,primallc.obj,tech,todo,public: virtual void __stdcall cPrimaryMalloc::HeapMinimize(void)
-0x0066B220,288,primallc.obj,tech,todo,"public: virtual void * __stdcall cPrimaryMalloc::AllocEx(unsigned long, char const *, int)"
-0x0066B340,416,primallc.obj,tech,todo,"public: virtual void * __stdcall cPrimaryMalloc::ReallocEx(void *, unsigned long, char const *, int)"
-0x0066B4E0,144,primallc.obj,tech,todo,"public: virtual void __stdcall cPrimaryMalloc::FreeEx(void *, char const *, int)"
-0x0066B570,128,primallc.obj,tech,todo,public: virtual long __stdcall cPrimaryMalloc::VerifyAlloc(void *)
-0x0066B5F0,112,primallc.obj,tech,todo,public: virtual long __stdcall cPrimaryMalloc::VerifyHeap(void)
+0x0066A790,32,multpool.obj,tech,reconstructed,public: __thiscall cMultiPool::cMultiPool(void)
+0x0066A7B0,704,multpool.obj,tech,reconstructed,public: void __thiscall cMultiPool::Init(void)
+0x0066AA70,80,multpool.obj,tech,reconstructed,public: virtual void * __stdcall cMultiPool::Alloc(unsigned long)
+0x0066AAC0,256,multpool.obj,tech,reconstructed,"public: virtual void * __stdcall cMultiPool::Realloc(void *, unsigned long)"
+0x0066ABC0,64,multpool.obj,tech,reconstructed,public: virtual void __stdcall cMultiPool::Free(void *)
+0x0066AC00,64,multpool.obj,tech,reconstructed,public: virtual unsigned long __stdcall cMultiPool::GetSize(void *)
+0x0066AC40,32,stdalloc.obj,tech,reconstructed,public: __thiscall cStdAlloc::cStdAlloc(void)
+0x0066AC60,32,stdalloc.obj,tech,reconstructed,public: void __thiscall cStdAlloc::Init(void)
+0x0066AC80,32,stdalloc.obj,tech,reconstructed,public: virtual void * __stdcall cStdAlloc::Alloc(unsigned long)
+0x0066ACA0,32,stdalloc.obj,tech,reconstructed,"public: virtual void * __stdcall cStdAlloc::Realloc(void *, unsigned long)"
+0x0066ACC0,32,stdalloc.obj,tech,reconstructed,public: virtual void __stdcall cStdAlloc::Free(void *)
+0x0066ACE0,32,stdalloc.obj,tech,reconstructed,public: virtual unsigned long __stdcall cStdAlloc::GetSize(void *)
+0x0066AD00,32,stdalloc.obj,tech,reconstructed,public: virtual void __stdcall cStdAlloc::HeapMinimize(void)
+0x0066AD20,48,stdalloc.obj,tech,reconstructed,public: virtual long __stdcall cStdAlloc::VerifyHeap(void)
+0x0066AD70,32,primallc.obj,tech,reconstructed,public: __thiscall cPrimaryMalloc::cPrimaryMalloc(void)
+0x0066AD90,288,primallc.obj,tech,reconstructed,public: virtual void * __stdcall cPrimaryMalloc::Alloc(unsigned long)
+0x0066AEB0,400,primallc.obj,tech,reconstructed,"public: virtual void * __stdcall cPrimaryMalloc::Realloc(void *, unsigned long)"
+0x0066B040,128,primallc.obj,tech,reconstructed,public: virtual void __stdcall cPrimaryMalloc::Free(void *)
+0x0066B0C0,128,primallc.obj,tech,reconstructed,public: virtual unsigned long __stdcall cPrimaryMalloc::GetSize(void *)
+0x0066B140,112,primallc.obj,tech,reconstructed,public: virtual int __stdcall cPrimaryMalloc::DidAlloc(void *)
+0x0066B1B0,112,primallc.obj,tech,reconstructed,public: virtual void __stdcall cPrimaryMalloc::HeapMinimize(void)
+0x0066B220,288,primallc.obj,tech,reconstructed,"public: virtual void * __stdcall cPrimaryMalloc::AllocEx(unsigned long, char const *, int)"
+0x0066B340,416,primallc.obj,tech,reconstructed,"public: virtual void * __stdcall cPrimaryMalloc::ReallocEx(void *, unsigned long, char const *, int)"
+0x0066B4E0,144,primallc.obj,tech,reconstructed,"public: virtual void __stdcall cPrimaryMalloc::FreeEx(void *, char const *, int)"
+0x0066B570,128,primallc.obj,tech,reconstructed,public: virtual long __stdcall cPrimaryMalloc::VerifyAlloc(void *)
+0x0066B5F0,112,primallc.obj,tech,reconstructed,public: virtual long __stdcall cPrimaryMalloc::VerifyHeap(void)
 0x0066B6B0,128,dbgalloc.obj,tech,todo,public: __thiscall cHeapDebug::cHeapDebug(unsigned int)
 0x0066B730,32,dbgalloc.obj,tech,todo,public: virtual void * __stdcall cHeapDebug::Alloc(unsigned long)
 0x0066B750,32,dbgalloc.obj,tech,todo,"public: virtual void * __stdcall cHeapDebug::Realloc(void *, unsigned long)"
@@ -14957,39 +14957,39 @@ address,size,module,category,status,name
 0x0066C960,192,memtimer.obj,tech,todo,"public: virtual void __stdcall cMemAllocTimer::FreeEx(void *, char const *, int)"
 0x0066CA20,32,memtimer.obj,tech,todo,public: virtual long __stdcall cMemAllocTimer::VerifyAlloc(void *)
 0x0066CA40,16,memtimer.obj,tech,todo,public: virtual long __stdcall cMemAllocTimer::VerifyHeap(void)
-0x0066CA50,64,heap.obj,tech,todo,public: enum cHeapBlock::eMergeResult __thiscall cHeapBlock::MergeBackward(void)
-0x0066CA90,96,heap.obj,tech,todo,public: enum cHeapBlock::eMergeResult __thiscall cHeapBlock::MergeForward(void)
-0x0066CAF0,112,heap.obj,tech,todo,"public: enum cHeapBlock::eClaimResult __thiscall cHeapBlock::Reclaim(unsigned int, class cHeapBlock &)"
-0x0066CB60,48,heap.obj,tech,todo,public: __thiscall cHeap::cHeap(void)
-0x0066CB90,16,heap.obj,tech,todo,public: __thiscall cHeap::~cHeap(void)
-0x0066CBA0,192,heap.obj,tech,todo,public: virtual void * __stdcall cHeap::Alloc(unsigned long)
-0x0066CC60,208,heap.obj,tech,todo,"public: virtual void * __stdcall cHeap::Realloc(void *, unsigned long)"
-0x0066CD30,128,heap.obj,tech,todo,private: class cHeapBlock * __thiscall cHeap::MoreCore(unsigned int)
-0x0066CDB0,192,heap.obj,tech,todo,public: virtual void __stdcall cHeap::Free(void *)
-0x0066CE70,96,heap.obj,tech,todo,private: int __thiscall cHeap::DoMinimize(void)
-0x0066CED0,16,heap.obj,tech,todo,public: virtual void __stdcall cHeap::HeapMinimize(void)
-0x0066CEE0,32,heap.obj,tech,todo,public: virtual unsigned long __stdcall cHeap::GetSize(void *)
-0x0066CF00,16,heap.obj,tech,todo,public: virtual long __stdcall cHeap::VerifyHeap(void)
-0x0066CF10,224,poolimp.obj,tech,todo,public: static void * __cdecl cPoolCore::Alloc(unsigned int)
-0x0066CFF0,80,poolimp.obj,tech,todo,public: void __thiscall cPoolAllocator::Init(unsigned int)
-0x0066D040,96,poolimp.obj,tech,todo,private: void __thiscall cPoolAllocator::ThreadNewBlock(void)
-0x0066D0A0,32,poolimp.obj,tech,todo,public: void * __thiscall cPoolAllocator::Alloc(void)
-0x0066D0C0,16,poolimp.obj,tech,todo,public: void __thiscall cPoolAllocator::Free(void *)
-0x0066D0D0,96,membase.obj,tech,todo,"public: virtual long __stdcall cMallocBase::QueryInterface(struct _GUID const &, void **)"
-0x0066D130,16,membase.obj,tech,todo,public: virtual unsigned long __stdcall cMallocBase::Release(void)
-0x0066D140,16,membase.obj,tech,todo,public: virtual int __stdcall cMallocBase::DidAlloc(void *)
-0x0066D150,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::HeapMinimize(void)
-0x0066D170,32,membase.obj,tech,todo,"public: virtual void * __stdcall cMallocBase::AllocEx(unsigned long, char const *, int)"
-0x0066D190,32,membase.obj,tech,todo,"public: virtual void * __stdcall cMallocBase::ReallocEx(void *, unsigned long, char const *, int)"
-0x0066D1B0,32,membase.obj,tech,todo,"public: virtual void __stdcall cMallocBase::FreeEx(void *, char const *, int)"
-0x0066D1D0,16,membase.obj,tech,todo,public: virtual long __stdcall cMallocBase::VerifyAlloc(void *)
-0x0066D1E0,32,membase.obj,tech,todo,public: virtual long __stdcall cMallocBase::VerifyHeap(void)
-0x0066D200,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::DumpHeapInfo(void)
-0x0066D220,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::DumpStats(void)
-0x0066D240,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::DumpBlocks(void)
-0x0066D260,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::DumpModules(void)
-0x0066D280,32,membase.obj,tech,todo,"public: virtual void __stdcall cMallocBase::PushCredit(char const *, int)"
-0x0066D2A0,32,membase.obj,tech,todo,public: virtual void __stdcall cMallocBase::PopCredit(void)
+0x0066CA50,64,heap.obj,tech,reconstructed,public: enum cHeapBlock::eMergeResult __thiscall cHeapBlock::MergeBackward(void)
+0x0066CA90,96,heap.obj,tech,reconstructed,public: enum cHeapBlock::eMergeResult __thiscall cHeapBlock::MergeForward(void)
+0x0066CAF0,112,heap.obj,tech,reconstructed,"public: enum cHeapBlock::eClaimResult __thiscall cHeapBlock::Reclaim(unsigned int, class cHeapBlock &)"
+0x0066CB60,48,heap.obj,tech,reconstructed,public: __thiscall cHeap::cHeap(void)
+0x0066CB90,16,heap.obj,tech,reconstructed,public: __thiscall cHeap::~cHeap(void)
+0x0066CBA0,192,heap.obj,tech,reconstructed,public: virtual void * __stdcall cHeap::Alloc(unsigned long)
+0x0066CC60,208,heap.obj,tech,reconstructed,"public: virtual void * __stdcall cHeap::Realloc(void *, unsigned long)"
+0x0066CD30,128,heap.obj,tech,reconstructed,private: class cHeapBlock * __thiscall cHeap::MoreCore(unsigned int)
+0x0066CDB0,192,heap.obj,tech,reconstructed,public: virtual void __stdcall cHeap::Free(void *)
+0x0066CE70,96,heap.obj,tech,reconstructed,private: int __thiscall cHeap::DoMinimize(void)
+0x0066CED0,16,heap.obj,tech,reconstructed,public: virtual void __stdcall cHeap::HeapMinimize(void)
+0x0066CEE0,32,heap.obj,tech,reconstructed,public: virtual unsigned long __stdcall cHeap::GetSize(void *)
+0x0066CF00,16,heap.obj,tech,reconstructed,public: virtual long __stdcall cHeap::VerifyHeap(void)
+0x0066CF10,224,poolimp.obj,tech,reconstructed,public: static void * __cdecl cPoolCore::Alloc(unsigned int)
+0x0066CFF0,80,poolimp.obj,tech,reconstructed,public: void __thiscall cPoolAllocator::Init(unsigned int)
+0x0066D040,96,poolimp.obj,tech,reconstructed,private: void __thiscall cPoolAllocator::ThreadNewBlock(void)
+0x0066D0A0,32,poolimp.obj,tech,reconstructed,public: void * __thiscall cPoolAllocator::Alloc(void)
+0x0066D0C0,16,poolimp.obj,tech,reconstructed,public: void __thiscall cPoolAllocator::Free(void *)
+0x0066D0D0,96,membase.obj,tech,reconstructed,"public: virtual long __stdcall cMallocBase::QueryInterface(struct _GUID const &, void **)"
+0x0066D130,16,membase.obj,tech,reconstructed,public: virtual unsigned long __stdcall cMallocBase::Release(void)
+0x0066D140,16,membase.obj,tech,reconstructed,public: virtual int __stdcall cMallocBase::DidAlloc(void *)
+0x0066D150,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::HeapMinimize(void)
+0x0066D170,32,membase.obj,tech,reconstructed,"public: virtual void * __stdcall cMallocBase::AllocEx(unsigned long, char const *, int)"
+0x0066D190,32,membase.obj,tech,reconstructed,"public: virtual void * __stdcall cMallocBase::ReallocEx(void *, unsigned long, char const *, int)"
+0x0066D1B0,32,membase.obj,tech,reconstructed,"public: virtual void __stdcall cMallocBase::FreeEx(void *, char const *, int)"
+0x0066D1D0,16,membase.obj,tech,reconstructed,public: virtual long __stdcall cMallocBase::VerifyAlloc(void *)
+0x0066D1E0,32,membase.obj,tech,reconstructed,public: virtual long __stdcall cMallocBase::VerifyHeap(void)
+0x0066D200,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::DumpHeapInfo(void)
+0x0066D220,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::DumpStats(void)
+0x0066D240,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::DumpBlocks(void)
+0x0066D260,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::DumpModules(void)
+0x0066D280,32,membase.obj,tech,reconstructed,"public: virtual void __stdcall cMallocBase::PushCredit(char const *, int)"
+0x0066D2A0,32,membase.obj,tech,reconstructed,public: virtual void __stdcall cMallocBase::PopCredit(void)
 0x0066D2C0,48,resmem.obj,tech,todo,long __stdcall ResCacheCallbackFunc(struct sCacheMsg const *)
 0x0066D2F0,48,resmem.obj,tech,todo,ResCacheRemove
 0x0066D320,96,resmem.obj,tech,todo,ResCacheAdd
