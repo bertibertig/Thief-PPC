@@ -19,7 +19,7 @@ enum {
     THIEF_PROF_AUDIO,    /* movie sound fed to the Sound Manager */
     THIEF_PROF_VIDEO,    /* movie YUV -> screen format */
     THIEF_PROF_RENDER,   /* scaling the picture into the window surface */
-    THIEF_PROF_BLIT,     /* DirectDraw Blt/BltFast (ddraw.cpp) */
+    THIEF_PROF_BLIT,     /* DirectDraw Blt/BltFast, 8-bit primary -> 16 bit (ddraw.cpp) */
     THIEF_PROF_PRESENT,  /* whole present: render + SDL update (CopyBits) */
     THIEF_PROF_DECODE,   /* Indeo 5, PCX/GIF, IMA ADPCM */
     THIEF_PROF_FILE,     /* data reads */

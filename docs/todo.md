@@ -37,18 +37,17 @@
       `thiefref`, `mac-hw-test`, `os9-emu`, `thief-profile`).
 - [x] Copy `Platform/` from Siedler4-PPC, rename `s4_*` (2026-11-07,
       Phase 1 start).
-- [ ] Copy `tools/os9-emu.sh`, `tools/compare_screens.py`,
-      `tools/host_run.sh` from Siedler4-PPC.
+- [x] Copy `tools/os9-emu.sh`, `tools/compare_screens.py`,
+      `tools/host_run.sh` (+ `hfs_name.py`) from Siedler4-PPC (2026-11-08).
 
-## Phase 1 — platform layer + host build
+## Phase 1 — platform layer + host build (closed 2026-11-08, m1.2)
 
 - [x] `Platform/` from Siedler4-PPC (win32_*, ddraw, dsound, sdl.c,
       autotest, profiler, trace, rave_mac, gdi_text, cursor), Siedler bits
       removed; `retro68/CMakeLists.txt` builds `ThiefPPC.bin`.
-- [ ] sdl2macos9 as a git submodule (`retro68/third_party/sdl2macos9`,
-      laulandn/sdl2macos9 commit ecad0d6); for now `SDL2MACOS9_DIR` in
-      `local.env` points at Siedler4-PPC's checkout (the clone was blocked
-      in the 2026-11-07 session).
+- [x] sdl2macos9 as a git submodule (`retro68/third_party/sdl2macos9`,
+      laulandn/sdl2macos9 commit ecad0d6, 2026-11-08); the patches apply
+      in the build directory, the checkout stays clean.
 - [x] namedres read path reconstructed: `filestrm`, `zipstrm` (zlib
       inflate), `storezip` (central directory, substorages), `pathutil`,
       `pcx`; sndsrc `imaadpcm`; lg `lgassert`/`lglog`; dev2d
@@ -63,15 +62,34 @@
 - [x] lgalloc reconstructed (`membase`, `stdalloc`, `heap`, `poolimp`,
       `multpool`, `primallc`, `memcore`; CRT override in `Dark/main.cpp`);
       host stress test `tests/host/lgalloc_test.cpp`.
+- Moved to Phase 2 (owner's decision 2026-11-08: Phase 1 closed with its
+  exit criterion m1.x; the tech libraries are reconstructed where the
+  front end needs them).
+
+## Phase 2 — front end
+
+- [ ] Reconstruct the tech libraries of the startup: appcore (35
+      functions), config/cfg (33), res (95), the rest of namedres (432),
+      dispdev (150), dev2d (234, 18 asm), g2 (322, 198 asm).
+- [ ] Measure the 8→16-bit present on the PowerBook with the profiler
+      (full 640x480 frame); if it matters, a CLUT screen mode instead.
+- [ ] `LoadDirectInput` failing (no joystick) must leave the game
+      running: check when `input` is reconstructed.
 - [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
       `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
       `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
 - [ ] storezip: Enumerate*/content iterator, hash sets (cpptools
       `cHashSet`), store manager (`storeman`, `storedir`, `defstfct`,
       `zipstfct`), `cFileSpec`/`cFilePath` (cpptools).
-- [ ] 8-bit display: palettized DirectDraw surfaces (the software
-      renderer is 8-bit), CLUT on the Mac screen or palette conversion at
-      present.
+- [x] 8-bit display: palettized DirectDraw surfaces; an 8-bit primary is
+      turned into the 16-bit window buffer through its palette at present
+      (changed areas only). m1.2 on the PowerBook: pixel-identical to the
+      16-bit path of m1.1; palette dim/restore through `SetEntries`.
+- [x] DirectInput: the original loads `dinput.dll` only for joysticks
+      (`cJoystick`); keyboard (`kbsys`) and mouse (`mousesys`) use window
+      messages, which the platform layer delivers. No DirectInput shim.
+- [x] `tools/host_run.sh`: the port as a 32-bit Linux program (host.c);
+      m1.2 picture identical to the PowerBook's at 5 bits per channel.
 - [ ] Reconstruct the startup chain: `entrywin` WinMain → appcore
       `_AppMain` → `init.cpp` CoreEngineCreateObjects/AppInit (retail
       variant of `initedit.cpp`), comtools aggregates, lgalloc, config
@@ -79,6 +97,7 @@
       resource manager, sound/sndsrc on DirectSound, input.
 - [ ] Remove the boot stand-in once the real startup reaches the main
       menu (Phase 2).
+
 
 ## Polish (final phase)
 

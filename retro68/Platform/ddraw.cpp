@@ -1,8 +1,11 @@
-// Thief PPC: software DirectDraw (see ddraw.h). One DirectDraw object; all
-// surfaces in memory as RGB565 or RGB555 (the Mac screen's format). Semantics follow DirectX 6 as the game
-// uses it: Blt with colour fill, source colour key and (nearest) stretch,
-// BltFast, Lock/Unlock, colour keys, clippers, palettes (kept, not used
-// for 16-bit surfaces). Destination rectangles are clipped to the surface;
+// Thief PPC: software DirectDraw (see ddraw.h). One DirectDraw object;
+// surfaces in memory as RGB565 or RGB555 (the Mac screen's format) or, in
+// an 8-bit display mode, as palette indices. An 8-bit primary keeps its
+// own memory; presenting turns its changed areas into the shell's 16-bit
+// window buffer through the primary's palette. Semantics follow DirectX 6
+// as the game uses it: Blt with colour fill, source colour key and
+// (nearest) stretch, BltFast, Lock/Unlock, colour keys, clippers,
+// palettes (used by 8-bit primaries only). Destination rectangles are clipped to the surface;
 // DirectDraw would refuse them without a clipper, but the game's Blt
 // wrappers retry until success, so an error would hang where the original
 // never got one.
@@ -68,6 +71,10 @@ static Surface *s_pShownSample; // the stream sample whose memory is in the prim
 static RECT s_aDirty[MAX_DIRTY];
 static unsigned s_nDirty;
 static bool s_bAllDirty;
+// The palette of an 8-bit primary and its colours in the screen format.
+static IDirectDrawPalette *s_pShownPalette;
+static bool s_bPaletteChanged;
+static unsigned short s_aPaletteColours[256];
 
 static void AddDirty(const RECT &rect)
 {
@@ -113,6 +120,10 @@ public:
         if (start + count > 256)
             return DDERR_INVALIDPARAMS;
         memcpy(m_aEntries + start, entries, count * sizeof(PALETTEENTRY));
+        if (this == s_pShownPalette) {
+            s_bPaletteChanged = true;
+            s_bAllDirty = true;
+        }
         return DD_OK;
     }
 
@@ -151,19 +162,37 @@ public:
 class Surface : public IDirectDrawSurface
 {
 public:
-    Surface(DWORD width, DWORD height, DWORD caps)
-        : m_nRefs(1), m_nWidth(width), m_nHeight(height), m_nCaps(caps), m_bHasKey(false),
+    Surface(DWORD width, DWORD height, DWORD caps, DWORD bpp = 16)
+        : m_nRefs(1), m_nWidth(width), m_nHeight(height), m_nCaps(caps), m_nBpp(bpp), m_bHasKey(false),
           m_bExternal(false), m_bStreamSample(false), m_pClipper(NULL), m_pPalette(NULL), m_pBack(NULL),
-          m_p7(NULL)
+          m_p7(NULL), m_pShadow(NULL), m_nShadowPitch(0), m_bShadowExternal(false)
     {
         unsigned int pitch;
-        // A plain primary draws straight into the shell's window buffer;
-        // the primary of a flip chain (DDSCAPS_FLIP) swaps its memory with
-        // the back buffer at every Flip, so it keeps memory of its own.
-        void *shared = (caps & DDSCAPS_PRIMARYSURFACE) && !(caps & DDSCAPS_FLIP) && gpThiefDDPrimaryMemory
+        // A plain 16-bit primary draws straight into the shell's window
+        // buffer; the primary of a flip chain (DDSCAPS_FLIP) swaps its
+        // memory with the back buffer at every Flip, so it keeps memory of
+        // its own. An 8-bit primary keeps its own memory and uses the
+        // window buffer as its 16-bit shadow.
+        void *shared = (caps & DDSCAPS_PRIMARYSURFACE) && (!(caps & DDSCAPS_FLIP) || bpp == 8) &&
+                               gpThiefDDPrimaryMemory
                            ? gpThiefDDPrimaryMemory(width, height, &pitch)
                            : NULL;
-        if (shared != NULL) {
+        if (bpp == 8) {
+            if (caps & DDSCAPS_PRIMARYSURFACE) {
+                if (shared != NULL) {
+                    m_pShadow = (unsigned char *)shared;
+                    m_nShadowPitch = pitch;
+                    m_bShadowExternal = true;
+                } else {
+                    m_nShadowPitch = (width * 2 + 3) & ~3UL;
+                    m_pShadow = (unsigned char *)malloc((size_t)m_nShadowPitch * (height ? height : 1));
+                }
+                if (m_pShadow != NULL)
+                    memset(m_pShadow, 0, (size_t)m_nShadowPitch * height);
+            }
+            m_nPitch = (width + 3) & ~3UL;
+            m_pPixels = (unsigned char *)calloc(m_nPitch, height ? height : 1);
+        } else if (shared != NULL) {
             // The shell's window buffer (see ddraw.h); a new primary is
             // cleared as calloc would.
             m_nPitch = pitch;
@@ -180,6 +209,7 @@ public:
 
     bool IsPrimary() const { return (m_nCaps & DDSCAPS_PRIMARYSURFACE) != 0; }
     unsigned short *Row(LONG y) { return (unsigned short *)(m_pPixels + (DWORD)y * m_nPitch); }
+    unsigned char *Row8(LONG y) { return m_pPixels + (DWORD)y * m_nPitch; }
 
     HRESULT QueryInterface(REFIID iid, void **object)
     {
@@ -226,6 +256,7 @@ public:
             s_pShownSample = NULL;
         if (s_pPrimary == this) {
             s_pPrimary = NULL;
+            s_pShownPalette = NULL;
             // A sample still showing in it gets memory of its own again.
             if (s_pShownSample != NULL) {
                 Surface *sample = s_pShownSample;
@@ -244,6 +275,9 @@ public:
         m_pBack = NULL;
         if (!m_bExternal)
             free(m_pPixels);
+        if (!m_bShadowExternal)
+            free(m_pShadow);
+        m_pShadow = NULL;
         m_pClipper = NULL;
         m_pPalette = NULL;
         m_pPixels = NULL;
@@ -289,6 +323,11 @@ public:
     // texts; the DC lives until ReleaseDC.
     HRESULT GetDC(HDC *dc)
     {
+        if (m_nBpp != 16) {
+            LOG_ONCE("GetDC on an 8-bit surface not supported");
+            *dc = NULL;
+            return DDERR_UNSUPPORTED;
+        }
         *dc = ThiefGdiCreateSurfaceDC(m_pPixels, (LONG)m_nPitch, (LONG)m_nWidth, (LONG)m_nHeight);
         if (*dc == NULL)
             return DDERR_OUTOFMEMORY;
@@ -310,6 +349,11 @@ public:
     {
         memset(format, 0, sizeof(*format));
         format->dwSize = sizeof(*format);
+        if (m_nBpp == 8) {
+            format->dwFlags = DDPF_PALETTEINDEXED8 | DDPF_RGB;
+            format->dwRGBBitCount = 8;
+            return DD_OK;
+        }
         format->dwFlags = DDPF_RGB;
         format->dwRGBBitCount = 16;
         format->dwRBitMask = s_bRGB555 ? 0x7C00 : 0xF800;
@@ -328,7 +372,7 @@ public:
     {
         Describe(desc);
         if (rect != NULL)
-            desc->lpSurface = (unsigned char *)Row(rect->top) + rect->left * 2;
+            desc->lpSurface = Row8(rect->top) + rect->left * (LONG)(m_nBpp / 8);
         if (IsPrimary()) {
             if (rect)
                 AddDirty(*rect);
@@ -371,6 +415,11 @@ public:
         if (m_pPalette)
             m_pPalette->Release();
         m_pPalette = palette;
+        if (IsPrimary()) {
+            s_pShownPalette = palette;
+            s_bPaletteChanged = true;
+            s_bAllDirty = true;
+        }
         return DD_OK;
     }
     HRESULT Unlock(LPVOID) { return DD_OK; }
@@ -398,6 +447,7 @@ public:
 
     ULONG m_nRefs;
     DWORD m_nWidth, m_nHeight, m_nPitch, m_nCaps;
+    DWORD m_nBpp;         // 16, or 8 (palette indices)
     unsigned char *m_pPixels;
     bool m_bHasKey;
     bool m_bExternal;     // m_pPixels belong to someone else (shell, primary)
@@ -407,6 +457,9 @@ public:
     IDirectDrawPalette *m_pPalette;
     Surface *m_pBack;     // flip chain: the back buffer of a primary
     Surface7 *m_p7;       // the IDirectDrawSurface7 face (created on demand)
+    unsigned char *m_pShadow; // 8-bit primary: the picture in the screen format
+    DWORD m_nShadowPitch;
+    bool m_bShadowExternal;   // the shadow is the shell's window buffer
 };
 
 // A flip chain's Flip exchanges front and back buffer, as DirectDraw does,
@@ -500,8 +553,47 @@ static void CopyKeyedRow(unsigned short *to, const unsigned short *from, LONG wi
             to[x] = from[x];
 }
 
+static void Copy8(Surface *dest, const RECT &d, Surface *source, const RECT &s, bool key)
+{
+    LONG width = d.right - d.left, height = d.bottom - d.top;
+    unsigned char keyValue = (unsigned char)source->m_Key.dwColorSpaceLowValue;
+    bool sameScale = width == s.right - s.left && height == s.bottom - s.top;
+    bool upward = dest == source && d.top > s.top;
+
+    for (LONG i = 0; i < height; i++) {
+        LONG row = upward ? height - 1 - i : i;
+        unsigned char *to = dest->Row8(d.top + row) + d.left;
+
+        if (sameScale) {
+            const unsigned char *from = source->Row8(s.top + row) + s.left;
+
+            if (!key && dest != source) {
+                ThiefCopyPixels(to, from, (size_t)width);
+            } else if (!key) {
+                memmove(to, from, (size_t)width);
+            } else {
+                for (LONG x = 0; x < width; x++)
+                    if (from[x] != keyValue)
+                        to[x] = from[x];
+            }
+        } else {
+            const unsigned char *from = source->Row8(s.top + row * (s.bottom - s.top) / height);
+
+            for (LONG x = 0; x < width; x++) {
+                unsigned char pixel = from[s.left + x * (s.right - s.left) / width];
+                if (!key || pixel != keyValue)
+                    to[x] = pixel;
+            }
+        }
+    }
+}
+
 static void Copy(Surface *dest, const RECT &d, Surface *source, const RECT &s, bool key)
 {
+    if (dest->m_nBpp == 8) {
+        Copy8(dest, d, source, s, key);
+        return;
+    }
     LONG width = d.right - d.left, height = d.bottom - d.top;
     unsigned short keyValue = (unsigned short)source->m_Key.dwColorSpaceLowValue;
     bool sameScale = width == s.right - s.left && height == s.bottom - s.top;
@@ -554,6 +646,13 @@ HRESULT Surface::Blt(LPRECT destRect, IDirectDrawSurface2 *source, LPRECT source
         s = d;
         if (!ClipCopy(this, d, s, false))
             return DD_OK;
+        if (m_nBpp == 8) {
+            for (LONG y = d.top; y < d.bottom; y++)
+                memset(Row8(y) + d.left, (int)(fx->dwFillColor & 0xFF), (size_t)(d.right - d.left));
+            if (IsPrimary())
+                AddDirty(d);
+            return DD_OK;
+        }
         unsigned short color = (unsigned short)fx->dwFillColor;
         for (LONG y = d.top; y < d.bottom; y++) {
             unsigned short *to = Row(y) + d.left;
@@ -564,6 +663,10 @@ HRESULT Surface::Blt(LPRECT destRect, IDirectDrawSurface2 *source, LPRECT source
         Surface *from = static_cast<Surface *>(source);
         if (from == NULL)
             return DDERR_INVALIDPARAMS;
+        if (from->m_nBpp != m_nBpp) {
+            LOG_ONCE("Blt between 8- and 16-bit surfaces not supported");
+            return DDERR_UNSUPPORTED;
+        }
         if (flags & ~(DDBLT_WAIT | DDBLT_KEYSRC))
             LOG_ONCE("Blt flags beyond WAIT/KEYSRC/COLORFILL ignored");
         if (sourceRect) {
@@ -581,7 +684,7 @@ HRESULT Surface::Blt(LPRECT destRect, IDirectDrawSurface2 *source, LPRECT source
         Copy(this, d, from, s, (flags & DDBLT_KEYSRC) && from->m_bHasKey);
         // A whole movie sample shown unscaled: from now on it is decoded
         // in place (see ThiefDDrawMarkStreamSample).
-        if (from->m_bStreamSample && !from->m_bExternal && IsPrimary() && !scaled && s.left == 0 && s.top == 0 &&
+        if (from->m_bStreamSample && !from->m_bExternal && IsPrimary() && m_nBpp == 16 && !scaled && s.left == 0 && s.top == 0 &&
             s.right == (LONG)from->m_nWidth && s.bottom == (LONG)from->m_nHeight &&
             d.right - d.left == s.right && d.bottom - d.top == s.bottom)
             from->ShowIn(this, d.left, d.top);
@@ -599,6 +702,10 @@ HRESULT Surface::BltFast(DWORD x, DWORD y, IDirectDrawSurface2 *source, LPRECT s
 
     if (from == NULL)
         return DDERR_INVALIDPARAMS;
+    if (from->m_nBpp != m_nBpp) {
+        LOG_ONCE("BltFast between 8- and 16-bit surfaces not supported");
+        return DDERR_UNSUPPORTED;
+    }
     if (sourceRect) {
         s = *sourceRect;
     } else {
@@ -628,7 +735,7 @@ HRESULT Surface::BltFast(DWORD x, DWORD y, IDirectDrawSurface2 *source, LPRECT s
 class DirectDraw : public IDirectDraw2
 {
 public:
-    DirectDraw() : m_nRefs(1), m_nWidth(640), m_nHeight(480), m_nCooperation(0), m_p7(NULL) {}
+    DirectDraw() : m_nRefs(1), m_nWidth(640), m_nHeight(480), m_nBpp(16), m_nCooperation(0), m_p7(NULL) {}
     virtual ~DirectDraw();
     IDirectDraw7 *Interface7();  // the IDirectDraw7 face, AddRef'ed
 
@@ -673,6 +780,8 @@ public:
     {
         DWORD caps = (desc->dwFlags & DDSD_CAPS) ? desc->ddsCaps.dwCaps : 0;
         DWORD width, height;
+        // The display mode's depth unless the surface asks for its own.
+        DWORD bpp = m_nBpp;
 
         if (caps & DDSCAPS_PRIMARYSURFACE) {
             if (s_pPrimary != NULL)
@@ -686,10 +795,17 @@ public:
                 return DDERR_INVALIDPARAMS;
             width = desc->dwWidth;
             height = desc->dwHeight;
+            if (desc->dwFlags & DDSD_PIXELFORMAT) {
+                bpp = desc->ddpfPixelFormat.dwRGBBitCount;
+                if (bpp != 8 && bpp != 16) {
+                    ThiefLogAlways("ddraw: %lu-bit surface refused", (unsigned long)bpp);
+                    return DDERR_INVALIDPIXELFORMAT;
+                }
+            }
             if (!(caps & DDSCAPS_VIDEOMEMORY))
                 caps |= DDSCAPS_SYSTEMMEMORY;
         }
-        Surface *created = new Surface(width, height, caps);
+        Surface *created = new Surface(width, height, caps, bpp);
         if (created->m_pPixels == NULL) {
             delete created;
             return DDERR_OUTOFMEMORY;
@@ -701,15 +817,15 @@ public:
             s_bAllDirty = true;
             if ((desc->dwFlags & DDSD_BACKBUFFERCOUNT) && desc->dwBackBufferCount > 0) {
                 created->m_pBack = new Surface(width, height, DDSCAPS_BACKBUFFER | DDSCAPS_FLIP | DDSCAPS_COMPLEX |
-                                                                  DDSCAPS_SYSTEMMEMORY);
+                                                                  DDSCAPS_SYSTEMMEMORY, bpp);
                 if (created->m_pBack->m_pPixels == NULL) {
                     created->Release();
                     return DDERR_OUTOFMEMORY;
                 }
             }
         }
-        ThiefLog("ddraw: surface %lux%lu caps 0x%lx", (unsigned long)width, (unsigned long)height,
-                (unsigned long)caps);
+        ThiefLog("ddraw: surface %lux%lux%lu caps 0x%lx", (unsigned long)width, (unsigned long)height,
+                (unsigned long)bpp, (unsigned long)caps);
         *surface = created;
         return DD_OK;
     }
@@ -733,11 +849,11 @@ public:
     }
     HRESULT GetDisplayMode(LPDDSURFACEDESC desc)
     {
-        Surface mode(0, 0, 0);
+        Surface mode(0, 0, 0, m_nBpp);
         mode.Describe(desc);
         desc->dwWidth = m_nWidth;
         desc->dwHeight = m_nHeight;
-        desc->lPitch = (LONG)m_nWidth * 2;
+        desc->lPitch = (LONG)(m_nWidth * m_nBpp / 8);
         desc->lpSurface = NULL;
         return DD_OK;
     }
@@ -755,14 +871,15 @@ public:
     }
     HRESULT SetDisplayMode(DWORD width, DWORD height, DWORD bpp, DWORD, DWORD)
     {
-        if (bpp != 16) {
-            ThiefLogAlways("ddraw: SetDisplayMode %lux%lux%lu refused (16 bits only)", (unsigned long)width,
+        if (bpp != 8 && bpp != 16) {
+            ThiefLogAlways("ddraw: SetDisplayMode %lux%lux%lu refused (8 or 16 bits only)", (unsigned long)width,
                           (unsigned long)height, (unsigned long)bpp);
             return DDERR_UNSUPPORTED;
         }
         m_nWidth = width;
         m_nHeight = height;
-        ThiefLog("ddraw: display mode %lux%lu", (unsigned long)width, (unsigned long)height);
+        m_nBpp = bpp;
+        ThiefLog("ddraw: display mode %lux%lux%lu", (unsigned long)width, (unsigned long)height, (unsigned long)bpp);
         ThiefSetScreenSize(width, height);
         if (gpThiefDDSetMode)
             gpThiefDDSetMode(width, height);
@@ -779,7 +896,7 @@ public:
     }
 
     ULONG m_nRefs;
-    DWORD m_nWidth, m_nHeight, m_nCooperation;
+    DWORD m_nWidth, m_nHeight, m_nBpp, m_nCooperation;
     DirectDraw7 *m_p7;
 };
 
@@ -1056,11 +1173,63 @@ extern "C" void ThiefDDrawInvalidate(void)
     s_bAllDirty = true;
 }
 
+// An 8-bit primary's area in its 16-bit shadow, through the palette.
+static void ConvertRect(Surface *primary, const RECT &r)
+{
+    LONG left = r.left < 0 ? 0 : r.left, top = r.top < 0 ? 0 : r.top;
+    LONG right = r.right > (LONG)primary->m_nWidth ? (LONG)primary->m_nWidth : r.right;
+    LONG bottom = r.bottom > (LONG)primary->m_nHeight ? (LONG)primary->m_nHeight : r.bottom;
+
+    for (LONG y = top; y < bottom; y++) {
+        const unsigned char *from = primary->Row8(y) + left;
+        unsigned short *to = (unsigned short *)(primary->m_pShadow + (DWORD)y * primary->m_nShadowPitch) + left;
+
+        for (LONG x = left; x < right; x++)
+            *to++ = s_aPaletteColours[*from++];
+    }
+}
+
+static void ConvertPrimary(Surface *primary)
+{
+    ThiefProfScope zone(THIEF_PROF_BLIT);
+
+    if (s_bPaletteChanged) {
+        PALETTEENTRY entries[256];
+
+        memset(entries, 0, sizeof(entries));
+        if (s_pShownPalette != NULL)
+            s_pShownPalette->GetEntries(0, 0, 256, entries);
+        for (int i = 0; i < 256; i++) {
+            unsigned r = entries[i].peRed, g = entries[i].peGreen, b = entries[i].peBlue;
+
+            s_aPaletteColours[i] = s_bRGB555 ? (unsigned short)(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3))
+                                             : (unsigned short)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+        }
+        s_bPaletteChanged = false;
+    }
+    if (s_bAllDirty) {
+        RECT all = {0, 0, (LONG)primary->m_nWidth, (LONG)primary->m_nHeight};
+
+        ConvertRect(primary, all);
+    } else {
+        for (unsigned i = 0; i < s_nDirty; i++)
+            ConvertRect(primary, s_aDirty[i]);
+    }
+}
+
 extern "C" void ThiefDDrawPresent(void)
 {
     if (s_pPrimary == NULL || (!s_bAllDirty && s_nDirty == 0))
         return;
-    if (gpThiefDDPresent)
+    if (s_pPrimary->m_nBpp == 8) {
+        if (s_pPrimary->m_pShadow == NULL)
+            return;
+        ConvertPrimary(s_pPrimary);
+        if (gpThiefDDPresent)
+            gpThiefDDPresent((const unsigned short *)s_pPrimary->m_pShadow, s_pPrimary->m_nShadowPitch,
+                            s_pPrimary->m_nWidth, s_pPrimary->m_nHeight, s_bAllDirty ? NULL : s_aDirty,
+                            s_bAllDirty ? 0 : s_nDirty);
+    } else if (gpThiefDDPresent)
         gpThiefDDPresent((const unsigned short *)s_pPrimary->m_pPixels, s_pPrimary->m_nPitch, s_pPrimary->m_nWidth,
                         s_pPrimary->m_nHeight, s_bAllDirty ? NULL : s_aDirty, s_bAllDirty ? 0 : s_nDirty);
     s_nDirty = 0;
@@ -1073,6 +1242,11 @@ extern "C" const unsigned short *ThiefDDrawPrimary(unsigned int *width, unsigned
         return NULL;
     *width = s_pPrimary->m_nWidth;
     *height = s_pPrimary->m_nHeight;
+    if (s_pPrimary->m_nBpp == 8) {
+        // The picture as last presented (the pointer and screenshots).
+        *pitch = s_pPrimary->m_nShadowPitch;
+        return (const unsigned short *)s_pPrimary->m_pShadow;
+    }
     *pitch = s_pPrimary->m_nPitch;
     return (const unsigned short *)s_pPrimary->m_pPixels;
 }

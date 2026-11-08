@@ -1,0 +1,12 @@
+# m1.2: the stand-in WinMain in the game's 8-bit display mode: MAIN.PCX
+# blitted from an 8-bit offscreen surface to the palettized primary, the
+# palette dimmed to 50 % after 6 s and restored after 9 s (SetEntries on
+# the shown palette); Garrett/German/garstrn1.wav plays meanwhile.
+wait 2000
+shot m12main
+log speech playing
+wait 5500
+shot m12dim
+wait 3500
+shot m12back
+quit

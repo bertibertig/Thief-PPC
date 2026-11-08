@@ -7,8 +7,10 @@
 // ...), then runs the loop. Until those are reconstructed, this WinMain
 // does the m1.1 part with the reconstructed resource code: it opens
 // res\intrface.crf as a zip storage (namedres storezip/zipstrm), loads the
-// main menu picture MAIN.PCX with its palette (namedres pcx), shows it on
-// the DirectDraw primary surface and plays Garrett's first training line
+// main menu picture MAIN.PCX with its palette (namedres pcx), shows it in
+// an 8-bit display mode as the game does (an offscreen surface blitted to
+// the palettized primary; m1.2 dims and restores the palette once) and
+// plays Garrett's first training line
 // from res\snd.crf, decoded by sndsrc's IMA ADPCM decoder, through
 // DirectSound. Escape, a click or the autotest's quit end it.
 
@@ -60,16 +62,36 @@ static cZipStorage *OpenArchive(const char *path)
     return zip;
 }
 
+static IDirectDrawPalette *s_pPalette;
+static PALETTEENTRY s_aColours[256];
+
+// The palette at brightness percent of MAIN.PCX's (m1.2: SetEntries on
+// the primary's palette while it is shown).
+static void SetBrightness(int percent)
+{
+    PALETTEENTRY entries[256];
+    int i;
+
+    if (s_pPalette == NULL)
+        return;
+    for (i = 0; i < 256; ++i) {
+        entries[i].peRed = (BYTE)(s_aColours[i].peRed * percent / 100);
+        entries[i].peGreen = (BYTE)(s_aColours[i].peGreen * percent / 100);
+        entries[i].peBlue = (BYTE)(s_aColours[i].peBlue * percent / 100);
+        entries[i].peFlags = 0;
+    }
+    s_pPalette->SetEntries(0, 0, 256, entries);
+}
+
 static void ShowPicture(IDirectDraw *directDraw)
 {
     DDSURFACEDESC desc;
-    IDirectDrawSurface *primary = NULL;
+    IDirectDrawSurface *primary = NULL, *offscreen = NULL;
     cZipStorage *zip;
     IStoreStream *stream;
     grs_bitmap *bm;
     uchar *palette;
-    unsigned short colours[256];
-    int rgb555 = ThiefDDrawIsRGB555(), i, x, y;
+    int i, y;
 
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
@@ -99,22 +121,30 @@ static void ShowPicture(IDirectDraw *directDraw)
     }
     ThiefLogAlways("boot: MAIN.PCX %dx%d type %d row %d", bm->w, bm->h, bm->type, bm->row);
     for (i = 0; i < 256; ++i) {
-        unsigned r = palette[i * 3], g = palette[i * 3 + 1], b = palette[i * 3 + 2];
-
-        colours[i] = rgb555 ? (unsigned short)(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3))
-                            : (unsigned short)(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
+        s_aColours[i].peRed = palette[i * 3];
+        s_aColours[i].peGreen = palette[i * 3 + 1];
+        s_aColours[i].peBlue = palette[i * 3 + 2];
+        s_aColours[i].peFlags = 0;
     }
+    directDraw->CreatePalette(DDPCAPS_8BIT | DDPCAPS_ALLOW256, s_aColours, &s_pPalette, NULL);
+    primary->SetPalette(s_pPalette);
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
-    if (primary->Lock(NULL, &desc, 0, NULL) == DD_OK) {
-        for (y = 0; y < bm->h && y < (int)desc.dwHeight; ++y) {
-            const uchar *from = bm->bits + y * bm->row;
-            unsigned short *to = (unsigned short *)((uchar *)desc.lpSurface + y * desc.lPitch);
-
-            for (x = 0; x < bm->w && x < (int)desc.dwWidth; ++x)
-                to[x] = colours[from[x]];
+    desc.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
+    desc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN;
+    desc.dwWidth = bm->w;
+    desc.dwHeight = bm->h;
+    if (directDraw->CreateSurface(&desc, &offscreen, NULL) == DD_OK) {
+        memset(&desc, 0, sizeof(desc));
+        desc.dwSize = sizeof(desc);
+        if (offscreen->Lock(NULL, &desc, 0, NULL) == DD_OK) {
+            for (y = 0; y < bm->h; ++y)
+                memcpy((uchar *)desc.lpSurface + y * desc.lPitch, bm->bits + y * bm->row, bm->w);
+            offscreen->Unlock(NULL);
         }
-        primary->Unlock(NULL);
+        if (primary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT) != DD_OK)
+            ThiefLogAlways("boot: BltFast to the primary failed");
+        offscreen->Release();
     }
     s_BootMem.Free(palette);
     s_BootMem.Free(bm);
@@ -249,9 +279,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     IDirectSoundBuffer *speech = NULL;
     DWORD start, lastShown = 0;
     MSG message;
-    int running = 1, positionLogged = 0;
+    int running = 1, positionLogged = 0, dimmed = 0;
 
-    ThiefLogAlways("boot: Thief PPC m1.1 (stand-in WinMain)");
+    ThiefLogAlways("boot: Thief PPC m1.2 (stand-in WinMain)");
     memset(&windowClass, 0, sizeof(windowClass));
     windowClass.lpfnWndProc = BootWindowProc;
     windowClass.hInstance = instance;
@@ -261,7 +291,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
     if (DirectDrawCreate(NULL, &directDraw, NULL) != DD_OK)
         return 1;
     directDraw->SetCooperativeLevel(window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN);
-    directDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 16, 0, 0);
+    directDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 8, 0, 0);
     ShowPicture(directDraw);
     if (DirectSoundCreate(NULL, &directSound, NULL) == DS_OK) {
         directSound->SetCooperativeLevel(window, DSSCL_PRIORITY);
@@ -288,6 +318,15 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int)
             ThiefLogAlways("boot: speech at byte %lu after 1.5 s, status 0x%lx", (unsigned long)play,
                            (unsigned long)status);
             positionLogged = 1;
+        }
+        if (dimmed == 0 && GetTickCount() - start >= 6000) {
+            SetBrightness(50);
+            ThiefLogAlways("boot: palette at 50 %%");
+            dimmed = 1;
+        } else if (dimmed == 1 && GetTickCount() - start >= 9000) {
+            SetBrightness(100);
+            ThiefLogAlways("boot: palette at 100 %%");
+            dimmed = 2;
         }
         if (GetTickCount() - lastShown >= 100) {
             ThiefDDrawInvalidate();

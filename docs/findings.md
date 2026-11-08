@@ -237,6 +237,21 @@ extra content later).
   allocation failed; `DoMinimize` does not decrement the free core count
   (both kept).
 
+## DirectX use and the 8-bit display (2026-11-08, m1.2)
+
+- Dromed.exe imports no DirectX DLL statically: `ddraw.dll`
+  (`LoadDirectDraw`, dispdev `dddynf`), `dinput.dll` (`LoadDirectInput`,
+  input `inpdynf`) and `dsound.dll` are loaded at run time through
+  `cDynFunc` wrappers.
+- DirectInput serves only joysticks (`cJoystick::Init(IDirectInputDevice
+  *)`, `joystick.cpp`); the keyboard queue (`kbsys.cpp`, `kb_add_event`)
+  and the mouse (`mousesys.cpp`) are fed from window messages.
+- Port: DirectDraw keeps 8-bit surfaces as palette indices; an 8-bit
+  primary is converted into the shell's RGB555 window buffer through its
+  palette when presented, only in the changed rectangles (all of it after
+  a palette change). On the PowerBook the 8-bit MAIN.PCX is
+  pixel-identical to m1.1's 16-bit conversion.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
