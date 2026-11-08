@@ -73,13 +73,12 @@
   exit criterion m1.x; the tech libraries are reconstructed where the
   front end needs them).
 
-## Phase 2 — front end (closed 2026-11-08 without its exit criterion)
+## Phase 2 — front end (closed 2026-11-08)
 
-Owner's decision 2026-11-08: Phase 2 closes after the config startup so
-that Phase 3 (world loading, training mission) can start. Main menu and
-intro movie (the exit criterion, m2.x) are not done; the front end moved
-to Phase 6, the startup's tech libraries to Phase 3, where the world
-loading and the renderer need them.
+Owner's decisions 2026-11-08: Phase 2 closes after the config startup so
+that Phase 3 (world loading, training mission) can start, with the way
+into the training (intro, menu, briefing) working; the startup's tech
+libraries moved to Phase 3, the reconstructed front end to Phase 6.
 
 - [x] config/cfg (33), dstruct `hash.c`, lg `hashfns` (strings),
       `datapath` (not `DatapathFDOpen`), cfgtool includes, pickgame,
@@ -97,6 +96,50 @@ loading and the renderer need them.
       m1.2 picture identical to the PowerBook's at 5 bits per channel.
 - [x] OldDark config files for the port's game root
       (`tools/port_cfg.sh`; NewDark's `patches/` left out).
+- [x] Movies: `Platform/thief_movie.cpp` (avi.c, FFmpeg 4.3 Indeo 5 in
+      `third_party/indeo`, YUV 4:1:0 → 16-bit doubled to 640x480, Sound
+      Manager PCM, skip on key/click), `Dark/movie.cpp`
+      `MoviePlaySynchronous`. PowerBook: intro 423 of 466 frames in 31 s,
+      B01 290 of 310 (about 90 %).
+- [x] Stand-in startup walks the mission loop's first states: intro
+      unless `skip_intro` (then set; cam.cfg keeps it, also on the Mac),
+      main menu, New Game, `miss_<n>` flags from MISSFLAG.STR, briefing
+      `B<nn>` unless `no_briefing`, then "loading miss<n>.mis" (Phase 3).
+- [x] m2.1: stand-in main menu and New Game screen (`Dark/UnportedMenu.cpp`)
+      from MAIN/NEWGAME.PCX, `*R.BIN` rects, `german\*.STR`, the MAINM.STR
+      animations and the German logo, FONTAA36/20 on a 16-bit canvas;
+      "Training Anfangen" (mission 1) and "Training überspringen"
+      (mission 2) with the difficulty. PowerBook autotests
+      `m2_menu.txt`, `m2_movies.txt` pass.
+
+Open (what the m2.1 stand-ins leave out; the reconstruction is Phase 6):
+
+- [ ] Movie sound not checked by ear on the PowerBook (the channel
+      opens, buffers are queued).
+- [ ] Movie frame rate: about 10 % of the frames dropped on the
+      PowerBook (debug build); profile the decoder (Mana PPC's Indeo 4
+      tuning) and the YUV conversion.
+- [ ] Menu text colours from thiefref screenshots, not from the panel
+      style (`uiGameLoadStyle`, default style 0x00780A40, `panel_`
+      colours); coverage levels blended linearly, not through the font
+      library's tluc16 tables (`flat16_flat8_tluc16_ubitmap`).
+- [ ] Game cursor (CURSOR.PCX, `cDarkPanel::CursorPalette`): the
+      platform's pointer is shown instead.
+- [ ] Main menu: Spiel laden, Optionen, Das Team do nothing; New Game:
+      Optionen does nothing.
+- [ ] The difficulty is only logged: it must reach the quest data
+      (`DarkPrepLevelForDifficulty`) in Phase 3.
+- [ ] Menu sound (`metaSndEnterPanel`, button sounds) and the SFX
+      close/reopen around movies (`cMovieClient::ReceiveMessage`).
+- [ ] Book mode instead of a missing movie (`PushMovieOrBookMode`,
+      `<name>_text_bg`), loadout (state 9, not used by the training),
+      death/success movies, debrief, cut scenes.
+- [ ] Main menu stand-in recomposes and blits the whole 640x480 frame
+      for each animation step (about 11 frames per second on the
+      PowerBook): fine for a stand-in, not for the reconstruction.
+- [ ] `tests/autotest/m1_1.txt`/`m1_2.txt` describe the m1 stand-in
+      (speech, palette dimming), which the startup no longer runs; they
+      only apply to m1 builds.
 
 ## Phase 3 — world loading + software renderer
 
@@ -135,8 +178,6 @@ The stand-in startup loads the mission directly (as thiefref does with
       through the training mission against thiefref software mode.
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
-- [ ] Is `cam.cfg` rewritten at exit on the Mac (atexit after the
-      shell's shutdown)? Seen on the host only.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game
       running: check when `input` is reconstructed.
 - [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
@@ -145,9 +186,15 @@ The stand-in startup loads the mission directly (as thiefref does with
 
 ## Phase 6 — front end (moved from Phase 2 on 2026-11-08)
 
-- [ ] m2.x: German main menu like thiefref, options, briefings' still
-      parts, load/save screens, books/strings, Indeo 5 movies (intro,
-      briefings, cut scenes).
+- [ ] Reconstruct the front end and replace the m2.1 stand-in
+      (`Dark/UnportedMenu.cpp`): loop modes and panel modes, `drkmenu`
+      (cMainMenu, cNewGame, cSimMenu), `drkpanl` (cDarkPanel::InitUI
+      0x0059BEE0, `FetchUIRects`/`FetchUIString`), `uigame` styles,
+      gadget/ui, the font library (`font_setup` 0x005EADF0,
+      `gr_font_string` 0x005EAA00), `panltool` `MoviePanel` with the
+      movie loop client; then options, load/save screens,
+      books/strings, credits, cut scenes and everything under Phase 2
+      "Open".
 - [ ] cfgtool commands (`set_config`, `get_config`, `eval`, `ifdef`,
       `ifndef`, `undef`) and `process_config_scripts`: need the command
       system.

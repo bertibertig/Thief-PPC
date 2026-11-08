@@ -97,6 +97,7 @@ set(THIEF_GAME_SOURCES
     Dark/pickgame.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
+    Dark/UnportedMenu.cpp
 )
 
 # Quoted includes only for project headers (-iquote), so Mac headers never

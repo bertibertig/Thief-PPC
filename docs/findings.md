@@ -346,6 +346,38 @@ extra content later).
   (the original's renderer drew into the 8-bit canvas through
   DirectShow's colour conversion).
 
+## Main menu and New Game panels (2026-11-08, m2.1)
+
+- `cDarkPanel::InitUI` (0x0059BEE0): the panel's style starts from the
+  default at 0x00780A40 and takes `panel_color_*` and `<panel>_color_*`
+  from the config (`uiGameLoadStyleColors`: 14 colours `color_fg` ...
+  `color_bevel_dark`, three values each, stored 0x01BBGGRR) and the fonts
+  from `[<language>_]<panel>font_normal`/`font_title` (none set in the
+  shipped cfg files); the button rectangles come from `<name>R.BIN`
+  (`FetchUIRects`), the strings from the panel's string file
+  (`FetchUIString`); `rect_<n>` in the config can reorder rectangles.
+- Resources in `intrface.crf`: MAIN.PCX and NEWGAME.PCX (640x480, each
+  its own palette), MAINR.BIN (6 rectangles) and NEWGAMER.BIN (8), 16-bit
+  little-endian left, top, right, bottom; `german\MAIN.STR`,
+  `german\NEWGAME.STR` (code page 437: 0x9A Ü, 0x81 ü); MAINM.STR lists
+  the main menu animations (`maina 17,69 12.1 r`, `mainb 60,151 15.3 r`,
+  `mainc 491,174 11.0 l`, `main 172,26 8.0 l`; frames `<anim>_<n>.PCX`,
+  the logo `german\Main_1.pcx` is one frame); MAINA.STR only holds the
+  asynchronous movie position 172,26.
+- Fonts (`.FON`, font library `font_setup` 0x005EADF0): type at 0
+  (1 = 8-bit anti-aliased, 0xCCCC = mono, else 1 bit per pixel with
+  offsets in bits), first/last character at 0x24/0x26, offset of the
+  x table at 0x48 and of the bitmap at 0x4C, row bytes and height at
+  0x50/0x52, x table at 0x54 (last - first + 2 entries). FONTAA* are
+  type 1 with coverage values 0..15; `font_setup` gives them
+  `flat16_flat8_tluc16_ubitmap`, a 16-bit canvas blitter.
+- The menus are 16-bit: thiefref's text colours (normal 57,150,16,
+  hovered 148,255,82, selected 255,255,66) are not in either panel's
+  palette. (The game mode's software renderer is 8-bit, see "DirectX use
+  and the 8-bit display".)
+- `cam.cfg` is rewritten at exit on the Mac too (`skip_intro` appears
+  after the first run with the intro).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

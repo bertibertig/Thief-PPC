@@ -1,0 +1,21 @@
+# m2 menu: intro (skipped with Space if it plays), the main menu stand-in
+# (MAIN.PCX, logo, animations, MAIN.STR in FONTAA36 on a 16-bit canvas),
+# "Neues Spiel", the New Game screen, "Training Anfangen" (difficulty
+# Normal), then the briefing B01 (quit after 15 s: the stand-in ends after the
+# briefing, and a skip would end the run before the script's quit).
+timeout 120
+wait 4000
+key Space
+wait 3000
+move 300 280
+wait 1500
+shot m2main
+click 300 237
+wait 1500
+move 300 236
+wait 500
+shot m2newgame
+click 300 236
+wait 15000
+shot m2b01
+quit
