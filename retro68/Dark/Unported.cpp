@@ -5,16 +5,16 @@
 // every engine system (CoreEngineCreateObjects, init.cpp 0x0041C5A0:
 // application, display device, game shell, resource and loop managers,
 // ...), then runs the loop. Until those are reconstructed, this WinMain
-// does the m1.1 part with the reconstructed resource code: it opens
-// res\intrface.crf as a zip storage (namedres storezip/zipstrm), loads the
-// main menu picture MAIN.PCX with its palette (namedres pcx), shows it in
-// an 8-bit display mode as the game does (an offscreen surface blitted to
-// the palettized primary; m1.2 dims and restores the palette once) and
-// plays Garrett's line at a locked door (Garrett\German\GAR003.WAV: "Die
-// ist abgeschlossen. Vielleicht bekomme ich sie mit dem Dietrich auf.
-// Bestimmt aber mit dem passenden Schluessel."; m1.1 and m1.2 played
-// garstrn1.wav, a strain noise, not speech) from res\snd.crf, decoded by sndsrc's IMA ADPCM decoder, through
-// DirectSound. Escape, a click or the autotest's quit end it.
+// reads the config (CoreEngineCreateObjects' config part), sets the 8-bit
+// 640x480 screen up and walks the mission loop's first states
+// (drkmislp.cpp cMissionLoopClient::OnFrame): the intro movie unless
+// skip_intro, the main menu, mission 1's flags from MISSFLAG.STR and its
+// briefing movie B01 (movie.cpp through the platform movie player). The
+// main menu is still the m1.2 picture: MAIN.PCX from res\intrface.crf
+// (namedres storezip/zipstrm/pcx) blitted to the palettized primary, the
+// palette dimmed once, and Garrett's line at a locked door
+// (Garrett\German\GAR003.WAV from res\snd.crf, sndsrc's IMA ADPCM
+// decoder, DirectSound); a click stands for New Game, Escape quits.
 
 #include <stdio.h>
 #include <string.h>
@@ -29,12 +29,12 @@
 #include "filestrm.h"
 #include "imaadpcm.h"
 #include "init.h"
+#include "movie.h"
 #include "pcx.h"
 #include "storezip.h"
 
 #define BOOT_WIDTH 640
 #define BOOT_HEIGHT 480
-#define BOOT_SECONDS 20
 
 // The resource system's allocator (IResMemOverride of the resource
 // manager): plain f_malloc / f_free.
@@ -83,6 +83,7 @@ static cZipStorage *OpenArchive(const char *name)
     return zip;
 }
 
+static IDirectDrawSurface *s_pPrimary;
 static IDirectDrawPalette *s_pPalette;
 static PALETTEENTRY s_aColours[256];
 
@@ -107,21 +108,15 @@ static void SetBrightness(int percent)
 static void ShowPicture(IDirectDraw *directDraw)
 {
     DDSURFACEDESC desc;
-    IDirectDrawSurface *primary = NULL, *offscreen = NULL;
+    IDirectDrawSurface *primary = s_pPrimary, *offscreen = NULL;
     cZipStorage *zip;
     IStoreStream *stream;
     grs_bitmap *bm;
     uchar *palette;
     int i, y;
 
-    memset(&desc, 0, sizeof(desc));
-    desc.dwSize = sizeof(desc);
-    desc.dwFlags = DDSD_CAPS;
-    desc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
-    if (directDraw->CreateSurface(&desc, &primary, NULL) != DD_OK) {
-        ThiefLogAlways("boot: no primary surface");
+    if (primary == NULL)
         return;
-    }
     zip = OpenArchive("intrface.crf");
     if (zip == NULL)
         return;
@@ -147,8 +142,12 @@ static void ShowPicture(IDirectDraw *directDraw)
         s_aColours[i].peBlue = palette[i * 3 + 2];
         s_aColours[i].peFlags = 0;
     }
-    directDraw->CreatePalette(DDPCAPS_8BIT | DDPCAPS_ALLOW256, s_aColours, &s_pPalette, NULL);
-    primary->SetPalette(s_pPalette);
+    if (s_pPalette == NULL) {
+        directDraw->CreatePalette(DDPCAPS_8BIT | DDPCAPS_ALLOW256, s_aColours, &s_pPalette, NULL);
+        primary->SetPalette(s_pPalette);
+    } else {
+        s_pPalette->SetEntries(0, 0, 256, s_aColours);
+    }
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
@@ -291,6 +290,78 @@ static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam,
     return DefWindowProcA(window, message, wParam, lParam);
 }
 
+// panltool.cpp MoviePanel (0x004BE9F0) pushes a movie loop mode whose
+// client (cMovieClient::ReceiveMessage) calls MoviePlaySynchronous; the
+// loop modes are not reconstructed, so the movie plays at once. The SFX
+// shutdown around it is left out (no SFX system yet).
+static int MoviePanel(const char *name)
+{
+    char path[256];
+
+    if (config_get_raw("no_movies", NULL, 0))
+        return 0;
+    if (!find_file_in_config_path(path, name, "movie_path")) {
+        ThiefLogAlways("boot: %s not in movie_path", name);
+        return 0;
+    }
+    MoviePlaySynchronous(path);
+    return 1;
+}
+
+// drkmislp.cpp PushMovieOrBookMode (0x00591D10): "<name>.avi", or the
+// book mode with "<name>_text_bg" when there is no movie (not
+// reconstructed: logged).
+static void PushMovieOrBookMode(const char *name)
+{
+    char movie[16];
+
+    sprintf(movie, "%s.avi", name);
+    if (!MoviePanel(movie))
+        ThiefLogAlways("boot: no movie %s; the book mode is not reconstructed", movie);
+}
+
+// cMissionLoopClient::LoadFlags (0x00591990): the "flags" field of
+// "miss_<n>" in the string resource missflag (strings.crf MISSFLAG.STR),
+// parsed by the struct desc tools as flag names. The string resource
+// and struct desc systems are not reconstructed: the line is read here.
+static ulong LoadFlags(int mission)
+{
+    static const char *const names[] = { "skip", "no_briefing", "no_loadout", "cutscene", "end" };
+    cZipStorage *zip = OpenArchive("strings.crf");
+    IStoreStream *stream = zip ? zip->OpenStream("MISSFLAG.STR", 0) : NULL;
+    char key[16], *text, *line, *value;
+    ulong flags = 0;
+    long size;
+    unsigned i;
+
+    if (stream == NULL) {
+        ThiefLogAlways("boot: MISSFLAG.STR not in strings.crf");
+        if (zip)
+            zip->Release();
+        return 0;
+    }
+    size = stream->GetSize();
+    text = (char *)f_malloc((size_t)size + 1);
+    stream->Read(size, text);
+    text[size] = 0;
+    stream->Close();
+    stream->Release();
+    zip->Release();
+    sprintf(key, "miss_%d:", mission);
+    for (line = strtok(text, "\r\n"); line != NULL; line = strtok(NULL, "\r\n")) {
+        if (strncmp(line, key, strlen(key)) != 0 || (value = strchr(line, '"')) == NULL)
+            continue;
+        for (value = strtok(value + 1, "\", \t\""); value != NULL; value = strtok(NULL, "\", \t\""))
+            for (i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
+                if (strcmp(value, names[i]) == 0)
+                    flags |= 1UL << i;
+        break;
+    }
+    f_free(text);
+    ThiefLogAlways("boot: miss_%d flags 0x%lx", mission, flags);
+    return flags;
+}
+
 // The config variables the coming startup steps read, as the startup
 // sees them after CoreEngineCreateObjects' config part.
 static void LogConfig(void)
@@ -311,55 +382,31 @@ static void LogConfig(void)
     }
 }
 
-int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
+// The main menu (drkmenu.cpp cMainMenu, SwitchToMainMenuMode) is not
+// reconstructed: MAIN.PCX is shown as in m1.2 (speech, palette dimmed
+// after 6 s and restored after 9 s) and a click stands for "Neues Spiel"
+// and "Training anfangen". 1: start the game, 0: quit (Escape).
+static int MainMenu(IDirectDraw *directDraw, IDirectSound *directSound)
 {
-    static char empty[1];
-    const char *argv[32];
-    int argc = 1;
-    WNDCLASSA windowClass;
-    HWND window;
-    IDirectDraw *directDraw = NULL;
-    IDirectSound *directSound = NULL;
     IDirectSoundBuffer *speech = NULL;
     DWORD start, lastShown = 0;
     MSG message;
-    int running = 1, positionLogged = 0, dimmed = 0;
+    int result = -1, positionLogged = 0, dimmed = 0;
 
-    ThiefLogAlways("boot: Thief PPC m2 (stand-in WinMain)");
-    // entrywin.cpp WinMain (0x00652A60): up to 30 space-separated
-    // arguments after an empty program name, then _AppMain, which reaches
-    // CoreEngineCreateObjects through AppCreateObjects.
-    argv[0] = empty;
-    for (argv[1] = strtok(commandLine, " "); argv[argc] != NULL && argc <= 30;)
-        argv[++argc] = strtok(NULL, " ");
-    start = GetTickCount();
-    CoreEngineCreateObjects(argc, argv);
-    ThiefLogAlways("boot: config read in %lu ms", (unsigned long)(GetTickCount() - start));
-    LogConfig();
-    memset(&windowClass, 0, sizeof(windowClass));
-    windowClass.lpfnWndProc = BootWindowProc;
-    windowClass.hInstance = instance;
-    windowClass.lpszClassName = "Thief";
-    RegisterClassA(&windowClass);
-    window = CreateWindowExA(0, "Thief", "Thief", WS_POPUP, 0, 0, BOOT_WIDTH, BOOT_HEIGHT, NULL, NULL, instance, NULL);
-    if (DirectDrawCreate(NULL, &directDraw, NULL) != DD_OK)
-        return 1;
-    directDraw->SetCooperativeLevel(window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN);
-    directDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 8, 0, 0);
     ShowPicture(directDraw);
-    if (DirectSoundCreate(NULL, &directSound, NULL) == DS_OK) {
-        directSound->SetCooperativeLevel(window, DSSCL_PRIORITY);
+    if (directSound != NULL)
         speech = PlaySpeech(directSound);
-    }
     start = GetTickCount();
-    while (running && GetTickCount() - start < BOOT_SECONDS * 1000) {
-        while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
-            if (message.message == WM_QUIT) {
-                running = 0;
-                break;
+    while (result < 0) {
+        while (result < 0 && PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
+            if (message.message == WM_QUIT || (message.message == WM_KEYDOWN && message.wParam == VK_ESCAPE))
+                result = 0;
+            else if (message.message == WM_LBUTTONDOWN)
+                result = 1;
+            else {
+                TranslateMessage(&message);
+                DispatchMessageA(&message);
             }
-            TranslateMessage(&message);
-            DispatchMessageA(&message);
         }
         // The game shows a frame per loop pass; the picture here does not
         // change, so it is shown again every 100 ms (the autotest's "shot"
@@ -388,11 +435,89 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
         }
         Sleep(10);
     }
-    ThiefLogAlways("boot: done after %lu ms", (unsigned long)(GetTickCount() - start));
+    ThiefLogAlways("boot: main menu %s after %lu ms", result ? "new game" : "quit",
+                   (unsigned long)(GetTickCount() - start));
     if (speech != NULL)
         speech->Release();
+    if (dimmed == 1)
+        SetBrightness(100);
+    return result;
+}
+
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
+{
+    static char empty[1];
+    const char *argv[32];
+    int argc = 1;
+    WNDCLASSA windowClass;
+    HWND window;
+    IDirectDraw *directDraw = NULL;
+    IDirectSound *directSound = NULL;
+    DWORD start;
+    ulong flags;
+
+    ThiefLogAlways("boot: Thief PPC m2 (stand-in WinMain)");
+    // entrywin.cpp WinMain (0x00652A60): up to 30 space-separated
+    // arguments after an empty program name, then _AppMain, which reaches
+    // CoreEngineCreateObjects through AppCreateObjects.
+    argv[0] = empty;
+    for (argv[1] = strtok(commandLine, " "); argv[argc] != NULL && argc <= 30;)
+        argv[++argc] = strtok(NULL, " ");
+    start = GetTickCount();
+    CoreEngineCreateObjects(argc, argv);
+    ThiefLogAlways("boot: config read in %lu ms", (unsigned long)(GetTickCount() - start));
+    LogConfig();
+    memset(&windowClass, 0, sizeof(windowClass));
+    windowClass.lpfnWndProc = BootWindowProc;
+    windowClass.hInstance = instance;
+    windowClass.lpszClassName = "Thief";
+    RegisterClassA(&windowClass);
+    window = CreateWindowExA(0, "Thief", "Thief", WS_POPUP, 0, 0, BOOT_WIDTH, BOOT_HEIGHT, NULL, NULL, instance, NULL);
+    if (DirectDrawCreate(NULL, &directDraw, NULL) != DD_OK)
+        return 1;
+    directDraw->SetCooperativeLevel(window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN);
+    directDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 8, 0, 0);
+    {
+        DDSURFACEDESC desc;
+
+        // The game's screen (the display device's primary) exists before
+        // the mission loop's first state plays the intro into it.
+        memset(&desc, 0, sizeof(desc));
+        desc.dwSize = sizeof(desc);
+        desc.dwFlags = DDSD_CAPS;
+        desc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+        if (directDraw->CreateSurface(&desc, &s_pPrimary, NULL) != DD_OK)
+            ThiefLogAlways("boot: no primary surface");
+    }
+    if (DirectSoundCreate(NULL, &directSound, NULL) == DS_OK)
+        directSound->SetCooperativeLevel(window, DSSCL_PRIORITY);
+
+    // cMissionLoopClient::OnFrame (drkmislp.cpp 0x00591440) state 1: the
+    // intro unless skip_intro, which it then sets unless always_play_intro
+    // (cam.cfg keeps it, so the intro plays once).
+    if (!config_get_raw("skip_intro", NULL, 0)) {
+        PushMovieOrBookMode("intro");
+        if (!config_get_raw("always_play_intro", NULL, 0))
+            config_set_string("skip_intro", "");
+    }
+    // State 2: the main menu; New Game resets the mission loop to
+    // mission 1 (states 3 and 4: sim reset, no select_missions).
+    if (MainMenu(directDraw, directSound)) {
+        // State 5: the mission's flags (miss_1: no_loadout); state 6: the
+        // briefing B01 unless no_briefing.
+        flags = LoadFlags(1);
+        if (!(flags & 2))
+            PushMovieOrBookMode("B01");
+        // State 7: the loading mode, then miss1.mis (Phase 3).
+        ThiefLogAlways("boot: loading miss1.mis is Phase 3 (not reconstructed)");
+    }
+    ThiefLogAlways("boot: done");
     if (directSound != NULL)
         directSound->Release();
+    if (s_pPalette != NULL)
+        s_pPalette->Release();
+    if (s_pPrimary != NULL)
+        s_pPrimary->Release();
     directDraw->Release();
     return 0;
 }

@@ -1236,6 +1236,33 @@ extern "C" void ThiefDDrawPresent(void)
     s_bAllDirty = false;
 }
 
+// The picture in the screen format (the 8-bit primary's shadow, else the
+// 16-bit primary) for the movie player, which writes its frames there and
+// presents them itself; ThiefDDrawInvalidate brings the game's picture
+// back afterwards.
+extern "C" unsigned short *ThiefDDrawScreenBuffer(unsigned int *width, unsigned int *height, unsigned int *pitch)
+{
+    if (s_pPrimary == NULL)
+        return NULL;
+    *width = s_pPrimary->m_nWidth;
+    *height = s_pPrimary->m_nHeight;
+    if (s_pPrimary->m_nBpp == 8) {
+        *pitch = s_pPrimary->m_nShadowPitch;
+        return (unsigned short *)s_pPrimary->m_pShadow;
+    }
+    *pitch = s_pPrimary->m_nPitch;
+    return (unsigned short *)s_pPrimary->m_pPixels;
+}
+
+extern "C" void ThiefDDrawPresentScreenArea(const RECT *area)
+{
+    unsigned int width, height, pitch;
+    unsigned short *pixels = ThiefDDrawScreenBuffer(&width, &height, &pitch);
+
+    if (pixels != NULL && gpThiefDDPresent)
+        gpThiefDDPresent(pixels, pitch, width, height, area, 1);
+}
+
 extern "C" const unsigned short *ThiefDDrawPrimary(unsigned int *width, unsigned int *height, unsigned int *pitch)
 {
     if (s_pPrimary == NULL)

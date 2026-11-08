@@ -30,10 +30,12 @@ set(THIEF_PLATFORM_SOURCES
     Platform/thief_prof.c
     Platform/thief_mem.c
     Platform/sdl2_gl_stub.c
+    Platform/avi.c
 )
 set(THIEF_PLATFORM_CXX_SOURCES
     Platform/ddraw.cpp
     Platform/dsound.cpp
+    Platform/thief_movie.cpp
 )
 # zlib 1.1.3, inflate only (namedres links zlib 1.1.2 in the original).
 set(THIEF_ZLIB_SOURCES
@@ -46,6 +48,15 @@ set(THIEF_ZLIB_SOURCES
     third_party/zlib-1.1.3/inftrees.c
     third_party/zlib-1.1.3/infutil.c
     third_party/zlib-1.1.3/zutil.c
+)
+# FFmpeg 4.3's Indeo 5 decoder (LGPL 2.1+, third_party/indeo/README.md)
+# for the movies, on Mana PPC's compatibility headers.
+set(THIEF_INDEO_SOURCES
+    third_party/indeo/indeo5.c
+    third_party/indeo/ivi.c
+    third_party/indeo/ivi_dsp.c
+    third_party/indeo/indeo5_api.c
+    third_party/indeo/compat/ffcompat.c
 )
 # The reconstructed tech libraries (x:\prj\tech\libsrc\<lib>), one file per
 # original source file. C modules are C, C++ modules C++ (CodeView
@@ -82,6 +93,7 @@ set(THIEF_GAME_C_SOURCES
 set(THIEF_GAME_SOURCES
     Dark/init.cpp
     Dark/main.cpp
+    Dark/movie.cpp
     Dark/pickgame.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
@@ -100,6 +112,7 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.1.3"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo"
     "-idirafter;${CMAKE_CURRENT_SOURCE_DIR}/Platform/win32-include")
 set_source_files_properties(${THIEF_PLATFORM_SOURCES} PROPERTIES
     COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu99;-Wall;-Wextra;-Wno-unused-parameter")
@@ -108,6 +121,8 @@ set_source_files_properties(${THIEF_PLATFORM_CXX_SOURCES} PROPERTIES
     COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu++98;-Wall;-Wextra;-Wno-unused-parameter")
 set_source_files_properties(${THIEF_ZLIB_SOURCES} PROPERTIES
     COMPILE_OPTIONS "-std=gnu89;-O2;-w")
+set_source_files_properties(${THIEF_INDEO_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo/compat;-I${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo;-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform;-std=gnu99;-O3;-mcpu=604;-mtune=750;-w;-Wno-error=incompatible-pointer-types")
 # The original is MSVC 5/6 C and C++ (Latin-1 strings, 16-bit wchar_t).
 set_source_files_properties(${THIEF_TECH_C_SOURCES} ${THIEF_GAME_C_SOURCES} PROPERTIES
     COMPILE_OPTIONS "${THIEF_INCLUDE_OPTIONS};-std=gnu99;-finput-charset=ISO-8859-1;-Wall;-Wno-unused-parameter")
@@ -118,6 +133,7 @@ add_application(ThiefPPC
     ${THIEF_PLATFORM_SOURCES}
     ${THIEF_PLATFORM_CXX_SOURCES}
     ${THIEF_ZLIB_SOURCES}
+    ${THIEF_INDEO_SOURCES}
     ${THIEF_TECH_C_SOURCES}
     ${THIEF_TECH_CXX_SOURCES}
     ${THIEF_GAME_C_SOURCES}

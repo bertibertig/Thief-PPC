@@ -1,0 +1,20 @@
+# m2 movies: the stand-in mission loop plays the intro (INTRO.AVI, Indeo 5
+# through the platform movie player) unless skip_intro; Space skips it
+# after 30 s, the MAIN.PCX stand-in menu follows, a click stands for
+# "Neues Spiel" / "Training anfangen", then the briefing B01.AVI
+# (miss_1 has no no_briefing flag), skipped after 20 s. The log's
+# "movie:" lines give frames shown and dropped.
+timeout 180
+wait 30000
+shot m2intro
+wait 500
+key Space
+wait 3000
+shot m2menu
+click 320 240
+wait 20000
+shot m2b01
+wait 500
+key Space
+wait 2000
+quit

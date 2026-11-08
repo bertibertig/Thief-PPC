@@ -317,6 +317,35 @@ extra content later).
   user's); `patches/` is left out.
 - PowerBook: the config part of the startup takes 15 ms (host 1 ms).
 
+## Movies and the mission loop's first states (2026-11-08, Phase 2)
+
+- Movies: `movies/*.AVI`, Indeo 5 (`IV50`) 320x240 at 15 fps, PCM u8
+  stereo 22050 Hz (INTRO.AVI 1778 frames, B01.AVI 1457). Path:
+  `drkmislp` `PushMovieOrBookMode` (0x00591D10) formats `"%s.avi"` and
+  calls `panltool` `MoviePanel` (0x004BE9F0): nothing if `no_movies` is
+  set, else `find_file_in_config_path(..., "movie_path")` and a pushed
+  movie loop mode whose client (`cMovieClient::ReceiveMessage`) closes
+  SFX, calls `movie.cpp` `MoviePlaySynchronous` (0x00423B10) and reopens
+  SFX. Without a movie the book mode with `<name>_text_bg` (or
+  `default_text_bg`) is pushed instead. `MoviePlaySynchronous` opens the
+  application's `IMoviePlayer1` (actmovie) into the canvas rectangle
+  0,0,640,480 and plays it skippable.
+- `cMissionLoopClient::OnFrame` (0x00591440) state 1: the intro unless
+  `skip_intro`; then `skip_intro` is set (empty string value) unless
+  `always_play_intro`. State 5: `LoadFlags` reads field `flags` of
+  `miss_<n>` in the string resource `missflag` through the struct desc
+  tools (flag names `skip`, `no_briefing`, `no_loadout`, `cutscene`,
+  `end` = bits 0..4), `LoadNextMission` reads `miss_<n>_next`. State 6:
+  `PushBriefingMovieMode` "B%02d" unless `no_briefing`. Training
+  (`miss_1`): `no_loadout`, so the briefing B01 plays.
+- Port: `Platform/thief_movie.cpp` (avi.c, FFmpeg 4.3's Indeo 5 decoder,
+  YUV 4:1:0 to RGB555/565 doubled into the 8-bit primary's 16-bit
+  shadow, Sound Manager channel). PowerBook (debug build): intro 421 of
+  466 frames shown in 31 s (44 dropped), B01 285 of 311; the sound was not
+  checked by ear. The movie shows in 16-bit colour on the 8-bit screen
+  (the original's renderer drew into the 8-bit canvas through
+  DirectShow's colour conversion).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

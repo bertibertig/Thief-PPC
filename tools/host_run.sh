@@ -26,7 +26,7 @@ OUT="${THIEF_HOST_BUILD:-$ROOT/.host-out}"
 P="$ROOT/retro68"
 mkdir -p "$OUT/obj"
 
-INC=(-iquote "$P/Platform" -iquote "$P/third_party/zlib-1.1.3" -idirafter "$P/Platform/win32-include"
+INC=(-iquote "$P/Platform" -iquote "$P/third_party/zlib-1.1.3" -iquote "$P/third_party/indeo" -idirafter "$P/Platform/win32-include"
      -I "$P/Platform/rave-host")
 for d in "$P"/Tech/*/ "$P"/Dark/; do INC+=(-iquote "${d%/}"); done
 DEFS=(-DTHIEF_LANGUAGE_GERMAN=1 -DTHIEF_DEBUG_BUILD=1)
@@ -37,6 +37,7 @@ CXXFLAGS=(-m32 -g -O0 -std=gnu++98 -fshort-wchar -finput-charset=ISO-8859-1 -Wal
 list() { sed -n "/^set($1/,/^)/p" "$P/CMakeLists.txt" | sed '1d;$d;/^ *#/d;s/^ *//'; }
 mapfile -t PLATFORM < <(list THIEF_PLATFORM_SOURCES; list THIEF_PLATFORM_CXX_SOURCES)
 mapfile -t ZLIB < <(list THIEF_ZLIB_SOURCES)
+mapfile -t INDEO < <(list THIEF_INDEO_SOURCES)
 mapfile -t TECH < <(list THIEF_TECH_C_SOURCES; list THIEF_TECH_CXX_SOURCES)
 mapfile -t GAME < <(list THIEF_GAME_C_SOURCES; list THIEF_GAME_SOURCES)
 
@@ -59,6 +60,9 @@ for f in "${PLATFORM[@]}" Platform/host.c Platform/rave_host.c; do
     esac
 done
 for f in "${ZLIB[@]}"; do compile gcc "$f" -m32 -g -O0 -std=gnu89 -w; done
+for f in "${INDEO[@]}"; do
+    compile gcc "$f" -m32 -g -O2 -std=gnu99 -w -I "$P/third_party/indeo/compat" -I "$P/third_party/indeo"
+done
 for f in "${TECH[@]}"; do
     case "$f" in
         *.c) compile gcc "$f" "${CFLAGS[@]}" -finput-charset=ISO-8859-1 ;;

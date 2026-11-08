@@ -955,8 +955,8 @@ address,size,module,category,status,name
 0x00423AE0,16,meshatt.obj,game,todo,"[thunk]: public: virtual void * __thiscall cSpecificProperty<struct IMeshAttachProperty, &struct _GUID const IID_IMeshAttachProperty, struct sMeshAttach *, class cMeshAttachStore>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x00423AF0,16,meshatt.obj,game,todo,[thunk]: public: virtual void * __thiscall cMeshAttachProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00423B00,16,meshatt.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IMeshAttachProperty, &struct _GUID const IID_IMeshAttachProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x00423B10,256,movie.obj,game,todo,MoviePlaySynchronous
-0x00423C10,48,movie.obj,game,todo,MovieOnExit
+0x00423B10,256,movie.obj,game,reconstructed,MoviePlaySynchronous
+0x00423C10,48,movie.obj,game,reconstructed,MovieOnExit
 0x00423C40,48,namemap.obj,game,todo,public: __thiscall cNameMapEntry::cNameMapEntry(struct Label const *)
 0x00423C70,48,namemap.obj,game,todo,public: __thiscall cNameMap::cNameMap(void)
 0x00423CA0,160,namemap.obj,game,todo,public: __thiscall cNameMap::~cNameMap(void)

@@ -452,6 +452,11 @@ void ThiefDDrawInvalidate(void);
    starts (1 = RGB555, 0 = RGB565). */
 void ThiefDDrawSetRGB555(int rgb555);
 int ThiefDDrawIsRGB555(void);
+/* The movie player (movie.cpp): the picture in the screen format (an
+   8-bit primary's 16-bit shadow), and presenting an area of it as it is.
+   ThiefDDrawInvalidate shows the game's picture again afterwards. */
+unsigned short *ThiefDDrawScreenBuffer(unsigned int *width, unsigned int *height, unsigned int *pitch);
+void ThiefDDrawPresentScreenArea(const RECT *area);
 /* The primary surface's pixels (for screenshots); NULL before one exists. */
 const unsigned short *ThiefDDrawPrimary(unsigned int *width, unsigned int *height, unsigned int *pitch);
 
