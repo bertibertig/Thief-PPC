@@ -862,7 +862,7 @@ address,size,module,category,status,name
 0x0041F820,448,loopapp.obj,game,todo,LoopAppInitFunc
 0x0041F9E0,48,loopapp.obj,game,todo,LoopAppShutdownFunc
 0x0041FA10,176,loopapp.obj,game,todo,LoopAppCreate
-0x0041FAC0,352,medmotn.obj,game,todo,MedMoUpdateCellMotion
+0x0041FAC0,352,medmotn.obj,game,reconstructed,MedMoUpdateCellMotion
 0x0041FC20,224,metasnd.obj,game,todo,void __cdecl metaSndLoadGUINames(char *)
 0x0041FD00,16,metasnd.obj,game,todo,void __cdecl metaSndDoFrame(void)
 0x0041FD10,80,metasnd.obj,game,todo,metaSndPlayGUICallback
@@ -2425,6 +2425,10 @@ address,size,module,category,status,name
 0x0045D260,592,wrloop.obj,game,todo,"unsigned long __cdecl WriteWR(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0045D4B0,880,wrloop.obj,game,reconstructed,"void __cdecl ReadWR(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0045D820,624,wrloop.obj,game,reconstructed,"void __cdecl ReadWriteLight(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x0045D930,,wrloop.obj,game,reconstructed,ReadCellMotion (static; the load listener after WR, with 0x0045D9B0)
+0x0045D9B0,,wrloop.obj,game,reconstructed,the CELL_MOTION read (static; ReadCellMotion)
+0x0045D9E0,,wrloop.obj,game,reconstructed,ResetCellMotion (static)
+0x0045DA40,,wrloop.obj,game,reconstructed,the CELL_MOTION open and version check (static; ReadCellMotion)
 0x0045DCB0,16,aimplyr.obj,game,todo,public: virtual char const * __stdcall cAITestMotionPlayer::GetName(void)
 0x0045DCC0,32,aimplyr.obj,game,todo,public: virtual void __stdcall cAITestMotionPlayer::ConnectAbility(unsigned int **)
 0x0045DCE0,32,aimplyr.obj,game,todo,public: virtual void __stdcall cAITestMotionPlayer::SetControl(int)
@@ -8078,7 +8082,10 @@ address,size,module,category,status,name
 0x00554310,1376,portbg.obj,game,todo,portbg_clip_sky
 0x00554870,368,portpick.obj,game,todo,pick_surface
 0x005549E0,192,portpick.obj,game,todo,pick_region
-0x00554AA0,944,portwatr.obj,game,todo,portal_position_portal_texture
+0x00554AA0,944,portwatr.obj,game,reconstructed,portal_position_portal_texture
+0x00554D90,,portwatr.obj,game,reconstructed,project_vector_x_onto_yz (static)
+0x00554DD0,,portwatr.obj,game,reconstructed,project_vector_y_onto_zx (static)
+0x00554E10,,portwatr.obj,game,reconstructed,project_vector_z_onto_xy (static)
 0x00554E50,48,porthw.obj,game,todo,porthw_start_frame
 0x00554E80,240,porthw.obj,game,todo,porthw_end_frame
 0x00554F70,192,porthw.obj,game,todo,porthw_init

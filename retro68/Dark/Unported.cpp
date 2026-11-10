@@ -33,6 +33,7 @@
 #include "phmod.h"
 #include "headmove.h"
 #include "litprop.h"
+#include "medmotn.h"
 #include "simtime.h"
 #include "portal.h"
 #include "PortDebug.h"
@@ -434,6 +435,8 @@ static void StandInGameMode(IDirectDraw *directDraw)
         if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
             continue;
         start = GetTickCount();
+        // update_terrain_animation (portal.c): the media, then the lights.
+        MedMoUpdateCellMotion((long)simFrameMs);
         ObjAnimLightFrameUpdate((long)simFrameMs);
         rendobj_update(GetSimTime());
         portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);

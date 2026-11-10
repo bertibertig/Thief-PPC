@@ -911,8 +911,59 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     keeps one level for such textures.
 - **Against the game's dumps** (pool from above and from inside): the
   same picture except where the streaks lie. 1.37 moves the water
-  texture (cell motion, `FLOW_TEX`/`CELL_MOTION`), and the port does
-  not yet.
+  texture (cell motion), which the port does since m3.9 ("Flowing
+  water: cell motion").
+
+## Flowing water: cell motion (2026-11-11, m3.9)
+
+- **Data**: the `CELL_MOTION` chunk (version 0.1, 8960 bytes) follows
+  the `WR` chunk; the world rep's load listener reads it (0x0045D930,
+  0x0045D9B0; open and version check 0x0045DA40). Before that, 0x0045D9E0
+  clears both tables and sets every entry to `in_motion` 1, major
+  axis Z.
+  - 256 × 21 bytes of `portal_cell_motion` (0x00F70B80): centre (3
+    floats), angle (`mxs_ang`, u16), `in_motion` (u32 at +0xE), major
+    axis (u8 at +0x12: 0 x, 1 y, 2 z), 2 pad bytes.
+  - 256 × 14 bytes of `g_aMedMoCellMotion` (0x00FE89C0): centre change
+    per second (3 floats), angle change per second (s16).
+  - `FLOW_TEX` is the editor's (`g_aEdMedMoSurface`), not needed.
+  - Training mission: motion 1 (the pool) slides 1 unit per second
+    along +y. Motion 2 (a patch south of the pool) turns by 910 per
+    second (5° per second) about (−22.5, 165.5, −1.5).
+- **Update**: `MedMoUpdateCellMotion` (0x0041FAC0), called from
+  `update_terrain_animation` with the sim frame time before the
+  animated lights:
+  - entries 1..255 with `in_motion`: centre += change × ms × 0.001;
+  - angle = (short) ftol(angle + angle change × seconds);
+  - when the new angle is 0 and the angle change 0, each coordinate
+    outside ±63 becomes (int & 63) + its fraction. The texture repeats
+    every 8 units, so nothing moves.
+- **Mapping**: `draw_surface` takes the motion path when the polygon's
+  `motion_index` is set and that entry is `in_motion`. Then
+  `portal_position_portal_texture` (0x00554AA0) replaces the polygon's
+  own texture axes:
+  - anchor = the centre projected into the plane along the major axis
+    (0x00554D90 x, 0x00554DD0 y, 0x00554E10 z; a zero normal component
+    leaves it alone);
+  - u and v are 4.0 units long (0x0068D100), turned by the angle. For
+    axis Z: u = (cos, sin), v = (sin, −cos), times 4, projected the
+    same way;
+  - `texture_mag` = the longer of the two;
+  - the vectors are turned into camera space and scaled like the
+    polygon's own axes: 2^(6 − mip − wlog) of the texture, i.e. 64
+    texels per u (the port's `64 >> mip`).
+- **Sim time**: the sim clock clamps each frame to 10..125 ms. Under
+  Proton 1.37 draws faster than 100 fps, so its sim (and the flow) runs
+  about 2.4 times faster than the wall clock. The host build does the
+  same without `ppc_frame_ms`. The PowerBook (34–47 ms per frame) runs
+  in real time.
+- **Against the reference**: each screen grab of 1.37 matches a port
+  frame of known sim time with correlation 0.91–0.96 (same texture,
+  scale and direction). Grabs 1.1, 2.7 and 4.8 s apart advance by 2.33,
+  2.42 and 2.44 units per second, the clamp's rate. On the PowerBook,
+  shots match the host's frames at 0.97–0.99. The pool advances 1.2 s
+  of sim time per shot (1.36 s wall, the shot frames clamped to
+  125 ms), and the turning patch 2.1 s over 2.3 s.
 
 ## Animated lights (2026-11-10)
 

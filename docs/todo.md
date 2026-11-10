@@ -214,8 +214,16 @@ The stand-in startup loads the mission directly (as thiefref does with
       software renderer"): the `water` family for `waterhw`,
       transparent textures, the medium clut chain (`Dark/pt_clut.cpp`,
       `add_region`, `draw_region`), 16-bit clut tables in
-      `portsurf.cpp`. 47 ms per frame in the pool. Open: the flowing
-      texture (cell motion).
+      `portsurf.cpp`. 47 ms per frame in the pool. The flowing
+      texture followed in m3.9.
+- [x] m3.9: flowing water, cell motion (2026-11-11,
+      `docs/milestones/m3.9/`, `tests/autotest/m3_9.txt` on the
+      PowerBook; findings "Flowing water: cell motion"): the
+      `CELL_MOTION` chunk (`wrloop.cpp`), `Dark/medmotn.cpp`
+      (`MedMoUpdateCellMotion` per sim frame), `Dark/portwatr.cpp`
+      (`portal_position_portal_texture`) in `draw_region`. The pool and
+      the turning patch match 1.37's frames at a known sim time. 34 ms
+      per frame over the pool.
 - [x] Animated lights (2026-11-10, findings "Animated lights"):
       `Dark/animlgt.cpp` (timer of all ten modes, intensity, changed
       cells), `Dark/litprop.cpp` (P$AnimLight, frame update),
@@ -282,8 +290,6 @@ The stand-in startup loads the mission directly (as thiefref does with
         bounding box as the original does (`PortalCellsInArea`,
         `portal_crosses_bbox`).
 - [ ] Renderer parts not done:
-      - cell motion (`portal_cell_motion`, `FLOW_TEX`, `CELL_MOTION`):
-        the water surface's texture does not flow yet (m3.8);
       - water properties not read: `FlowColor` (`pt_motion_haze_clut`),
         `WATERBANKS`, `WaterColor` (all equal to the default in the
         training mission);

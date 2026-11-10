@@ -16,11 +16,14 @@
 // yet in FreeWR and the loader: clear_surface_cache, ObjDeleteAllRefs,
 // reset_dynamic_lights, portal_cleanup_water_hack,
 // family_clear_all, texture_Load (TXLIST) and the room/BRLIST loader
-// 0x004066F0.
+// 0x004066F0. The medium motion (CELL_MOTION) is read after the WR chunk,
+// as the original's listener does.
 
 #include <stdio.h>
+#include <string.h>
 
 #include "animlgt.h"
+#include "medmotn.h"
 
 #include "tagfile.h"
 #include "wrdb.h"
@@ -336,6 +339,59 @@ static int OpenWrBlock(ITagFile *file, VersionNum *version)
     return TRUE;
 }
 
+static const TagFileTag kCellMotionTag = { "CELL_MOTION" };
+// 0x006B39B0 and 0x006B39B8: only 0.1.
+static const VersionNum kCellMotionVersion = { 0, 1 };
+
+// Dromed.exe 0x0045D9E0, on a database reset: every motion in motion
+// around the origin, projected along z, standing still.
+static void ResetCellMotion(void)
+{
+    int i;
+
+    memset(g_aMedMoCellMotion, 0, sizeof(g_aMedMoCellMotion));
+    memset(portal_cell_motion, 0, sizeof(portal_cell_motion));
+    for (i = 0; i < MAX_CELL_MOTION; ++i) {
+        portal_cell_motion[i].in_motion = TRUE;
+        portal_cell_motion[i].major_axis = MEDIUM_AXIS_Z;
+    }
+}
+
+// Dromed.exe 0x0045D930 (the world rep's listener after the WR chunk)
+// and 0x0045D9B0: the CELL_MOTION chunk, portal_cell_motion (21 bytes
+// each: centre, angle, in_motion, major_axis, 2 pad bytes), then
+// g_aMedMoCellMotion (14 bytes each: centre and angle change per
+// second).
+static void ReadCellMotion(ITagFile *file)
+{
+    VersionNum version = kCellMotionVersion;
+    int i;
+
+    // 0x0045DA40: the block opens and is not older.
+    if (file->OpenBlock(&kCellMotionTag, &version) < 0)
+        return;
+    if (VersionNumsCompare(&version, &kCellMotionVersion) < 0) {
+        file->CloseBlock();
+        return;
+    }
+    s_pWrFile = file;
+    for (i = 0; i < MAX_CELL_MOTION; ++i) {
+        PortalCellMotion *m = &portal_cell_motion[i];
+        uchar pad[2];
+
+        ReadVector(&m->center);
+        m->angle = ReadU16();
+        m->in_motion = (int)ReadU32();
+        m->major_axis = ReadU8();
+        ReadBytes(pad, 2);
+    }
+    for (i = 0; i < MAX_CELL_MOTION; ++i) {
+        ReadVector(&g_aMedMoCellMotion[i].center_change);
+        g_aMedMoCellMotion[i].angle_change = ReadU16();
+    }
+    file->CloseBlock();
+}
+
 // Dromed.exe 0x0045DA90, the load message (kDatabaseLoad with the mission
 // part): the previous world rep is freed by the reset message first.
 int WrLoadFromTagFile(ITagFile *file)
@@ -365,5 +421,7 @@ int WrLoadFromTagFile(ITagFile *file)
              "editor's CSG database)", wr_num_cells, g_wrBspTreeSize, num_light, num_dyn, g_iCurAnimLightToCell,
              (unsigned long)file->Tell(), (unsigned long)file->BlockSize(&kWrTag));
     file->CloseBlock();
+    ResetCellMotion();
+    ReadCellMotion(file);
     return TRUE;
 }

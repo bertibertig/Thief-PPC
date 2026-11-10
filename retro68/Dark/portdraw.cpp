@@ -29,6 +29,7 @@
 
 #include <math.h>
 
+#include "portwatr.h"
 #include "texmem.h"
 
 #define NEAR_Z 0.1f
@@ -673,6 +674,8 @@ static void DrawSky(const sScreenPoly *poly)
     }
 }
 
+PortalCellMotion portal_cell_motion[MAX_CELL_MOTION];  // Dromed.exe 0x00F70B80
+
 // A hacked system for mapping distance in water to a clut id: 1.37 always
 // takes the entry for a middling distance (64 >> 3).
 static const uchar water_clut[32] = {   // Dromed.exe 0x006EC240
@@ -761,25 +764,31 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip, 
         notLight = lt == NULL || (poly->flags & RENDER_DOESNT_LIGHT);
         if (!notLight)
             surface = get_cached_surface(render, lt, &texture[mip], mip);
-        // compute_tmapping
-        usc = render->u_base * (1.0f / (16.0f * 256.0f));
-        vsc = render->v_base * (1.0f / (16.0f * 256.0f));
-        if (surface) {
-            usc -= lt->base_u * 0.25f;
-            vsc -= lt->base_v * 0.25f;
+        if (poly->motion_index && portal_cell_motion[poly->motion_index].in_motion) {
+            // A moving water surface (portwatr.cpp).
+            portal_position_portal_texture(&uc, &vc, &anchor, render, plane,
+                                           &portal_cell_motion[poly->motion_index]);
+        } else {
+            // compute_tmapping
+            usc = render->u_base * (1.0f / (16.0f * 256.0f));
+            vsc = render->v_base * (1.0f / (16.0f * 256.0f));
+            if (surface) {
+                usc -= lt->base_u * 0.25f;
+                vsc -= lt->base_v * 0.25f;
+            }
+            u = render->tex_u;
+            v = render->tex_v;
+            anchor = r->vpool[r->vertex_list[voff + render->texture_anchor]];
+            anchor.x -= u.x * usc + v.x * vsc;
+            anchor.y -= u.y * usc + v.y * vsc;
+            anchor.z -= u.z * usc + v.z * vsc;
+            portal_to_camera(&anchor, &pc);
+            portal_dir_to_camera(&u, &uc);
+            portal_dir_to_camera(&v, &vc);
+            anchor.x = pc.x;
+            anchor.y = pc.y;
+            anchor.z = pc.z;
         }
-        u = render->tex_u;
-        v = render->tex_v;
-        anchor = r->vpool[r->vertex_list[voff + render->texture_anchor]];
-        anchor.x -= u.x * usc + v.x * vsc;
-        anchor.y -= u.y * usc + v.y * vsc;
-        anchor.z -= u.z * usc + v.z * vsc;
-        portal_to_camera(&anchor, &pc);
-        portal_dir_to_camera(&u, &uc);
-        portal_dir_to_camera(&v, &vc);
-        anchor.x = pc.x;
-        anchor.y = pc.y;
-        anchor.z = pc.z;
         sc = (float)(64 >> mip);
         SetupMapping(&anchor, &uc, &vc, sc, sc, &m);
         if (surface) {

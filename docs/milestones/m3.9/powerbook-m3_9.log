@@ -1,0 +1,12 @@
+t=16 f=0 start script=m3_9.txt commands=19
+t=5378 f=1 fly 1
+t=8438 f=33 goto -7.00,204.00,3.00,270.0,0.0,0.0
+t=10289 f=51 shot m3_9_pool_a.bmp
+t=11645 f=64 shot m3_9_pool_b.bmp
+t=13011 f=77 shot m3_9_pool_c.bmp
+t=13031 f=77 bench 72
+t=58096 f=582 goto -22.50,165.50,4.00,0.0,89.0,0.0
+t=59915 f=601 shot m3_9_turn_a.bmp
+t=62222 f=626 shot m3_9_turn_b.bmp
+t=62235 f=626 mark m3_9 done
+t=62249 f=626 result=pass failures=0 shots=5 frames=626

@@ -90,6 +90,21 @@ struct PortalCell {
 // the largest Thief Gold mission has fewer than 3000 cells).
 #define MAX_REGIONS 8192
 
+// Medium motion (wrdb.h): how the texture of a medium boundary (a water
+// surface) with this motion_index is drawn this frame; medmotn.cpp moves
+// it. 21 bytes per entry in the CELL_MOTION chunk.
+#define MAX_CELL_MOTION 256
+#define MEDIUM_AXIS_X 0
+#define MEDIUM_AXIS_Y 1
+#define MEDIUM_AXIS_Z 2
+struct PortalCellMotion {
+    mxs_vector center;         // the texture's origin and centre of rotation
+    ushort angle;              // mxs_ang, 65536 per turn
+    int in_motion;             // FALSE: the polygon's own texture mapping
+    uchar major_axis;          // the plane the texture is projected along
+};
+extern PortalCellMotion portal_cell_motion[MAX_CELL_MOTION];
+
 extern PortalCell *wr_cell[MAX_REGIONS];
 extern int wr_num_cells;
 

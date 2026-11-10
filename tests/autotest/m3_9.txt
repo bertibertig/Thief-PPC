@@ -1,0 +1,26 @@
+# m3.9: flowing water (cell motion): the pool of the training mission
+# (motion 1, 1 unit per second along +y) and the turning patch south of
+# it (motion 2, 910 per second about -22.5,165.5), each in shots one
+# second apart, matched against the same views in
+#   tools/thiefref.sh goto pool_above   (screen grabs)
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_9.txt --mission 1
+timeout 240
+fly 1
+wait 3000
+goto -7.00,204.00,3.00,270.0,0.0,0.0
+wait 1500
+shot m3_9_pool_a
+wait 1000
+shot m3_9_pool_b
+wait 1000
+shot m3_9_pool_c
+bench 72
+wait 45000
+goto -22.50,165.50,4.00,0.0,89.0,0.0
+wait 1500
+shot m3_9_turn_a
+wait 2000
+shot m3_9_turn_b
+mark m3_9 done
+quit

@@ -106,6 +106,7 @@ set(THIEF_GAME_SOURCES
     Dark/init.cpp
     Dark/litprop.cpp
     Dark/main.cpp
+    Dark/medmotn.cpp
     Dark/motdb.cpp
     Dark/motschem.cpp
     Dark/motset.cpp
@@ -127,6 +128,7 @@ set(THIEF_GAME_SOURCES
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
+    Dark/portwatr.cpp
     Dark/pt_clut.cpp
     Dark/rand.cpp
     Dark/render.cpp
