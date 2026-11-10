@@ -279,6 +279,7 @@ something to look at:
 | m3.4 | Creatures of the training mission on the PowerBook (meshes, saved poses, idle motions) — done 2026-11-10 (four test positions next to thiefref in Direct3D mode, 18.8 fps at the keeper; AI behaviour beyond idle open) |
 | m3.5 | Walk through the training mission (player physics against the world rep, no objects) — done 2026-11-10 on the PowerBook (start, step-up and corner against thiefref; ~50 ms per frame; QEMU passed later; object physics open) |
 | m3.6 | The player's moves: head bob, landing, crouch, lean, jump — done 2026-11-10 on the PowerBook (crouch, lean and jump in the start room's corner against thiefref; climbing and swimming open) |
+| m3.7 | Renderer colours as 1.37 shows them (8-bit game mode through DARKPAL, light table, inverse palette) — done 2026-11-10 on the PowerBook (seven test positions against the game's own screen dumps; within one level on 84–99 % of the pixels in six views; 16-bit screen kept) |
 | m4.x | Training mission on RAVE (PowerBook), frame times against software |
 | m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |
 

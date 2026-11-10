@@ -48,6 +48,12 @@ tools/thiefref.sh stop
 ```
 
 - `shot` and Read before clicking somewhere new.
+- Colours: the software game mode is 8-bit through `DARKPAL`, and Wine
+  shifts its colours on the way to the screen, so `shot` is good for
+  layout but not for colour comparisons. For those, `key l` runs the
+  game's `screen_dump`, which writes the true picture as `dumpNNN.pcx`
+  into `$THIEFREF_DIR/game`. Move the files out afterwards: they are
+  game data.
 
 ## Single places of a mission (test positions)
 

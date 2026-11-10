@@ -195,12 +195,19 @@ The stand-in startup loads the mission directly (as thiefref does with
       `compute_tmapping`, mapper, background cube), `portsurf.cpp`
       (16-bit light tables, surface cache). 40–44 ms per frame on the
       PowerBook; same picture as the host build.
-- [ ] Renderer colours against thiefref (mean difference 14–41 per pixel):
-      the reference's in-game channel values are not 16-bit values, so
-      its light tables or present differ from `gr_compute_ltab816`
-      rows; decide 8-bit vs 16-bit software mode in 1.37 (findings "Open
-      questions"), then the palette (family `full` vs DARKPAL: DARKPAL
-      is closer in `hall_east`, `full` is what the code says).
+- [x] m3.7: renderer colours as 1.37's 8-bit game mode (2026-11-10,
+      `docs/milestones/m3.7/`, `tests/autotest/m3_2.txt` on the
+      PowerBook against the game's own `screen_dump`s). The software
+      game mode is 8-bit through `DARKPAL`, and Wine shifted the
+      reference's screenshots (findings "Software game mode").
+      - `Tech/dev2d/ipal.c`: the inverse palette.
+      - `Dark/render.cpp`: `compute_color_mix`, `build_tluc_table`,
+        `init_color_tables`.
+      - `Dark/h2ocolor.cpp`: the water banks' default colour.
+      - `portsurf.cpp`: light rows as `DARKPAL`'s 16-bit colours.
+      - Mip levels are averaged in `DARKPAL`.
+      Both tables equal the reference's, read from memory. The tables
+      take 39 ms on the PowerBook.
 - [ ] Animated lights: every animated lightmap is added at full
       brightness (`compute_lightmap` scales by the light's current level,
       animlgt not reconstructed).
@@ -240,6 +247,17 @@ The stand-in startup loads the mission directly (as thiefref does with
       - Texture palette index 0 transparency and texture replacement
         properties.
       - Animated lights on objects.
+      - Object textures in the 8-bit game mode: the software reference
+        shows their texels as `DARKPAL` indices without a remap, which
+        is why its guard is speckled (m3.4). The port remaps textures
+        with their own palette into `DARKPAL`, as Direct3D mode shows
+        them. Decide which one to follow.
+      - Object lighting through `grd_light_table` is not checked
+        against 1.37's 8-bit mappers. The port uses light rows 0..15;
+        the bright rows 144..151 are never used.
+      - Flat-coloured polygons take their index from the port's
+        weighted inverse palette (`TexmemSlotInverse`), not from
+        `gr_calc_ipal`.
       - Splitting objects between cells (the port draws each after one
         cell, clipped to the union of the cells it reaches).
       - The real object system (`objsys`, property and link managers)
@@ -257,7 +275,9 @@ The stand-in startup loads the mission directly (as thiefref does with
         bounding box as the original does (`PortalCellsInArea`,
         `portal_crosses_bbox`).
 - [ ] Renderer parts not done: water and haze
-      cluts (`pt_medium_*_clut`, ids 247/248), polygon flags beyond
+      cluts (`pt_medium_*_clut`, ids 247/248; `g_tluc`'s water rows
+      are built, the medium cluts are not set; the `WaterColor`
+      property is not read), polygon flags beyond
       `RENDER_DOESNT_LIGHT`, cell motion (`portal_cell_motion`), the star
       sky, a surface 240+ pixels falls back to the raw texture as in 1.37
       (no coarser mip), the 2-pixel surface border (the port clamps).
@@ -339,6 +359,12 @@ belongs here.
 
 
 ## Polish (final phase)
+
+- 16-bit screen instead of 1.37's 8-bit one. `DARKPAL`'s darkest
+  entries have no RGB555 value, so dark scenes come out up to 3 levels
+  darker than the game's dumps (m3.7). An 8-bit Mac screen with
+  `DARKPAL` as its colour table would be exact, and would also halve
+  the frame's bytes. Measure that on the PowerBook.
 
 - `HashString` uses the port's own permutation table (findings "Config
   startup"): hash table iteration order differs from Windows.

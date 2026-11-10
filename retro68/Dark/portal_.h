@@ -62,10 +62,13 @@ float rendobj_distance2(int i);
 void rendobj_render(int i, const sPortalClip *clip);
 
 // portsurf.cpp
-// The 16-bit light tables of the palette slots (texmem.h): light row ×
-// palette index.
-typedef ushort tPortalLtab[16][256];
-extern tPortalLtab *portal_ltab816;
+// The light rows of grd_light_table (render.h: 16 dark, 8 bright) as
+// 16-bit colours of the game palette, light row x palette index; and the
+// game palette itself, for unlit polygons.
+#define PORTAL_LIGHT_ROWS 24
+typedef ushort tPortalLtab[PORTAL_LIGHT_ROWS][256];
+extern tPortalLtab portal_ltab;
+extern ushort portal_unlit[256];
 struct sPortalSurface {
     ushort *bits;
     short w, h;

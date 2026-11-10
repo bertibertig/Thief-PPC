@@ -637,7 +637,7 @@ address,size,module,category,status,name
 0x00418620,16,gen_bind.obj,game,todo,"char * __cdecl GenericBind(char *, char *, int)"
 0x00418630,608,gen_bind.obj,game,todo,InitIBVars
 0x00418910,176,h2ocolor.obj,game,todo,public: virtual void __thiscall cWaterBanks::Reset(void)
-0x004189C0,32,h2ocolor.obj,game,todo,GetWaterColorForBank
+0x004189C0,32,h2ocolor.obj,game,partial,GetWaterColorForBank
 0x004189E0,272,h2ocolor.obj,game,todo,WaterColorPropInit
 0x00418AF0,32,h2ocolor.obj,game,todo,public: __thiscall cGenPropStorePtr::cGenPropStorePtr(unsigned long)
 0x00418B10,16,h2ocolor.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cGenericIntProperty::DescribeType(void) const
@@ -1213,7 +1213,7 @@ address,size,module,category,status,name
 0x0042F870,48,palmgr.obj,game,todo,palmgr_init
 0x0042F8A0,112,palmgr.obj,game,todo,palmgr_free_slot
 0x0042F910,96,palmgr.obj,game,todo,palmgr_shutdown
-0x0042F970,96,palmgr.obj,game,todo,calc_ipal
+0x0042F970,96,palmgr.obj,game,reconstructed,calc_ipal
 0x0042F9D0,432,palmgr.obj,game,todo,palmgr_update_pal_slot
 0x0042FB80,112,palmgr.obj,game,todo,palmgr_set_pal_slot_passively
 0x0042FBF0,48,palmgr.obj,game,todo,palmgr_set_pal_slot
@@ -1663,8 +1663,10 @@ address,size,module,category,status,name
 0x0043F2D0,160,render.obj,game,todo,struct grs_bitmap * __cdecl texture_lookup(int)
 0x0043F370,176,render.obj,game,todo,"unsigned char __cdecl ShadClosestCol(struct mxs_vector *, unsigned char *const, unsigned char)"
 0x0043F420,304,render.obj,game,todo,PickDistanceFunction
-0x0043F550,320,render.obj,game,todo,"unsigned char __cdecl compute_color_mix(int, int, int, int, long)"
-0x0043F690,672,render.obj,game,todo,GetWaterBankClut
+0x0043F550,320,render.obj,game,partial,"unsigned char __cdecl compute_color_mix(int, int, int, int, long) (ipal path only)"
+0x0043F690,672,render.obj,game,reconstructed,GetWaterBankClut
+0x0043F6C0,128,render.obj,game,partial,init_color_tables (static; medium cluts not set)
+0x0043F740,,render.obj,game,reconstructed,build_tluc_table (static)
 0x0043F930,32,render.obj,game,todo,public: virtual void __thiscall cSkyMode::Update(void)
 0x0043F950,48,render.obj,game,todo,public: virtual void __thiscall cSkyMode::Reset(void)
 0x0043F980,16,render.obj,game,todo,GetSkyMode
@@ -11379,7 +11381,12 @@ address,size,module,category,status,name
 0x005DBFE0,80,canvas.obj,tech,todo,gr_cset_fix_cliprect
 0x005DC030,48,canvas.obj,tech,todo,gr_safe_cset_fix_cliprect
 0x005DC060,64,mode.obj,tech,todo,gr_mode_from_info
-0x005DC0A0,2528,ipal.obj,tech,todo,gr_calc_ipal
+0x005DC0A0,2528,ipal.obj,tech,reconstructed,gr_calc_ipal
+0x005DC170,512,ipal.obj,tech,reconstructed,inv_cmap (static)
+0x005DC370,432,ipal.obj,tech,reconstructed,redloop (static)
+0x005DC520,816,ipal.obj,tech,reconstructed,greenloop (static)
+0x005DC850,528,ipal.obj,tech,reconstructed,blueloop (static)
+0x005DCA60,32,ipal.obj,tech,reconstructed,maxfill (static)
 0x005DCA80,224,pal.obj,tech,todo,gr_set_pal
 0x005DCB60,128,pal16.obj,tech,todo,gr_make_pal565_from_pal888
 0x005DCBE0,48,pal16.obj,tech,todo,gr_alloc_pal565_from_pal888

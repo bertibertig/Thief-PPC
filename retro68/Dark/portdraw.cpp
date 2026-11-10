@@ -542,7 +542,7 @@ void portal_draw_model_poly(int n, const sPortalModelVertex *v, grs_bitmap *text
         end = LightFix(il + didx * (count - 1));
         c = count > 1 ? (end - light) / (count - 1) : 0;
         DrawModelSpan(portal_screen + y * portal_screen_row + s_aLeft[y], count, fx, fy, &m, tex,
-                      portal_ltab816[slot], colour, light, c);
+                      portal_ltab, colour, light, c);
     }
 }
 
@@ -641,10 +641,10 @@ static void DrawSky(const sScreenPoly *poly)
         portal_dir_to_camera(&u, &uc);
         portal_dir_to_camera(&v, &vc);
         SetupMapping(&pc, &uc, &vc, (float)tex->w, (float)tex->h, &m);
-        // Unlit: light row 15 is the palette.
+        // Unlit: the palette.
         src.surface = NULL;
         src.texture = tex->bits;
-        src.clut = portal_ltab816[tex->align][15];
+        src.clut = portal_unlit;
         src.w = tex->w;
         src.h = tex->h;
         src.wlog = tex->wlog;
@@ -733,7 +733,7 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
         } else {
             src.surface = NULL;
             src.texture = texture[mip].bits;
-            src.clut = portal_ltab816[texture->align][15];
+            src.clut = portal_unlit;
             src.w = texture[mip].w;
             src.h = texture[mip].h;
             src.wlog = texture[mip].wlog;

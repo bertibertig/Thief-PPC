@@ -465,7 +465,8 @@ extra content later).
   each but 795 over seven views, and channel values (3, 4, 5, 6, ...) no
   RGB555/565 screen gives. The menus' 16-bit pictures match exactly.
   Neither the family palette nor DARKPAL, nor colour × row / 15 at full
-  precision, explains them. See "Open questions".
+  precision, explains them: the game mode is 8-bit and Wine converts
+  its screen (m3.7, "Software game mode: 8 bits through DARKPAL").
 
 ## Objects: properties, models and lighting (2026-11-08, m3.3)
 
@@ -589,7 +590,8 @@ extra content later).
   `DARKPAL` instead of the GIF's own palette. The result is coloured
   speckles, a blue tabard with a yellow pattern on the guard and a blue
   sword. Remapping `txt16/Newguard.GIF`'s indices through `DARKPAL`
-  gives exactly that picture. In Direct3D mode the reference shows the
+  gives exactly that picture (the software game mode is 8-bit, m3.7).
+  In Direct3D mode the reference shows the
   GIF's colours (purple tabard, steel sword), as the port does; the port
   keeps them (m3.4).
 - **Idle motion choice.** The `Stand` schema holds three motions:
@@ -791,12 +793,73 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   pressure plates that are moving. Against a plain OBB (a crate) the
   player only keeps the contact and is stopped by new collisions.
 
+## Software game mode: 8 bits through DARKPAL (2026-11-10, m3.7)
+
+- **The game mode is 8-bit.** With the software renderer, 1.37 sets a
+  640x480 8-bit mode even with `game_screen_depth 16`: the current mode
+  (index 0x14 at 0x00794B10, table 0x00794D00) has 8 bits per pixel.
+  `palmgr_update_pal_slot` (0x0042F9D0) then sends only slot 0's palette
+  to the screen (`gr_set_pal`); the other slots get no 16-bit tables.
+  Every texel, of the terrain, the sky and the objects, is shown as a
+  slot 0 index. Slot 0 holds `DARKPAL`, the `RENDPARAMS` palette.
+- **Wine shifts the reference's colours.** Proton turns the 8-bit
+  screen into the X display with its own conversion. This is why
+  thiefref's screenshots had channel values no 16-bit screen gives
+  (m3.2). The game's own `screen_dump` (bound to `l` by
+  `tools/thiefref.sh`) writes the 8-bit canvas with its palette as
+  `dumpNNN.pcx` in the game folder. That file is the true picture.
+  Gamma is 1.0: the gamma table and the hardware ramp are identity.
+- **One table of indices** (`g_tluc`, 256 x 256 at 0x007BC3B0): row x,
+  column y is colour y seen through x.
+  - `init_color_tables` (0x0043F6C0, through `RendererPalChange`)
+    builds it with `build_tluc_table` (0x0043F740).
+  - It points `grd_light_table` (0x00FFB2D8) at row 128 and
+    `g2pt_tluc_table` at row 0, the 64 medium cluts (0x00F8EE20) at
+    rows 192.., and clears the haze, exit and entry cluts.
+  - Rows: identity rows; 4 water banks of 16 rows from row 192 (row
+    `(12 + bank) * 16 + k` mixes towards the bank's colour by
+    `k * 0x2000 / 3 + 0x5555`, 1/3 to 23/24); light rows 128..143
+    (`128 + k` mixes towards black by `(16 - k) / 16`); bright rows
+    144..151 (`144 + k` towards white by `k / 16`).
+  - Water banks: `cWaterBanks::Reset` (0x00418910) gives every bank
+    `gDefaults`, RGB 40, 50, 10 (alpha 0.35).
+- **`compute_color_mix`** (0x0043F550): mixes palette colour a with an
+  RGB value in 16.16 and takes the result through slot 0's inverse
+  palette (5 bits per channel, `r | g << 5 | b << 10`).
+  `shade_using_ipal` (0x006AE090) is 1; the other path searches the
+  palette (`ShadClosestCol`).
+- **The inverse palette** (`palmgr_get_ipal` → `calc_ipal` 0x0042F970 →
+  `gr_calc_ipal` 0x005DC0A0): Spencer Thomas's incremental inverse
+  colour map.
+  - `inv_cmap` is at 0x005DC170, with its red, green and blue loops at
+    0x005DC370, 0x005DC520 and 0x005DC850. It measures squared
+    distances to the cell centres (component × 8 + 4), and the first
+    colour wins ties.
+  - Its min/max tracking starts with prevmax 0 and prevmin colormax. A
+    few cells therefore keep a colour that is not the nearest: 15 of
+    32768 for `DARKPAL` against a full search.
+  - `retro68/Tech/dev2d/ipal.c` follows the walk. It gives the
+    reference's table byte for byte, read from the running game with
+    winedbg. `Dark/render.cpp` gives all 65536 entries of `g_tluc`.
+- **Surface builders** (`pt_surfbuild_8` 0x00548473 and its other sizes,
+  row helper 0x005481C0) interpolate the lightmap in 1/16 rows (`lm *
+  16`, 8 fraction bits) and look up `grd_light_table[(light >> 8) << 8 |
+  texel]`. Lightmap byte `lm` uses row `lm >> 4`, as the port already
+  did.
+- **Port.** The port keeps its 16-bit screen. `portsurf.cpp` turns the
+  light rows into 16-bit colours of `DARKPAL`, each component rounded to
+  the nearest level, which gives the 8-bit game's pixels. Against the
+  game's dumps quantised to RGB555, the PowerBook's pictures agree
+  within one level on 84–99 % of the pixels in six of the seven m3.2
+  views (31 % under the sky's fine clouds). What is left against the
+  raw dumps (0.4–3 levels darker) is the RGB555 limit itself: dark
+  `DARKPAL` entries such as (4, 4, 4) have no 16-bit value.
+- **Objects.** 8-bit mode shows the objects' and creatures' texels as
+  `DARKPAL` indices as well. That explains m3.4's speckled guard in the
+  software reference. The port still remaps object textures with their
+  own palette into `DARKPAL` (objmodel.cpp), as the Direct3D mode shows
+  them.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
-- Does OldDark's software mode run in 8-bit only, or also 16-bit
-  (`ptsurf16`)? The reference runs it at 16-bit (`game_screen_depth 16`),
-  but its in-game channel values are not 16-bit values (m3.2). The port
-  renders 16-bit through `gr_compute_ltab816` rows with the family
-  palette. Still to try: thiefref at `game_screen_depth 8`, and a
-  capture of the screen surface from inside the game.

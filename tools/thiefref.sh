@@ -32,7 +32,8 @@ set -euo pipefail
 # Variables: THIEFREF_DIR (work dir), THIEFREF_DISPLAY (default :80, next to
 # Siedler's :79), THIEFREF_RES (screen size, default the game mode),
 # THIEFREF_MODE (game screen size, default 640x480), THIEFREF_HW=1 for the
-# Direct3D 6 renderer (default 0: software), THIEFREF_STARTUP (DromEd
+# Direct3D 6 renderer (default 0: software), THIEFREF_DEPTH (game_screen_depth,
+# default 16), THIEFREF_STARTUP (DromEd
 # commands run at start, default the training mission "load_file miss1.mis;
 # game_mode"; "main_menu" for the front end), THIEFREF_AUDIO=1 to hear the game (default: PulseAudio null
 # sink thiefref_null), THIEFREF_MOVIES=1 to play the AVI movies (default
@@ -109,7 +110,7 @@ EOF
     cat >"$GAME/user.cfg" <<EOF
 ; written by tools/thiefref.sh
 game_screen_size $w $h
-game_screen_depth 16
+game_screen_depth ${THIEFREF_DEPTH:-16}
 game_full_screen 1
 game_hardware $HW
 edit_screen_depth 16
@@ -138,6 +139,12 @@ EOF
     grep -q 'player_cam_save where.cam' "$GAME/user.bnd" ||
         printf '%s\r\n' 'bind j "player_cam_save where.cam"' \
             'bind k "player_cam_load goto.cam"' >>"$GAME/user.bnd"
+    # l: the game's own screenshot: screen_dump writes the 8-bit canvas
+    # with its palette as dumpNNN.pcx in the game folder, the true
+    # picture (Wine's screen output shifts the colours). F10 and Print do
+    # not reach the game under Wine.
+    grep -q 'bind l screen_dump' "$GAME/user.bnd" ||
+        printf '%s\r\n' 'bind l screen_dump' >>"$GAME/user.bnd"
     # Commands DromEd runs at start (Dromed.cfg: edit_script_StartUp).
     tr ';' '\n' <<<"$STARTUP" | sed 's/^ *//' >"$GAME/cmds/StartUp.cmd"
 }

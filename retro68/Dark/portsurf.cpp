@@ -5,24 +5,28 @@
 // kept in a cache (PortalPolyRender.cached_surface is the slot). A
 // lightmap texel covers 64 >> (mip + 2) texels of the texture; a surface
 // wider or higher than 240 pixels is not cached and the raw texture is
-// drawn instead. In 16 bits the builders (ptsurf16.asm, pt16_surfbuild_*)
-// interpolate the four corners of each lightmap texel bilinearly and look
-// the texel up in light row (light >> 4) of the palette's 16-bit light
-// table: palmgr_update_pal_slot (palmgr.c 0x0042F9D0) builds it with
-// gr_compute_ltab816 (16 dark rows, colour * row / 15; the 8 bright rows
-// above are not used by the terrain). compute_lightmap (0x00547430) adds
-// the animated lights' maps scaled by their current brightness; their
-// brightness is not reconstructed yet, so every animated light is on.
-// The original keeps the surfaces in a fixed pool; this cache frees the
-// ones the last frame did not use when its budget runs out.
+// drawn instead. The game mode is 8 bits (render.cpp): the builders
+// (pt_surfbuild_8 and its sizes, 0x00548473 with the row helper
+// 0x005481C0) interpolate the four corners of each lightmap texel
+// bilinearly in 1/16 rows and look the texel up in light row
+// (light >> 4) of grd_light_table. The port's surfaces are 16 bits:
+// portal_ltab holds those rows already turned into the game palette's
+// 16-bit colours, so the pixels are the 8-bit game's.
+// compute_lightmap (0x00547430) adds the animated lights' maps scaled by
+// their current brightness; their brightness is not reconstructed yet,
+// so every animated light is on. The original keeps the surfaces in a
+// fixed pool; this cache frees the ones the last frame did not use when
+// its budget runs out.
 
 #include "portal_.h"
 
 #include <string.h>
 
+#include "render.h"
 #include "texmem.h"
 
-tPortalLtab *portal_ltab816;
+tPortalLtab portal_ltab;
+ushort portal_unlit[256];
 
 #define MAX_SURFACES 8192
 #define SURFACE_BUDGET (4L * 1024 * 1024)
@@ -38,30 +42,35 @@ static int s_nNextSlot = 1;
 static long s_nBytes;
 static uchar s_aTempLightmap[64 * 64];
 
+// A game palette colour in 16 bits, each component the level nearest to
+// it on the full scale (the display spreads 5 bits over 0..255), not
+// cut off: most of the game's colours are dark, and cutting would lose
+// up to a fifth of their brightness.
+static ushort Colour16(const uchar *rgb, int rgb555)
+{
+    int r = (rgb[0] * 31 + 127) / 255, b = (rgb[2] * 31 + 127) / 255;
+
+    if (rgb555)
+        return (ushort)(r << 10 | ((rgb[1] * 31 + 127) / 255) << 5 | b);
+    return (ushort)(r << 11 | ((rgb[1] * 63 + 127) / 255) << 5 | b);
+}
+
 int portal_render_init(int width, int height, int rgb555)
 {
-    int slot, slots = TexmemSlotCount(), row, i, r, g, b;
+    const uchar *pal = TexmemPalette();
+    DWORD start = GetTickCount();
+    int row, i;
 
-    if (slots == 0)
+    if (pal == NULL || TexmemSlotCount() == 0 || !init_color_tables(pal))
         return FALSE;
     portal_width = width;
     portal_height = height;
-    if (portal_ltab816 == NULL)
-        portal_ltab816 = (tPortalLtab *)f_malloc(sizeof(tPortalLtab) * TEXMEM_MAX_SLOTS);
-    for (slot = 0; slot < slots; ++slot) {
-        const uchar *pal = TexmemSlotPalette(slot);
-
-        for (row = 0; row < 16; ++row)
-            for (i = 0; i < 256; ++i) {
-                r = pal[i * 3] * row / 15;
-                g = pal[i * 3 + 1] * row / 15;
-                b = pal[i * 3 + 2] * row / 15;
-                if (rgb555)
-                    portal_ltab816[slot][row][i] = (ushort)((r >> 3) << 10 | (g >> 3) << 5 | b >> 3);
-                else
-                    portal_ltab816[slot][row][i] = (ushort)((r >> 3) << 11 | (g >> 2) << 5 | b >> 3);
-            }
-    }
+    for (i = 0; i < 256; ++i)
+        portal_unlit[i] = Colour16(pal + i * 3, rgb555);
+    for (row = 0; row < PORTAL_LIGHT_ROWS; ++row)
+        for (i = 0; i < 256; ++i)
+            portal_ltab[row][i] = portal_unlit[grd_light_table[row * 256 + i]];
+    ThiefLogAlways("portal: colour tables in %lu ms", (unsigned long)(GetTickCount() - start));
     portal_mip_setup();
     return TRUE;
 }
@@ -149,7 +158,6 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
     const uchar *lightmap, *l;
     ushort *out;
     int xmask, ymask, xbase, ybase;
-    tPortalLtab *ltab = &portal_ltab816[texture->align];
 
     if (ppl < 1)
         return NULL;
@@ -203,7 +211,7 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
                 int light = left << log, step = right - left, tx = (xbase + x * ppl) & xmask;
 
                 for (i = 0; i < ppl; ++i) {
-                    out[i] = (*ltab)[light >> (8 + 2 * log)][src[(tx + i) & xmask]];
+                    out[i] = portal_ltab[light >> (8 + 2 * log)][src[(tx + i) & xmask]];
                     light += step;
                 }
                 left += dleft;

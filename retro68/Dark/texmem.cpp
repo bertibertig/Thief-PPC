@@ -6,11 +6,13 @@
 // family's palette check (_fam_palette_check) wants every family in the
 // game palette. The resource manager is not reconstructed: the files are
 // read from fam.crf with the zip storage and the PCX reader. Each texture
-// is drawn with its family's "full" palette (the slot in its bitmap's
-// align, grd_ltab816_list[texture->align] in get_cached_surface), not with
-// the palette in its own file. The mip levels are the port's own (2x2 box
-// filter through the slot's inverse palette); the original's mipmap.c
-// builds them while loading as well.
+// gets its family's "full" palette slot (its bitmap's align), not the
+// palette in its own file; the 16-bit and Direct3D modes draw it with
+// that palette (grd_ltab816_list[texture->align]), the 8-bit software
+// mode, the port's, shows the texels as game palette indices
+// (render.cpp). The mip levels are the port's own (2x2 box filter
+// through the game palette's inverse); the original's mipmap.c builds
+// them while loading as well.
 
 #include "texmem.h"
 
@@ -165,7 +167,10 @@ static int Log2(int n)
 // last w == 0) and the texels of all levels, rows packed (row == w).
 static grs_bitmap *MakeMips(const grs_bitmap *source, int slot)
 {
-    const uchar *pal = s_aSlot[slot].colours, *inverse = s_aSlot[slot].inverse;
+    // The software renderer shows every texel as a game palette index
+    // (render.cpp), so the levels are averaged in the game palette.
+    int game = TexmemGameSlot();
+    const uchar *pal = s_aSlot[game >= 0 ? game : slot].colours, *inverse = s_aSlot[game >= 0 ? game : slot].inverse;
     int w = source->w, h = source->h, levels = 1, i, x, y, size = 0, lw, lh;
     grs_bitmap *mips;
     uchar *bits;

@@ -65,6 +65,7 @@ set(THIEF_TECH_C_SOURCES
     Tech/config/cfg.c
     Tech/config/config.c
     Tech/dev2d/bitmap.c
+    Tech/dev2d/ipal.c
     Tech/dstruct/hash.c
     Tech/tagfile/vernum.c
 )
@@ -100,6 +101,7 @@ set(THIEF_GAME_SOURCES
     Dark/bspsphr.cpp
     Dark/fcytagdb.cpp
     Dark/gen_bind.cpp
+    Dark/h2ocolor.cpp
     Dark/init.cpp
     Dark/main.cpp
     Dark/motdb.cpp
@@ -123,6 +125,7 @@ set(THIEF_GAME_SOURCES
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
+    Dark/render.cpp
     Dark/rendobj.cpp
     Dark/simtime.cpp
     Dark/sphrcst.cpp
