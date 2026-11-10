@@ -276,6 +276,7 @@ something to look at:
 | m3.1 | World rep of the training mission loaded by the reconstructed code on the PowerBook (cells, polygons, start position in the log) — done 2026-11-08 (294 ms; test positions and teleport hooks in reference and port) |
 | m3.2 | Training mission rendered in software on the PowerBook (textures, lit surfaces, sky; free camera) — done 2026-11-08 (seven test positions next to thiefref, 22–25 fps at 640x480 16-bit; objects and exact colours open) |
 | m3.3 | Objects of the training mission drawn on the PowerBook (models, textures, lighting) — done 2026-11-08 (nine test positions next to thiefref, 20–24 fps; AI/mesh models, particles and script states open) |
+| m3.4 | Creatures of the training mission on the PowerBook (meshes, saved poses, idle motions) — done 2026-11-10 (four test positions next to thiefref in Direct3D mode, 18.8 fps at the keeper; AI behaviour beyond idle open) |
 | m3.x | Walk through the training mission (QEMU + PowerBook) |
 | m4.x | Training mission on RAVE (PowerBook), frame times against software |
 | m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |

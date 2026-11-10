@@ -19,11 +19,14 @@ struct sStandInCreature {
     float rel[CRET_MAX_JOINTS + 1][4];      // mp rel_orients, w x y z
     const int *parent;                      // pJointParents
     // Private to UnportedCreatures.cpp: the torso and limb records, the
-    // object's position, the motion played (-1: none).
+    // object's position, the idle schema, the motion played (-1: none)
+    // and when it started.
     uchar *bones;
     int numTorsos, numLimbs;
     mxs_vector pos;
+    const struct cMotionSchema *idle;
     int motion;
+    unsigned long motionStart;
 };
 
 // CRET_SYSTEM of mis, placed at the objects' positions (StandInLoadObjects

@@ -1,0 +1,106 @@
+      6 Thief PPC startup (language german)
+     72 shell: Control Strip hidden
+    205 shell: window surface format SDL_PIXELFORMAT_RGB555
+    247 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    262 autotest: start script=m3_4.txt commands=19
+    278 boot: Thief PPC m2 (stand-in WinMain)
+    284 boot: CreateDark (not reconstructed)
+    361 boot: config read in 79 ms
+    365 boot: config game = "dark"
+    369 boot: config dark = ""
+    373 boot: config default_gamesys = "dark.gam"
+    377 boot: config language = "german"
+    381 boot: config resname_base = ".\res"
+    385 boot: config load_path = ".\"
+    388 boot: config include_path undefined
+    392 boot: config movie_path = ".\movies"
+    396 boot: config script_module_path = ".\"
+    400 boot: config game_screen_size undefined
+    404 boot: config game_screen_depth undefined
+    408 boot: config game_hardware undefined
+    412 boot: config sfx_channels undefined
+    416 boot: config skip_starting_checks undefined
+    419 debug: ppc_mission 1 (no intro, menus, briefing)
+    423 win32: window "Thief" 640x480 style 0x80000000
+    427 ddraw: display mode 640x480x16
+    467 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    486 ddraw: surface 640x480x16 caps 0x200
+    491 dsound: created (16 channels)
+    496 boot: strings.crf not in resname_base
+    500 boot: MISSFLAG.STR not in strings.crf
+    504 boot: difficulty 0, loading miss1.mis
+    509 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    546 boot: .\res\pal.crf directory read in 39 ms
+    552 texmem: game palette in 0 ms
+    559 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    583 boot: .\res\fam.crf directory read in 25 ms
+    588 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    750 boot: .\res\obj.crf directory read in 162 ms
+    756 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    774 boot: .\res\mesh.crf directory read in 19 ms
+    779 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+   1001 boot: .\res\motions.crf directory read in 222 ms
+   1039 mission: miss1.mis opened in 33 ms
+   2529 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+   2534 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 1492 ms
+   3629 texmem: sky nsky, 5 of 6 faces, palette slot 0
+   3634 texmem: 74 of 75 textures, 2 palettes in 1094 ms
+   3907 objects: 89 of 233 positioned objects have a model (0 unlit, 4 contained left out), 5935 MetaProp links, ambient 0.078
+   4164 motdb: 9 actor types, 113 tags, 457 schemas
+   4181 creatures: obj 82 type 0 at -75.6 0.3 9.5, motion BH111211
+   4185 creatures: obj 69 type 0 at -112.9 93.9 11.3, motion BH111o48
+   4189 creatures: obj 62 type 10 at -41.0 178.0 18.0, motion none
+   4193 creatures: obj 119 type 0 at -124.1 267.6 3.3, motion BH111o48
+   4197 creatures: obj 85 type 10 at 23.0 226.0 14.0, motion none
+   4201 creatures: obj 237 type 0 at 41.0 6.0 17.0, motion BH111o48
+   4205 creatures: 6 of 6 posed
+   4234 mission: objects read in 596 ms
+   4708 rendobj: obj 62 mesh rope, 1 cells, box -41.1 178.0 10.0 .. -41.0 178.1 18.0
+   4725 rendobj: obj 69 mesh expkeep, 1 cells, box -113.8 93.6 8.0 .. -111.7 95.0 13.9
+   4743 rendobj: obj 82 mesh expkeep, 1 cells, box -75.9 -1.1 6.2 .. -74.5 1.5 12.2
+   4752 rendobj: obj 85 mesh rope, 1 cells, box 22.9 225.9 6.0 .. 23.0 226.0 14.0
+   4788 rendobj: obj 119 mesh mguard, 1 cells, box -124.5 266.2 -0.0 .. -123.0 268.5 6.1
+   4820 objmodel: FX_particle.bin not in mesh.crf either
+   4859 rendobj: obj 237 mesh expkeep, 1 cells, box 40.6 4.8 13.7 .. 42.0 6.9 19.6
+   4894 rendobj: 77 objects drawn, 4016 polygons, 145 cell references, 366 lights reach them, 367 shadowed, set up in 257 ms
+   4899 mission: models loaded in 660 ms
+   4905 mission: player start is object 5
+   4909 camera (player start): 28.50 6.50 7.80  208.1 0.0 0.0  cell 750
+   4935 ddraw: surface 640x480x16 caps 0x840
+   4941 boot: game mode stand-in: software renderer, free camera (W/A/S/D and arrows move, mouse looks, Space/C up/down, Shift runs), Escape quits
+   5140 render: frame 1 in 105 ms (avg 105): cell 750, 52 cells, 215 polygons, 6 objects, 137 surfaces built, camera 28.50 6.50 7.80 208.1 0.0
+   8079 camera (goto): -55.00 0.00 5.60  180.0 0.0 0.0  cell 940
+   8084 autotest: goto -55.000,0.000,5.600,180.0,0.0,0.0
+   8196 render: frame 33 in 103 ms (avg 52): cell 940, 62 cells, 375 polygons, 3 objects, 167 surfaces built, camera -55.00 0.00 5.60 180.0 0.0
+   9938 autotest: shot m3_4_cross_room.bmp
+   9946 camera (goto): -66.00 0.00 9.00  180.0 0.0 0.0  cell 940
+   9950 autotest: goto -66.000,0.000,9.000,180.0,0.0,0.0
+  10028 render: frame 50 in 69 ms (avg 51): cell 940, 51 cells, 338 polygons, 3 objects, 67 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  11382 render: frame 64 in 53 ms (avg 52): cell 940, 51 cells, 341 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  11825 autotest: shot m3_4_keeper.bmp
+  11834 camera (goto): -116.00 266.00 3.50  180.0 0.0 0.0  cell 308
+  11838 autotest: goto -116.000,266.000,3.500,180.0,0.0,0.0
+  11903 render: frame 67 in 56 ms (avg 52): cell 308, 6 cells, 143 polygons, 2 objects, 28 surfaces built, camera -116.00 266.00 3.50 180.0 0.0
+  13695 autotest: shot m3_4_guard.bmp
+  13703 camera (goto): -29.00 178.00 15.00  180.0 0.0 0.0  cell 137
+  13707 autotest: goto -29.000,178.000,15.000,180.0,0.0,0.0
+  13813 render: frame 86 in 97 ms (avg 50): cell 137, 66 cells, 222 polygons, 7 objects, 105 surfaces built, camera -29.00 178.00 15.00 180.0 0.0
+  15617 autotest: shot m3_4_rope.bmp
+  15626 camera (goto): -66.00 0.00 9.00  180.0 0.0 0.0  cell 940
+  15630 autotest: goto -66.00,0.00,9.00,180.0,0.0,0.0
+  15638 bench: 72 frames, one turn
+  15642 autotest: bench 72
+  15706 render: frame 102 in 54 ms (avg 51): cell 940, 50 cells, 335 polygons, 3 objects, 37 surfaces built, camera -66.00 0.00 9.00 185.0 0.0
+  18165 render: frame 128 in 62 ms (avg 51): cell 940, 107 cells, 299 polygons, 10 objects, 89 surfaces built, camera -66.00 0.00 9.00 315.0 0.0
+  22596 bench: 72 frames, average 53 ms (18.8 fps), 63 cells, 227 polygons, 9 surfaces built per frame
+  24426 render: frame 192 in 52 ms (avg 52): cell 940, 51 cells, 338 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  30617 render: frame 256 in 52 ms (avg 52): cell 940, 51 cells, 338 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  36850 render: frame 320 in 53 ms (avg 52): cell 940, 51 cells, 334 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  43033 render: frame 384 in 53 ms (avg 52): cell 940, 51 cells, 352 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  49696 render: frame 448 in 52 ms (avg 52): cell 940, 51 cells, 342 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  55881 render: frame 512 in 53 ms (avg 52): cell 940, 51 cells, 350 polygons, 3 objects, 0 surfaces built, camera -66.00 0.00 9.00 180.0 0.0
+  60653 autotest: mark m3_4 done
+  60667 autotest: result=pass failures=0 shots=4 frames=564
+  60675 shell: test finished; closing the game
+  60784 boot: done
+  60789 shell: WinMain returned 0

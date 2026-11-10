@@ -532,7 +532,7 @@ extra content later).
   - The port appends a zero byte after the last chunk, as minizip does.
   - It is not known whether DromEd asserts there too.
 
-## Creature meshes and poses (2026-11-10, m3.4 in progress)
+## Creature meshes, poses and motions (2026-11-10, m3.4)
 
 - **Meshes** (`mesh.crf`, "LGMM", mm library; format in
   `re/formats/mm.md`): the training mission's creatures use `expkeep`
@@ -554,19 +554,18 @@ extra content later).
   types, the tag trees and 457 schemas. The capture data is
   `<name>_.mc` in `res/motions.crf`.
   - The idle motion: the humanoid tree (actor type 0) matched with the
-    tag `Stand` (value 0) gives a schema whose first motion is
-    `BH111o48`. The community's motion schema sources (`.mos`) agree.
-  - The port plays it looped from the mission's start for the four
+    tag `Stand` (value 0) gives the idle schema, three motions starting
+    with `BH111o48` (see "Idle motion choice"). The community's motion
+    schema sources (`.mos`) agree.
+  - The port plays the idle schema from the mission's start for the four
     humanoids (`StandInAnimateCreatures`, a stand-in for the AI motor);
     ropes have no motion. A creature in view is posed again each frame.
     Its lights stay the ones chosen for its position.
   - Checked against thiefref at the library guard (obj 119): arms down,
-    sword hanging in the right hand, as in the reference.
-  - The guard's clothes differ: the reference shows a blue tabard with an
-    emblem, the port the mesh's own textures. This is most likely a
-    texture replacement property on the guard (todo).
-  - On the PowerBook the frame time at the keeper is unchanged (52 ms,
-    `bench 72`).
+    sword hanging in the right hand, as in the reference. The sword is
+    part of the `mguard` mesh (its texture holds the blade).
+  - On the PowerBook the frame time at the keeper is 52–53 ms
+    (`bench 72`), as without motions.
 - **Segment transforms** (`mm_transform_seg_any` 0x0062C840):
   - Rigid segments use the joint's position and orientation
     (`cCreature::MeshJointPosCallback` 0x00540940).
@@ -585,9 +584,24 @@ extra content later).
   their stored plane; stretchy ones by their transformed vertices
   (`mm_transform_stretchy_normals` 0x0062C620, on the screen in the
   original). Vertices are lit like the md light entries.
-- **Reference rendering.** In the reference software renderer the keeper's
-  texture shows as coloured speckles; the port draws the GIF cleanly. Not
-  analysed yet (todo).
+- **Reference rendering.** The reference's software renderer (16-bit,
+  under Proton) draws mesh textures with their colour indices through
+  `DARKPAL` instead of the GIF's own palette. The result is coloured
+  speckles, a blue tabard with a yellow pattern on the guard and a blue
+  sword. Remapping `txt16/Newguard.GIF`'s indices through `DARKPAL`
+  gives exactly that picture. In Direct3D mode the reference shows the
+  GIF's colours (purple tabard, steel sword), as the port does; the port
+  keeps them (m3.4).
+- **Idle motion choice.** The `Stand` schema holds three motions:
+  `BH111o48`, `BH111210` and `BH111211`.
+  - Every maneuver takes a random one (`cMotionSchema::GetRandomMotion`
+    0x005364D0, `RandRange`; called by the `cSingleManeuver` and
+    `cGroundActionManeuver` constructors), so an idle AI changes between
+    them.
+  - One reference shot caught the keeper with its arms raised, later
+    ones with its arms down.
+  - The port picks the same way, with a fixed-seed stand-in for
+    `RandRange`.
 
 ## Open questions
 

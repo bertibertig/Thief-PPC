@@ -2,7 +2,7 @@
 # UnportedCreatures.cpp CRET_SYSTEM poses, rendobj.cpp mesh path) in the
 # software portal renderer: the keeper in the cross room, the guard in
 # the library corridor, a rope in the archery yard. The humanoids play
-# their idle motion (motdb.cpp, motset.cpp; needs motiondb.bin at the
+# their idle motions (motdb.cpp, motset.cpp; needs motiondb.bin at the
 # root and res/motions.crf).
 # The same views in the reference:
 #   tools/thiefref.sh goto X,Y,Z,H,P,B; tools/thiefref.sh shot

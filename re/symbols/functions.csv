@@ -7454,7 +7454,7 @@ address,size,module,category,status,name
 0x00536350,272,motmngr.obj,game,partial,MotionManagerLoad
 0x00536460,48,motschem.obj,game,todo,public: __thiscall cMotionSchema::cMotionSchema(void)
 0x00536490,64,motschem.obj,game,todo,public: __thiscall cMotionSchema::~cMotionSchema(void)
-0x005364D0,96,motschem.obj,game,todo,public: int __thiscall cMotionSchema::GetRandomMotion(int *) const
+0x005364D0,96,motschem.obj,game,partial,public: int __thiscall cMotionSchema::GetRandomMotion(int *) const
 0x00536530,144,motschem.obj,game,todo,"public: int __thiscall cMotionSchema::GetRandomMotionInRange(int, int, int *) const"
 0x005365C0,80,motschem.obj,game,partial,"public: int __thiscall cMotionSchema::GetMotion(int, int *) const"
 0x00536610,176,motschem.obj,game,todo,public: int __thiscall cMotionSchema::Save(struct ITagFile *)

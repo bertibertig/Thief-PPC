@@ -1,7 +1,7 @@
 # Creature meshes (`.bin` "LGMM", mm library `mms.h`) and saved poses
 
 Status 2026-11-10: read by `retro68/Dark/objmodel.cpp`, posed by
-`UnportedCreatures.cpp`, drawn by `rendobj.cpp` (m3.4 in progress). The
+`UnportedCreatures.cpp`, drawn by `rendobj.cpp` (m3.4). The
 files are in `res/mesh.crf` (zip, Deflate) at the root. Their textures
 are GIFs in `txt16\` and `txt\` of the same archive.
 

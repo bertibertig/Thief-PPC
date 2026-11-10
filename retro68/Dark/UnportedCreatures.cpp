@@ -36,8 +36,8 @@
 //
 // The training mission's saved poses are the rest pose (every joint's
 // rotation the identity, only the root turned) with no motions: in the
-// game the AI starts its idle motion at once, so until motions play the
-// creatures stand with their arms spread.
+// game the AI starts its idle motion at once. Until the AI and its motor
+// run, the humanoids play the idle schema here.
 //
 // The joint parents (pJointParents of the creature descriptors) are those
 // of the humanoid (DromEd.exe 0x006E31A8) and the rope (0x006E7A08), the
@@ -261,22 +261,42 @@ static int ApplyPose(sStandInCreature *c, const float (*rot)[4])
 // offset 0 for a standing biped. Humanoids only (actor type
 // kDATYPE_Humanoid, database category 0); the AI's other tags (alertness,
 // weapon) and idle gestures are not there yet.
-static int IdleMotion(const sStandInCreature *c)
+// The idle schema: the humanoid actor's tag database matched with Stand.
+static const cMotionSchema *IdleSchema(const sStandInCreature *c)
 {
     sTagDBInputTag tag;
-    const cMotionSchema *schema;
 
     if (c->type != kCretHumanoid || (tag.type = (ulong)MotionDatabaseTagToken("Stand")) == (ulong)-1)
-        return -1;
+        return NULL;
     tag.value = 0;
     tag.flags = 0;
     tag.weight = 0;
-    schema = MotionDatabaseGetBestMatch(0, &tag, 1);
-    return MotionSchemaGetMotion(schema, 0);
+    return MotionDatabaseGetBestMatch(0, &tag, 1);
 }
 
-// mp_update for one motion playing from the start, looping (the maneuver
-// starts it again when it ends): mp_evaluate_motion (0x00614E90) takes the
+// RandRange (rand.cpp 0x004011E0) stand-in until rand.cpp is reconstructed:
+// the original seeds from the clock, so its sequence differs every run
+// anyway; this one is fixed so test runs repeat.
+static int RandRange(int low, int high)
+{
+    static ulong seed = 0x3039;
+
+    seed = seed * 1103515245UL + 12345UL;
+    return low + (int)((seed >> 16) % (ulong)(high - low + 1));
+}
+
+// cMotionSchema::GetRandomMotion (0x005364D0): every maneuver the motor
+// starts (cSingleManeuver, cGroundActionManeuver) takes a random motion
+// of its schema, so an idle AI changes between the schema's motions.
+static int RandomMotion(const cMotionSchema *schema)
+{
+    if (schema == NULL || schema->numMotions <= 0)
+        return -1;
+    return MotionSchemaGetMotion(schema, RandRange(0, schema->numMotions - 1));
+}
+
+// mp_update for one motion playing from its start (a new one is picked
+// when it ends): mp_evaluate_motion (0x00614E90) takes the
 // nearest whole frame; component 0 is the butt's translation from the
 // start, turned by the base heading (the root's saved orientation) and
 // added to the base position, the others are joint rotations
@@ -291,10 +311,18 @@ static void PoseFromMotion(sStandInCreature *c, unsigned long ms)
 
     if (m == NULL || m->numComponents < 1 || m->numFrames < 1)
         return;
-    frame = fmodf((float)ms * (float)m->freq / 1000.0f, m->numFrames);
+    frame = (float)(ms - c->motionStart) * (float)m->freq / 1000.0f;
+    if (frame >= m->numFrames - 1) {
+        // The maneuver ends with its motion; the next one picks again.
+        c->motionStart = ms;
+        c->motion = RandomMotion(c->idle);
+        if ((m = MotionSetGet(c->motion)) == NULL || m->numComponents < 1 || m->numFrames < 1)
+            return;
+        frame = 0;
+    }
     frame = floorf(frame + 0.5f);
     if (frame > m->numFrames - 1)
-        frame = 0;
+        frame = m->numFrames - 1;
     memcpy(rot, c->rel, sizeof(float) * 4 * (nj + 1));
     for (i = 1; i < m->numComponents; ++i)
         if (m->components[i].joint >= 0 && m->components[i].joint < nj)
@@ -422,7 +450,9 @@ int StandInLoadCreatures(ITagFile *mis)
                     c->joint[j].y += o->pos.y;
                     c->joint[j].z += o->pos.z;
                 }
-                c->motion = IdleMotion(c);
+                c->idle = IdleSchema(c);
+                c->motion = RandomMotion(c->idle);
+                c->motionStart = 0;
                 ThiefLog("creatures: obj %ld type %d at %.1f %.1f %.1f, motion %s", c->obj, c->type, o->pos.x,
                          o->pos.y, o->pos.z, c->motion >= 0 ? MotionSetName(c->motion) : "none");
                 ++s_nCreatures;

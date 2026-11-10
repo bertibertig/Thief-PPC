@@ -2,7 +2,7 @@
 
 Status 2026-11-10: read by `retro68/Dark/motdb.cpp`, `motset.cpp`,
 `motschem.cpp`, `namemap.cpp` and the tag database files (`tagdb*.cpp`,
-`fcytagdb.cpp`). The port plays the humanoids' idle motion (m3.4).
+`fcytagdb.cpp`). The port plays the humanoids' idle motions (m3.4).
 
 All values are little-endian and packed (no padding).
 
