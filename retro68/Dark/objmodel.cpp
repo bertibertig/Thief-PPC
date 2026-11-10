@@ -136,7 +136,8 @@ static IStoreStream *OpenStream(cZipStorage *zip, const char *folder, const char
     return stream;
 }
 
-// A texture by its material name (with extension), in the game palette.
+// A texture by its material name (with extension), its indices drawn
+// through the game palette.
 static grs_bitmap *LoadTexture(cZipStorage *zip, const char *name)
 {
     static const char *const folders[2] = { "txt16", "txt" };
@@ -154,21 +155,9 @@ static grs_bitmap *LoadTexture(cZipStorage *zip, const char *name)
     stream->Release();
     if (bm == NULL)
         return NULL;
-    {
-        const uchar *game = TexmemSlotPalette(s_nSlot), *inverse = TexmemSlotInverse(s_nSlot);
-
-        if (game && inverse && memcmp(colours, game, 768) != 0) {
-            uchar remap[256];
-            long n = (long)bm->w * bm->h;
-
-            for (i = 0; i < 256; ++i)
-                remap[i] = i == 0 ? 0
-                                  : inverse[(colours[i * 3] >> 3) << 10 | (colours[i * 3 + 1] >> 3) << 5 |
-                                            colours[i * 3 + 2] >> 3];
-            for (i = 0; i < n; ++i)
-                bm->bits[i] = remap[bm->bits[i]];
-        }
-    }
+    // The 8-bit game mode shows the texels as game palette indices, the
+    // GIF's own palette is not used (render.cpp; Direct3D mode would use
+    // it through its palette slot).
     mips = TexmemMakeMips(bm, s_nSlot);
     if (mips == NULL)
         ThiefLogAlways("objmodel: texture %s is %dx%d, not a power of two", name, bm->w, bm->h);

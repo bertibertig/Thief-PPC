@@ -488,8 +488,9 @@ extra content later).
   then the ambient float at +0x10 (0.078 in miss1). This is checked in
   `setup_object_lighting` 0x00424D00.
 - **Models.** See `re/formats/md.md`.
-  - Most object textures use DARKPAL (876 of 1029); the rest are
-    remapped through the inverse palette.
+  - Most object textures use DARKPAL (876 of 1029). The 8-bit game
+    mode shows the others' indices through DARKPAL as well, without a
+    remap (m3.7).
   - Orientation (`mx_ang2mat`) is Rz(heading)·Ry(pitch)·Rx(bank), as
     columns, times the `P$Scale`.
   - Normals go through the inverse transpose.
@@ -592,8 +593,8 @@ extra content later).
   sword. Remapping `txt16/Newguard.GIF`'s indices through `DARKPAL`
   gives exactly that picture (the software game mode is 8-bit, m3.7).
   In Direct3D mode the reference shows the
-  GIF's colours (purple tabard, steel sword), as the port does; the port
-  keeps them (m3.4).
+  GIF's colours (purple tabard, steel sword). The port kept them in
+  m3.4; since m3.7 it follows the 8-bit software mode.
 - **Idle motion choice.** The `Stand` schema holds three motions:
   `BH111o48`, `BH111210` and `BH111211`.
   - Every maneuver takes a random one (`cMotionSchema::GetRandomMotion`
@@ -856,9 +857,9 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   `DARKPAL` entries such as (4, 4, 4) have no 16-bit value.
 - **Objects.** 8-bit mode shows the objects' and creatures' texels as
   `DARKPAL` indices as well. That explains m3.4's speckled guard in the
-  software reference. The port still remaps object textures with their
-  own palette into `DARKPAL` (objmodel.cpp), as the Direct3D mode shows
-  them.
+  software reference. The port does the same (objmodel.cpp): no remap,
+  which also saves a pass over every such texture at load time; the
+  frame costs the same either way.
 
 ## Open questions
 

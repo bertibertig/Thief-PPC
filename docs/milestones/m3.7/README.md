@@ -66,7 +66,8 @@ Differences (docs/todo.md):
 - The port's screen stays 16-bit. `DARKPAL`'s darkest entries have no
   RGB555 value, so dark scenes are up to 3 levels darker than the dump.
   An 8-bit Mac screen is a polish item.
-- Objects and creatures: 8-bit mode shows their texels as `DARKPAL`
-  indices without a remap, which makes the reference's guard speckled.
-  The port keeps their own palette, as Direct3D mode shows them.
+- Objects and creatures: since the follow-up commit the port shows
+  their texels as `DARKPAL` indices without a remap, as 8-bit mode does
+  (the reference's speckled guard); their lighting is not checked
+  against 1.37's 8-bit mappers yet.
 - The water and haze cluts are built but not drawn yet.

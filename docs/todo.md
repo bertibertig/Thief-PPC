@@ -247,11 +247,6 @@ The stand-in startup loads the mission directly (as thiefref does with
       - Texture palette index 0 transparency and texture replacement
         properties.
       - Animated lights on objects.
-      - Object textures in the 8-bit game mode: the software reference
-        shows their texels as `DARKPAL` indices without a remap, which
-        is why its guard is speckled (m3.4). The port remaps textures
-        with their own palette into `DARKPAL`, as Direct3D mode shows
-        them. Decide which one to follow.
       - Object lighting through `grd_light_table` is not checked
         against 1.37's 8-bit mappers. The port uses light rows 0..15;
         the bright rows 144..151 are never used.
