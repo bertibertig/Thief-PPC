@@ -657,7 +657,9 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
     PortalCell *r = wr_cell[cell];
     sPortalPoint in[PORTAL_MAX_VERTS], out[PORTAL_MAX_VERTS + 8];
     int i, k, n, voff = 0;
+    ulong changed = r->changed_anim_light_bitmask;
 
+    portal_cur_anim_light_index_list = r->anim_light_index_list;
     for (i = 0; i < r->num_render_polys; voff += r->poly_list[i].num_vertices, ++i) {
         PortalPolygon *poly = &r->poly_list[i];
         PortalPolyRender *render = &r->render_list[i];
@@ -673,6 +675,10 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
         float usc, vsc, sc;
         int mip, notLight;
 
+        // Surfaces of animated lights that changed are rebuilt, facing
+        // the camera or not.
+        if (lt && (lt->anim_light_bitmask & changed))
+            uncache_surface(render);
         if (PortalDistPointFromPlane(plane, &portal_camera_loc) <= 0)
             continue;
         if (poly->num_vertices > PORTAL_MAX_VERTS)
@@ -740,4 +746,5 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
         }
         DrawPoly(&sp, &m, &src);
     }
+    r->changed_anim_light_bitmask = 0;
 }

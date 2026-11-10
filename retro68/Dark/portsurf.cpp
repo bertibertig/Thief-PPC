@@ -13,8 +13,7 @@
 // portal_ltab holds those rows already turned into the game palette's
 // 16-bit colours, so the pixels are the 8-bit game's.
 // compute_lightmap (0x00547430) adds the animated lights' maps scaled by
-// their current brightness; their brightness is not reconstructed yet,
-// so every animated light is on. The original keeps the surfaces in a
+// their current intensity (animlgt.cpp). The original keeps the surfaces in a
 // fixed pool; this cache frees the ones the last frame did not use when
 // its budget runs out.
 
@@ -22,10 +21,12 @@
 
 #include <string.h>
 
+#include "animlgt.h"
 #include "render.h"
 #include "texmem.h"
 
 tPortalLtab portal_ltab;
+const ushort *portal_cur_anim_light_index_list;
 ushort portal_unlit[256];
 
 #define MAX_SURFACES 8192
@@ -127,24 +128,36 @@ static int AllocSlot(long bytes)
     return 0;
 }
 
-// compute_lightmap: the static map plus the animated lights' maps (all at
-// full brightness for now), clamped.
+// Dromed.exe 0x005474A0
+void uncache_surface(PortalPolyRender *render)
+{
+    if (render->cached_surface)
+        FreeSlot(render->cached_surface);
+}
+
+// compute_lightmap (with set_up_temp_lightmap 0x00547330 and
+// add_to_temp_lightmap 0x00547390): the static map plus each animated
+// light's map (one per set bit of anim_light_bitmask; bit k is light
+// cur_anim_light_index_list[k]) times its intensity / 256, clamped.
 static const uchar *Lightmap(PortalLightMap *lt)
 {
-    int size = lt->pitch * lt->h, n = 0, i, k;
+    int size = lt->pitch * lt->h, n = 0, i, k, bit, intensity;
     ulong mask;
 
-    if (!lt->anim_light_bitmask)
+    if (!lt->anim_light_bitmask || portal_cur_anim_light_index_list == NULL)
         return lt->data;
     if (size > (int)sizeof(s_aTempLightmap))
         return lt->data;
     memcpy(s_aTempLightmap, lt->data, (size_t)size);
-    for (mask = lt->anim_light_bitmask; mask; mask >>= 1)
+    for (mask = lt->anim_light_bitmask, bit = 0; mask; mask >>= 1, ++bit)
         if (mask & 1) {
             const uchar *map = lt->data + (++n) * size;
 
+            intensity = portal_anim_light_intensity[portal_cur_anim_light_index_list[bit] % MAX_ANIM_LIGHTS];
+            if (intensity == 0)
+                continue;
             for (i = 0; i < size; ++i) {
-                k = s_aTempLightmap[i] + map[i];
+                k = s_aTempLightmap[i] + (map[i] * intensity >> 8);
                 s_aTempLightmap[i] = (uchar)(k > 255 ? 255 : k);
             }
         }

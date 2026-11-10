@@ -98,11 +98,13 @@ set(THIEF_GAME_C_SOURCES
     Dark/phmodata.c
 )
 set(THIEF_GAME_SOURCES
+    Dark/animlgt.cpp
     Dark/bspsphr.cpp
     Dark/fcytagdb.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
     Dark/init.cpp
+    Dark/litprop.cpp
     Dark/main.cpp
     Dark/motdb.cpp
     Dark/motschem.cpp
@@ -125,6 +127,7 @@ set(THIEF_GAME_SOURCES
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
+    Dark/rand.cpp
     Dark/render.cpp
     Dark/rendobj.cpp
     Dark/simtime.cpp

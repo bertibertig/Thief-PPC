@@ -17,6 +17,9 @@
 //   P$ModelName             16 chars        P$Scale       3 f32
 //   P$RenderTyp             u32             P$SelfIllum   f32
 //   P$ExtraLigh             f32 value, u32 additive (elitprop.h)
+//   P$AnimLight             68 bytes (litprop.cpp sAnimLightProp, read
+//                           by animlgt.cpp; the lighting compile writes
+//                           one per lit object, not inherited)
 //   RENDPARAMS (v1.0)       palette name (16 chars), ambient f32
 //                           (setup_object_lighting 0x00424D00 reads the
 //                           ambient at +0x10)
@@ -53,10 +56,11 @@ struct sDonor {
 };
 
 enum { FILE_GAM, FILE_MIS, NUM_FILES };
-enum { PROP_POSITION, PROP_MODELNAME, PROP_SCALE, PROP_RENDERTYPE, PROP_SELFILLUM, PROP_EXTRALIGHT, NUM_PROPS };
+enum { PROP_POSITION, PROP_MODELNAME, PROP_SCALE, PROP_RENDERTYPE, PROP_SELFILLUM, PROP_EXTRALIGHT, PROP_ANIMLIGHT,
+       NUM_PROPS };
 
 static const char *const s_apPropTag[NUM_PROPS] = {
-    "P$Position", "P$ModelName", "P$Scale", "P$RenderTyp", "P$SelfIllum", "P$ExtraLigh",
+    "P$Position", "P$ModelName", "P$Scale", "P$RenderTyp", "P$SelfIllum", "P$ExtraLigh", "P$AnimLight",
 };
 
 static sPropTable s_aTable[NUM_FILES][NUM_PROPS];
@@ -371,6 +375,22 @@ int StandInObjectCount(void)
 const sStandInObject *StandInObject(int i)
 {
     return i >= 0 && i < s_nObjects ? &s_pObject[i] : NULL;
+}
+
+int StandInAnimLightCount(void)
+{
+    return s_aTable[FILE_MIS][PROP_ANIMLIGHT].count;
+}
+
+const uchar *StandInAnimLight(int i, long *obj, ulong *size)
+{
+    const sPropTable *t = &s_aTable[FILE_MIS][PROP_ANIMLIGHT];
+
+    if (i < 0 || i >= t->count)
+        return NULL;
+    *obj = t->entries[i].obj;
+    *size = t->entries[i].size;
+    return t->entries[i].data;
 }
 
 float StandInMissionAmbient(void)

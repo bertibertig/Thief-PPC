@@ -79,5 +79,9 @@ struct sPortalSurface {
 // the cache (the original then draws the raw texture).
 sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt, grs_bitmap *texture, int mip);
 void portal_surface_frame(void);
+// The cell draw_region is drawing: its anim_light_index_list.
+extern const ushort *portal_cur_anim_light_index_list;
+// Frees the polygon's surface, rebuilt when next drawn.
+void uncache_surface(PortalPolyRender *render);
 
 #endif

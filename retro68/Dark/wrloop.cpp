@@ -14,11 +14,13 @@
 // is reset to 0 before every load in the original, so every block comes
 // from operator new anyway), and the calls into systems that do not exist
 // yet in FreeWR and the loader: clear_surface_cache, ObjDeleteAllRefs,
-// reset_dynamic_lights, AnimLightClear, portal_cleanup_water_hack,
+// reset_dynamic_lights, portal_cleanup_water_hack,
 // family_clear_all, texture_Load (TXLIST) and the room/BRLIST loader
 // 0x004066F0.
 
 #include <stdio.h>
+
+#include "animlgt.h"
 
 #include "tagfile.h"
 #include "wrdb.h"
@@ -26,14 +28,12 @@
 PortalCell *wr_cell[MAX_REGIONS];
 int wr_num_cells;
 
-// Defined in the lighting modules in the original (mlight, animlgt); here
-// until those are reconstructed.
+// Defined in mlight in the original; here
+// until it is reconstructed.
 int num_light;
 int num_dyn;
 mls_multi_light light_data[MAX_STATIC_LIGHTS];
 mls_multi_light light_this[MAX_DYNAMIC_LIGHTS];
-int g_iCurAnimLightToCell;
-sAnimLightToCell g_aAnimLightToCell[MAX_ANIM_LIGHT_TO_CELL];
 
 // The editor's "level needs portalizing/relighting" flags the loader sets.
 int gedit_editted;
@@ -247,7 +247,7 @@ static void ReadWR(void)
 
         cell->refs = NULL;
         cell->render_data = NULL;
-        cell->changed_render_list = NULL;
+        cell->changed_anim_light_bitmask = 0;
         cell->portal_vertex_list = 0;
     }
     wrBspTreeRead(ReadU32, ReadFloat);
@@ -272,7 +272,8 @@ static void ReadWriteLight(void)
     }
     for (i = 0; i < g_iCurAnimLightToCell; ++i) {
         g_aAnimLightToCell[i].cell = ReadU16();
-        g_aAnimLightToCell[i].light = ReadU16();
+        g_aAnimLightToCell[i].pos_in_cell_palette = ReadU8();
+        g_aAnimLightToCell[i].filler = ReadU8();
     }
 }
 
@@ -281,6 +282,7 @@ void FreeWR(void)
 {
     int i, j;
 
+    AnimLightClear();
     for (i = 0; i < wr_num_cells; ++i) {
         PortalCell *cell = wr_cell[i];
 

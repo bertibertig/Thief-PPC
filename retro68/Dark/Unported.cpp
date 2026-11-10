@@ -32,6 +32,7 @@
 #include "movie.h"
 #include "phmod.h"
 #include "headmove.h"
+#include "litprop.h"
 #include "simtime.h"
 #include "portal.h"
 #include "PortDebug.h"
@@ -342,6 +343,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
     sPortalStats stats;
     ulong serial = (ulong)-1, newSerial, frames = 0, frameTime = 0, benchTime = 0;
     DWORD last = GetTickCount(), now, start;
+    ulong simFrameMs = 0;
     int first = TRUE, bench, benchTotal, benchCells = 0, benchPolys = 0, benchSurfaces = 0;
 
     memset(&desc, 0, sizeof(desc));
@@ -382,6 +384,8 @@ static void StandInGameMode(IDirectDraw *directDraw)
         camera = *PortDebugCamera();
         {
             ulong simMs = SimTimeAdvance(now - last);
+
+            simFrameMs = simMs;
             float dt = simMs * 0.001f;
 
             // A goto or the start puts the player there: its eye at the
@@ -430,6 +434,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
         if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
             continue;
         start = GetTickCount();
+        ObjAnimLightFrameUpdate((long)simFrameMs);
         rendobj_update(GetSimTime());
         portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);
         offscreen->Unlock(NULL);

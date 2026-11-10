@@ -1,21 +1,21 @@
 address,size,module,category,status,name
-0x00401000,80,rand.obj,game,todo,long __cdecl Rand250(void)
-0x00401050,256,rand.obj,game,todo,void __cdecl Rand250Seed(int)
-0x00401150,112,rand.obj,game,todo,void __cdecl RandInit(void)
-0x004011C0,32,rand.obj,game,todo,Rand
-0x004011E0,48,rand.obj,game,todo,RandRange
+0x00401000,80,rand.obj,game,reconstructed,long __cdecl Rand250(void)
+0x00401050,256,rand.obj,game,partial,void __cdecl Rand250Seed(int)
+0x00401150,112,rand.obj,game,partial,void __cdecl RandInit(void)
+0x004011C0,32,rand.obj,game,reconstructed,Rand
+0x004011E0,48,rand.obj,game,reconstructed,RandRange
 0x00401210,48,rand.obj,game,todo,UnrecordedRand
 0x00401240,32,2dapp.obj,game,todo,dark_gr_malloc
 0x00401260,32,2dapp.obj,game,todo,dark_gr_free
 0x00401280,48,2dapp.obj,game,todo,Gr2dInitFunc
 0x004012B0,16,2dapp.obj,game,todo,Gr2dShutdownFunc
 0x004012C0,176,2dapp.obj,game,todo,Gr2dCreate
-0x00401370,16,animlgt.obj,game,todo,AnimLightClear
-0x00401380,32,animlgt.obj,game,todo,AnimLightInit
+0x00401370,16,animlgt.obj,game,partial,AnimLightClear
+0x00401380,32,animlgt.obj,game,reconstructed,AnimLightInit
 0x004013A0,16,animlgt.obj,game,todo,AnimLightCleanup
-0x004013B0,176,animlgt.obj,game,todo,AnimLightFlagCells
+0x004013B0,176,animlgt.obj,game,partial,AnimLightFlagCells
 0x00401460,320,animlgt.obj,game,todo,AnimLightSetCellList
-0x004015A0,624,animlgt.obj,game,todo,AnimLightUpdateTimer
+0x004015A0,624,animlgt.obj,game,reconstructed,AnimLightUpdateTimer
 0x00401810,112,anim_txt.obj,game,todo,ectsAnimTxtIgnore
 0x00401880,48,anim_txt.obj,game,todo,add_to_secret_list
 0x004018B0,48,anim_txt.obj,game,todo,rem_from_secret_list
@@ -801,8 +801,8 @@ address,size,module,category,status,name
 0x0041E3E0,160,litprop.obj,game,todo,ObjAnimLightShine
 0x0041E480,208,litprop.obj,game,todo,ObjLightLightLevel
 0x0041E550,240,litprop.obj,game,todo,ObjAnimLightLightLevel
-0x0041E640,336,litprop.obj,game,todo,ObjAnimLightFrameUpdate
-0x0041E7B0,144,litprop.obj,game,todo,ObjAnimLightReset
+0x0041E640,336,litprop.obj,game,partial,ObjAnimLightFrameUpdate
+0x0041E7B0,144,litprop.obj,game,reconstructed,ObjAnimLightReset
 0x0041E840,16,litprop.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cHashPropertyStore<class cLightOps>::Describe(void) const
 0x0041E850,16,litprop.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cHashPropertyStore<class cColorOps>::Describe(void) const
 0x0041E860,16,litprop.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct ILightProperty, &struct _GUID const IID_ILightProperty>::DescribeType(void) const"
@@ -7902,10 +7902,10 @@ address,size,module,category,status,name
 0x005471A0,64,portsurf.obj,game,todo,clear_surfaces_for_texture
 0x005471E0,192,portsurf.obj,game,todo,make_room_in_cache
 0x005472A0,144,portsurf.obj,game,todo,free_slot_in_cache
-0x00547330,96,portsurf.obj,game,todo,set_up_temp_lightmap
-0x00547390,160,portsurf.obj,game,todo,add_to_temp_lightmap
-0x00547430,112,portsurf.obj,game,partial,compute_lightmap
-0x005474A0,48,portsurf.obj,game,todo,uncache_surface
+0x00547330,96,portsurf.obj,game,reconstructed,set_up_temp_lightmap
+0x00547390,160,portsurf.obj,game,reconstructed,add_to_temp_lightmap
+0x00547430,112,portsurf.obj,game,reconstructed,compute_lightmap
+0x005474A0,48,portsurf.obj,game,reconstructed,uncache_surface
 0x005474D0,128,portsurf.obj,game,todo,portsurf_update_bits
 0x00547550,1968,portsurf.obj,game,partial,get_cached_surface
 0x00547D00,96,surfaces.obj,game,todo,matrix_norm

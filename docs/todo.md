@@ -208,9 +208,15 @@ The stand-in startup loads the mission directly (as thiefref does with
       - Mip levels are averaged in `DARKPAL`.
       Both tables equal the reference's, read from memory. The tables
       take 39 ms on the PowerBook.
-- [ ] Animated lights: every animated lightmap is added at full
-      brightness (`compute_lightmap` scales by the light's current level,
-      animlgt not reconstructed).
+- [x] Animated lights (2026-11-10, findings "Animated lights"):
+      `Dark/animlgt.cpp` (timer of all ten modes, intensity, changed
+      cells), `Dark/litprop.cpp` (P$AnimLight, frame update),
+      `compute_lightmap` scaled by intensity, `draw_region` rebuilds the
+      surfaces of changed lights; `Dark/rand.cpp` (R250). PowerBook:
+      `m3_2.txt` passes, frames unchanged. The training's 9 lights are
+      all stuck at maximum; the other modes were checked on the host
+      only. Open: `set_object_light` (objects lit by animated lights),
+      the "LightChange" script message.
 - [x] m3.3: objects on the PowerBook (2026-11-08,
       `tests/autotest/m3_3.txt`): `Dark/UnportedObjects.cpp` (stand-in
       property/link reader: `P$Position`, `P$ModelName`, `P$Scale`,
@@ -232,8 +238,6 @@ The stand-in startup loads the mission directly (as thiefref does with
       textures through `DARKPAL` (findings). Left open:
       - The AI's motor and its other motions (walk, turn, alert, combat):
         Phase 5.
-      - `rand.cpp` (Rand250, RandRange): the motion choice uses a
-        fixed-seed stand-in (Phase 5).
       - Version 2 materials' self-illumination and alpha are not read
         (no version 2 mesh in the training mission).
       - Creature attachments (`L$CreatureA`, weapons the AI equips at
@@ -328,9 +332,7 @@ belongs here.
       - DingusPPC runs once it has enough RAM for Thief (QEMU passed
         `m3_5.txt` on 2026-11-10).
 - [ ] AI (from m3.4): the AI's motor and its motions beyond the idle
-      (walk, turn, alert, combat), senses, pathfinding; `rand.cpp`
-      (Rand250, RandRange) instead of the fixed-seed stand-in in the
-      motion choice.
+      (walk, turn, alert, combat), senses, pathfinding.
 - [ ] Scripts (from m3.3): script states (the start room's door is
       opened by a script in the reference), doors (`doorphys.cpp`,
       `P$RotDoor`/`P$TransDoor` open and closed positions).

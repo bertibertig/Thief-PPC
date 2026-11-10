@@ -51,6 +51,7 @@
 
 #include "motdb.h"
 #include "UnportedObjects.h"
+#include "rand.h"
 #include "tagfile.h"
 
 enum { kCretHumanoid = 0, kCretRope = 10 };
@@ -272,17 +273,6 @@ static const cMotionSchema *IdleSchema(const sStandInCreature *c)
     tag.flags = 0;
     tag.weight = 0;
     return MotionDatabaseGetBestMatch(0, &tag, 1);
-}
-
-// RandRange (rand.cpp 0x004011E0) stand-in until rand.cpp is reconstructed:
-// the original seeds from the clock, so its sequence differs every run
-// anyway; this one is fixed so test runs repeat.
-static int RandRange(int low, int high)
-{
-    static ulong seed = 0x3039;
-
-    seed = seed * 1103515245UL + 12345UL;
-    return low + (int)((seed >> 16) % (ulong)(high - low + 1));
 }
 
 // cMotionSchema::GetRandomMotion (0x005364D0): every maneuver the motor

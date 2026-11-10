@@ -43,6 +43,10 @@ int PortDebugMission(void);
 // fly / ppc_fly: the free camera instead of the player.
 int PortDebugFly(void);
 int PortDebugFrameMs(void);
+// The seed RandInit (rand.cpp) takes instead of the clock: ppc_rand_seed
+// N, else a fixed one under ppc_mission so test runs repeat; FALSE: the
+// clock's, as in the original.
+int PortDebugRandSeed(ulong *seed);
 // ppc_location: TRUE and the position when set.
 int PortDebugStartLocation(sPortDebugCamera *camera);
 // The test camera, logged with the cell it is in.

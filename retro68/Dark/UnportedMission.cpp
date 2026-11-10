@@ -24,6 +24,7 @@
 #include "portal.h"
 #include "tagfile.h"
 #include "texmem.h"
+#include "litprop.h"
 #include "UnportedObjects.h"
 #include "UnportedCreatures.h"
 #include "motdb.h"
@@ -133,6 +134,7 @@ int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj, cZipStor
     if (gam == NULL)
         ThiefLogAlways("mission: no game system");
     StandInLoadObjects(gam, file);
+    AnimLightLoadMission();
     // MotionManagerLoad runs at startup in the original (motiondb.bin is
     // not part of the mission); the stand-in loads it with the mission.
     MotionManagerLoad(motions);

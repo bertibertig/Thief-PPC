@@ -100,6 +100,21 @@ int PortDebugFrameMs(void)
     return s_nFrameMs;
 }
 
+int PortDebugRandSeed(ulong *seed)
+{
+    int n;
+
+    if (config_get_int("ppc_rand_seed", &n)) {
+        *seed = (ulong)n;
+        return TRUE;
+    }
+    if (PortDebugMission() > 0) {
+        *seed = 0x3039;
+        return TRUE;
+    }
+    return FALSE;
+}
+
 int PortDebugFly(void)
 {
     return s_bFly;

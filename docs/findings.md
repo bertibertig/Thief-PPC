@@ -861,6 +861,57 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   which also saves a pass over every such texture at load time; the
   frame costs the same either way.
 
+## Animated lights (2026-11-10)
+
+- **Property.** `P$AnimLight` (litprop.cpp `sAnimLightProp`, 68 bytes):
+  - `sLightPropCore`: brightness and an offset, 16 bytes.
+  - `sAnimLight`, 44 bytes: refresh, first_light_to_cell u16,
+    num_cells_reached u16, light_data_index s16, mode s16, rising and
+    falling times in ms, min, max and current brightness, is_rising,
+    countdown_ms, inactive.
+  - Then the radius and the notify-script flag.
+  - The lighting compile writes one per lit object into the mission.
+    `miss1.mis` has 9, all mode 4 (stuck on maximum, brightness = max),
+    so the training's animated lights never change.
+- **Timer** (`AnimLightUpdateTimer` 0x004015A0): rising/falling times
+  under 5 ms become 63. Each time the countdown passes 0 it flips
+  is_rising and starts a period of the new direction.
+  - Smooth brighten and dim stop at their end.
+  - Flicker periods are 0.5..1.5 times the time (`Rand`).
+  - Flip and flicker show min while rising and max while falling.
+  - Smooth modes interpolate over the period.
+  - Random takes min + Rand × (max − min) / 32767 per period.
+  - Coherent steps by 0.6 × (max − min) × (Rand − 0x4000) / 32767,
+    halved and reversed when it would leave the range.
+- **Intensity** (`AnimLightFlagCells` 0x004013B0):
+  `portal_anim_light_intensity[light] = ftol(255.0 / max × brightness)`.
+  It also sets bit `pos_in_cell_palette` of
+  `changed_anim_light_bitmask` (+0x34) in every cell of the light's
+  pairs. The pairs are 4 bytes: cell u16, position u8, filler u8.
+  `set_object_light` passes the brightness on to the object lighting.
+  `ObjAnimLightFrameUpdate` (0x0041E640) takes the frame's ms: it
+  advances every light and flags the changed ones. A light that turns
+  around with notify_script set sends "LightChange" to its object.
+- **Surfaces.** `draw_region` (0x0054D360) uncaches every polygon whose
+  `anim_light_bitmask` meets the cell's changed mask, whether it faces
+  the camera or not, then clears the mask.
+  - `compute_lightmap` copies the static map, then adds each animated
+    map × intensity >> 8, clamped to 255 (`add_to_temp_lightmap`
+    0x00547390).
+  - Bit k of a lightmap's mask is light `anim_light_index_list[k]` of
+    its cell; the maps follow in the order of the set bits.
+  - At maximum the intensity is 255, so an animated map adds one level
+    less than its raw value. Before this the port added the raw value:
+    one level too bright. On the PowerBook the start room's views moved
+    closer to the game's dumps (4.04 → 3.93, hall east 2.83 → 2.72).
+- **`rand.cpp`.** `Rand` is `Rand250() & 0x7FFF`.
+  - R250: 250 words; the new word is the XOR of index1 and index1 + 103.
+  - The seed fills the table, then sets 32 diagonal words (3 + 7k: bit
+    31 − k, the bits above cleared) and draws 1000 numbers.
+  - `RandInit` seeds from `timeGetTime`, so every run differs. The port
+    fills the table with the LCG step alone, and test runs
+    (`ppc_mission`, or `ppc_rand_seed N`) use a fixed seed.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

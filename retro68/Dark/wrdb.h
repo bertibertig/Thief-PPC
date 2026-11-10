@@ -78,7 +78,7 @@ struct PortalCell {
     ushort num_vlist;          // +0x30, entries of vertex_list
     uchar num_anim_lights;     // +0x32
     uchar motion_index;        // +0x33
-    void *changed_render_list; // +0x34, zeroed on load
+    ulong changed_anim_light_bitmask; // +0x34, bits of anim_light_index_list whose light changed
     ushort *anim_light_index_list; // +0x38
     PortalLightMap *light_list; // +0x3C, one per render polygon
     ushort *light_indices;     // +0x40
@@ -149,11 +149,13 @@ extern int num_dyn;
 extern mls_multi_light light_data[MAX_STATIC_LIGHTS];
 extern mls_multi_light light_this[MAX_DYNAMIC_LIGHTS];
 
-// The 4-byte cell/light pairs of the animated lights (animlgt). Room for
+// The 4-byte cell/light pairs of the animated lights (animlgt.cpp): the
+// cell and the light's bit in the cell's anim_light_index_list. Room for
 // 16384: miss7.mis has 8218, more than the 8192 of older Dark builds.
 struct sAnimLightToCell {
     ushort cell;
-    ushort light;
+    uchar pos_in_cell_palette;
+    uchar filler;
 };
 
 #define MAX_ANIM_LIGHT_TO_CELL 0x4000

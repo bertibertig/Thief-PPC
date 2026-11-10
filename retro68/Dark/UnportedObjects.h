@@ -32,6 +32,11 @@ void StandInFreeObjects(void);
 int StandInObjectCount(void);
 const sStandInObject *StandInObject(int i);
 
+// The mission's P$AnimLight entries: object, size and data (NULL past
+// the end).
+int StandInAnimLightCount(void);
+const uchar *StandInAnimLight(int i, long *obj, ulong *size);
+
 // RENDPARAMS (missrend.cpp sMissionRenderParams): the mission's ambient
 // light, 0 when the block is missing.
 float StandInMissionAmbient(void);
