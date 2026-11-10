@@ -726,6 +726,71 @@ extra content later).
   sampled in the reference.
 - The training mission has 5 water cells (medium 2) and 1099 air cells.
 
+## Object physics: the saved models and collisions (2026-11-10, analysis for Phase 5)
+
+Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
+
+- **`PHYS_SYSTEM`** (tag version 0.1; `PhysRead` 0x00529BC0, read on the
+  physics type property's load notify): int physics version (29 in
+  `miss1.mis`), then `cPhysModels::Read` (0x0051AE10): counts and
+  models of the moving, stationary and inactive lists (each model: int
+  type, then the model), a deferred-velocity count with 20-byte entries
+  (version >= 23), then `cPhysContactLinks::Read` (>= 27) and the
+  subscriptions (>= 17). In `miss1.mis` all 63 models are on the moving
+  list and the rest of the block is 12 bytes.
+- **Model** (`cPhysModel` 0x00514DA0, version 29): obj, number of
+  submodels, flags (`kPMF_*`: 0x200 non-moveable, 0x800 player, 0x1000
+  creature, 0x4000 rope, 0x8000 pressure plate, 0x100000 moving terrain,
+  0x200000 door, 0x400000 AI collides; door and moving terrain are set
+  again from `P$RotDoor`/`P$TransDoor`/`P$MovingTer` on load), gravity,
+  type per submodel, base friction, medium, spring tension and damping
+  per submodel, point vs terrain, pass-through time, attachments count
+  and attached flag, rotation and rest axes, climbing object, rope
+  segment and percentage, mantling state and target vector, one int
+  (version >= 25), a 72-byte position record per submodel and one for
+  the model (`Position` 22 bytes three times: location, end, target;
+  padding, pointer), centre of gravity, offset per submodel, for a
+  pressure plate its state (and limit vector while moving), then
+  dynamics (flag 1: one 116-byte `cPhysDynData`; 2: one plus a counted
+  list) and controls (the same with 76-byte `cPhysCtrlData`). In
+  `cPhysDynData` the velocity is at +0x1C and the mass at +0x5C,
+  elasticity +0x60, density +0x64; `cPhysCtrlData`'s type at +8
+  (`kPCT_` 1 velocity, 2 rotational velocity, 4 location, 8 rotation).
+- **Subclasses**: sphere and point models (types 0 sphere, 2 point,
+  4 sphere hat) add a radius per submodel; OBB models (type 3, six
+  submodels, one per face) add an offset vector (>= 24), the edge
+  lengths, the edge-trigger flag (>= 16) and the climbable sides bitmask
+  (>= 20). `miss1.mis`: 54 OBBs (doors, crates, furniture), four
+  creatures as two spheres (radii 1.0/1.2, flags 0x401000), three
+  single spheres, two ropes as eight points (flags 0x405000).
+- **The cross room's door** (object 61): OBB at x −36.13, edges 3.5 ×
+  0.25 × 4 turned by 90°, so its face is at −36.0. With the body
+  sphere's radius 1.2, that is the reference's stop at −34.80.
+- **Collision dispatch** (`CheckSubModelCollisions` 0x00507BF0): table
+  at 0x006D6278 by submodel type × other model's type; sphere or point
+  vs OBB is 0x00507530, sphere vs sphere 0x00506950. Models that are
+  already in object contact are not checked against each other again.
+- **Sphere vs OBB** (0x00507530): no collision for a player's point
+  model against an OBB with climbable sides, or a sphere hat's submodel
+  1. Radius + 0.001. Face normals are the rows of the facing's matrix
+  and their negatives (`GetNormals` 0x0051AA50); each face's constant is
+  n·(location + M·offset + n·edge/2) (`GetConstants` 0x0051ABD0); the
+  sphere's start and end distances to each face plane (+radius) give
+  the latest entry; outside any face at both ends means no collision.
+  The collision is `kPC_OBBObject` (4) at dt·entry; an edge trigger
+  also reports exits (side −(i+1), inside epsilon 0.01).
+- **Result** (`DetermineCollisionResult` 0x0050AD10): `CollideTest`
+  combines both objects' `P$Collision` (inherited) bits;
+  `COLLISION_NORESULT` (0x10) lets them pass, edge triggers only send
+  enter/exit messages, otherwise they bounce. In `miss1.mis` nearly
+  every physics object has 1 (bounce).
+- **Contacts** (`ConstrainFromObjects` 0x00505BC0): a contact breaks
+  beyond the break distance (×3 for doors) or off the face. For the
+  player only some contacts become constraints: doors (whole model),
+  OBBs controlled in location and rotation, and moving terrain or
+  pressure plates that are moving. Against a plain OBB (a crate) the
+  player only keeps the contact and is stopped by new collisions.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

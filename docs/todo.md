@@ -223,10 +223,10 @@ The stand-in startup loads the mission directly (as thiefref does with
       the PowerBook, 53 ms per frame at the keeper). Matches thiefref in
       Direct3D mode; the reference's software renderer draws mesh
       textures through `DARKPAL` (findings). Left open:
-      - The AI's motor and its other motions (walk, turn, alert, combat)
-        come with the AI.
+      - The AI's motor and its other motions (walk, turn, alert, combat):
+        Phase 5.
       - `rand.cpp` (Rand250, RandRange): the motion choice uses a
-        fixed-seed stand-in.
+        fixed-seed stand-in (Phase 5).
       - Version 2 materials' self-illumination and alpha are not read
         (no version 2 mesh in the training mission).
       - Creature attachments (`L$CreatureA`, weapons the AI equips at
@@ -234,8 +234,8 @@ The stand-in startup loads the mission directly (as thiefref does with
         in its mesh.
 - [ ] Objects not done (m3.3):
       - Particles (`FX_particle`, the torch flames).
-      - Script states (the start room's door is opened by a script in the
-        reference) and doors' `P$TransDoor`/`P$RotDoor` positions.
+      - Script states and doors' `P$TransDoor`/`P$RotDoor` positions:
+        Phase 5.
       - Shadows of objects on objects (`ObjShadow`).
       - Texture palette index 0 transparency and texture replacement
         properties.
@@ -275,15 +275,31 @@ The stand-in startup loads the mission directly (as thiefref does with
       then the real startup chain (`entrywin` WinMain → `_AppMain` →
       CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
       sound/sndsrc, input) replacing the stand-in WinMain.
+- [ ] Measure the 8→16-bit present on the PowerBook with the profiler
+      (full 640x480 frame); if it matters, a CLUT screen mode instead.
+- [ ] `LoadDirectInput` failing (no joystick) must leave the game
+      running: check when `input` is reconstructed.
+- [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
+      `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
+      `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
+
+## Phase 5 — simulation (physics, player, AI, scripts)
+
+Physics and player movement were started during Phase 3 so that the
+player could walk through the training mission (m3.5, m3.6); the rest
+belongs here.
+
 - [x] Walk through the training mission against thiefref software mode
       (m3.5, 2026-11-10: player physics against the world rep, walking
       speeds, step-up, keyboard turning; PowerBook).
 - [x] Head bob, landing, crouch, lean and jump against thiefref
       (m3.6, 2026-11-10, PowerBook).
-- [ ] Player physics, rest of m3.5/m3.6:
-      - objects in the physics: OBB doors (the cross room's door, object
-        61, lets the player through), sphere objects, creatures, object
-        contacts and `ConstrainFromObjects`;
+- [ ] Player physics, rest of m3.5/m3.6 (moved from Phase 3):
+      - objects in the physics: read `PHYS_SYSTEM` (format and the
+        collision rules analysed, findings "Object physics"), sphere vs
+        OBB and sphere vs sphere collisions, object contacts and
+        `ConstrainFromObjects`, `P$Collision`; the cross room's door
+        (object 61) must stop the player at x −34.80;
       - climbing (ladders and rope arrows, needs objects in the
         physics), mantling and swimming (5 water cells in the training
         mission: medium transitions, swim mode and motions);
@@ -296,13 +312,13 @@ The stand-in startup loads the mission directly (as thiefref does with
         port uses 60° per second);
       - DingusPPC runs once it has enough RAM for Thief (QEMU passed
         `m3_5.txt` on 2026-11-10).
-- [ ] Measure the 8→16-bit present on the PowerBook with the profiler
-      (full 640x480 frame); if it matters, a CLUT screen mode instead.
-- [ ] `LoadDirectInput` failing (no joystick) must leave the game
-      running: check when `input` is reconstructed.
-- [ ] lgalloc rest: `cMemAllocTimer`, `cHeapDebug` (off by default),
-      `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
-      `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
+- [ ] AI (from m3.4): the AI's motor and its motions beyond the idle
+      (walk, turn, alert, combat), senses, pathfinding; `rand.cpp`
+      (Rand250, RandRange) instead of the fixed-seed stand-in in the
+      motion choice.
+- [ ] Scripts (from m3.3): script states (the start room's door is
+      opened by a script in the reference), doors (`doorphys.cpp`,
+      `P$RotDoor`/`P$TransDoor` open and closed positions).
 
 ## Phase 6 — front end (moved from Phase 2 on 2026-11-08)
 
