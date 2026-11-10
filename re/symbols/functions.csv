@@ -7495,7 +7495,8 @@ address,size,module,category,status,name
 0x00537D90,224,motset.obj,game,todo,"private: int __thiscall cMotionSet::SetupMotion(struct Label const *, int, int *)"
 0x00537E70,128,motset.obj,game,todo,"public: virtual void __thiscall cMotionSet::RegisterVirtualMotion(struct Label const *, struct mps_motion const *)"
 0x00537EF0,544,motset.obj,game,todo,class IMotionSet * __cdecl NewMotionSet(void)
-0x00538110,944,motset.obj,game,partial,MotCompRotCallback
+0x00538110,640,motset.obj,game,partial,MotCompRotCallback
+0x00538390,304,motset.obj,game,partial,MotRootRotCallback
 0x005384C0,64,motset.obj,game,todo,"public: static void __cdecl cDAClsSrvFns<class cMpsMotion>::PostSetSize(class cMpsMotion *, unsigned int, unsigned int)"
 0x00538500,32,motset.obj,game,todo,public: void * __thiscall cMpsMotion::`scalar deleting dtor'(unsigned int)
 0x00538520,48,motset.obj,game,todo,"protected: int __thiscall cDABase<class cMpsMotion, 4, class cDAClsSrvFns<class cMpsMotion>>::Resize(unsigned int)"
@@ -12911,17 +12912,17 @@ address,size,module,category,status,name
 0x00613960,32,qt.obj,tech,todo,quat_copy
 0x00613980,32,qt.obj,tech,todo,quat_identity
 0x006139A0,48,qt.obj,tech,todo,quat_mag
-0x006139D0,464,mpmot.obj,tech,todo,mp_start_motion
+0x006139D0,464,mpmot.obj,tech,partial,mp_start_motion
 0x00613BA0,176,mpmot.obj,tech,todo,mp_alloc_motion
 0x00613C50,352,mpmot.obj,tech,partial,mp_setup_motion
 0x00613DB0,176,mpmot.obj,tech,todo,mp_stop_all_motions
-0x00613E60,176,mpmot.obj,tech,todo,mp_setup_current_pose
+0x00613E60,176,mpmot.obj,tech,partial,mp_setup_current_pose
 0x00613F10,32,mpmot.obj,tech,todo,mp_get_main_motion
 0x00613F30,80,mpmot.obj,tech,todo,mp_get_xlat_at_frame
 0x00613F80,192,mpupdate.obj,tech,todo,mp_make_callbacks
 0x00614040,96,mpupdate.obj,tech,todo,mp_initial_update
 0x006140A0,1120,mpupdate.obj,tech,partial,mp_update
-0x00614500,736,mpupdate.obj,tech,todo,mp_update_list
+0x00614500,736,mpupdate.obj,tech,partial,mp_update_list
 0x006147E0,752,mpupdate.obj,tech,partial,mp_apply_motion
 0x00614AD0,208,mpupdate.obj,tech,partial,mp_get_motion_data
 0x00614BA0,288,mpupdate.obj,tech,todo,mp_change_heading
@@ -12932,8 +12933,8 @@ address,size,module,category,status,name
 0x00614DF0,96,mpstack.obj,tech,todo,mp_evaluate_motions
 0x00614E50,64,mpstack.obj,tech,todo,mp_evaluate_stack
 0x00614E90,752,mpstack.obj,tech,partial,mp_evaluate_motion
-0x00615180,272,mpstack.obj,tech,todo,mp_evaluate_transition
-0x00615290,160,mpstack.obj,tech,todo,mp_blend_motions
+0x00615180,272,mpstack.obj,tech,partial,mp_evaluate_transition
+0x00615290,160,mpstack.obj,tech,partial,mp_blend_motions
 0x00615330,624,mpstack.obj,tech,todo,mp_place_effector
 0x006155A0,144,mpvm.obj,tech,todo,mp_save_mp_state
 0x00615630,144,mpvm.obj,tech,todo,mp_restore_mp_state
@@ -12942,7 +12943,7 @@ address,size,module,category,status,name
 0x00615910,288,mpvm.obj,tech,todo,mp_solve_limb
 0x00615A30,384,mpvm.obj,tech,todo,mp_compute_limb_pos
 0x00615BB0,384,mpvm.obj,tech,todo,mp_compute_limb_rot
-0x00615D30,176,mploco.obj,tech,todo,mp_get_heading
+0x00615D30,176,mploco.obj,tech,partial,mp_get_heading
 0x00615DE0,160,render.obj,tech,todo,update_stride
 0x00615E80,208,render.obj,tech,todo,md_set_globals
 0x00615F50,240,render.obj,tech,todo,md_start_subobj

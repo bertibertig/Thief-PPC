@@ -135,6 +135,11 @@ const sMpsMotion *MotionSetGet(int motion)
     return motion >= 0 && motion < s_nMotions ? &s_pMotion[motion] : NULL;
 }
 
+const sMotStuff *MotionSetStuff(int motion)
+{
+    return motion >= 0 && motion < s_nMotions ? &s_pStuff[motion] : NULL;
+}
+
 const char *MotionSetName(int motion)
 {
     return s_Names.NameFromID(motion);

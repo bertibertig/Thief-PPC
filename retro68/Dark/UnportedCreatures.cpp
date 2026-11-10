@@ -295,47 +295,204 @@ static int RandomMotion(const cMotionSchema *schema)
     return MotionSchemaGetMotion(schema, RandRange(0, schema->numMotions - 1));
 }
 
-// mp_update for one motion playing from its start (a new one is picked
-// when it ends): mp_evaluate_motion (0x00614E90) takes the
-// nearest whole frame; component 0 is the butt's translation from the
-// start, turned by the base heading (the root's saved orientation) and
-// added to the base position, the others are joint rotations
-// (mp_get_motion_data 0x00614AD0). The root keeps the base orientation
-// (MotRootRotCallback: no turn in a stand motion).
-static void PoseFromMotion(sStandInCreature *c, unsigned long ms)
+// quat_slerp (0x00613910): the shorter arc; nearly equal rotations
+// interpolate linearly, nearly opposite ones go through a perpendicular
+// quaternion.
+static void QuatSlerp(float *dest, const float *q1, const float *q2, float t)
 {
-    const sMpsMotion *m = MotionSetGet(c->motion);
-    float rot[CRET_MAX_JOINTS + 1][4], mat[9], frame;
-    mxs_vector xlat, butt;
-    int nj = c->numJoints, i;
+    float qs[4], s1 = 0, s2 = 0, c, omega, so;
+    int k;
 
-    if (m == NULL || m->numComponents < 1 || m->numFrames < 1)
-        return;
-    frame = (float)(ms - c->motionStart) * (float)m->freq / 1000.0f;
-    if (frame >= m->numFrames - 1) {
-        // The maneuver ends with its motion; the next one picks again.
-        c->motionStart = ms;
-        c->motion = RandomMotion(c->idle);
-        if ((m = MotionSetGet(c->motion)) == NULL || m->numComponents < 1 || m->numFrames < 1)
-            return;
-        frame = 0;
+    for (k = 0; k < 4; ++k) {
+        s1 += (q1[k] - q2[k]) * (q1[k] - q2[k]);
+        s2 += (q1[k] + q2[k]) * (q1[k] + q2[k]);
     }
+    for (k = 0; k < 4; ++k)
+        qs[k] = s1 > s2 ? -q2[k] : q2[k];
+    c = q1[0] * qs[0] + q1[1] * qs[1] + q1[2] * qs[2] + q1[3] * qs[3];
+    if (1.0f + c > 0.00001f) {
+        if (1.0f - c > 0.00001f) {
+            omega = acosf(c);
+            so = sinf(omega);
+            s1 = sinf((1.0f - t) * omega) / so;
+            s2 = sinf(t * omega) / so;
+        } else {
+            s1 = 1.0f - t;
+            s2 = t;
+        }
+        for (k = 0; k < 4; ++k)
+            dest[k] = s1 * q1[k] + s2 * qs[k];
+        return;
+    }
+    qs[0] = q1[3];
+    qs[1] = -q1[2];
+    qs[2] = q1[1];
+    qs[3] = -q1[0];
+    s1 = sinf((1.0f - t) * 1.5707963f);
+    s2 = sinf(t * 1.5707963f);
+    for (k = 0; k < 4; ++k)
+        dest[k] = s1 * q1[k] + s2 * qs[k];
+}
+
+// quat_from_matrix of mx_mk_rot_z_mat (radians).
+static void QuatRotZ(float *q, float angle)
+{
+    q[0] = cosf(angle * 0.5f);
+    q[1] = q[2] = 0;
+    q[3] = -sinf(angle * 0.5f);
+}
+
+// MotRootRotCallback (0x00538390), not ballistic: the motion's end heading
+// (sMotStuff, 65536 per turn) reached in proportion to frame / frames.
+static void MotRootRot(int motion, const sMpsMotion *m, float frame, float *q)
+{
+    const sMotStuff *stuff = MotionSetStuff(motion);
+    float end[4], identity[4] = { 1, 0, 0, 0 };
+
+    if (stuff == NULL || stuff->endDirAction == 0) {
+        memcpy(q, identity, sizeof(identity));
+        return;
+    }
+    QuatRotZ(end, (float)stuff->endDirAction * (6.2831853f / 65536.0f));
+    QuatSlerp(q, identity, end, frame / m->numFrames);
+}
+
+// mp_evaluate_motion (0x00614E90) for a whole-body capture motion, made
+// absolute: the rotations of the frame nearest to frame (suspended: the
+// last one), the root's turn times the base heading and the butt at the
+// base position plus the translation turned by the base heading
+// (mp_get_motion_data 0x00614AD0). HackMpUpdate's root hack (E398_HACK,
+// MotCompRotCallback 0x00538110) takes the root's turn out of the butt
+// joint's rotation. Joints without a component keep their saved
+// rotation. A pose node (mp_setup_current_pose) is its saved rotations
+// and position.
+static void EvaluateNode(const sStandInCreature *c, const sStandInCreature::sCretMotionNode *n, unsigned long ms,
+                         float (*rot)[4], mxs_vector *pos)
+{
+    const sMpsMotion *m = MotionSetGet(n->motion);
+    int nj = c->numJoints, i;
+    float frame, turn[4], q[4], mat[9];
+    mxs_vector xlat;
+
+    if (m == NULL || m->numComponents < 1 || m->numFrames < 1) {
+        memcpy(rot, c->poseRot, sizeof(float) * 4 * (nj + 1));
+        *pos = c->posePos;
+        return;
+    }
+    frame = (float)(ms - n->start) * (float)m->freq / 1000.0f;
     frame = floorf(frame + 0.5f);
     if (frame > m->numFrames - 1)
         frame = m->numFrames - 1;
     memcpy(rot, c->rel, sizeof(float) * 4 * (nj + 1));
-    for (i = 1; i < m->numComponents; ++i)
-        if (m->components[i].joint >= 0 && m->components[i].joint < nj)
-            MotCompRot(m, &m->components[i], frame, rot[m->components[i].joint]);
+    MotRootRot(n->motion, m, frame, turn);
+    for (i = 1; i < m->numComponents; ++i) {
+        int joint = m->components[i].joint;
+
+        if (joint < 0 || joint >= nj)
+            continue;
+        MotCompRot(m, &m->components[i], frame, rot[joint]);
+        if (joint == c->rootJoint) {
+            q[0] = turn[0];
+            q[1] = -turn[1];
+            q[2] = -turn[2];
+            q[3] = -turn[3];
+            QuatMul(rot[joint], rot[joint], q);
+        }
+    }
+    QuatMul(rot[nj], turn, n->baseOrient);
     MotCompXlat(m, &m->components[0], frame, &xlat);
-    CretQuatToMatrix(mat, rot[nj]);
-    MatMulVec(&butt, mat, &xlat);
+    CretQuatToMatrix(mat, n->baseOrient);
+    MatMulVec(pos, mat, &xlat);
+    pos->x += n->basePos.x;
+    pos->y += n->basePos.y;
+    pos->z += n->basePos.z;
+}
+
+// How far a motion moves the creature in the floor plane (sMotStuff).
+static float MotionReach(int motion)
+{
+    const sMotStuff *stuff = MotionSetStuff(motion);
+
+    return stuff ? sqrtf(stuff->xlat.x * stuff->xlat.x + stuff->xlat.y * stuff->xlat.y) : 0;
+}
+
+// mp_setup_motion (0x00613C50): a whole-body motion starts at the
+// multiped's position, turned by its heading only (mp_get_heading
+// 0x00615D30: the x axis of the root orientation in the floor plane; no
+// heading when it tilts up more than 0.8).
+static void StartNode(sStandInCreature *c, sStandInCreature::sCretMotionNode *n, int motion, unsigned long ms)
+{
+    float m[9], len;
+
+    n->motion = motion;
+    n->start = ms;
+    n->basePos = c->pos;
+    CretQuatToMatrix(m, c->root);
+    len = sqrtf(m[0] * m[0] + m[1] * m[1]);
+    if (m[2] > 0.8f || len == 0) {
+        QuatRotZ(n->baseOrient, 0);
+        return;
+    }
+    QuatRotZ(n->baseOrient, atan2f(m[1], m[0]));
+}
+
+// mp_update (0x006140A0) of the main motion list as the idle maneuvers
+// fill it: a motion is over once its frame reaches frames - 0.5
+// (mp_update_list 0x00614500); its end callback starts the next one
+// (mp_start_motion 0x006139D0), the old one stays at its last frame and
+// a transition of the new motion's blend length (sMotStuff, 500 ms)
+// blends from it (mp_evaluate_transition 0x00615180, mp_blend_motions
+// 0x00615290: every rotation slerped, the position interpolated, by the
+// ramp (1 - cos(pi i / 255)) / 2 at i = time / duration * 255). The
+// first motion blends from the saved pose. mp_apply_motion then poses
+// the joints at the new position.
+static void PoseFromMotion(sStandInCreature *c, unsigned long ms)
+{
+    const sMpsMotion *m = MotionSetGet(c->cur.motion);
+    float rot[CRET_MAX_JOINTS + 1][4], from[CRET_MAX_JOINTS + 1][4];
+    mxs_vector pos, fromPos;
+    int nj = c->numJoints, i;
+
+    if (m == NULL || m->numFrames < 1)
+        return;
+    if ((float)(ms - c->cur.start) * (float)m->freq / 1000.0f >= m->numFrames - 0.5f) {
+        const sMotStuff *stuff;
+
+        c->prev = c->cur;
+        c->motion = RandomMotion(c->idle);
+        StartNode(c, &c->cur, c->motion, ms);
+        stuff = MotionSetStuff(c->motion);
+        c->transStart = ms;
+        c->transDuration = stuff ? stuff->blendLength : 0;
+        c->reach = MotionReach(c->motion);
+        ++c->moves;
+    }
+    EvaluateNode(c, &c->cur, ms, rot, &pos);
+    if (c->transDuration != (unsigned long)-1) {
+        unsigned long time = ms - c->transStart;
+
+        if (time > c->transDuration) {
+            c->transDuration = (unsigned long)-1;
+        } else {
+            int index = c->transDuration ? (int)floorf((float)time / (float)c->transDuration * 255.0f) : 255;
+            float t = (1.0f - cosf(3.14159265f * (float)index / 255.0f)) * 0.5f;
+
+            EvaluateNode(c, &c->prev, ms, from, &fromPos);
+            for (i = 0; i <= nj; ++i)
+                QuatSlerp(rot[i], from[i], rot[i], t);
+            pos.x = fromPos.x + (pos.x - fromPos.x) * t;
+            pos.y = fromPos.y + (pos.y - fromPos.y) * t;
+            pos.z = fromPos.z + (pos.z - fromPos.z) * t;
+        }
+    }
     if (!ApplyPose(c, rot))
         return;
+    c->pos = pos;
+    memcpy(c->root, rot[nj], sizeof(c->root));
     for (i = 0; i < nj; ++i) {
-        c->joint[i].x += c->pos.x + butt.x;
-        c->joint[i].y += c->pos.y + butt.y;
-        c->joint[i].z += c->pos.z + butt.z;
+        c->joint[i].x += pos.x;
+        c->joint[i].y += pos.y;
+        c->joint[i].z += pos.z;
     }
 }
 
@@ -450,9 +607,20 @@ int StandInLoadCreatures(ITagFile *mis)
                     c->joint[j].y += o->pos.y;
                     c->joint[j].z += o->pos.z;
                 }
+                for (j = 0; j < nj && c->parent[j] != j; ++j)
+                    ;
+                c->rootJoint = j;
+                memcpy(c->root, c->rel[nj], sizeof(c->root));
+                memcpy(c->poseRot, c->rel, sizeof(float) * 4 * (nj + 1));
+                c->posePos = c->pos;
                 c->idle = IdleSchema(c);
                 c->motion = RandomMotion(c->idle);
-                c->motionStart = 0;
+                c->prev.motion = -1;
+                StartNode(c, &c->cur, c->motion, 0);
+                c->transStart = 0;
+                c->transDuration = MotionSetStuff(c->motion) ? MotionSetStuff(c->motion)->blendLength : 0;
+                c->moves = 0;
+                c->reach = MotionReach(c->motion);
                 ThiefLog("creatures: obj %ld type %d at %.1f %.1f %.1f, motion %s", c->obj, c->type, o->pos.x,
                          o->pos.y, o->pos.z, c->motion >= 0 ? MotionSetName(c->motion) : "none");
                 ++s_nCreatures;

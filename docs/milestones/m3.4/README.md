@@ -32,6 +32,9 @@ What draws the creatures:
   - As the motor's maneuvers do, each run takes a random one of them
     (`GetRandomMotion`). It plays from the capture data in
     `res/motions.crf` and is followed by the next random pick.
+  - Each motion starts from where the last one left the creature and
+    blends in over 500 ms, as `mp_update` does. Two of the three motions
+    are turns of about 112° (added after the milestone, 2026-11-10).
 - **Drawing** (`Dark/rendobj.cpp`):
   - Rigid and stretchy segments (`mm_transform_seg_any`).
   - Lit per vertex like the object models.

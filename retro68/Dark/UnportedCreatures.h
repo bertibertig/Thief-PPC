@@ -18,15 +18,27 @@ struct sStandInCreature {
     float orient[CRET_MAX_JOINTS][9];       // world orientations, columns
     float rel[CRET_MAX_JOINTS + 1][4];      // mp rel_orients, w x y z
     const int *parent;                      // pJointParents
+    unsigned long moves;                    // bumped when a motion starts
+    float reach;                            // how far that motion moves
     // Private to UnportedCreatures.cpp: the torso and limb records, the
-    // object's position, the idle schema, the motion played (-1: none)
-    // and when it started.
+    // multiped's global position (the butt) and root orientation, the
+    // idle schema, the motion played (-1: none) and the one it blends
+    // from.
     uchar *bones;
-    int numTorsos, numLimbs;
+    int numTorsos, numLimbs, rootJoint;
     mxs_vector pos;
+    float root[4];
     const struct cMotionSchema *idle;
     int motion;
-    unsigned long motionStart;
+    struct sCretMotionNode {
+        int motion;                         // -1: the pose rel/pos below
+        unsigned long start;                // ms
+        mxs_vector basePos;
+        float baseOrient[4];
+    } cur, prev;
+    unsigned long transStart, transDuration;
+    float poseRot[CRET_MAX_JOINTS + 1][4];  // mp_setup_current_pose
+    mxs_vector posePos;
 };
 
 // CRET_SYSTEM of mis, placed at the objects' positions (StandInLoadObjects

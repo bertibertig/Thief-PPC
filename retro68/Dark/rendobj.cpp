@@ -88,6 +88,7 @@ struct sRendObj {
     float ambient;
     int animated;               // a creature whose motion plays
     ulong stamp;                // the frame its mesh was posed for
+    ulong moves;                // the creature's motion its cells are for
 };
 
 // A mesh polygon to draw and its depth (sortpoly.c: the sum of the
@@ -745,6 +746,7 @@ void rendobj_init_mission(void)
             ShadeObject(r);
             r->animated = StandInCreatureAnimated(o->obj);
             r->stamp = s_nStamp;
+            r->moves = (ulong)-1;       // the first update widens the box
             WorldBox(r, &t);
             FindCells(r);
             if (r->numCells == 0) {
@@ -992,8 +994,35 @@ static void RenderMesh(const sRendObj *r, const sPortalClip *clip)
 // again when its frame is stale (its lights stay those of its position).
 void rendobj_update(unsigned long ms)
 {
-    if (StandInAnimateCreatures(ms))
-        ++s_nStamp;
+    int i;
+
+    if (!StandInAnimateCreatures(ms))
+        return;
+    ++s_nStamp;
+    // A creature that starts a motion may have walked or turned: its box
+    // as posed now, widened by how far the new motion moves it and by its
+    // radius (the limbs swing out), and the cells that box reaches.
+    for (i = 0; i < s_nObj; ++i) {
+        sRendObj *r = &s_pObj[i];
+        const sStandInCreature *c;
+        sTrans t;
+        float grow;
+
+        if (!r->animated || (c = StandInCreature(r->obj->obj)) == NULL || c->moves == r->moves)
+            continue;
+        r->moves = c->moves;
+        ObjectTrans(r->obj, &t);
+        TransformMesh(r, &t);
+        ShadeObject(r);
+        r->stamp = s_nStamp;
+        WorldBox(r, &t);
+        grow = c->reach + r->radius * 0.5f;
+        r->bmin.x -= grow;
+        r->bmin.y -= grow;
+        r->bmax.x += grow;
+        r->bmax.y += grow;
+        FindCells(r);
+    }
 }
 
 void rendobj_render(int i, const sPortalClip *clip)

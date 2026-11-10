@@ -602,6 +602,21 @@ extra content later).
     ones with its arms down.
   - The port picks the same way, with a fixed-seed stand-in for
     `RandRange`.
+- **Chaining motions** (2026-11-10). `BH111210` and `BH111211` are
+  turns: the butt rotates about 112° to one side and moves 0.37 or 0.55
+  units by the motion's end.
+  - The original carries that into the next motion. Every motion starts
+    from the multiped's current position and heading. The root turns to
+    the end heading during the motion. A 500 ms cosine blend runs from
+    the old motion's last frame (format in `re/formats/motion.md`).
+  - The port first restarted every motion at the saved position and
+    heading, so the keeper snapped back after each turn. It now plays
+    them as `mp_update` does (`UnportedCreatures.cpp` `PoseFromMotion`).
+    A trace of the cross-room keeper over 20 s shows no jump in heading,
+    position or joints at the motion changes.
+  - An idle creature therefore turns away and back at random and drifts
+    a little with every turn, as in the original. The renderer finds its
+    box and cells again each time a motion starts (`rendobj_update`).
 
 ## Open questions
 

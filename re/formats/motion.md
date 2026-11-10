@@ -27,13 +27,17 @@ count ×  u8 marker: '+' then char[16] name, '-' for an unused ID
 1. Name map of the motions (554 in Thief Gold).
 2. `u32` count, then per motion an `sMotStuff` record (24 bytes):
    - flags u32
-   - blend length u16
-   - end direction u16
-   - translation, 3 floats
-   - duration float
+   - blend length u16: milliseconds of the transition into the motion
+     (500 by default)
+   - end direction u16: the heading change by the motion's end, 65536
+     per turn (`BH111210` 20460, about +112°; `BH111211` 45341, about
+     −111°)
+   - translation, 3 floats: where the butt ends up, in the motion's base
+     frame
+   - duration float: seconds
 3. `u32` count, then per motion (`cMpsMotion::Read` 0x00536960):
    - the `mps_motion` record (112 bytes):
-     - type s32 (1 = capture)
+     - type s32 (0 = capture)
      - signature u32
      - frames float
      - frequency s32 (frames per second)
@@ -42,7 +46,8 @@ count ×  u8 marker: '+' then char[16] name, '-' for an unused ID
      - app type u8, app data u8[63]
      - component count s32, a pointer (ignored)
      - flag count s32, a pointer (ignored)
-   - the components, 12 bytes each: type s32, joint s32, handle u32
+   - the components, 12 bytes each: type s32 (1 translation, 0
+     rotation), joint s32, handle u32
    - the flags, 8 bytes each: frame s32, flag u32
 
 ### Database (`cMotionDatabase::Load` 0x005357B0)
@@ -86,12 +91,28 @@ u32[n]        offset of each entry from the file's start
 per entry     the channel's value for every frame
 ```
 
-- Component 0 is the translation of the butt (root) since the motion's
-  start: 3 floats per frame.
+- Component 0 is the translation of the butt (the root joint, 8 in a
+  humanoid) since the motion's start: 3 floats per frame.
 - The other components are joint rotations: a quaternion (w, x, y, z
   floats) per frame.
 - A component's handle is its entry index.
 - `mp_evaluate_motion` (0x00614E90) takes frame `floor(f + 0.5)`. The
-  frame advances by frequency × dt / 1000.
+  frame advances by frequency × dt / 1000; the motion is over at
+  `frames − 0.5` (`mp_update_list` 0x00614500).
+- Each motion has a base position and heading: the multiped's position
+  and the heading of its root orientation when the motion starts
+  (`mp_setup_motion` 0x00613C50, `mp_get_heading` 0x00615D30).
 - The butt's position is the base position plus the translation turned
-  by the base orientation (`mp_get_motion_data` 0x00614AD0).
+  by the base heading (`mp_get_motion_data` 0x00614AD0).
+- The root orientation is the base heading turned by the end direction
+  in proportion to `frame / frames` (`MotRootRotCallback` 0x00538390).
+  The capture data's butt rotation already holds that turn, so it is
+  multiplied by the turn's inverse (E398 hack in `MotCompRotCallback`
+  0x00538110, enabled by `HackMpUpdate`).
+- A new motion blends in over its blend length from the old one held at
+  its last frame (`mp_start_motion` 0x006139D0,
+  `mp_evaluate_transition` 0x00615180, `mp_blend_motions` 0x00615290).
+  Every rotation, the root's included, is slerped and the position
+  interpolated by the ramp `(1 − cos(π i / 255)) / 2`, with
+  `i = ⌊time / duration × 255⌋`. The first motion blends from the saved
+  pose (`mp_setup_current_pose` 0x00613E60).

@@ -72,6 +72,9 @@ int MotionSchemaGetMotion(const cMotionSchema *schema, int offset);
 
 // The motion set.
 const sMpsMotion *MotionSetGet(int motion);
+// The motion's sMotStuff (blend length, end heading, ...), NULL when out
+// of range.
+const sMotStuff *MotionSetStuff(int motion);
 const char *MotionSetName(int motion);
 
 // MotCompRotCallback / MotCompXlatCallback: a channel's value at a frame,
