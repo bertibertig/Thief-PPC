@@ -14,12 +14,14 @@
  * THIEF_HOST_SCRIPT   input script, one command per line ('#' comments):
  *                    wait <ms>, move <x> <y>, click <x> <y> (game picture
  *                    coordinates), key <Escape|Return|Space|letter>,
+ *                    hold <key> <ms> (waits until the key is up),
  *                    shot <file.bmp> [pointer], the game's commands
  *                    (goto, where: Dark/PortDebug.cpp); the window closes
  *                    at its end
  */
 
 #include <stdarg.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -188,19 +190,32 @@ static void ScriptStep(void)
             ThiefPostInput(WM_MOUSEMOVE, 0, MouseLParam());
             ThiefPostInput(right ? (down ? WM_RBUTTONDOWN : WM_RBUTTONUP) : (down ? WM_LBUTTONDOWN : WM_LBUTTONUP),
                         0, MouseLParam());
-        } else if (strcmp(command, "key") == 0) {
-            UINT key = strcmp(argument, "Escape") == 0 ? VK_ESCAPE : strcmp(argument, "Return") == 0 ? VK_RETURN
+        } else if (strcmp(command, "key") == 0 || strcmp(command, "hold") == 0) {
+            /* hold <key> <ms>: down for that long (key: 150 ms). */
+            DWORD ms = 150;
+            char *space = strcmp(command, "hold") == 0 ? strrchr(argument, ' ') : NULL;
+            UINT key;
+
+            if (space != NULL) {
+                *space = 0;
+                ms = (DWORD)atoi(space + 1);
+            }
+            key = strcmp(argument, "Escape") == 0 ? VK_ESCAPE : strcmp(argument, "Return") == 0 ? VK_RETURN
                      : strcmp(argument, "Space") == 0 ? VK_SPACE : strcmp(argument, "Left") == 0 ? VK_LEFT
                      : strcmp(argument, "Right") == 0 ? VK_RIGHT : strcmp(argument, "Up") == 0 ? VK_UP
                      : strcmp(argument, "Down") == 0 ? VK_DOWN : strcmp(argument, "Backspace") == 0 ? VK_BACK
                      : strcmp(argument, "F12") == 0 ? VK_F12
                      : strncmp(argument, "Keypad ", 7) == 0 ? (UINT)(VK_NUMPAD0 + argument[7] - '0')
-                     : (UINT)(unsigned char)argument[0];
+                     : strcmp(argument, "Shift") == 0 ? VK_SHIFT
+                     : (UINT)(unsigned char)toupper((unsigned char)argument[0]);
 
             ThiefSetKeyState((int)key, 1);
             ThiefPostInput(WM_KEYDOWN, key, 0x00000001);
             gKeyUp = key;
-            gKeyUpAt = GetTickCount() + 150;
+            gKeyUpAt = GetTickCount() + ms;
+            /* hold: the script goes on once the key is up again. */
+            if (space != NULL)
+                gScriptWait = gKeyUpAt + 1;
         } else if (strcmp(command, "shot") == 0) {
             char *flag = strchr(argument, ' ');
 

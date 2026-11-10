@@ -14,6 +14,8 @@
  *   key <name>           SDL key name (Escape, Return, Space, Q, F1, ...);
  *                        held for 150 ms, as the movie loop polls the
  *                        key's down state
+ *   hold <name> <ms>     a key held down for that long (walking, as
+ *                        tools/thiefref.sh hold)
  *   shot <name> [pointer]  save the next picture (the game's own 640x480 or
  *                        800x600 surface, before scaling) to <name>.bmp;
  *                        with "pointer" including the software mouse
@@ -341,8 +343,16 @@ static int RunCommand(char *line)
         PushMouseButton(command[0] == 'd' ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP, button, x, y);
         return 1;
     }
-    if (strcmp(command, "key") == 0) {
-        SDL_Keycode key = SDL_GetKeyFromName(argument);
+    if (strcmp(command, "key") == 0 || strcmp(command, "hold") == 0) {
+        char *space = strcmp(command, "hold") == 0 ? strrchr(argument, ' ') : NULL;
+        Uint32 ms = AUTOTEST_KEY_HOLD_MS;
+        SDL_Keycode key;
+
+        if (space != NULL) {
+            *space = 0;
+            ms = (Uint32)atoi(space + 1);
+        }
+        key = SDL_GetKeyFromName(argument);
 
         if (key == SDLK_UNKNOWN) {
             ++gFailures;
@@ -351,8 +361,8 @@ static int RunCommand(char *line)
         }
         PushKey(SDL_KEYDOWN, key);
         gHeldKey = key;
-        gReleaseTicks = SDL_GetTicks() + AUTOTEST_KEY_HOLD_MS;
-        AutotestLog("key %s", argument);
+        gReleaseTicks = SDL_GetTicks() + ms;
+        AutotestLog("%s %s %lu", command, argument, (unsigned long)ms);
         return 1;
     }
     if (strcmp(command, "shot") == 0) {

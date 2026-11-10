@@ -704,9 +704,9 @@ address,size,module,category,status,name
 0x0041A5B0,16,hdskprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cHeatDiskProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0041A5C0,16,hdskprop.obj,game,todo,"[thunk]: public: virtual void * __thiscall cSpecificProperty<struct IHeatDiskProperty, &struct _GUID const IID_IHeatDiskProperty, struct sHeatDiskCluster *, class cHeatDiskStore>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x0041A5D0,16,hdskprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IHeatDiskProperty, &struct _GUID const IID_IHeatDiskProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x0041A5E0,16,headmove.obj,game,todo,headmoveSetKeyboardInput
-0x0041A5F0,32,headmove.obj,game,todo,headmoveKeyboardReset
-0x0041A610,240,headmove.obj,game,todo,headmoveComputeKeyboardTurn
+0x0041A5E0,16,headmove.obj,game,reconstructed,headmoveSetKeyboardInput
+0x0041A5F0,32,headmove.obj,game,reconstructed,headmoveKeyboardReset
+0x0041A610,240,headmove.obj,game,reconstructed,headmoveComputeKeyboardTurn
 0x0041A700,336,headmove.obj,game,todo,headmoveLookAround
 0x0041A850,256,headmove.obj,game,todo,headmoveRelax
 0x0041A950,48,headmove.obj,game,todo,headmoveReset
@@ -1491,19 +1491,19 @@ address,size,module,category,status,name
 0x0043A140,304,plyrmode.obj,game,todo,"public: void __thiscall cPlayerMode::DoLandingSound(int, struct mxs_vector const &)"
 0x0043A270,128,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::InstallOnDeathCallback(void (__cdecl *)(void))
 0x0043A2F0,608,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::DoDeath(void)
-0x0043A550,672,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::UpdatePlayerSpeed(void)
+0x0043A550,672,plyrmode.obj,game,partial,public: void __thiscall cPlayerMode::UpdatePlayerSpeed(void)
 0x0043A7F0,352,plyrmode.obj,game,todo,"public: void __thiscall cPlayerMode::AddSpeedScale(char const *, float, float)"
 0x0043A950,288,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::RemoveSpeedScale(char const *)
-0x0043AA70,112,plyrmode.obj,game,todo,public: float __thiscall cPlayerMode::GetTransSpeedScale(void) const
+0x0043AA70,112,plyrmode.obj,game,reconstructed,public: float __thiscall cPlayerMode::GetTransSpeedScale(void) const
 0x0043AAE0,112,plyrmode.obj,game,todo,public: float __thiscall cPlayerMode::GetRotSpeedScale(void) const
 0x0043AB50,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetJumpState(int)
 0x0043AB60,16,plyrmode.obj,game,todo,public: int __thiscall cPlayerMode::IsJumping(void) const
 0x0043AB70,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetLeaningState(int)
 0x0043AB80,16,plyrmode.obj,game,todo,public: int __thiscall cPlayerMode::IsLeaning(void) const
 0x0043AB90,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetForceSidestepState(int)
-0x0043ABA0,64,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetForwardState(float)
+0x0043ABA0,64,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetForwardState(float)
 0x0043ABE0,64,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetSidestepState(float)
-0x0043AC20,64,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetTurningState(float)
+0x0043AC20,64,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetTurningState(float)
 0x0043AC60,448,plyrmode.obj,game,todo,private: int __thiscall cPlayerMode::GetFlowArch(int)
 0x0043AE20,80,plyrmode.obj,game,todo,"public: unsigned int __thiscall cDABase<class cTag, 4, class cDARawSrvFns<class cTag>>::Append(class cTag const &)"
 0x0043AE70,64,plyrmov.obj,game,todo,PlayerMovementInit
@@ -1511,8 +1511,8 @@ address,size,module,category,status,name
 0x0043AF00,32,plyrmov.obj,game,todo,PlayerMovementReset
 0x0043AF20,48,plyrmov.obj,game,todo,PlayerMovementUpdate
 0x0043AF50,224,plyrmov.obj,game,todo,public: __thiscall cPlayerMovement::cPlayerMovement(void)
-0x0043B030,48,plyrmov.obj,game,todo,public: void __thiscall cPlayerMovement::LeaveGround(void)
-0x0043B060,208,plyrmov.obj,game,todo,public: void __thiscall cPlayerMovement::LandOnGround(int)
+0x0043B030,48,plyrmov.obj,game,reconstructed,public: void __thiscall cPlayerMovement::LeaveGround(void)
+0x0043B060,208,plyrmov.obj,game,reconstructed,public: void __thiscall cPlayerMovement::LandOnGround(int)
 0x0043B130,624,plyrmov.obj,game,todo,public: void __thiscall cPlayerMovement::Update(void)
 0x0043B3A0,16,plyrvmot.obj,game,todo,SetPlayerArmFilter
 0x0043B3B0,16,plyrvmot.obj,game,todo,ClearPlayerArmFilter
@@ -2172,9 +2172,9 @@ address,size,module,category,status,name
 0x00452230,64,speech.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, void (__cdecl *)(int, int, int), class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
 0x00452270,656,speech.obj,game,todo,"public: short __thiscall cHashTable<int, void (__cdecl *)(int, int, int), class cHashTableFunctions<int>>::Insert(int const &, void (__cdecl *const &)(int, int, int))"
 0x00452500,512,speech.obj,game,todo,"protected: short __thiscall cHashTable<int, void (__cdecl *)(int, int, int), class cHashTableFunctions<int>>::Grow(int)"
-0x00452700,6736,sphrcst.obj,game,todo,SphrSpherecast
-0x00454150,48,sphrcst.obj,game,todo,SphrSpherecastStatic
-0x00454180,816,sphrcst.obj,game,todo,SphrSphereInWorld
+0x00452700,6736,sphrcst.obj,game,reconstructed,SphrSpherecast
+0x00454150,48,sphrcst.obj,game,reconstructed,SphrSpherecastStatic
+0x00454180,816,sphrcst.obj,game,reconstructed,SphrSphereInWorld
 0x004544B0,256,sprkprop.obj,game,todo,SparkPropInit
 0x004545B0,16,sprkprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cSparkProperty::DescribeType(void) const
 0x004545C0,0,sprkprop.obj,game,todo,public: virtual void * __thiscall cSparkProperty::`vector deleting dtor'(unsigned int)
@@ -6662,10 +6662,10 @@ address,size,module,category,status,name
 0x00505040,0,phcontct.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cPhysObjContactLinks *, class cHashTableFunctions<int>>::`vector deleting dtor'(unsigned int)"
 0x00505040,64,phcontct.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cPhysObjContactLinks *, class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
 0x00505080,512,phcontct.obj,game,todo,"protected: short __thiscall cHashTable<int, class cPhysObjContactLinks *, class cHashTableFunctions<int>>::Grow(int)"
-0x00505420,1952,phcore.obj,game,todo,"void __cdecl ConstrainFromTerrain(class cPhysModel *, int)"
+0x00505420,1952,phcore.obj,game,reconstructed,"void __cdecl ConstrainFromTerrain(class cPhysModel *, int)"
 0x00505BC0,2656,phcore.obj,game,todo,"int __cdecl ConstrainFromObjects(class cPhysModel *, int)"
 0x00506620,304,phcore.obj,game,todo,int __cdecl PressurePlateCallback(int)
-0x00506750,5136,phcore.obj,game,todo,PhysEmergencyStop
+0x00506750,5136,phcore.obj,game,reconstructed,PhysEmergencyStop
 0x00507BF0,960,phcore.obj,game,todo,"void __cdecl CheckSubModelCollisions(class cPhysModel *, int, class cPhysModel **const, int, float, float)"
 0x00507FB0,2528,phcore.obj,game,todo,"void __cdecl CheckModelObjectCollisions(class cPhysModel *, float, float, int, int)"
 0x00508990,64,phcore.obj,game,todo,public: struct mxs_vector const & __thiscall cPhysModel::GetLocationVec(int) const
@@ -6677,7 +6677,7 @@ address,size,module,category,status,name
 0x0050A570,1360,phcore.obj,game,todo,"void __cdecl BounceSphereOBB(class cPhysSphereModel *, int, class cPhysModel *, class cFaceContact *)"
 0x0050AAC0,592,phcore.obj,game,todo,"int __cdecl RayOBBCollideCheck(int, struct Location *, struct Location *, struct Location *, int *)"
 0x0050AD10,2464,phcore.obj,game,todo,unsigned int __cdecl DetermineCollisionResult(class cPhysClsn *)
-0x0050B6B0,1792,phcore.obj,game,todo,PhysUpdate
+0x0050B6B0,1792,phcore.obj,game,reconstructed,PhysUpdate
 0x0050BDB0,10448,phcore.obj,game,todo,"public: void __thiscall cPhysModel::SetFlagState(unsigned int, int)"
 0x005100F0,48,phcore.obj,game,todo,mx_dot_vec
 0x00510120,48,phcore.obj,game,todo,"private: void __thiscall cPhysDynData::SetFlagState(unsigned int, int)"
@@ -6693,11 +6693,11 @@ address,size,module,category,status,name
 0x005135F0,64,phcore.obj,game,todo,"public: class cPhysCtrlData const & __thiscall cDABase<class cPhysCtrlData, 4, class cDAClsSrvFns<class cPhysCtrlData>>::operator[](int) const"
 0x00513630,48,phcore.obj,game,todo,"protected: int __thiscall cDABase<struct sCretClsn, 4, class cDARawSrvFns<struct sCretClsn>>::Resize(unsigned int)"
 0x00513660,80,phctrl.obj,game,todo,public: __thiscall cPhysCtrlData::cPhysCtrlData(void)
-0x005136B0,64,phctrl.obj,game,todo,"public: void __thiscall cPhysCtrlData::SetControlVelocity(int, float, float)"
+0x005136B0,64,phctrl.obj,game,reconstructed,"public: void __thiscall cPhysCtrlData::SetControlVelocity(int, float, float)"
 0x005136F0,80,phctrl.obj,game,todo,"public: void __thiscall cPhysCtrlData::SetControlVelocity(struct mxs_vector const &, float)"
 0x00513740,48,phctrl.obj,game,todo,public: void __thiscall cPhysCtrlData::StopControlVelocity(void)
-0x00513770,80,phctrl.obj,game,todo,public: void __thiscall cPhysCtrlData::StopControlVelocity(int)
-0x005137C0,800,phctrl.obj,game,todo,public: void __thiscall cPhysCtrlData::ControlVelocity(void)
+0x00513770,80,phctrl.obj,game,reconstructed,public: void __thiscall cPhysCtrlData::StopControlVelocity(int)
+0x005137C0,800,phctrl.obj,game,reconstructed,public: void __thiscall cPhysCtrlData::ControlVelocity(void)
 0x00513AE0,64,phctrl.obj,game,todo,"public: void __thiscall cPhysCtrlData::SetControlRotationalVelocity(struct mxs_vector const &, float)"
 0x00513B20,304,phctrl.obj,game,todo,public: void __thiscall cPhysCtrlData::ControlRotationalVelocity(void)
 0x00513C50,160,phctrl.obj,game,todo,public: void __thiscall cPhysCtrlData::ControlLocation(struct mxs_vector const &)
@@ -6726,9 +6726,9 @@ address,size,module,category,status,name
 0x00516620,96,phmod.obj,game,todo,public: struct mxs_vector const __thiscall cPhysModel::GetCOG(void) const
 0x00516680,480,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddConstraint(int, struct mxs_vector const &, float)"
 0x00516860,448,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddConstraint(int, struct mxs_vector const &)"
-0x00516A20,784,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddConstraint(int, int, struct mxs_vector const &)"
-0x00516D30,896,phmod.obj,game,todo,public: void __thiscall cPhysModel::ApplyConstraints(struct mxs_vector *)
-0x005170B0,192,phmod.obj,game,todo,"public: void __thiscall cPhysModel::ApplyConstraints(int, struct mxs_vector *)"
+0x00516A20,784,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddConstraint(int, int, struct mxs_vector const &)"
+0x00516D30,896,phmod.obj,game,partial,public: void __thiscall cPhysModel::ApplyConstraints(struct mxs_vector *)
+0x005170B0,192,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::ApplyConstraints(int, struct mxs_vector *)"
 0x00517170,128,phmod.obj,game,todo,"public: void __thiscall cPhysModel::GetConstraints(struct mxs_vector *const, int *)"
 0x005171F0,64,phmod.obj,game,todo,"public: virtual int __thiscall cPhysModel::ApplyForces(int, struct sPhysForce *, int, float, struct mxs_vector &, struct mxs_vector *, struct mxs_vector *, float *, int, int)"
 0x00517230,144,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsVelocityControlled(void)
@@ -6748,21 +6748,21 @@ address,size,module,category,status,name
 0x00517BF0,48,phmod.obj,game,todo,"public: int __thiscall cPhysModel::GetFaceContacts(int, class cFaceContactList **) const"
 0x00517C20,48,phmod.obj,game,todo,"public: int __thiscall cPhysModel::GetEdgeContacts(int, class cEdgeContactList **) const"
 0x00517C50,48,phmod.obj,game,todo,"public: int __thiscall cPhysModel::GetVertexContacts(int, class cVertexContactList **) const"
-0x00517C80,144,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateEndLocation(float)
-0x00517D10,448,phmod.obj,game,todo,"public: void __thiscall cPhysModel::UpdateEndLocation(int, float)"
+0x00517C80,144,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::UpdateEndLocation(float)
+0x00517D10,448,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::UpdateEndLocation(int, float)"
 0x00517ED0,32,phmod.obj,game,todo,public: struct mxs_vector const & __thiscall cPhysModel::GetEndLocationVec(int) const
 0x00517EF0,80,phmod.obj,game,todo,"public: void __thiscall cPhysModel::SetEndLocationVec(int, struct mxs_vector const &)"
 0x00517F40,32,phmod.obj,game,todo,public: struct _mxs_angvec const & __thiscall cPhysModel::GetEndRotationVec(int) const
 0x00517F60,64,phmod.obj,game,todo,"public: void __thiscall cPhysModel::SetEndRotationVec(int, struct _mxs_angvec const &)"
-0x00517FA0,864,phmod.obj,game,todo,public: void __thiscall cPhysModel::PreventPlayerFall(void)
-0x00518300,96,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateModel(float)
+0x00517FA0,864,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::PreventPlayerFall(void)
+0x00518300,96,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::UpdateModel(float)
 0x00518360,96,phmod.obj,game,todo,public: void __thiscall cPhysModel::SetTargetLocation(struct mxs_vector const &)
-0x005183C0,592,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateTargetLocation(float)
+0x005183C0,592,phmod.obj,game,partial,public: void __thiscall cPhysModel::UpdateTargetLocation(float)
 0x00518610,864,phmod.obj,game,todo,public: void __thiscall cPhysModel::ComputeRopeSegPct(void)
 0x00518970,832,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateRopeClimbing(float)
 0x00518CB0,288,phmod.obj,game,todo,public: void __thiscall cPhysModel::Squish(float)
-0x00518DD0,992,phmod.obj,game,todo,"public: void __thiscall cPhysModel::UpdateTargetLocation(int, float)"
-0x005191B0,752,phmod.obj,game,todo,"public: void __thiscall cPhysModel::UpdateSpringMechanics(int, float)"
+0x00518DD0,992,phmod.obj,game,partial,"public: void __thiscall cPhysModel::UpdateTargetLocation(int, float)"
+0x005191B0,752,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::UpdateSpringMechanics(int, float)"
 0x005194A0,752,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateMedium(void)
 0x00519790,48,phmod.obj,game,todo,public: float __thiscall cPhysModel::GetPPlateActivationWeight(void) const
 0x005197C0,48,phmod.obj,game,todo,public: float __thiscall cPhysModel::GetPPlateTravel(void) const
@@ -6842,7 +6842,7 @@ address,size,module,category,status,name
 0x0051C5A0,432,phmodsph.obj,game,todo,"public: __thiscall cPhysSphereModel::cPhysSphereModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0051C750,96,phmodsph.obj,game,todo,public: virtual __thiscall cPhysSphereModel::~cPhysSphereModel(void)
 0x0051C7B0,80,phmodsph.obj,game,todo,"public: virtual void __thiscall cPhysSphereModel::Write(void (__cdecl *)(void *, unsigned int, unsigned int)) const"
-0x0051C800,4272,phmodsph.obj,game,todo,"public: virtual int __thiscall cPhysSphereModel::CheckTerrainCollision(int, float, float, class cPhysClsn **)"
+0x0051C800,4272,phmodsph.obj,game,partial,"public: virtual int __thiscall cPhysSphereModel::CheckTerrainCollision(int, float, float, class cPhysClsn **)"
 0x0051D8B0,32,phmodsph.obj,game,todo,"public: virtual unsigned int __thiscall cPhysSphereModel::TestLocationVec(int, struct mxs_vector const &) const"
 0x0051D8D0,32,phmodsph.obj,game,todo,"public: virtual unsigned int __thiscall cPhysSphereModel::TestRotation(int, struct mxs_vector const &) const"
 0x0051D8F0,176,phmodsph.obj,game,todo,"public: virtual float __thiscall cPhysSphereModel::TerrainDistance(int, class cFaceContact *) const"
@@ -7149,9 +7149,9 @@ address,size,module,category,status,name
 0x005282C0,48,phtxtprp.obj,game,todo,GetObjClimbability
 0x005282F0,160,phtxtprp.obj,game,todo,PhysTexturePropsInit
 0x00528390,160,phtxtprp.obj,game,todo,PhysTexturePropsTerm
-0x00528430,560,phutils.obj,game,todo,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const *, int)"
-0x00528660,112,phutils.obj,game,todo,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &)"
-0x005286D0,176,phutils.obj,game,todo,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &, struct mxs_vector const &)"
+0x00528430,560,phutils.obj,game,reconstructed,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const *, int)"
+0x00528660,112,phutils.obj,game,reconstructed,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &)"
+0x005286D0,176,phutils.obj,game,reconstructed,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &, struct mxs_vector const &)"
 0x00528780,112,phutils.obj,game,todo,"void __cdecl PhysConstrain(struct mxs_vector *, struct tConstraint const *, int)"
 0x005287F0,80,phutils.obj,game,todo,"int __cdecl PhysSolveLnPtDistVec(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
 0x00528840,256,phutils.obj,game,todo,"int __cdecl PhysSolveLnPtDist(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
@@ -7192,9 +7192,9 @@ address,size,module,category,status,name
 0x0052A6F0,96,physapi.obj,game,todo,PhysGetVelocity
 0x0052A750,64,physapi.obj,game,todo,PhysSetRotationalVelocity
 0x0052A790,64,physapi.obj,game,todo,PhysGetRotationalVelocity
-0x0052A7D0,80,physapi.obj,game,todo,PhysAxisControlVelocity
+0x0052A7D0,80,physapi.obj,game,reconstructed,PhysAxisControlVelocity
 0x0052A820,64,physapi.obj,game,todo,PhysControlVelocity
-0x0052A860,64,physapi.obj,game,todo,PhysStopAxisControlVelocity
+0x0052A860,64,physapi.obj,game,reconstructed,PhysStopAxisControlVelocity
 0x0052A8A0,64,physapi.obj,game,todo,PhysStopControlVelocity
 0x0052A8E0,128,physapi.obj,game,todo,PhysAxisControlRotationalVelocity
 0x0052A960,240,physapi.obj,game,todo,PhysAxisControlSubModRotationalVelocity
@@ -7882,13 +7882,13 @@ address,size,module,category,status,name
 0x00545D70,288,wrcast.obj,game,todo,_PortalConvexHullZXPosY
 0x00545E90,288,wrcast.obj,game,todo,_PortalConvexHullZXNegY
 0x00545FB0,224,wrcast.obj,game,todo,_PortalRaycastSetHullTest
-0x00546090,1104,wrcast.obj,game,partial,PortalRaycast
+0x00546090,1104,wrcast.obj,game,reconstructed,PortalRaycast
 0x005464E0,1072,wrcast.obj,game,todo,PortalRaycastRefs
-0x00546910,208,wrcast.obj,game,todo,PortalRaycastFindPolygon
+0x00546910,208,wrcast.obj,game,reconstructed,PortalRaycastFindPolygon
 0x005469E0,112,wrcast.obj,game,todo,PortalPointInPolygon
 0x00546A50,336,wrcast.obj,game,todo,compute_raycast_times
 0x00546BA0,768,wrcast.obj,game,todo,OldPortalRaycast
-0x00546EA0,512,bspsphr.obj,game,todo,portal_cells_intersecting_sphere
+0x00546EA0,512,bspsphr.obj,game,reconstructed,portal_cells_intersecting_sphere
 0x005470A0,256,portsurf.obj,game,todo,clear_surface_cache
 0x005471A0,64,portsurf.obj,game,todo,clear_surfaces_for_texture
 0x005471E0,192,portsurf.obj,game,todo,make_room_in_cache

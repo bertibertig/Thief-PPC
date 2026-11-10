@@ -5,6 +5,8 @@
 # right, pitch -10 after the move up, then movement along heading 170,
 # a step to the right (+y) and up; the click must not end the game.
 timeout 120
+# Free camera (m3.5 puts a walking player at the camera).
+fly 1
 wait 3000
 goto 2,0,8.1,180,0,0
 wait 500

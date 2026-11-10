@@ -101,6 +101,18 @@ struct Location {
     short hint;
 };
 
+#define CELL_INVALID -1
+// Cell flag of a traversal in progress (cleared when it is done).
+#define CELL_TRAVERSED 4
+
+// wrtype.h: locations made from a vector, with the cell (or hint) of
+// another location as their hint.
+#define HintFromLocation(loc) ((loc)->cell == CELL_INVALID ? (loc)->hint : (loc)->cell)
+#define SetHintFromLocation(dest, src) ((dest)->hint = HintFromLocation(src), (dest)->cell = CELL_INVALID)
+#define MakeHintedLocationFromVector(dest, v, src) ((dest)->vec = *(v), SetHintFromLocation(dest, src))
+#define MakeLocationFromVector(a, b) ((a)->vec = *(b), (a)->cell = CELL_INVALID, (a)->hint = CELL_INVALID)
+#define UpdateChangedLocation(loc) SetHintFromLocation(loc, loc)
+
 // BSP node (wrbsp.h, 16 bytes): the first word holds the parent index in
 // its low 24 bits and the flags in the top byte (byte +3 in memory on the
 // x86): leaf, plane reversed. A leaf's inside_index is its cell.
@@ -166,11 +178,24 @@ uint wrBspFindLeaf(int cell);
 
 // wrfunc.cpp
 int ComputeCellForLocation(Location *loc);
+#define CellFromLoc(loc) ((loc)->cell != CELL_INVALID ? (int)(loc)->cell : ComputeCellForLocation(loc))
 float PortalDistPointFromPlane(const PortalPlane *plane, const mxs_vector *point);
 int PortalTestLocationInsidePlane(const PortalPlane *plane, const mxs_vector *point);
 int PortalTestInCell(int cell, const mxs_vector *point);
 
 // wrcast.cpp: does the segment from (in cell) reach to through portals?
 int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to);
+// The physics' form: hit gets where the ray stopped, PortalRaycastCell its
+// cell, PortalRaycastFindPolygon the wall it met (-1 when none).
+int PortalRaycast(Location *start, Location *end, Location *hit, int useZeroEpsilon);
+extern int PortalRaycastCell;
+int PortalRaycastFindPolygon(void);
+int PortalPointInPolygon(const mxs_vector *point, const PortalCell *cell, const PortalPolygon *poly,
+                         int vertexOffset);
+
+// bspsphr.cpp: the cells a sphere touches (a BSP walk), at most
+// BSPSPHR_OUTPUT_LIMIT.
+#define BSPSPHR_OUTPUT_LIMIT 1024
+int portal_cells_intersecting_sphere(Location *loc, float radius, int *outputList);
 
 #endif

@@ -7,6 +7,8 @@
 # Each goto logs the frame's time and numbers ("render: frame ..."); bench
 # turns the camera once around (frame time with cached and new surfaces).
 timeout 300
+# Free camera (m3.5 puts a walking player at the camera).
+fly 1
 wait 3000
 goto 28.500,6.500,5.600,208.1,0.0,0.0
 wait 1500

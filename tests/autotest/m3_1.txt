@@ -5,6 +5,8 @@
 # cell 750 and ppc_location (big_hall) in cell 629; the test camera
 # commands move it (same positions as tools/thiefref.sh goto).
 timeout 120
+# Free camera (m3.5 puts a walking player at the camera).
+fly 1
 wait 3000
 where
 goto 2.00,0.00,8.10,180,0,0

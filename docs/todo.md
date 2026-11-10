@@ -275,8 +275,23 @@ The stand-in startup loads the mission directly (as thiefref does with
       then the real startup chain (`entrywin` WinMain → `_AppMain` →
       CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
       sound/sndsrc, input) replacing the stand-in WinMain.
-- [ ] Walk through the training mission against thiefref software mode
-      (m3.x).
+- [x] Walk through the training mission against thiefref software mode
+      (m3.5, 2026-11-10: player physics against the world rep, walking
+      speeds, step-up, keyboard turning; PowerBook).
+- [ ] Player physics, rest of m3.5:
+      - objects in the physics: OBB doors (the cross room's door, object
+        61, lets the player through), sphere objects, creatures, object
+        contacts and `ConstrainFromObjects`;
+      - the player's motions: head bob (stride motions, about 0.25 in
+        the reference), landing, crouch, lean, jump, climbing, swimming
+        (`plyrmode.cpp` modes, `phmoapi.cpp` offsets);
+      - texture friction and the speed scale list (power-ups, carried
+        bodies);
+      - edges and vertices shared between cells merged as in
+        `sphrcst.cpp` (the port tests them once per cell);
+      - keyboard look up/down as in 1.37 (`+lookup`/`+lookdown`; the
+        port uses 60° per second);
+      - QEMU and DingusPPC runs of `tests/autotest/m3_5.txt`.
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game

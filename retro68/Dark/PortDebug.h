@@ -11,17 +11,21 @@
 //   ppc_location X,Y,Z[,HEADING,PITCH,BANK]
 //                      camera at this position after the mission is loaded
 //                      (eye, degrees; tools/thiefcam.py line MISSION NAME)
+//   ppc_fly            the free camera instead of the player
 //
 // Script commands (autotest scripts on the Mac, THIEF_HOST_SCRIPT on the
 // host):
 //
-//   goto X,Y,Z[,H,P,B]   move the camera there
-//   where                log the camera and its cell
+//   goto X,Y,Z[,H,P,B]   move the camera there (the player: its eye; it
+//                        then falls to the floor as in the reference)
+//   where                log the camera and its cell, and the player
+//   fly 1|0              free camera without physics, or the player
 //   bench N              turn the camera once around in N frames and log
 //                        the frames' average time (game mode)
 //
-// In the game mode the arrow keys walk and turn the camera freely
-// (Unported.cpp); goto puts it back on a test position.
+// In the game mode the movement keys walk the player (physics, phcore.cpp)
+// or, with fly, the free camera (Unported.cpp); goto puts it back on a
+// test position.
 #ifndef PORTDEBUG_H
 #define PORTDEBUG_H
 
@@ -36,6 +40,9 @@ struct sPortDebugCamera {
 void PortDebugInit(void);
 // ppc_mission, 0 when not set.
 int PortDebugMission(void);
+// fly / ppc_fly: the free camera instead of the player.
+int PortDebugFly(void);
+int PortDebugFrameMs(void);
 // ppc_location: TRUE and the position when set.
 int PortDebugStartLocation(sPortDebugCamera *camera);
 // The test camera, logged with the cell it is in.

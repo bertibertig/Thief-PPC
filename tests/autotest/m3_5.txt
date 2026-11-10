@@ -1,0 +1,41 @@
+# m3.5: the player walks through the training mission (physics against
+# the world rep: phcore.cpp, phmod.cpp, phmodsph.cpp, phctrl.cpp,
+# sphrcst.cpp, bspsphr.cpp; plyrmode.cpp speeds, headmove.c keyboard
+# turning). No objects in the physics yet: doors do not stop the player.
+# The same walk in the reference (where after each step):
+#   tools/thiefref.sh hold w 0.5; tools/thiefref.sh where
+# From the start (28.50 6.50, eye 5.60, heading 208.1) the walk climbs a
+# step, slides along the wall and ends in the corner at 13.46 -5.82.
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_5.txt --mission 1
+timeout 200
+wait 4000
+where
+shot m3_5_start
+hold W 500
+where
+hold W 500
+where
+hold W 500
+where
+hold W 500
+wait 1000
+where
+shot m3_5_corner
+# Turning: the head speeds up and slows down (keyboard_cur_vel).
+hold Left 500
+wait 500
+where
+hold Right 500
+wait 500
+where
+# The hall west of the start: down the steps to the cross room's door.
+goto 2.00,0.00,8.10,180,0,0
+wait 2000
+where
+hold W 2500
+wait 1000
+where
+shot m3_5_hall
+mark m3_5 done
+quit

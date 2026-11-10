@@ -10,6 +10,8 @@
 #   tools/machw.py autotest tests/autotest/m3_4.txt --mission 1
 # bench turns the camera once around (frame time with a mesh in view).
 timeout 200
+# Free camera (m3.5 puts a walking player at the camera).
+fly 1
 wait 3000
 goto -55.000,0.000,5.600,180.0,0.0,0.0
 wait 1500

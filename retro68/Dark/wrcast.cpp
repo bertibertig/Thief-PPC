@@ -6,8 +6,9 @@
 // exit point lies in one of that plane's portals; then it goes on in the
 // portal's cell, else the ray has hit a wall. This is the same walk with
 // the port's own hull test (the exit point against each portal edge, in
-// 3D) and without the original's hit location and epsilon handling;
-// rendobj.cpp uses it for the objects' shadows (location_sees_light).
+// 3D) and without the original's epsilon handling; rendobj.cpp uses it for
+// the objects' shadows (location_sees_light), the physics through the
+// Location form, which also reports where the ray stopped.
 
 #include "wrdb.h"
 
@@ -49,9 +50,10 @@ static int InPolygon(const PortalCell *r, const PortalPolygon *p, int voff, cons
     return TRUE;
 }
 
-// TRUE when the segment from (in cell) to reaches to without leaving the
-// world through a wall.
-int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to)
+// The walk: TRUE when the segment from (in cell) reaches to; *hitCell is
+// then the end's cell. On a wall *hitCell, *hitPlane and *hitT tell where:
+// that plane of the cell, at from + t·(to − from).
+static int Walk(int cell, const mxs_vector *from, const mxs_vector *to, int *hitCell, int *hitPlane, float *hitT)
 {
     mxs_vector dir;
     float t = 0;
@@ -60,12 +62,15 @@ int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to)
     dir.x = to->x - from->x;
     dir.y = to->y - from->y;
     dir.z = to->z - from->z;
+    *hitPlane = -1;
+    *hitT = 0;
     for (step = 0; step < MAX_STEPS && cell >= 0 && cell < wr_num_cells; ++step) {
         const PortalCell *r = wr_cell[cell];
         float exit = 2.0f, dn, dist;
         int plane = -1, i, voff, first, next = -1;
         mxs_vector point;
 
+        *hitCell = cell;
         for (i = 0; i < r->num_planes; ++i) {
             const PortalPlane *p = &r->plane_list[i];
 
@@ -97,10 +102,102 @@ int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to)
                 break;
             }
         }
-        if (next < 0)
+        if (next < 0) {
+            *hitPlane = plane;
+            *hitT = exit;
             return FALSE;
+        }
         cell = next;
         t = exit;
     }
+    *hitCell = CELL_INVALID;
     return FALSE;
+}
+
+// TRUE when the segment from (in cell) to reaches to without leaving the
+// world through a wall.
+int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to)
+{
+    int hitCell, hitPlane;
+    float hitT;
+
+    return Walk(cell, from, to, &hitCell, &hitPlane, &hitT);
+}
+
+int PortalRaycastCell = CELL_INVALID;
+static int s_nRaycastPlane = -1;
+static mxs_vector s_RaycastHit;
+
+// Dromed.exe 0x00546090, the form the physics calls: TRUE when the ray
+// reaches end. hit gets the end or the point where the ray met a wall,
+// PortalRaycastCell the cell that point is in. The last argument (the
+// original's zero-epsilon switch) is not used.
+int PortalRaycast(Location *start, Location *end, Location *hit, int)
+{
+    float t;
+    int cell = CellFromLoc(start), reached;
+
+    if (cell == CELL_INVALID) {
+        PortalRaycastCell = CELL_INVALID;
+        s_nRaycastPlane = -1;
+        *hit = *start;
+        return FALSE;
+    }
+    reached = Walk(cell, &start->vec, &end->vec, &PortalRaycastCell, &s_nRaycastPlane, &t);
+    if (reached)
+        hit->vec = end->vec;
+    else {
+        hit->vec.x = start->vec.x + (end->vec.x - start->vec.x) * t;
+        hit->vec.y = start->vec.y + (end->vec.y - start->vec.y) * t;
+        hit->vec.z = start->vec.z + (end->vec.z - start->vec.z) * t;
+    }
+    s_RaycastHit = hit->vec;
+    hit->cell = CELL_INVALID;
+    hit->hint = (short)PortalRaycastCell;
+    return reached;
+}
+
+// Dromed.exe 0x00546910: the solid polygon the last PortalRaycast met, -1
+// when it reached its end.
+int PortalRaycastFindPolygon(void)
+{
+    const PortalCell *r;
+    int i, voff, first, best = -1;
+    float bestDist = 1e30f;
+
+    if (PortalRaycastCell < 0 || s_nRaycastPlane < 0)
+        return -1;
+    r = wr_cell[PortalRaycastCell];
+    first = r->num_polys - r->num_portal_polys;
+    for (i = 0, voff = 0; i < first; voff += r->poly_list[i].num_vertices, ++i) {
+        const PortalPolygon *p = &r->poly_list[i];
+        int k;
+
+        if (p->planeid != s_nRaycastPlane)
+            continue;
+        if (InPolygon(r, p, voff, &r->plane_list[p->planeid].normal, &s_RaycastHit))
+            return i;
+        // In none within the epsilon (on an edge between two): the one
+        // with the nearest vertex.
+        for (k = 0; k < p->num_vertices; ++k) {
+            const mxs_vector *v = &r->vpool[r->vertex_list[voff + k]];
+            float dx = v->x - s_RaycastHit.x, dy = v->y - s_RaycastHit.y, dz = v->z - s_RaycastHit.z;
+            float d = dx * dx + dy * dy + dz * dz;
+
+            if (d < bestDist) {
+                bestDist = d;
+                best = i;
+            }
+        }
+    }
+    return best;
+}
+
+// wrcast.c PortalPointInPolygon: is point (on the polygon's plane) inside
+// polygon poly of cell? vertexOffset: the polygon's first entry in the
+// cell's vertex_list.
+int PortalPointInPolygon(const mxs_vector *point, const PortalCell *cell, const PortalPolygon *poly,
+                         int vertexOffset)
+{
+    return InPolygon(cell, poly, vertexOffset, &cell->plane_list[poly->planeid].normal, point);
 }

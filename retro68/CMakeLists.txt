@@ -93,8 +93,10 @@ set(THIEF_TECH_CXX_SOURCES
 # The reconstructed game (src\opt modules).
 set(THIEF_GAME_C_SOURCES
     Dark/cfgtool.c
+    Dark/headmove.c
 )
 set(THIEF_GAME_SOURCES
+    Dark/bspsphr.cpp
     Dark/fcytagdb.cpp
     Dark/init.cpp
     Dark/main.cpp
@@ -104,11 +106,22 @@ set(THIEF_GAME_SOURCES
     Dark/movie.cpp
     Dark/namemap.cpp
     Dark/objmodel.cpp
+    Dark/phcontct.cpp
+    Dark/phcore.cpp
+    Dark/phctrl.cpp
+    Dark/phmoapi.cpp
+    Dark/phmod.cpp
+    Dark/phmodsph.cpp
+    Dark/physapi.cpp
+    Dark/phutils.cpp
     Dark/pickgame.cpp
+    Dark/plyrmode.cpp
+    Dark/plyrmov.cpp
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/rendobj.cpp
+    Dark/sphrcst.cpp
     Dark/tagdbdat.cpp
     Dark/tagdbkey.cpp
     Dark/texmem.cpp

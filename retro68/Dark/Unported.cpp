@@ -30,6 +30,8 @@
 #include "filestrm.h"
 #include "init.h"
 #include "movie.h"
+#include "phmod.h"
+#include "headmove.h"
 #include "portal.h"
 #include "PortDebug.h"
 #include "storezip.h"
@@ -193,17 +195,20 @@ static void PlayIntro(void)
     PushMovieOrBookMode("intro");
 }
 
-// The game mode until the loop modes, the player and physics exist: the
-// software portal renderer (portal.cpp) draws the world from the test
-// camera (PortDebug.h), which flies freely with Thief's default keys and
-// the mouse: W/S or Up/Down forward and back, A/D strafe, Left/Right
-// turn, the mouse turns and looks up and down (the pointer is hidden and
-// kept in the middle of the screen), Space/C or R/F rise and fall,
-// PageUp/PageDown look, End levels the view, Shift runs. No collision:
-// the camera passes walls (outside the world the screen is black).
-// Escape quits; the test hooks' script commands (goto, where, bench) run
-// while messages are pumped. A frame is drawn every time round, like the
-// game's loop; after each goto and every 64 frames its numbers are logged.
+// The game mode until the loop modes exist: the software portal renderer
+// (portal.cpp) draws the world from the player's eye. The player walks
+// with the physics (phcore.cpp) on Thief's default keys (user.bnd): W/Up
+// and S/Down forward and back, A/D (Z) sideways, Shift creeps; Left/Right
+// turn, PageUp/PageDown look up and down, End levels the view, the mouse
+// turns and looks (the pointer is hidden and kept in the middle of the
+// screen). The keyboard turning of the original (headmove.c, with its
+// acceleration) is not reconstructed: a fixed 90 degrees a second here.
+// With the test hooks' fly command (or ppc_fly) the camera flies freely
+// instead, through walls: the same keys, Space/C or R/F rise and fall,
+// Shift is faster. Escape quits; the test hooks' script commands (goto,
+// where, bench, fly) run while messages are pumped. A frame is drawn
+// every time round, like the game's loop; after each goto and every 64
+// frames its numbers are logged.
 static int KeyDown(int key)
 {
     return (GetAsyncKeyState(key) & 0x8000) != 0;
@@ -211,33 +216,47 @@ static int KeyDown(int key)
 
 #define MOUSE_DEGREES_PER_PIXEL 0.25f
 
+// Turning and looking (dt in seconds).
+static void LookInput(float *heading, float *pitch, float dt)
+{
+    POINT pointer;
+
+    if (PortDebugFly() || g_pPlayerModel == NULL) {
+        if (KeyDown(VK_LEFT))
+            *heading += 90.0f * dt;
+        if (KeyDown(VK_RIGHT))
+            *heading -= 90.0f * dt;
+    } else
+        *heading += headmoveComputeKeyboardTurn((int)(dt * 1000.0f + 0.5f)) * (360.0f / 65536.0f);
+    if (KeyDown(VK_PRIOR))
+        *pitch -= 60.0f * dt;
+    if (KeyDown(VK_NEXT))
+        *pitch += 60.0f * dt;
+    if (KeyDown(VK_END))
+        *pitch = 0;
+    // Mouse look: the pointer's way from the middle, then back there.
+    if (GetCursorPos(&pointer) && (pointer.x != BOOT_WIDTH / 2 || pointer.y != BOOT_HEIGHT / 2)) {
+        *heading -= (pointer.x - BOOT_WIDTH / 2) * MOUSE_DEGREES_PER_PIXEL;
+        *pitch += (pointer.y - BOOT_HEIGHT / 2) * MOUSE_DEGREES_PER_PIXEL;
+        SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
+    }
+    if (*pitch > 89.0f)
+        *pitch = 89.0f;
+    if (*pitch < -89.0f)
+        *pitch = -89.0f;
+    while (*heading >= 360.0f)
+        *heading -= 360.0f;
+    while (*heading < 0.0f)
+        *heading += 360.0f;
+}
+
 // One frame's movement of the free camera (dt in seconds).
 static void MoveCamera(sPortDebugCamera *camera, float dt)
 {
     const float toRad = 3.14159265f / 180.0f;
     float speed = KeyDown(VK_SHIFT) ? 40.0f : 15.0f, walk = 0, strafe = 0, rise = 0, ch, sh;
-    POINT pointer;
 
-    if (KeyDown(VK_LEFT))
-        camera->heading += 90.0f * dt;
-    if (KeyDown(VK_RIGHT))
-        camera->heading -= 90.0f * dt;
-    if (KeyDown(VK_PRIOR))
-        camera->pitch -= 60.0f * dt;
-    if (KeyDown(VK_NEXT))
-        camera->pitch += 60.0f * dt;
-    if (KeyDown(VK_END))
-        camera->pitch = 0;
-    // Mouse look: the pointer's way from the middle, then back there.
-    if (GetCursorPos(&pointer) && (pointer.x != BOOT_WIDTH / 2 || pointer.y != BOOT_HEIGHT / 2)) {
-        camera->heading -= (pointer.x - BOOT_WIDTH / 2) * MOUSE_DEGREES_PER_PIXEL;
-        camera->pitch += (pointer.y - BOOT_HEIGHT / 2) * MOUSE_DEGREES_PER_PIXEL;
-        SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
-    }
-    if (camera->pitch > 89.0f)
-        camera->pitch = 89.0f;
-    if (camera->pitch < -89.0f)
-        camera->pitch = -89.0f;
+    LookInput(&camera->heading, &camera->pitch, dt);
     if (KeyDown(VK_UP) || KeyDown('W'))
         walk += speed * dt;
     if (KeyDown(VK_DOWN) || KeyDown('S'))
@@ -256,10 +275,42 @@ static void MoveCamera(sPortDebugCamera *camera, float dt)
     camera->pos.x += walk * ch - strafe * sh;
     camera->pos.y += walk * sh + strafe * ch;
     camera->pos.z += rise;
-    while (camera->heading >= 360.0f)
-        camera->heading -= 360.0f;
-    while (camera->heading < 0.0f)
-        camera->heading += 360.0f;
+}
+
+// The movement keys as the bindings' commands set them (+walkfast is
+// "forward 2", +backfast "forward -2", +moveleftfast/+moverightfast
+// "sidestep -2/2", +creepon), then the player's speed (plyrmode.cpp).
+static void PlayerInput(float dt)
+{
+    static float s_forward, s_sidestep, s_turning;
+    static int s_creep;
+    float forward = 0, sidestep = 0, turning = 0;
+    int creep = KeyDown(VK_SHIFT);
+
+    if (KeyDown(VK_UP) || KeyDown('W'))
+        forward += 2;
+    if (KeyDown(VK_DOWN) || KeyDown('S'))
+        forward -= 2;
+    if (KeyDown('A') || KeyDown('Z'))
+        sidestep -= 2;
+    if (KeyDown('D'))
+        sidestep += 2;
+    if (KeyDown(VK_LEFT))
+        turning -= 2;
+    if (KeyDown(VK_RIGHT))
+        turning += 2;
+    if (forward != s_forward || sidestep != s_sidestep || turning != s_turning || creep != s_creep) {
+        s_forward = forward;
+        s_sidestep = sidestep;
+        s_turning = turning;
+        s_creep = creep;
+        SetForwardState(forward);
+        SetSidestepState(sidestep);
+        SetTurningState(turning);
+        SetCreepState(creep);
+        UpdatePlayerSpeed();
+    }
+    LookInput(&g_pPlayerModel->heading, &g_pPlayerModel->headPitch, dt);
 }
 
 static void StandInGameMode(IDirectDraw *directDraw)
@@ -286,8 +337,8 @@ static void StandInGameMode(IDirectDraw *directDraw)
         ThiefLogAlways("boot: no renderer (palette, camera or surface missing)");
         offscreen = NULL;
     }
-    ThiefLogAlways("boot: game mode stand-in: software renderer, free camera (W/A/S/D and arrows move, mouse looks, "
-                   "Space/C up/down, Shift runs), Escape quits");
+    ThiefLogAlways("boot: game mode stand-in: software renderer, %s (W/A/S/D and arrows move, mouse looks, "
+                   "Shift creeps), Escape quits", PortDebugFly() ? "free camera" : "player");
     s_bGameMode = TRUE;
     ShowCursor(FALSE);
     SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
@@ -313,13 +364,36 @@ static void StandInGameMode(IDirectDraw *directDraw)
         {
             float dt = (now - last) * 0.001f;
 
-            if (dt > 0.2f)
-                dt = 0.2f;
-            MoveCamera(&camera, dt);
+            // simtime.cpp clamp_frame_time: the sim's frame is 10 to 125 ms
+            // (Dromed.exe 0x006B16A0, min_frame_time/max_frame_time).
+            if (dt < 0.010f)
+                dt = 0.010f;
+            if (dt > 0.125f)
+                dt = 0.125f;
+            // A goto or the start puts the player there: its eye at the
+            // camera.
+            if (newSerial != serial && !PortDebugFly()) {
+                mxs_vector at = camera.pos;
+
+                at.z -= PLAYER_HEAD_POS + PlayerGetEyeOffset().z;
+                PhysCreateDefaultPlayer(at, camera.heading);
+                g_pPlayerModel->headPitch = camera.pitch;
+                headmoveKeyboardReset();
+                UpdatePlayerSpeed();
+            }
+            if (PortDebugFly() || g_pPlayerModel == NULL)
+                MoveCamera(&camera, dt);
+            else {
+                PlayerInput(dt);
+                PhysUpdate((long)(dt * 1000.0f + 0.5f));
+                PhysGetPlayerEye(&camera.pos, &camera.heading, &camera.pitch);
+            }
             simTime += (ulong)(dt * 1000.0f);
             // bench N: a whole turn in N frames.
             if ((bench = PortDebugBenchFrames(&benchTotal)) > 0) {
                 camera.heading += 360.0f / benchTotal;
+                if (!PortDebugFly() && g_pPlayerModel != NULL)
+                    g_pPlayerModel->heading = camera.heading;
                 if (bench == benchTotal)
                     benchTime = benchCells = benchPolys = benchSurfaces = 0;
             }
@@ -327,6 +401,8 @@ static void StandInGameMode(IDirectDraw *directDraw)
                 PortDebugMoveCamera(&camera);
         }
         last = now;
+        if (PortDebugFrameMs() > 0)
+            Sleep(PortDebugFrameMs());
         memset(&desc, 0, sizeof(desc));
         desc.dwSize = sizeof(desc);
         if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)

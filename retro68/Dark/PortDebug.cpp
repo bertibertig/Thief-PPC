@@ -7,12 +7,14 @@
 #include <string.h>
 
 #include "config.h"
+#include "phmod.h"
 #include "thief_autotest.h"
 
 static sPortDebugCamera s_Camera;
 static int s_bCameraSet;
 static ulong s_nCameraSerial;
 static int s_nBenchFrames, s_nBenchTotal;
+static int s_bFly;
 
 int PortDebugParseLocation(const char *text, sPortDebugCamera *camera)
 {
@@ -30,19 +32,25 @@ int PortDebugParseLocation(const char *text, sPortDebugCamera *camera)
     return TRUE;
 }
 
-void PortDebugSetCamera(const sPortDebugCamera *camera, const char *why)
+static void LogCamera(const sPortDebugCamera *camera, const char *why)
 {
     Location loc;
 
-    s_Camera = *camera;
-    s_bCameraSet = TRUE;
-    ++s_nCameraSerial;
     loc.vec = camera->pos;
     loc.cell = -1;
     loc.hint = -1;
     // The same text as tools/thiefcam.py show, plus the cell.
     ThiefLogAlways("camera (%s): %.2f %.2f %.2f  %.1f %.1f %.1f  cell %d", why, camera->pos.x, camera->pos.y,
                    camera->pos.z, camera->heading, camera->pitch, camera->bank, ComputeCellForLocation(&loc));
+}
+
+// A new camera position (a goto, the start): the player is put there.
+void PortDebugSetCamera(const sPortDebugCamera *camera, const char *why)
+{
+    s_Camera = *camera;
+    s_bCameraSet = TRUE;
+    ++s_nCameraSerial;
+    LogCamera(camera, why);
 }
 
 void PortDebugMoveCamera(const sPortDebugCamera *camera)
@@ -83,6 +91,20 @@ int PortDebugMission(void)
     return mission;
 }
 
+// ppc_frame_ms N: each frame at least N ms (the PowerBook's frame times
+// on a fast machine).
+static int s_nFrameMs;
+
+int PortDebugFrameMs(void)
+{
+    return s_nFrameMs;
+}
+
+int PortDebugFly(void)
+{
+    return s_bFly;
+}
+
 int PortDebugStartLocation(sPortDebugCamera *camera)
 {
     char text[96];
@@ -107,9 +129,22 @@ static int GameCommand(const char *command, const char *argument)
     }
     if (strcmp(command, "where") == 0) {
         if (s_bCameraSet)
-            PortDebugSetCamera(&s_Camera, "where");
+            LogCamera(&s_Camera, "where");
         else
             ThiefLogAlways("camera: no mission loaded");
+        if (g_pPlayerModel != NULL && !s_bFly) {
+            const sPhysModel *model = g_pPlayerModel;
+
+            ThiefLogAlways("player: %.2f %.2f %.2f  velocity %.2f %.2f %.2f  %s, foot contacts %d",
+                           model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z, model->velocity.x,
+                           model->velocity.y, model->velocity.z, PlayerMovementOnGround() ? "on the ground" : "in the air",
+                           model->sub[PLAYER_FOOT].numFace);
+        }
+        return TRUE;
+    }
+    if (strcmp(command, "fly") == 0) {
+        s_bFly = atoi(argument) != 0;
+        ThiefLogAlways("debug: %s", s_bFly ? "free camera" : "player");
         return TRUE;
     }
     return FALSE;
@@ -121,6 +156,12 @@ void PortDebugInit(void)
     int mission = PortDebugMission();
 
     ThiefAutotestSetGameCommands(GameCommand);
+    if (config_get_raw("ppc_fly", NULL, 0)) {
+        s_bFly = TRUE;
+        ThiefLogAlways("debug: ppc_fly (free camera, no player)");
+    }
+    if (config_get_int("ppc_frame_ms", &s_nFrameMs) && s_nFrameMs > 0)
+        ThiefLogAlways("debug: ppc_frame_ms %d", s_nFrameMs);
     if (mission > 0)
         ThiefLogAlways("debug: ppc_mission %d (no intro, menus, briefing)", mission);
     if (PortDebugStartLocation(&camera))

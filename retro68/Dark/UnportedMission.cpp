@@ -27,6 +27,7 @@
 #include "UnportedObjects.h"
 #include "UnportedCreatures.h"
 #include "motdb.h"
+#include "phmod.h"
 #include "wrdb.h"
 
 // The player start: the PlayerFactory link's source object and its
@@ -52,9 +53,10 @@ static int ReadPlayerStart(ITagFile *file, sPortDebugCamera *camera)
         if (obj == source && size >= 22) {
             camera->pos.x = TagFileReadFloat(file);
             camera->pos.y = TagFileReadFloat(file);
-            // The camera is the player's head: PLAYER_HEAD_POS (physapi.h,
-            // half the height 6 minus the radius 1.2) above the object.
-            camera->pos.z = TagFileReadFloat(file) + 1.8f;
+            // The camera is the player's eye: PLAYER_HEAD_POS (physapi.h,
+            // half the height 6 minus the radius 1.2) and the eye's 0.8
+            // (phmoapi.cpp) above the object.
+            camera->pos.z = TagFileReadFloat(file) + PLAYER_HEAD_POS + PlayerGetEyeOffset().z;
             TagFileReadLE32(file); // cell, hint
             camera->bank = (ushort)TagFileReadLE16(file) * 360.0f / 65536.0f;
             camera->pitch = (ushort)TagFileReadLE16(file) * 360.0f / 65536.0f;

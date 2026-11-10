@@ -1,0 +1,118 @@
+      8 Thief PPC startup (language german)
+     72 shell: Control Strip hidden
+    193 shell: window surface format SDL_PIXELFORMAT_RGB555
+    234 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    242 autotest: start script=m3_5.txt commands=29
+    264 boot: Thief PPC m2 (stand-in WinMain)
+    270 boot: CreateDark (not reconstructed)
+    334 boot: config read in 66 ms
+    338 boot: config game = "dark"
+    342 boot: config dark = ""
+    346 boot: config default_gamesys = "dark.gam"
+    350 boot: config language = "german"
+    354 boot: config resname_base = ".\res"
+    358 boot: config load_path = ".\"
+    362 boot: config include_path undefined
+    366 boot: config movie_path = ".\movies"
+    369 boot: config script_module_path = ".\"
+    373 boot: config game_screen_size undefined
+    377 boot: config game_screen_depth undefined
+    381 boot: config game_hardware undefined
+    385 boot: config sfx_channels undefined
+    389 boot: config skip_starting_checks undefined
+    393 debug: ppc_mission 1 (no intro, menus, briefing)
+    397 win32: window "Thief" 640x480 style 0x80000000
+    401 ddraw: display mode 640x480x16
+    440 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    459 ddraw: surface 640x480x16 caps 0x200
+    464 dsound: created (16 channels)
+    469 boot: strings.crf not in resname_base
+    473 boot: MISSFLAG.STR not in strings.crf
+    477 boot: difficulty 0, loading miss1.mis
+    482 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    508 boot: .\res\pal.crf directory read in 27 ms
+    514 texmem: game palette in 0 ms
+    520 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    545 boot: .\res\fam.crf directory read in 25 ms
+    550 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    711 boot: .\res\obj.crf directory read in 162 ms
+    717 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    735 boot: .\res\mesh.crf directory read in 20 ms
+    740 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    952 boot: .\res\motions.crf directory read in 213 ms
+    979 mission: miss1.mis opened in 21 ms
+   2510 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+   2514 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 1532 ms
+   3614 texmem: sky nsky, 5 of 6 faces, palette slot 0
+   3619 texmem: 74 of 75 textures, 2 palettes in 1099 ms
+   3920 objects: 89 of 233 positioned objects have a model (0 unlit, 4 contained left out), 5935 MetaProp links, ambient 0.078
+   4184 motdb: 9 actor types, 113 tags, 457 schemas
+   4202 creatures: obj 82 type 0 at -75.6 0.3 9.5, motion BH111211
+   4206 creatures: obj 69 type 0 at -112.9 93.9 11.3, motion BH111o48
+   4210 creatures: obj 62 type 10 at -41.0 178.0 18.0, motion none
+   4214 creatures: obj 119 type 0 at -124.1 267.6 3.3, motion BH111o48
+   4218 creatures: obj 85 type 10 at 23.0 226.0 14.0, motion none
+   4222 creatures: obj 237 type 0 at 41.0 6.0 17.0, motion BH111o48
+   4226 creatures: 6 of 6 posed
+   4252 mission: objects read in 629 ms
+   4725 rendobj: obj 62 mesh rope, 1 cells, box -41.1 178.0 10.0 .. -41.0 178.1 18.0
+   4742 rendobj: obj 69 mesh expkeep, 1 cells, box -115.8 93.6 8.0 .. -109.9 94.9 14.0
+   4760 rendobj: obj 82 mesh expkeep, 1 cells, box -75.9 -2.7 6.2 .. -74.6 3.3 12.2
+   4769 rendobj: obj 85 mesh rope, 1 cells, box 22.9 225.9 6.0 .. 23.0 226.0 14.0
+   4805 rendobj: obj 119 mesh mguard, 1 cells, box -124.5 262.3 -0.0 .. -122.8 270.5 6.1
+   4837 objmodel: FX_particle.bin not in mesh.crf either
+   4877 rendobj: obj 237 mesh expkeep, 1 cells, box 40.6 3.0 13.7 .. 41.9 8.9 19.7
+   4906 rendobj: 77 objects drawn, 4016 polygons, 145 cell references, 366 lights reach them, 367 shadowed, set up in 252 ms
+   4910 mission: models loaded in 654 ms
+   4917 mission: player start is object 5
+   4921 camera (player start): 28.50 6.50 8.60  208.1 0.0 0.0  cell 750
+   4946 ddraw: surface 640x480x16 caps 0x840
+   4952 boot: game mode stand-in: software renderer, player (W/A/S/D and arrows move, mouse looks, Shift creeps), Escape quits
+   5160 render: frame 1 in 109 ms (avg 109): cell 750, 51 cells, 222 polygons, 6 objects, 141 surfaces built, camera 28.50 6.50 8.50 208.1 0.0
+   9009 camera (where): 28.50 6.50 5.70  208.1 0.0 0.0  cell 750
+   9014 player: 28.50 6.50 3.10  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+   9018 autotest: where 
+   9317 autotest: shot m3_5_start.bmp
+   9326 autotest: hold W 500
+   9828 camera (where): 23.24 3.69 5.70  208.1 0.0 0.0  cell 768
+   9833 player: 23.27 3.71 3.10  velocity -9.70 -5.19 0.00  on the ground, foot contacts 1
+   9837 autotest: where 
+   9846 autotest: hold W 500
+  10366 camera (where): 18.64 1.23 5.70  208.1 0.0 0.0  cell 789
+  10370 player: 18.67 1.24 3.10  velocity -9.70 -5.19 0.00  on the ground, foot contacts 1
+  10374 autotest: where 
+  10382 autotest: hold W 500
+  10952 camera (where): 13.23 -1.97 6.23  208.1 0.0 0.0  cell 790
+  10956 player: 13.27 -1.94 5.02  velocity 0.43 -4.15 0.00  on the ground, foot contacts 1
+  10960 autotest: where 
+  10968 autotest: hold W 500
+  11324 render: frame 64 in 31 ms (avg 49): cell 828, 2 cells, 4 polygons, 1 objects, 0 surfaces built, camera 13.20 -4.06 6.70 208.1 0.0
+  12566 camera (where): 13.79 -5.21 5.60  208.1 0.0 0.0  cell 828
+  12571 player: 13.79 -5.21 3.00  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  12575 autotest: where 
+  12857 autotest: shot m3_5_corner.bmp
+  12865 autotest: hold Left 500
+  13952 camera (where): 13.79 -5.21 5.60  280.6 0.0 0.0  cell 828
+  13957 player: 13.79 -5.21 3.00  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  13961 autotest: where 
+  13969 autotest: hold Right 500
+  15027 camera (where): 13.79 -5.21 5.60  211.3 0.0 0.0  cell 828
+  15031 player: 13.79 -5.21 3.00  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  15035 autotest: where 
+  15043 camera (goto): 2.00 0.00 8.10  180.0 0.0 0.0  cell 842
+  15047 autotest: goto 2.00,0.00,8.10,180,0,0
+  15125 render: frame 110 in 63 ms (avg 42): cell 842, 51 cells, 319 polygons, 6 objects, 40 surfaces built, camera 2.00 0.00 8.10 180.0 0.0
+  16771 render: frame 128 in 46 ms (avg 43): cell 842, 51 cells, 317 polygons, 6 objects, 0 surfaces built, camera 2.00 0.00 8.10 180.0 0.0
+  17092 camera (where): 2.00 0.00 8.10  180.0 0.0 0.0  cell 842
+  17097 player: 2.00 0.00 5.50  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  17101 autotest: where 
+  17109 autotest: hold W 2500
+  20778 camera (where): -27.21 -0.00 6.15  180.0 0.0 0.0  cell 913
+  20783 player: -27.21 -0.00 3.55  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  20787 autotest: where 
+  21110 autotest: shot m3_5_hall.bmp
+  21119 autotest: mark m3_5 done
+  21127 autotest: result=pass failures=0 shots=3 frames=171
+  21136 shell: test finished; closing the game
+  21258 boot: done
+  21263 shell: WinMain returned 0

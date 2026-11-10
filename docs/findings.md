@@ -618,6 +618,66 @@ extra content later).
     a little with every turn, as in the original. The renderer finds its
     box and cells again each time a motion starts (`rendobj_update`).
 
+## Player physics and walking (2026-11-10, m3.5)
+
+- Physics frames (`PhysUpdate` 0x0050B6B0, `kMaxFrameLen` 80): whole
+  80 ms frames while more than 80 ms have built up, else one frame of
+  the rest. The sim itself counts each frame as 10 to 125 ms
+  (`simtime.cpp` clamp; defaults at 0x006B16A0: 10, 125, scale 1.0).
+  When frames are faster than 10 ms the sim runs ahead of real time.
+  This is why the reference under Proton walks and turns further per
+  key press than the PowerBook.
+- Player model (`PhysCreateDefaultPlayer`): head (+1.8) and body (−0.6)
+  spheres of radius 1.2; knee (−2.6), shin (−2.2) and foot (−3) points.
+  Mass 180, elasticity 0, density 0.9. The head is on a spring (tension
+  0.6, damping 0.02). The eye is 0.8 above the head: standing, the
+  object is 3.0 above the floor and the eye 5.6.
+- Walking (`cPlayerMode::UpdatePlayerSpeed` 0x0043A550):
+  - forward 5.5 per unit of the "forward" command (creep 2.75); W is
+    `+walkfast` = forward 2 = 11 per second;
+  - back 2.75 (creep 1.375);
+  - sideways 3.85 (creep 1.925), positive to the right.
+  The velocity control pushes towards the wanted speed at
+  min(11·mass·friction, 2000). Friction is 0.03·32 per contact facing
+  up and 0 in the air.
+- Collisions:
+  - Spheres go through the spherecaster (polygons, edges, vertices),
+    points through portal raycasts.
+  - The model moves to 90 % of the way to the collision.
+  - Foot, knee or shin against a face with |n.z| < 0.4 tries
+    `CheckStep`: up 2, forward velocity·0.01, down 4. A floor there
+    lifts the player by max(0.3, height) + 0.02 unless a sphere would
+    hit something.
+  - Otherwise the velocity loses its part into the surface (bounce
+    0.1·elasticity) and the submodel gets a contact.
+  - The rest of the frame is run again after each collision. More than
+    32 collisions in a frame stop the model (`PhysEmergencyStop`).
+  - The end position backs up 0.01 along the move ("the
+    spherecaster's epsilon").
+- Keyboard turning goes through the mouse look path
+  (KEYBOARD_TURNING_SIMULATES_MOUSELOOK is compiled in: `UpdatePlayerSpeed`
+  calls `headmoveSetKeyboardInput` 0x0041A5E0).
+  `headmoveComputeKeyboardTurn` (0x0041A610) speeds the head up to
+  48·256 1/65536 turns per 1024 ms and unit of "turn". Left/Right are
+  `+turnleftfast`/`+turnrightfast`, ±2, so 131.8° per second. Rates at
+  0x006A67E0: decelerate 768, accelerate 512, against the turn 1024
+  (·256 per 1024 ms). DromEd 1.37 has no keyboard tilt
+  (`headmoveComputeKeyboardTilt` is a later addition).
+- Measured in thiefref:
+  - At the start the eye is 28.50 6.50 5.60.
+  - Four 0.5 s presses of W walk along heading 208, climb a step and
+    end in the corner at 13.46 −5.82.
+  - From `hall_east` (eye 8.12 on the landing) the walk west goes down
+    the steps to x −34.80. There the cross room's rotating door
+    (object 61, `P$RotDoor`, OBB physics) stops the player.
+  - While walking the eye bobs by about 0.25 (the stride motions).
+- thiefref: under Xvfb the `:` console stopped opening (2026-11-10).
+  `where` and `goto` now use keys bound in the game copy's `user.bnd`
+  (`j` = `player_cam_save where.cam`, `k` = `player_cam_load
+  goto.cam`). `ctrl` must not be part of such a key: it is crouch.
+  `goto` detaches the camera from the player; to move the player itself,
+  start with `THIEFREF_AT=LOC`.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

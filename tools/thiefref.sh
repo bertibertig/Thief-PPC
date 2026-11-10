@@ -132,6 +132,11 @@ EOF
     elif [[ ! -L "$mis" ]]; then
         ln -sf "$(find "$GAME_SRC" -maxdepth 1 -iname "$MISSION.mis" | head -1)" "$mis"
     fi
+    # where/goto through keys: the console (':') does not open reliably
+    # under Xvfb, a bound key does (user.bnd is the game copy's own file).
+    grep -q 'player_cam_save where.cam' "$GAME/user.bnd" ||
+        printf '%s\r\n' 'bind j "player_cam_save where.cam"' \
+            'bind k "player_cam_load goto.cam"' >>"$GAME/user.bnd"
     # Commands DromEd runs at start (Dromed.cfg: edit_script_StartUp).
     tr ';' '\n' <<<"$STARTUP" | sed 's/^ *//' >"$GAME/cmds/StartUp.cmd"
 }
@@ -211,13 +216,13 @@ cmd_goto() {
     local loc=${1:?goto LOC}
     python3 "$ROOT_DIR/tools/thiefcam.py" cam "$GAME_SRC/$MISSION.mis" "$loc" -o "$GAME/goto.cam" >/dev/null ||
         die "unknown position $loc"
-    cmd_console "player_cam_load goto.cam"
+    xd key --delay 80 k
     echo "thiefref: camera at $loc ($(python3 "$ROOT_DIR/tools/thiefcam.py" show "$GAME/goto.cam"))"
 }
 
 cmd_where() {
     rm -f "$GAME/where.cam"
-    cmd_console "player_cam_save where.cam"
+    xd key --delay 80 j
     for _ in $(seq 30); do [[ -s "$GAME/where.cam" ]] && break; sleep 0.1; done
     [[ -s "$GAME/where.cam" ]] || die "player_cam_save wrote nothing (game mode?)"
     if [[ -n "${1:-}" ]]; then
