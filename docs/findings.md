@@ -508,8 +508,23 @@ extra content later).
   5. Clamp to 0..1, then add the material's `illum` × `SelfIllum`.
   6. The light row is i × 16 (`grd_light_table_size`).
 - **Placement in the portal renderer.** Each object is drawn after the
-  nearest visible cell that its bounding sphere reaches, clipped to the
-  union of those cells' regions. The port does not split objects.
+  nearest of its visible cells, clipped to the union of those cells'
+  regions. The port does not split objects.
+  - An object's cells (its object references, `CellBinComputeFunc`
+    0x0040D660) come from its world bounding box (`ObjGetWorldBBox`:
+    the model's box turned into world space).
+  - `PortalCellsInArea` (0x00545570) starts at the cell of the centre
+    and follows each portal that `portal_crosses_bbox` (0x005453B0)
+    accepts: the box straddles the portal's plane, and on no side of
+    the box are all the portal's vertices outside.
+  - A bounding sphere is not enough. The dummy's hatch in the archery
+    yard lies under the grass; its sphere reaches the air above and drew
+    it over the ground, its box does not (2026-11-10).
+- **Sky with near-zero edges.** The octagon clip of a polygon can leave
+  vertices that differ only by rounding. The background cube's faces are
+  clipped with the sky polygon's edges as half-planes, so such an edge
+  needs to be skipped, or it cuts a wedge with an arbitrary direction out
+  of a face (black shards in the sky, 2026-11-10).
 - **zlib.** The original links zlib 1.1.2; the port has 1.1.3. Its raw
   inflate (window bits −15) reads one byte past the end of the stream.
   - For `targetb.bin` and `compass2.bin` in `obj.crf`, this returns

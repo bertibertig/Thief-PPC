@@ -338,7 +338,7 @@ address,size,module,category,status,name
 0x0040D5F0,32,eosapp.obj,game,todo,CellRefListFunc
 0x0040D610,32,eosapp.obj,game,todo,CellRefListClearFunc
 0x0040D630,48,eosapp.obj,game,todo,CellBinPrintFunc
-0x0040D660,256,eosapp.obj,game,todo,CellBinComputeFunc
+0x0040D660,256,eosapp.obj,game,partial,CellBinComputeFunc
 0x0040D760,48,eosapp.obj,game,todo,CellRefRegister
 0x0040D790,80,eosapp.obj,game,todo,EOSBoundingPrism
 0x0040D7E0,96,eosapp.obj,game,todo,EOSInit
@@ -7868,8 +7868,8 @@ address,size,module,category,status,name
 0x00544F80,80,wrfunc.obj,game,reconstructed,PortalTestInCell
 0x00544FD0,192,wrfunc.obj,game,todo,PortalMovePointInsideCell
 0x00545090,800,wrfunc.obj,game,todo,PortalComputeBoundingSphere
-0x005453B0,448,wrfunc.obj,game,todo,portal_crosses_bbox
-0x00545570,480,wrfunc.obj,game,todo,PortalCellsInArea
+0x005453B0,448,wrfunc.obj,game,partial,portal_crosses_bbox
+0x00545570,480,wrfunc.obj,game,partial,PortalCellsInArea
 0x00545750,256,wrfunc.obj,game,todo,PortalBlockVision
 0x00545850,64,wrfunc.obj,game,todo,PortalBlockVisionFromLocation
 0x00545890,32,wrfunc.obj,game,todo,PortalUnblockVision

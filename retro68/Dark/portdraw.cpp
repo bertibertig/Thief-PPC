@@ -614,12 +614,16 @@ static void DrawSky(const sScreenPoly *poly)
             sp.x[k] = out[k].sx;
             sp.y[k] = out[k].sy;
         }
-        // Inside the sky polygon: its edges as half-planes.
+        // Inside the sky polygon: its edges as half-planes. The region
+        // clip leaves vertices that differ only by rounding; such an edge
+        // has no direction and would cut the face anywhere.
         for (i = 0; i < poly->n && sp.n >= 3; ++i) {
             int j = i + 1 == poly->n ? 0 : i + 1;
             float ex = poly->x[j] - poly->x[i], ey = poly->y[j] - poly->y[i];
             float a = area > 0 ? -ey : ey, b = area > 0 ? ex : -ex;
 
+            if (ex * ex + ey * ey < 1e-4f)
+                continue;
             ClipHalf(&sp, a, b, -(a * poly->x[i] + b * poly->y[i]));
         }
         if (sp.n < 3)

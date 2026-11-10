@@ -2,8 +2,11 @@
 //
 // Reconstructed from (Dromed.exe addresses):
 //
-// - Placement: an object is drawn with the cells its bounding sphere
-//   reaches (the original keeps them as object references per cell and
+// - Placement: an object is drawn with the cells its world bounding box
+//   reaches from the cell of its centre (the object references:
+//   CellBinComputeFunc 0x0040D660 with ObjGetWorldBBox,
+//   PortalCellsInArea 0x00545570, portal_crosses_bbox 0x005453B0). The
+//   original keeps them as object references per cell and
 //   draws an object after the nearest of its visible cells, splitting it
 //   between cells when a cell's polygons could cover it: portal.c
 //   deal_with_unsplit_object, object_in_front, split_object). The port
@@ -59,6 +62,7 @@ struct sRendObj {
     const sStandInObject *obj;
     sMdModel *model;
     float radius;
+    mxs_vector bmin, bmax;      // world bounding box
     short cells[MAX_OBJ_CELLS];
     int numCells;
     mxs_vector *world;          // points
@@ -394,22 +398,78 @@ static void LightObject(sRendObj *r)
         r->light[k] = r->light[k * 3];
 }
 
-// Does the sphere reach into the cell (inside or crossing every plane)?
-static int SphereInCell(int cell, const mxs_vector *c, float radius)
+// portal_crosses_bbox: is the portal partly inside the box? The box
+// must straddle the portal's plane and no side of the box may have all of
+// the portal's vertices outside it (conservative, as the original).
+static int PortalCrossesBox(const PortalCell *c, const PortalPolygon *p, int voff, const mxs_vector *mn,
+                            const mxs_vector *mx)
 {
-    PortalCell *r = wr_cell[cell];
-    int i;
+    const PortalPlane *plane = &c->plane_list[p->planeid];
+    float lo, hi;
+    int code = 63, i;
 
-    if (Dist2(c, &r->sphere_center) > (radius + r->sphere_radius) * (radius + r->sphere_radius))
+    lo = (plane->normal.x < 0 ? mx->x : mn->x) * plane->normal.x +
+         (plane->normal.y < 0 ? mx->y : mn->y) * plane->normal.y +
+         (plane->normal.z < 0 ? mx->z : mn->z) * plane->normal.z + plane->plane_constant;
+    hi = (plane->normal.x < 0 ? mn->x : mx->x) * plane->normal.x +
+         (plane->normal.y < 0 ? mn->y : mx->y) * plane->normal.y +
+         (plane->normal.z < 0 ? mn->z : mx->z) * plane->normal.z + plane->plane_constant;
+    if (lo > 0 || hi < 0)
         return FALSE;
-    for (i = 0; i < r->num_planes; ++i)
-        if (PortalDistPointFromPlane(&r->plane_list[i], c) < -radius)
-            return FALSE;
-    return TRUE;
+    for (i = 0; i < p->num_vertices; ++i) {
+        const mxs_vector *v = &c->vpool[c->vertex_list[voff + i]];
+
+        if (v->x > mn->x)
+            code &= ~1;
+        if (v->x < mx->x)
+            code &= ~2;
+        if (v->y > mn->y)
+            code &= ~4;
+        if (v->y < mx->y)
+            code &= ~8;
+        if (v->z > mn->z)
+            code &= ~16;
+        if (v->z < mx->z)
+            code &= ~32;
+    }
+    return code == 0;
 }
 
-// The cells the bounding sphere reaches, from the centre's cell through
-// the portals the sphere crosses.
+// The model's bounding box turned into a world-aligned box
+// (ObjGetWorldBBox).
+static void WorldBox(sRendObj *r, const sTrans *t)
+{
+    const sMdModel *m = r->model;
+    int i;
+
+    for (i = 0; i < 8; ++i) {
+        mxs_vector corner, w;
+
+        corner.x = i & 1 ? m->bmax.x : m->bmin.x;
+        corner.y = i & 2 ? m->bmax.y : m->bmin.y;
+        corner.z = i & 4 ? m->bmax.z : m->bmin.z;
+        TransPoint(t, &corner, &w);
+        if (i == 0) {
+            r->bmin = r->bmax = w;
+            continue;
+        }
+        if (w.x < r->bmin.x)
+            r->bmin.x = w.x;
+        if (w.y < r->bmin.y)
+            r->bmin.y = w.y;
+        if (w.z < r->bmin.z)
+            r->bmin.z = w.z;
+        if (w.x > r->bmax.x)
+            r->bmax.x = w.x;
+        if (w.y > r->bmax.y)
+            r->bmax.y = w.y;
+        if (w.z > r->bmax.z)
+            r->bmax.z = w.z;
+    }
+}
+
+// PortalCellsInArea: the cells reachable from the centre's cell through
+// portals that cross the box.
 static void FindCells(sRendObj *r)
 {
     Location loc;
@@ -425,17 +485,17 @@ static void FindCells(sRendObj *r)
     r->cells[r->numCells++] = (short)cell;
     while (head < r->numCells) {
         PortalCell *c = wr_cell[r->cells[head++]];
-        int first = c->num_polys - c->num_portal_polys;
+        int first = c->num_polys - c->num_portal_polys, voff = 0;
 
-        for (i = first; i < c->num_polys && r->numCells < MAX_OBJ_CELLS; ++i) {
+        for (i = 0; i < first; ++i)
+            voff += c->poly_list[i].num_vertices;
+        for (i = first; i < c->num_polys && r->numCells < MAX_OBJ_CELLS; voff += c->poly_list[i].num_vertices, ++i) {
             const PortalPolygon *p = &c->poly_list[i];
             int dest = p->destination, k;
 
-            if (PortalDistPointFromPlane(&c->plane_list[p->planeid], &r->obj->pos) > r->radius)
-                continue;
             for (k = 0; k < r->numCells && r->cells[k] != dest; ++k)
                 ;
-            if (k < r->numCells || dest >= wr_num_cells || !SphereInCell(dest, &r->obj->pos, r->radius))
+            if (k < r->numCells || dest >= wr_num_cells || !PortalCrossesBox(c, p, voff, &r->bmin, &r->bmax))
                 continue;
             r->cells[r->numCells++] = (short)dest;
         }
@@ -496,6 +556,7 @@ void rendobj_init_mission(void)
         ObjectTrans(o, &t);
         TransformSubobj(r, &t, 0, 0);
         LightObject(r);
+        WorldBox(r, &t);
         FindCells(r);
         if (r->numCells == 0) {
             f_free(r->world);

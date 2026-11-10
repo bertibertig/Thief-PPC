@@ -210,7 +210,7 @@ The stand-in startup loads the mission directly (as thiefref does with
       `P$RenderTyp`, `P$SelfIllum`, `P$ExtraLigh`, `L$MetaProp`
       inheritance, `L$Contains`), `objmodel.cpp` (LGMD v3/v4),
       `Tech/namedres/gif.cpp`, `rendobj.cpp` (object lighting,
-      `render_node_b2f`, placement by bounding sphere), `wrcast.cpp`
+      `render_node_b2f`, placement by the cells of the bounding box), `wrcast.cpp`
       (`PortalRaycast`), `portal_draw_model_poly`. 42–48 ms per frame.
 - [x] Free camera with keyboard and mouse (W/A/S/D, arrows, mouse look,
       Space/C, Shift; `tests/autotest/m3_input.txt`), 2026-11-08.
@@ -232,11 +232,18 @@ The stand-in startup loads the mission directly (as thiefref does with
         cell, clipped to the union of the cells it reaches).
       - The real object system (`objsys`, property and link managers)
         instead of the stand-in reader.
-- [ ] World renderer: gaps where nothing is drawn (black) near the
-      camera at `goto -117,201,6,141,-10,0` in the archery yard: two
-      shards in the sky and a patch on the ground next to the dummy's
-      base; not from objects (still there with every object skipped).
-      Probably portal regions clipped wrongly near the camera (m3.2).
+- [x] Black areas in the archery yard at `goto -117,201,6,141,-10,0`
+      (2026-11-10, checked on the PowerBook, view `m3_3_dummy` in
+      `tests/autotest/m3_3.txt`):
+      - Sky shards: DrawSky clipped the cube faces with every edge of
+        the sky polygon, including near-zero edges the region clip
+        leaves behind; those cut wedges out of the faces. Such edges are
+        skipped now.
+      - Patch next to the dummy: the dummy's hatch (object 84, a
+        `P$TransDoor` under the grass) reached the air cell through its
+        bounding sphere. Objects now take their cells from the world
+        bounding box as the original does (`PortalCellsInArea`,
+        `portal_crosses_bbox`).
 - [ ] Renderer parts not done: water and haze
       cluts (`pt_medium_*_clut`, ids 247/248), polygon flags beyond
       `RENDER_DOESNT_LIGHT`, cell motion (`portal_cell_motion`), the star

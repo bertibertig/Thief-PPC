@@ -1,7 +1,9 @@
 # m3.3: the training mission's objects (UnportedObjects.cpp, objmodel.cpp,
 # rendobj.cpp, wrcast.cpp) in the software portal renderer, at the test
 # positions of m3.2 and three more with objects (trees, the weapons
-# table, the chandelier). The same views in the reference:
+# table, the chandelier) and the dummy in the archery yard (there the
+# sky had black shards and the dummy's hatch showed through the grass).
+# The same views in the reference:
 #   tools/thiefref.sh goto X,Y,Z,H,P,B; tools/thiefref.sh shot
 # Run with
 #   tools/machw.py autotest tests/autotest/m3_3.txt --mission 1
@@ -35,6 +37,9 @@ shot m3_3_weapons
 goto -114.000,70.000,10.000,90.0,-25.0,0.0
 wait 1500
 shot m3_3_chandelier
+goto -117.000,201.000,6.000,141.0,-10.0,0.0
+wait 1500
+shot m3_3_dummy
 goto 28.50,6.50,5.60,208.1,0.0,0.0
 bench 72
 wait 45000
