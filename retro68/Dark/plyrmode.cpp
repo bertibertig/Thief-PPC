@@ -6,12 +6,25 @@
 
 #include "phmod.h"
 #include "headmove.h"
+#include "phmodata.h"
 
 // g_ModeBaseSpeeds, the translation half: stand, crouch, swim, climb,
 // body carry, slide, jump, dead.
 static const float kModeBaseSpeeds[] = { 1.0f, 0.6f, 0.7f, 0.5f, 1.0f, 1.0f, 1.0f, 0.0f };
 
+// g_ModeMotions (0x006ACDB8): each mode's rest motion and its strides
+// (indexed by "left": TRUE takes the second).
+static const struct {
+    int atRest, stride[2];
+} kModeMotions[] = {
+    { kMoNormal, { kMoStrideLeft, kMoStrideRight } },  { kMoCrouch, { kMoCrawlLeft, kMoCrawlRight } },
+    { kMoNormal, { kMoNormal, kMoNormal } },           { kMoNormal, { kMoNormal, kMoNormal } },
+    { kMoWithBody, { kMoWithBodyLeft, kMoWithBodyRight } }, { kMoNormal, { kMoNormal, kMoNormal } },
+    { kMoNormal, { kMoNormal, kMoNormal } },           { kMoNormal, { kMoNormal, kMoNormal } },
+};
+
 static ePlayerMode s_curMode = kPM_Stand;
+static int s_leaning, s_jumping;
 static int s_creepOn;
 static float s_forward, s_sidestep, s_turning;
 
@@ -20,14 +33,70 @@ ePlayerMode GetPlayerMode(void)
     return s_curMode;
 }
 
-// cPlayerMode::SetMode (without the rest motions)
+// Dromed.exe 0x00439AE0 (cPlayerMode::SetMode; death is not here yet)
 void SetPlayerMode(ePlayerMode mode)
 {
     int changed = s_curMode != mode;
 
+    PlayerMotionSetRest(kModeMotions[mode].atRest);
+    PlayerModeActivateRestMotion();
     s_curMode = mode;
     if (changed)
         UpdatePlayerSpeed();
+}
+
+// Dromed.exe 0x0043AB50 (cPlayerMode::SetJumpState)
+void SetJumpState(int jumping)
+{
+    s_jumping = jumping;
+}
+
+// Dromed.exe 0x0043AB60
+int IsJumping(void)
+{
+    return s_jumping;
+}
+
+// Dromed.exe 0x0043AB80
+int IsLeaning(void)
+{
+    return s_leaning;
+}
+
+// Dromed.exe 0x0043AB70
+void SetLeaningState(int leaning)
+{
+    s_leaning = leaning;
+}
+
+// Dromed.exe 0x00439C30 (cPlayerMode::ActivateStrideMotion; the rope's
+// swing when climbing is not here yet)
+void PlayerModeActivateStrideMotion(int left)
+{
+    if (!IsLeaning())
+        PlayerMotionActivate(kModeMotions[s_curMode].stride[left ? 1 : 0]);
+}
+
+// Dromed.exe 0x00439D30
+void PlayerModeActivateLandingMotion(void)
+{
+    if (s_curMode == kPM_Stand || s_curMode == kPM_Jump)
+        PlayerMotionActivate(kMoJumpLand);
+}
+
+// Dromed.exe 0x00439D50
+void PlayerModeActivateRestMotion(void)
+{
+    if (!IsLeaning())
+        PlayerMotionActivate(PlayerMotionGetRest());
+}
+
+// A new player: standing, at rest.
+void PlayerModeReset(void)
+{
+    s_curMode = kPM_Stand;
+    s_leaning = s_jumping = FALSE;
+    PlayerMotionSetRest(kMoNormal);
 }
 
 // Dromed.exe 0x0043AA70 (cPlayerMode::GetTransSpeedScale)

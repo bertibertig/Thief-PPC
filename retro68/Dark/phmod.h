@@ -180,13 +180,26 @@ void PhysAxisControlVelocity(int axis, float speed);
 void PhysStopAxisControlVelocity(int axis);
 // The camera: the head submodel and the facing (camera.c CameraUpdate,
 // phmoapi.cpp PhysAdjustPlayerHead).
-void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch);
+void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch, float *bank);
+int PhysObjOnGround(const sPhysModel *model);
+void PhysPlayerJump(float jumpSpeed);
 
 // phmoapi.cpp
 mxs_vector PlayerGetEyeOffset(void);
+void PhysAdjustPlayerHead(mxs_vector *pos, float *heading, float *pitch, float *bank);
+
+// phmotion.cpp (cPlayerMotion; motions: phmodata.h ePlayerMotion)
+void PlayerMotionActivate(int motion);
+int PlayerMotionGetActive(void);
+void PlayerMotionSetRest(int motion);
+int PlayerMotionGetRest(void);
 void PlayerMotionGetOffset(int subModId, mxs_vector *offset);
+void PlayerMotionUpdate(float dt);
+void PlayerMotionReset(void);
 
 // plyrmov.cpp (cPlayerMovement)
+void PlayerMovementReset(void);
+void PlayerMovementUpdate(void);
 void PlayerMovementLeaveGround(void);
 void PlayerMovementLandOnGround(void);
 void PlayerMovementSetGroundObj(int onGround);
@@ -211,5 +224,20 @@ void SetSidestepState(float sidestep);
 void SetCreepState(int creep);
 void SetTurningState(float turning);
 void UpdatePlayerSpeed(void);
+int IsLeaning(void);
+void SetJumpState(int jumping);
+int IsJumping(void);
+void SetLeaningState(int leaning);
+void PlayerModeActivateStrideMotion(int left);
+void PlayerModeActivateLandingMotion(void);
+void PlayerModeActivateRestMotion(void);
+void PlayerModeReset(void);
+
+// gen_bind.cpp: the bound commands' values (1 down, 0 up)
+void BindJump(float val);
+void BindCrouch(float val);
+void BindLeanLeft(float val);
+void BindLeanRight(float val);
+void BindLeanForward(float val);
 
 #endif

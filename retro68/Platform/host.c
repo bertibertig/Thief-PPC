@@ -141,6 +141,19 @@ static LPARAM MouseLParam(void)
     return (LPARAM)((gMouseY << 16) | (gMouseX & 0xffff));
 }
 
+/* The script's SDL key names as virtual keys. */
+static UINT ScriptKey(const char *name)
+{
+    return strcmp(name, "Escape") == 0 ? VK_ESCAPE : strcmp(name, "Return") == 0 ? VK_RETURN
+         : strcmp(name, "Space") == 0 ? VK_SPACE : strcmp(name, "Left") == 0 ? VK_LEFT
+         : strcmp(name, "Right") == 0 ? VK_RIGHT : strcmp(name, "Up") == 0 ? VK_UP
+         : strcmp(name, "Down") == 0 ? VK_DOWN : strcmp(name, "Backspace") == 0 ? VK_BACK
+         : strcmp(name, "F12") == 0 ? VK_F12
+         : strncmp(name, "Keypad ", 7) == 0 ? (UINT)(VK_NUMPAD0 + name[7] - '0')
+         : strcmp(name, "Shift") == 0 ? VK_SHIFT
+         : (UINT)(unsigned char)toupper((unsigned char)name[0]);
+}
+
 static unsigned int gScriptTick;
 
 static void ScriptStep(void)
@@ -200,14 +213,7 @@ static void ScriptStep(void)
                 *space = 0;
                 ms = (DWORD)atoi(space + 1);
             }
-            key = strcmp(argument, "Escape") == 0 ? VK_ESCAPE : strcmp(argument, "Return") == 0 ? VK_RETURN
-                     : strcmp(argument, "Space") == 0 ? VK_SPACE : strcmp(argument, "Left") == 0 ? VK_LEFT
-                     : strcmp(argument, "Right") == 0 ? VK_RIGHT : strcmp(argument, "Up") == 0 ? VK_UP
-                     : strcmp(argument, "Down") == 0 ? VK_DOWN : strcmp(argument, "Backspace") == 0 ? VK_BACK
-                     : strcmp(argument, "F12") == 0 ? VK_F12
-                     : strncmp(argument, "Keypad ", 7) == 0 ? (UINT)(VK_NUMPAD0 + argument[7] - '0')
-                     : strcmp(argument, "Shift") == 0 ? VK_SHIFT
-                     : (UINT)(unsigned char)toupper((unsigned char)argument[0]);
+            key = ScriptKey(argument);
 
             ThiefSetKeyState((int)key, 1);
             ThiefPostInput(WM_KEYDOWN, key, 0x00000001);
@@ -216,6 +222,12 @@ static void ScriptStep(void)
             /* hold: the script goes on once the key is up again. */
             if (space != NULL)
                 gScriptWait = gKeyUpAt + 1;
+        } else if (strcmp(command, "keydown") == 0 || strcmp(command, "keyup") == 0) {
+            UINT key = ScriptKey(argument);
+            int down = command[3] == 'd';
+
+            ThiefSetKeyState((int)key, down);
+            ThiefPostInput(down ? WM_KEYDOWN : WM_KEYUP, key, down ? 0x00000001 : 0xC0000001);
         } else if (strcmp(command, "shot") == 0) {
             char *flag = strchr(argument, ' ');
 

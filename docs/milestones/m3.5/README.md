@@ -1,13 +1,15 @@
 # m3.5 — The player walks through the training mission on the PowerBook (2026-11-10)
 
-![thiefref (software) and the port on the PowerBook: the start, and the walk down the hall to the cross room](thiefref-vs-powerbook.png)
+![thiefref (software) and the port on the PowerBook: the start, the corner of the start room, and the walk down the hall to the cross room](thiefref-vs-powerbook.png)
 
 Left: the original (OldDark 1.37 under Proton, software renderer).
 Right: the port on the PowerBook (software renderer).
 
 1. The start after landing: eye 5.60 above the floor in both (camera
    28.50 6.50 5.60, heading 208.1).
-2. After walking west from `hall_east` down the steps towards the cross
+2. The corner of the start room after four 0.5 s presses of W (table
+   below).
+3. After walking west from `hall_east` down the steps towards the cross
    room. The reference stands at x −34.80: the cross room's door (object
    61, a rotating door) stops it there. The port stands at −27.21 after
    its 2.5 s walk; it would walk through the door, because objects are
@@ -19,11 +21,9 @@ corner:
 
 | | end position | eye |
 |---|---|---|
-| thiefref (two runs) | 13.46 −5.82 | 5.61 |
+| thiefref (three runs) | 13.45–13.46 −5.81–−5.82 | 5.60–5.61 |
 | port, PowerBook | 13.79 −5.21 | 5.60 |
 | port, host | 13.44 −5.80 | 5.60 |
-
-![the port on the PowerBook in the corner](powerbook-corner.png)
 
 The reference's sim runs faster than real time under Proton. Its frames
 are shorter than the sim's 10 ms minimum, so it walks further per key
@@ -77,14 +77,17 @@ Verified:
   the corner. The reference was driven with `tools/thiefref.sh hold`
   and `where`. `where` now uses a key bound to `player_cam_save`,
   because the console no longer opens under Xvfb.
-- **Not run**: QEMU and DingusPPC (no emulator run for this milestone),
-  and RAVE (m4).
+- **QEMU 9.2.2** (later, 2026-11-10): `m3_5.txt` passes (corner 13.46
+  −5.56, hall −26.01, about 34 ms per frame).
+- **Not run**: DingusPPC (its 64 MB are too little for Thief) and RAVE
+  (m4).
 - **Differences** (docs/todo.md):
   - No objects in the physics: doors, crates and creatures do not stop
     the player.
   - No head bob and no landing motions: the eye sways by about 0.25 in
-    the reference while walking.
-  - No jumping, crouching, leaning, climbing or swimming yet.
+    the reference while walking (done in m3.6).
+  - No jumping, crouching, leaning, climbing or swimming yet (jumping,
+    crouching and leaning in m3.6).
   - Terrain friction is the same for every texture.
   - Edges and vertices shared between cells are tested once per cell
     (the original merges them).

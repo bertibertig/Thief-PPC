@@ -678,6 +678,54 @@ extra content later).
   `goto` detaches the camera from the player; to move the player itself,
   start with `THIEFREF_AT=LOC`.
 
+## Player motions, jump, crouch and lean (2026-11-10, m3.6)
+
+- **Sim time** (`simtime.cpp`, `sSimTimingParams` 0x006B16A0): each
+  frame's sim time is its real time clamped to 10..125 ms (scale 1.0).
+  Under Proton the reference's frames are shorter than 10 ms, so its sim
+  runs faster than real time; the host build reproduces that,
+  `ppc_frame_ms=N` slows host frames to PowerBook-like times.
+- **Player motions** (`phmotion.cpp`, table 0x006DC6C8): 17 entries of
+  56 bytes: motion, duration, hold, number of offsets and up to three
+  {submodel, vector} (0 head, 1 foot, 2 body). 1.37 has no
+  `WeaponSwingCrouch` (Thief 2), so the leans are 11–16.
+  `cPlayerMotion::Update` (0x00530330) moves each offset by
+  (target − current)·t/duration until the duration has passed; a motion
+  with a hold falls back to the rest motion after duration + hold.
+  `Activate` ignores the active motion and honours Disable/Enable
+  (1000/1001).
+- **Mode motions** (`g_ModeMotions` 0x006ACDB8): {rest, stride left,
+  stride right} per mode: stand 0/1/2, crouch 3/4/5, body carry 6/7/8,
+  the other modes none. `SetMode` sets and activates the rest motion;
+  landing in stand or jump mode plays `JumpLand` (9).
+- **Head bob** (`cPlayerMovement::Update` 0x0043B130): a stride motion
+  every 2.5 (below speed 5) to 4 (above 15) units of foot travel, on
+  alternating feet, on the ground only while standing, crouching or
+  carrying; the rest motion 100 ms after the last step once the player
+  slows down. `LandOnGround`: landing motion when more than 200 ms passed
+  since leaving the ground and falling faster than 2.
+- **Head tilt** (`PhysAdjustPlayerHead` 0x00530650): the eye is the head
+  submodel + 0.8; the neck (head − body + 30·up, rotated back by the
+  heading) gives the bank and pitch while walking and leaning.
+- **Binds** (`gen_bind.cpp`): the procs are static. They were found
+  through the IB variable table: 140-byte entries holding the variable's
+  name inline next to its proc pointer (leanleft 0x00418120, GetStates
+  0x004181D0, leanright 0x00418220, leanforward 0x004182D0, jump
+  0x00418380, crouch 0x00418420, crouchhold 0x00418480). Jump: with
+  ground, water or climbing and not mantling, `PhysPlayerJump(14)`.
+  Crouch toggles stand/crouch on the ground. Lean (on dry ground):
+  stand 11/12/13, crouch 14/15/16; release returns to the rest motion.
+- **`PhysPlayerJump`** (0x0052DE00): needs friction > 0.5; in water the
+  speed is halved; the level velocity is scaled by **1.4** (0x3FB33333;
+  the Thief 2 tree has 1.05), minus gravity direction × speed, × friction
+  if ≤ 1; stand/crouch become jump mode, the foot contacts go.
+- Against thiefref in the start room's corner (13.45 −5.81, heading
+  208.1): crouched eye 3.60 (port 3.58 host, 3.59 PowerBook); leaning
+  left 15.11 −7.02, pitch −1.6, bank −3.3 (port 15.13 −7.03 / 15.16
+  −7.04, −1.6/−1.7, −3.4); jump eye peak 8.00 on the host, at least 7.84
+  sampled in the reference.
+- The training mission has 5 water cells (medium 2) and 1099 air cells.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

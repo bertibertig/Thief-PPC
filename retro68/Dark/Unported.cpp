@@ -32,6 +32,7 @@
 #include "movie.h"
 #include "phmod.h"
 #include "headmove.h"
+#include "simtime.h"
 #include "portal.h"
 #include "PortDebug.h"
 #include "storezip.h"
@@ -299,6 +300,25 @@ static void PlayerInput(float dt)
         turning -= 2;
     if (KeyDown(VK_RIGHT))
         turning += 2;
+    // user.bnd: space +jump, c/f crouch, q/e/x +leanleft/+leanright/
+    // +leanforward; the commands go out when a key changes.
+    {
+        static const int kKeys[] = { VK_SPACE, 'C', 'F', 'Q', 'E', 'X' };
+        static void (*const kBinds[])(float) = { BindJump, BindCrouch, BindCrouch, BindLeanLeft, BindLeanRight,
+                                                  BindLeanForward };
+        static int s_down[6];
+        int i, down;
+
+        for (i = 0; i < 6; ++i) {
+            down = KeyDown(kKeys[i]);
+            if (down == s_down[i])
+                continue;
+            s_down[i] = down;
+            // crouch is not a "+" command: it runs when the key goes down.
+            if (down || kBinds[i] != BindCrouch)
+                kBinds[i](down ? 1.0f : 0.0f);
+        }
+    }
     if (forward != s_forward || sidestep != s_sidestep || turning != s_turning || creep != s_creep) {
         s_forward = forward;
         s_sidestep = sidestep;
@@ -321,7 +341,6 @@ static void StandInGameMode(IDirectDraw *directDraw)
     sPortDebugCamera camera;
     sPortalStats stats;
     ulong serial = (ulong)-1, newSerial, frames = 0, frameTime = 0, benchTime = 0;
-    ulong simTime = 0;
     DWORD last = GetTickCount(), now, start;
     int first = TRUE, bench, benchTotal, benchCells = 0, benchPolys = 0, benchSurfaces = 0;
 
@@ -362,33 +381,36 @@ static void StandInGameMode(IDirectDraw *directDraw)
         newSerial = PortDebugCameraSerial();
         camera = *PortDebugCamera();
         {
-            float dt = (now - last) * 0.001f;
+            ulong simMs = SimTimeAdvance(now - last);
+            float dt = simMs * 0.001f;
 
-            // simtime.cpp clamp_frame_time: the sim's frame is 10 to 125 ms
-            // (Dromed.exe 0x006B16A0, min_frame_time/max_frame_time).
-            if (dt < 0.010f)
-                dt = 0.010f;
-            if (dt > 0.125f)
-                dt = 0.125f;
             // A goto or the start puts the player there: its eye at the
             // camera.
             if (newSerial != serial && !PortDebugFly()) {
                 mxs_vector at = camera.pos;
 
-                at.z -= PLAYER_HEAD_POS + PlayerGetEyeOffset().z;
+                // 0.05 higher: a foot exactly on the floor's plane would
+                // not hit it and sink until the knee does.
+                at.z -= PLAYER_HEAD_POS + PlayerGetEyeOffset().z - 0.05f;
                 PhysCreateDefaultPlayer(at, camera.heading);
                 g_pPlayerModel->headPitch = camera.pitch;
                 headmoveKeyboardReset();
+                PlayerModeReset();
+                PlayerMotionReset();
+                PlayerMovementReset();
                 UpdatePlayerSpeed();
             }
             if (PortDebugFly() || g_pPlayerModel == NULL)
                 MoveCamera(&camera, dt);
             else {
+                // physloop.cpp's frame: the motions, then the physics;
+                // the player loop's footsteps after them.
                 PlayerInput(dt);
-                PhysUpdate((long)(dt * 1000.0f + 0.5f));
-                PhysGetPlayerEye(&camera.pos, &camera.heading, &camera.pitch);
+                PlayerMotionUpdate((float)simMs);
+                PhysUpdate((long)simMs);
+                PlayerMovementUpdate();
+                PhysGetPlayerEye(&camera.pos, &camera.heading, &camera.pitch, &camera.bank);
             }
-            simTime += (ulong)(dt * 1000.0f);
             // bench N: a whole turn in N frames.
             if ((bench = PortDebugBenchFrames(&benchTotal)) > 0) {
                 camera.heading += 360.0f / benchTotal;
@@ -408,7 +430,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
         if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
             continue;
         start = GetTickCount();
-        rendobj_update(simTime);
+        rendobj_update(GetSimTime());
         portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);
         offscreen->Unlock(NULL);
         s_pPrimary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);

@@ -278,20 +278,24 @@ The stand-in startup loads the mission directly (as thiefref does with
 - [x] Walk through the training mission against thiefref software mode
       (m3.5, 2026-11-10: player physics against the world rep, walking
       speeds, step-up, keyboard turning; PowerBook).
-- [ ] Player physics, rest of m3.5:
+- [x] Head bob, landing, crouch, lean and jump against thiefref
+      (m3.6, 2026-11-10, PowerBook).
+- [ ] Player physics, rest of m3.5/m3.6:
       - objects in the physics: OBB doors (the cross room's door, object
         61, lets the player through), sphere objects, creatures, object
         contacts and `ConstrainFromObjects`;
-      - the player's motions: head bob (stride motions, about 0.25 in
-        the reference), landing, crouch, lean, jump, climbing, swimming
-        (`plyrmode.cpp` modes, `phmoapi.cpp` offsets);
+      - climbing (ladders and rope arrows, needs objects in the
+        physics), mantling and swimming (5 water cells in the training
+        mission: medium transitions, swim mode and motions);
+      - footstep and landing sounds (`plyrmov.cpp`);
       - texture friction and the speed scale list (power-ups, carried
         bodies);
       - edges and vertices shared between cells merged as in
         `sphrcst.cpp` (the port tests them once per cell);
       - keyboard look up/down as in 1.37 (`+lookup`/`+lookdown`; the
         port uses 60° per second);
-      - QEMU and DingusPPC runs of `tests/autotest/m3_5.txt`.
+      - DingusPPC runs once it has enough RAM for Thief (QEMU passed
+        `m3_5.txt` on 2026-11-10).
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game

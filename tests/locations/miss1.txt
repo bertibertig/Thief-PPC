@@ -3,6 +3,7 @@
 # 90 = +y). "start" is always the player start. tools/thiefcam.py,
 # tools/thiefref.sh goto/where, the port's start_location.
 start_room       28.50 6.50 5.60  208.1 0.0 0.0  # start room after landing, keyhole door ahead
+start_corner     13.45 -5.81 5.60  208.1 0.0 0.0  # start room's corner after walking 2 s (m3.5)
 hall_east         2.00 0.00 8.10  180.0 0.0 0.0  # panelled corridor west of the start, lantern
 cross_room      -55.00 0.00 5.60  180.0 0.0 0.0  # dark stone room, stained glass windows
 big_hall       -120.00 75.00 5.60  90.0 0.0 0.0  # large dark hall north of the west corridor

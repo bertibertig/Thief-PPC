@@ -16,6 +16,8 @@
  *                        key's down state
  *   hold <name> <ms>     a key held down for that long (walking, as
  *                        tools/thiefref.sh hold)
+ *   keydown|keyup <name>  press or release a key and go on (a lean held
+ *                        while the script takes a shot)
  *   shot <name> [pointer]  save the next picture (the game's own 640x480 or
  *                        800x600 surface, before scaling) to <name>.bmp;
  *                        with "pointer" including the software mouse
@@ -342,6 +344,18 @@ static int RunCommand(char *line)
         PushMouseMotion(x, y);
         PushMouseButton(command[0] == 'd' ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP, button, x, y);
         return 1;
+    }
+    if (strcmp(command, "keydown") == 0 || strcmp(command, "keyup") == 0) {
+        SDL_Keycode key = SDL_GetKeyFromName(argument);
+
+        if (key == SDLK_UNKNOWN) {
+            ++gFailures;
+            AutotestLog("FAIL unknown key name '%s'", argument);
+            return 0;
+        }
+        PushKey(command[3] == 'd' ? SDL_KEYDOWN : SDL_KEYUP, key);
+        AutotestLog("%s %s", command, argument);
+        return 0;
     }
     if (strcmp(command, "key") == 0 || strcmp(command, "hold") == 0) {
         char *space = strcmp(command, "hold") == 0 ? strrchr(argument, ' ') : NULL;

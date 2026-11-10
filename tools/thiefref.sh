@@ -16,6 +16,7 @@ set -euo pipefail
 #   tools/thiefref.sh key KEY...        xdotool key names (Escape, Return, alt+g)
 #   tools/thiefref.sh type TEXT         type text
 #   tools/thiefref.sh hold KEY SECONDS  hold a key (walking: w, a, s, d)
+#   tools/thiefref.sh keydown|keyup KEY  press or release a key (a held lean)
 #   tools/thiefref.sh view              live read-only window for watching
 #   tools/thiefref.sh run SCRIPT        drive the running game from a script
 #   tools/thiefref.sh cmd TEXT          DromEd console command (":" key), e.g.
@@ -237,6 +238,7 @@ cmd_run() {
     #   wait SECONDS | key KEY... | click X Y [BUTTON] | move X Y
     #   type TEXT | shot NAME.png (relative to THIEFREF_OUT_DIR) | log TEXT
     #   cmd TEXT (console) | goto LOC | where [NAME] | hold KEY SECONDS
+    #   | keydown KEY | keyup KEY
     local script=$1 cmd rest
     running || die "not running"
     [[ -f "$script" ]] || die "no script $script"
@@ -254,6 +256,7 @@ cmd_run() {
             log) echo "thiefref: $rest" ;;
             cmd) cmd_console "$rest" ;;
             hold) set -- $rest; xd keydown "$1"; sleep "$2"; xd keyup "$1" ;;
+            keydown|keyup) xd "$cmd" $rest ;;
             goto) cmd_goto $rest ;;
             where) cmd_where $rest ;;
             *) die "unknown script command: $cmd" ;;
@@ -287,6 +290,7 @@ case "${1:-}" in
     run) shift; cmd_run "$1" ;;
     cmd) shift; cmd_console "$*" ;;
     hold) running || die "not running"; xd keydown "$2"; sleep "$3"; xd keyup "$2" ;;
+    keydown|keyup) running || die "not running"; xd "$1" "$2" ;;
     goto) shift; running || die "not running"; cmd_goto "$@" ;;
     where) shift; running || die "not running"; cmd_where "$@" ;;
     wine) shift; start_x; setup_prefix; set_audio; pwine "$@" ;;

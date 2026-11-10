@@ -94,10 +94,12 @@ set(THIEF_TECH_CXX_SOURCES
 set(THIEF_GAME_C_SOURCES
     Dark/cfgtool.c
     Dark/headmove.c
+    Dark/phmodata.c
 )
 set(THIEF_GAME_SOURCES
     Dark/bspsphr.cpp
     Dark/fcytagdb.cpp
+    Dark/gen_bind.cpp
     Dark/init.cpp
     Dark/main.cpp
     Dark/motdb.cpp
@@ -110,6 +112,7 @@ set(THIEF_GAME_SOURCES
     Dark/phcore.cpp
     Dark/phctrl.cpp
     Dark/phmoapi.cpp
+    Dark/phmotion.cpp
     Dark/phmod.cpp
     Dark/phmodsph.cpp
     Dark/physapi.cpp
@@ -121,6 +124,7 @@ set(THIEF_GAME_SOURCES
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/rendobj.cpp
+    Dark/simtime.cpp
     Dark/sphrcst.cpp
     Dark/tagdbdat.cpp
     Dark/tagdbkey.cpp

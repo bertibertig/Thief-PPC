@@ -119,14 +119,77 @@ void PhysStopAxisControlVelocity(int axis)
         PhysCtrlStopVelocity(g_pPlayerModel, axis);
 }
 
-void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch)
+// Dromed.exe 0x0052DE00 (PhysPlayerJump): with friction under the player
+// (more than 0.5), the level part of its velocity times 1.4 plus
+// jumpSpeed up, times the friction when that is at most 1; the player
+// leaves the ground in the jump mode. Water, climbing and mantling are
+// not in the port yet.
+void PhysPlayerJump(float jumpSpeed)
 {
-    mxs_vector eye = PlayerGetEyeOffset();
+    sPhysModel *model = g_pPlayerModel;
+    mxs_vector velocity;
+    float friction, dp;
 
+    if (model == NULL)
+        return;
+    PhysGetFriction(model, &friction);
+    if (friction <= 0.5f)
+        return;
+    velocity = model->velocity;
+    dp = velocity.x * kGravityDir.x + velocity.y * kGravityDir.y + velocity.z * kGravityDir.z;
+    velocity.x = (velocity.x - kGravityDir.x * dp) * 1.4f - kGravityDir.x * jumpSpeed;
+    velocity.y = (velocity.y - kGravityDir.y * dp) * 1.4f - kGravityDir.y * jumpSpeed;
+    velocity.z = (velocity.z - kGravityDir.z * dp) * 1.4f - kGravityDir.z * jumpSpeed;
+    if (friction <= 1.0f) {
+        velocity.x *= friction;
+        velocity.y *= friction;
+        velocity.z *= friction;
+    }
+    model->velocity = velocity;
+    if (GetPlayerMode() == kPM_Stand || GetPlayerMode() == kPM_Crouch)
+        SetPlayerMode(kPM_Jump);
+    PhysDestroyAllTerrainContacts(model, PLAYER_FOOT);
+    PlayerMovementLeaveGround();
+}
+
+// PhysObjOnGround (physapi.cpp): a terrain contact of any submodel faces
+// up. Object contacts are not in the port's physics yet.
+int PhysObjOnGround(const sPhysModel *model)
+{
+    int i, j;
+
+    for (i = 0; i < model->numSubModels; ++i) {
+        const sPhysSubModel *sub = &model->sub[i];
+
+        for (j = 0; j < sub->numFace; ++j) {
+            const mxs_vector &n = sub->face[j].plane.normal;
+
+            if (n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z < 0)
+                return TRUE;
+        }
+        for (j = 0; j < sub->numEdge; ++j) {
+            mxs_vector n = PhysEdgeNormal(&sub->edge[j], sub->pos.loc.vec);
+
+            if (n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z < 0)
+                return TRUE;
+        }
+        for (j = 0; j < sub->numVertex; ++j) {
+            mxs_vector n = PhysVertexNormal(&sub->vertex[j], sub->pos.loc.vec);
+
+            if (n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z < 0)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// The camera (camera.c CameraUpdate): the head submodel, the facing, and
+// PhysAdjustPlayerHead's eye height and tilt.
+void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch, float *bank)
+{
     *pos = g_pPlayerModel->sub[PLAYER_HEAD].pos.loc.vec;
-    pos->x += eye.x;
-    pos->y += eye.y;
-    pos->z += eye.z;
     *heading = g_pPlayerModel->heading;
     *pitch = g_pPlayerModel->headPitch;
+    *bank = 0;
+    PhysAdjustPlayerHead(pos, heading, pitch, bank);
 }

@@ -1,0 +1,41 @@
+# m3.6: the player's moves (gen_bind.cpp binds, phmotion.cpp head motions,
+# plyrmov.cpp head bob and landing, PhysPlayerJump). In the corner of the
+# training mission's start room: crouch (C toggles), lean left (Q held),
+# jump (Space). The same in the reference:
+#   tools/thiefref.sh key c; tools/thiefref.sh where
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_6.txt --mission 1
+timeout 200
+wait 4000
+goto 13.45,-5.81,5.60,208.1,0,0
+wait 1500
+where
+shot m3_6_stand
+key C
+wait 1500
+where
+shot m3_6_crouch
+key C
+wait 1500
+where
+keydown Q
+wait 1500
+where
+shot m3_6_lean
+keyup Q
+wait 1500
+where
+hold Space 100
+wait 150
+where
+wait 150
+where
+wait 150
+where
+wait 1500
+where
+# Head bob: walking out of the corner.
+hold S 600
+where
+mark m3_6 done
+quit

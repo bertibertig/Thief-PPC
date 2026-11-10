@@ -627,6 +627,13 @@ address,size,module,category,status,name
 0x00417920,112,gen_bind.obj,game,todo,InstallIBHandler
 0x00417990,32,gen_bind.obj,game,todo,RemoveIBHandler
 0x004179B0,3184,gen_bind.obj,game,todo,SetGameIBVarsFunc
+0x00418120,176,gen_bind.obj,game,reconstructed,LeanLeftProc (static; IB var leanleft)
+0x004181D0,80,gen_bind.obj,game,reconstructed,GetStates (static)
+0x00418220,176,gen_bind.obj,game,reconstructed,LeanRightProc (static; IB var leanright)
+0x004182D0,176,gen_bind.obj,game,reconstructed,LeanForwardProc (static; IB var leanforward)
+0x00418380,160,gen_bind.obj,game,reconstructed,JumpProc (static; IB var jump)
+0x00418420,96,gen_bind.obj,game,reconstructed,CrouchProc (static; IB var crouch)
+0x00418480,,gen_bind.obj,game,todo,CrouchHoldProc (static; IB var crouchhold)
 0x00418620,16,gen_bind.obj,game,todo,"char * __cdecl GenericBind(char *, char *, int)"
 0x00418630,608,gen_bind.obj,game,todo,InitIBVars
 0x00418910,176,h2ocolor.obj,game,todo,public: virtual void __thiscall cWaterBanks::Reset(void)
@@ -1479,14 +1486,14 @@ address,size,module,category,status,name
 0x00439830,128,plyrmode.obj,game,todo,public: __thiscall cPlayerMode::~cPlayerMode(void)
 0x004398B0,432,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::Read(struct ITagFile *)
 0x00439A60,128,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::Write(struct ITagFile *)
-0x00439AE0,144,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetMode(enum ePlayerMode)
+0x00439AE0,144,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetMode(enum ePlayerMode)
 0x00439B70,16,plyrmode.obj,game,todo,public: enum ePlayerMode __thiscall cPlayerMode::GetMode(void) const
 0x00439B80,112,plyrmode.obj,game,todo,public: float __thiscall cPlayerMode::GetFadeAmount(void)
 0x00439BF0,48,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::StartFade(float)
 0x00439C20,16,plyrmode.obj,game,todo,PlayerModeGetFadeAmount
-0x00439C30,256,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::ActivateStrideMotion(int)
-0x00439D30,32,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::ActivateLandingMotion(void)
-0x00439D50,32,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::ActivateRestMotion(void)
+0x00439C30,256,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::ActivateStrideMotion(int)
+0x00439D30,32,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::ActivateLandingMotion(void)
+0x00439D50,32,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::ActivateRestMotion(void)
 0x00439D70,976,plyrmode.obj,game,todo,"public: void __thiscall cPlayerMode::DoStrideSound(int, struct mxs_vector const &)"
 0x0043A140,304,plyrmode.obj,game,todo,"public: void __thiscall cPlayerMode::DoLandingSound(int, struct mxs_vector const &)"
 0x0043A270,128,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::InstallOnDeathCallback(void (__cdecl *)(void))
@@ -1496,10 +1503,10 @@ address,size,module,category,status,name
 0x0043A950,288,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::RemoveSpeedScale(char const *)
 0x0043AA70,112,plyrmode.obj,game,reconstructed,public: float __thiscall cPlayerMode::GetTransSpeedScale(void) const
 0x0043AAE0,112,plyrmode.obj,game,todo,public: float __thiscall cPlayerMode::GetRotSpeedScale(void) const
-0x0043AB50,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetJumpState(int)
+0x0043AB50,16,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetJumpState(int)
 0x0043AB60,16,plyrmode.obj,game,todo,public: int __thiscall cPlayerMode::IsJumping(void) const
-0x0043AB70,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetLeaningState(int)
-0x0043AB80,16,plyrmode.obj,game,todo,public: int __thiscall cPlayerMode::IsLeaning(void) const
+0x0043AB70,16,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetLeaningState(int)
+0x0043AB80,16,plyrmode.obj,game,reconstructed,public: int __thiscall cPlayerMode::IsLeaning(void) const
 0x0043AB90,16,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetForceSidestepState(int)
 0x0043ABA0,64,plyrmode.obj,game,reconstructed,public: void __thiscall cPlayerMode::SetForwardState(float)
 0x0043ABE0,64,plyrmode.obj,game,todo,public: void __thiscall cPlayerMode::SetSidestepState(float)
@@ -1513,7 +1520,7 @@ address,size,module,category,status,name
 0x0043AF50,224,plyrmov.obj,game,todo,public: __thiscall cPlayerMovement::cPlayerMovement(void)
 0x0043B030,48,plyrmov.obj,game,reconstructed,public: void __thiscall cPlayerMovement::LeaveGround(void)
 0x0043B060,208,plyrmov.obj,game,reconstructed,public: void __thiscall cPlayerMovement::LandOnGround(int)
-0x0043B130,624,plyrmov.obj,game,todo,public: void __thiscall cPlayerMovement::Update(void)
+0x0043B130,624,plyrmov.obj,game,reconstructed,public: void __thiscall cPlayerMovement::Update(void)
 0x0043B3A0,16,plyrvmot.obj,game,todo,SetPlayerArmFilter
 0x0043B3B0,16,plyrvmot.obj,game,todo,ClearPlayerArmFilter
 0x0043B3C0,496,plyrvmot.obj,game,todo,"unsigned char __cdecl BaseMotion(struct multiped *, struct mps_motion_info *, int, struct quat *, struct mxs_vector *)"
@@ -2032,8 +2039,8 @@ address,size,module,category,status,name
 0x0044DE60,32,simman.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct ISimManager>::`scalar deleting dtor'(unsigned int)
 0x0044DE80,16,simman.obj,game,todo,[thunk]: public: virtual void * __thiscall cBaseSimMan::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0044DE90,16,simman.obj,game,todo,[thunk]: public: virtual void * __thiscall cSimMan::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x0044DEA0,16,simtime.obj,game,todo,GetSimTime
-0x0044DEB0,16,simtime.obj,game,todo,GetSimFrameTime
+0x0044DEA0,16,simtime.obj,game,reconstructed,GetSimTime
+0x0044DEB0,16,simtime.obj,game,reconstructed,GetSimFrameTime
 0x0044DEC0,16,simtime.obj,game,todo,GetSimFileTime
 0x0044DED0,32,simtime.obj,game,todo,SetSimTime
 0x0044DEF0,16,simtime.obj,game,todo,SetSimTimePassing
@@ -7238,7 +7245,7 @@ address,size,module,category,status,name
 0x0052D670,352,physapi.obj,game,todo,PhysDeregisterAllModels
 0x0052D7D0,1392,physapi.obj,game,todo,PhysGetFriction
 0x0052DD40,192,physapi.obj,game,todo,PhysSetBaseFriction
-0x0052DE00,480,physapi.obj,game,todo,PhysPlayerJump
+0x0052DE00,480,physapi.obj,game,partial,PhysPlayerJump
 0x0052DFE0,208,physapi.obj,game,todo,PhysWakeUpAll
 0x0052E0B0,976,physapi.obj,game,todo,PhysObjMoveDir
 0x0052E480,560,physapi.obj,game,todo,PhysSpewInfo
@@ -7260,11 +7267,11 @@ address,size,module,category,status,name
 0x0052FEB0,224,phystest.obj,game,todo,PhysicsStopControl
 0x0052FF90,256,phmotion.obj,game,todo,public: __thiscall cPlayerMotion::cPlayerMotion(void)
 0x00530090,160,phmotion.obj,game,todo,public: __thiscall cPlayerMotion::~cPlayerMotion(void)
-0x00530130,304,phmotion.obj,game,todo,public: void __thiscall cPlayerMotion::Activate(enum ePlayerMotion)
+0x00530130,304,phmotion.obj,game,reconstructed,public: void __thiscall cPlayerMotion::Activate(enum ePlayerMotion)
 0x00530260,96,phmotion.obj,game,todo,"public: void __thiscall cPlayerMotion::SetOffset(short, struct mxs_vector *)"
-0x005302C0,112,phmotion.obj,game,todo,"public: void __thiscall cPlayerMotion::GetOffset(short, struct mxs_vector *)"
-0x00530330,800,phmotion.obj,game,todo,public: void __thiscall cPlayerMotion::Update(float)
-0x00530650,528,phmoapi.obj,game,todo,PhysAdjustPlayerHead
+0x005302C0,112,phmotion.obj,game,reconstructed,"public: void __thiscall cPlayerMotion::GetOffset(short, struct mxs_vector *)"
+0x00530330,800,phmotion.obj,game,reconstructed,public: void __thiscall cPlayerMotion::Update(float)
+0x00530650,528,phmoapi.obj,game,reconstructed,PhysAdjustPlayerHead
 0x00530860,64,phmoapi.obj,game,todo,InitPlayerMotion
 0x005308A0,80,phmoapi.obj,game,todo,TermPlayerMotion
 0x005308F0,32,phmoapi.obj,game,todo,ResetPlayerMotion
