@@ -95,15 +95,22 @@ set(THIEF_GAME_C_SOURCES
     Dark/cfgtool.c
 )
 set(THIEF_GAME_SOURCES
+    Dark/fcytagdb.cpp
     Dark/init.cpp
     Dark/main.cpp
+    Dark/motdb.cpp
+    Dark/motschem.cpp
+    Dark/motset.cpp
     Dark/movie.cpp
+    Dark/namemap.cpp
     Dark/objmodel.cpp
     Dark/pickgame.cpp
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/rendobj.cpp
+    Dark/tagdbdat.cpp
+    Dark/tagdbkey.cpp
     Dark/texmem.cpp
     Dark/wrbsp.cpp
     Dark/wrcast.cpp

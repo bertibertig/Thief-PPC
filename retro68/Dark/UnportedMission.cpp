@@ -26,6 +26,7 @@
 #include "texmem.h"
 #include "UnportedObjects.h"
 #include "UnportedCreatures.h"
+#include "motdb.h"
 #include "wrdb.h"
 
 // The player start: the PlayerFactory link's source object and its
@@ -87,7 +88,7 @@ static ITagFile *OpenGameSys(ITagFile *file)
     return TagFileOpen(path, kTagOpenRead);
 }
 
-int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj, cZipStorage *mesh)
+int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj, cZipStorage *mesh, cZipStorage *motions)
 {
     ITagFile *gam;
     char name[16], path[256];
@@ -130,7 +131,11 @@ int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj, cZipStor
     if (gam == NULL)
         ThiefLogAlways("mission: no game system");
     StandInLoadObjects(gam, file);
+    // MotionManagerLoad runs at startup in the original (motiondb.bin is
+    // not part of the mission); the stand-in loads it with the mission.
+    MotionManagerLoad(motions);
     StandInLoadCreatures(file);
+    StandInAnimateCreatures(0);
     if (gam)
         gam->Release();
     ThiefLogAlways("mission: objects read in %lu ms", (unsigned long)(GetTickCount() - start));

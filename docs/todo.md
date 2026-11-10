@@ -225,10 +225,13 @@ The stand-in startup loads the mission directly (as thiefref does with
       stretchy segments, lit per vertex, sorted by depth). Keepers, guard
       and ropes are in place, textured and lit. Not done before m3.4 can
       be ticked:
-      - Motions: the saved poses are the rest pose (arms spread); the
-        reference shows the idle motion. Needs the motion database
-        (`motions.crf`), the `mp` motion playback and the AI's choice of
-        idle motion.
+      - Motions: the humanoids play their idle motion `BH111o48`
+        (`motdb.cpp`, `motset.cpp`, 2026-11-10, host and PowerBook). The
+        AI's motor and its other motions (walk, turn, alert) come with
+        the AI. The keeper in the cross room raises its arms in the
+        reference: a different motion, not found yet.
+      - The guard wears a blue tabard in the reference: probably a
+        texture replacement property on the mesh, not read yet.
       - The reference software renderer draws the keeper's texture as
         coloured speckles; find out why (palette of mesh textures in
         8-bit?) and which is right.

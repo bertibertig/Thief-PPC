@@ -49,6 +49,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "motdb.h"
 #include "UnportedObjects.h"
 #include "tagfile.h"
 
@@ -181,12 +182,13 @@ static void MatMulVec(mxs_vector *out, const float *m, const mxs_vector *v)
 }
 
 // mp_apply_motion (0x006147E0) with the global position at zero and no
-// stop joint.
-// t/l: the torso and limb records; FALSE when a joint id is out of range.
-static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const uchar *l, int limbs)
+// stop joint: rot is the relative orientations (one per joint and the
+// root's). FALSE when a joint id is out of range.
+static int ApplyPose(sStandInCreature *c, const float (*rot)[4])
 {
     float q[CRET_MAX_JOINTS + 1][4], m[9];
-    int nj = c->numJoints, i, j, joint, parent, k, next;
+    int nj = c->numJoints, torsos = c->numTorsos, limbs = c->numLimbs, i, j, joint, parent, k, next;
+    const uchar *t = c->bones, *l = c->bones + torsos * TORSO_SIZE;
     mxs_vector v;
 
     memset(c->joint, 0, sizeof(c->joint));
@@ -194,7 +196,7 @@ static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const ucha
         q[i][0] = 1;
         q[i][1] = q[i][2] = q[i][3] = 0;
     }
-    memcpy(q[nj], c->rel[nj], sizeof(q[nj]));
+    memcpy(q[nj], rot[nj], sizeof(q[nj]));
     for (i = 0; i < torsos; ++i, t += TORSO_SIZE) {
         joint = (int)LE32(t);
         parent = (int)LE32(t + 4);
@@ -202,9 +204,9 @@ static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const ucha
         if (joint < 0 || joint >= nj || parent >= i || k < 0 || k > TORSO_POINTS)
             return FALSE;
         if (parent < 0)
-            QuatMul(q[joint], c->rel[joint], q[nj]);
+            QuatMul(q[joint], rot[joint], q[nj]);
         else
-            QuatMul(q[joint], c->rel[joint], q[LE32(t - (i - parent) * TORSO_SIZE)]);
+            QuatMul(q[joint], rot[joint], q[LE32(t - (i - parent) * TORSO_SIZE)]);
         CretQuatToMatrix(m, q[joint]);
         for (j = 0; j < k; ++j) {
             int id = (int)LE32(t + 12 + j * 4);
@@ -233,7 +235,7 @@ static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const ucha
             next = (short)LE16(l + 12 + (j + 1) * 2);
             if (joint < 0 || joint >= nj || next < 0 || next >= nj)
                 return FALSE;
-            QuatMul(q[joint], c->rel[joint], q[prev]);
+            QuatMul(q[joint], rot[joint], q[prev]);
             LEVector(l + 46 + j * 12, &seg);
             len = LEFloat(l + 46 + LIMB_SEGS * 12 + j * 4);
             seg.x *= len;
@@ -250,6 +252,82 @@ static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const ucha
     for (i = 0; i < nj; ++i)
         CretQuatToMatrix(c->orient[i], q[i]);
     return TRUE;
+}
+
+// The motion an idle creature plays. The original's AI asks its motor for
+// the Stand action (aibasact.cpp kAIAT_Stand): the motion coordinator
+// finds the actor type's best schema for the tag Stand 0, and the ground
+// locomotion maneuver (mvrgloco.cpp) plays the gait's stride motion of it,
+// offset 0 for a standing biped. Humanoids only (actor type
+// kDATYPE_Humanoid, database category 0); the AI's other tags (alertness,
+// weapon) and idle gestures are not there yet.
+static int IdleMotion(const sStandInCreature *c)
+{
+    sTagDBInputTag tag;
+    const cMotionSchema *schema;
+
+    if (c->type != kCretHumanoid || (tag.type = (ulong)MotionDatabaseTagToken("Stand")) == (ulong)-1)
+        return -1;
+    tag.value = 0;
+    tag.flags = 0;
+    tag.weight = 0;
+    schema = MotionDatabaseGetBestMatch(0, &tag, 1);
+    return MotionSchemaGetMotion(schema, 0);
+}
+
+// mp_update for one motion playing from the start, looping (the maneuver
+// starts it again when it ends): mp_evaluate_motion (0x00614E90) takes the
+// nearest whole frame; component 0 is the butt's translation from the
+// start, turned by the base heading (the root's saved orientation) and
+// added to the base position, the others are joint rotations
+// (mp_get_motion_data 0x00614AD0). The root keeps the base orientation
+// (MotRootRotCallback: no turn in a stand motion).
+static void PoseFromMotion(sStandInCreature *c, unsigned long ms)
+{
+    const sMpsMotion *m = MotionSetGet(c->motion);
+    float rot[CRET_MAX_JOINTS + 1][4], mat[9], frame;
+    mxs_vector xlat, butt;
+    int nj = c->numJoints, i;
+
+    if (m == NULL || m->numComponents < 1 || m->numFrames < 1)
+        return;
+    frame = fmodf((float)ms * (float)m->freq / 1000.0f, m->numFrames);
+    frame = floorf(frame + 0.5f);
+    if (frame > m->numFrames - 1)
+        frame = 0;
+    memcpy(rot, c->rel, sizeof(float) * 4 * (nj + 1));
+    for (i = 1; i < m->numComponents; ++i)
+        if (m->components[i].joint >= 0 && m->components[i].joint < nj)
+            MotCompRot(m, &m->components[i], frame, rot[m->components[i].joint]);
+    MotCompXlat(m, &m->components[0], frame, &xlat);
+    CretQuatToMatrix(mat, rot[nj]);
+    MatMulVec(&butt, mat, &xlat);
+    if (!ApplyPose(c, rot))
+        return;
+    for (i = 0; i < nj; ++i) {
+        c->joint[i].x += c->pos.x + butt.x;
+        c->joint[i].y += c->pos.y + butt.y;
+        c->joint[i].z += c->pos.z + butt.z;
+    }
+}
+
+int StandInAnimateCreatures(unsigned long ms)
+{
+    int i, changed = FALSE;
+
+    for (i = 0; i < s_nCreatures; ++i)
+        if (s_pCreature[i].motion >= 0) {
+            PoseFromMotion(&s_pCreature[i], ms);
+            changed = TRUE;
+        }
+    return changed;
+}
+
+int StandInCreatureAnimated(long obj)
+{
+    const sStandInCreature *c = StandInCreature(obj);
+
+    return c != NULL && c->motion >= 0;
 }
 
 static const sStandInObject *FindObject(long obj)
@@ -287,7 +365,7 @@ int StandInLoadCreatures(ITagFile *mis)
     s_pCreature = (sStandInCreature *)f_malloc(sizeof(sStandInCreature) * (count > 0 ? count : 1));
     for (i = 0; i < count && p + 16 <= size; ++i) {
         sStandInCreature *c = &s_pCreature[s_nCreatures];
-        const uchar *torsos, *limbs;
+        const uchar *torsos;
         long nt, nl, buf;
         int j, nj;
         const sStandInObject *o;
@@ -300,7 +378,6 @@ int StandInLoadCreatures(ITagFile *mis)
         if (nt < 1 || nl < 0 || nt > 16 || nl > 16 || p + nt * TORSO_SIZE + nl * LIMB_SIZE + 4 > size)
             break;
         torsos = b + p;
-        limbs = torsos + nt * TORSO_SIZE;
         p += nt * TORSO_SIZE + nl * LIMB_SIZE + 4;
         if (version >= 4)
             p += 4 + 12 + 36;
@@ -332,16 +409,26 @@ int StandInLoadCreatures(ITagFile *mis)
                         : c->type == kCretRope && nj == 9    ? s_aRopeParents
                                                              : NULL;
             o = FindObject(c->obj);
-            if (c->parent && o && ApplyPose(c, torsos, (int)nt, limbs, (int)nl)) {
+            c->numTorsos = (int)nt;
+            c->numLimbs = (int)nl;
+            c->bones = (uchar *)f_malloc(nt * TORSO_SIZE + nl * LIMB_SIZE);
+            memcpy(c->bones, torsos, nt * TORSO_SIZE + nl * LIMB_SIZE);
+            c->motion = -1;
+            if (c->parent && o && ApplyPose(c, c->rel)) {
                 // MoveButt: the butt (root, at zero) to the object.
+                c->pos = o->pos;
                 for (j = 0; j < nj; ++j) {
                     c->joint[j].x += o->pos.x;
                     c->joint[j].y += o->pos.y;
                     c->joint[j].z += o->pos.z;
                 }
-                ThiefLog("creatures: obj %ld type %d at %.1f %.1f %.1f", c->obj, c->type, o->pos.x, o->pos.y, o->pos.z);
+                c->motion = IdleMotion(c);
+                ThiefLog("creatures: obj %ld type %d at %.1f %.1f %.1f, motion %s", c->obj, c->type, o->pos.x,
+                         o->pos.y, o->pos.z, c->motion >= 0 ? MotionSetName(c->motion) : "none");
                 ++s_nCreatures;
             } else {
+                f_free(c->bones);
+                c->bones = NULL;
                 ThiefLogAlways("creatures: obj %ld type %d (%d joints) left out", c->obj, c->type, nj);
             }
         }
@@ -354,6 +441,11 @@ int StandInLoadCreatures(ITagFile *mis)
 
 void StandInFreeCreatures(void)
 {
+    int i;
+
+    for (i = 0; i < s_nCreatures; ++i)
+        if (s_pCreature[i].bones)
+            f_free(s_pCreature[i].bones);
     if (s_pCreature)
         f_free(s_pCreature);
     s_pCreature = NULL;

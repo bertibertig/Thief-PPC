@@ -517,11 +517,11 @@ address,size,module,category,status,name
 0x004123E0,208,fcytagdb.obj,game,todo,"public: virtual void __thiscall cFancyTagDatabase::InsertData(int, class ITagDBKeySet *, struct sTagDBData)"
 0x004124B0,80,fcytagdb.obj,game,todo,public: virtual unsigned long __thiscall cFancyTagDatabase::RegisterTag(struct sTagInfo const *)
 0x00412500,80,fcytagdb.obj,game,todo,public: virtual struct sTagInfo const * __thiscall cFancyTagDatabase::GetTagInfo(unsigned long) const
-0x00412550,224,fcytagdb.obj,game,todo,public: virtual int __thiscall cFancyTagDatabase::Load(struct ITagFile *)
+0x00412550,224,fcytagdb.obj,game,partial,public: virtual int __thiscall cFancyTagDatabase::Load(struct ITagFile *)
 0x00412630,160,fcytagdb.obj,game,todo,public: virtual int __thiscall cFancyTagDatabase::Save(struct ITagFile *)
 0x004126D0,112,fcytagdb.obj,game,todo,public: virtual void __thiscall cFancyTagDatabase::Swizzle(void (__cdecl *)(class cTagDBKey *))
 0x00412740,368,fcytagdb.obj,game,todo,public: virtual void __thiscall cFancyTagDatabase::SwizzleRequiredFlags(class cTagRemapper *)
-0x004128B0,208,fcytagdb.obj,game,todo,"public: virtual int __thiscall cFancyTagDatabase::GetMatches(int, class cTagDBInput *, class cTagDBOutput *)"
+0x004128B0,208,fcytagdb.obj,game,partial,"public: virtual int __thiscall cFancyTagDatabase::GetMatches(int, class cTagDBInput *, class cTagDBOutput *)"
 0x00412980,32,fcytagdb.obj,game,todo,class IFancyTagDatabase * __cdecl NewIFancyTagDatabase(int)
 0x004129A0,288,filetool.obj,game,todo,diskPathMunge
 0x00412AC0,160,filetool.obj,game,todo,attachPostfix
@@ -965,7 +965,7 @@ address,size,module,category,status,name
 0x00423E60,80,namemap.obj,game,todo,public: struct Label * __thiscall cNameMap::NameFromID(int)
 0x00423EB0,96,namemap.obj,game,todo,public: int __thiscall cNameMap::IDFromName(struct Label const *)
 0x00423F10,224,namemap.obj,game,todo,public: void __thiscall cNameMap::Save(struct ITagFile *)
-0x00423FF0,304,namemap.obj,game,todo,public: void __thiscall cNameMap::Load(struct ITagFile *)
+0x00423FF0,304,namemap.obj,game,partial,public: void __thiscall cNameMap::Load(struct ITagFile *)
 0x00424120,80,namemap.obj,game,todo,public: void __thiscall cNameMap::Clear(void)
 0x00424170,400,namemap.obj,game,todo,protected: void __thiscall cNameMap::UpdateBounds(int)
 0x00424300,128,namemap.obj,game,todo,protected: void __thiscall cNameMap::CrossIndex(int)
@@ -2224,7 +2224,7 @@ address,size,module,category,status,name
 0x00455A00,96,subscrip.obj,game,todo,"public: virtual void __thiscall cHashSet<class cSubscription *, int const *, class cHashFunctions>::DestroyAll(void)"
 0x00455A60,32,subscrip.obj,game,todo,"protected: virtual int __thiscall cHashSet<class cSubscription *, int const *, class cHashFunctions>::IsEqual(struct tHashSetKey__*, struct tHashSetKey__*) const"
 0x00455A80,16,subscrip.obj,game,todo,"protected: virtual unsigned int __thiscall cHashSet<class cSubscription *, int const *, class cHashFunctions>::Hash(struct tHashSetKey__*) const"
-0x00455A90,80,tagdbdat.obj,game,todo,public: void __thiscall cBranch::Load(struct ITagFile *)
+0x00455A90,80,tagdbdat.obj,game,partial,public: void __thiscall cBranch::Load(struct ITagFile *)
 0x00455AE0,32,tagdbdat.obj,game,todo,public: void __thiscall cBranch::Save(struct ITagFile *)
 0x00455B00,16,tagdbdat.obj,game,todo,public: void __thiscall cBranch::Clear(void)
 0x00455B10,32,tagdbdat.obj,game,todo,public: __thiscall cTagDBDatabase::cTagDBDatabase(void)
@@ -2241,13 +2241,13 @@ address,size,module,category,status,name
 0x00456060,512,tagdbdat.obj,game,todo,"protected: int __thiscall cTagDBDatabase::MatchSubsetRecursively(class cTagDBInput *, class cTagDBOutput *, int, float)"
 0x00456260,80,tagdbdat.obj,game,todo,"public: virtual int __thiscall cTagDBDatabase::MatchSet(class cTagDBInput *, class cTagDBOutput *)"
 0x004562B0,496,tagdbdat.obj,game,todo,"protected: int __thiscall cTagDBDatabase::MatchSetRecursively(class cTagDBInput *, class cTagDBOutput *, int, float)"
-0x004564A0,80,tagdbdat.obj,game,todo,"public: virtual int __thiscall cTagDBDatabase::MatchPartialSet(class cTagDBInput *, class cTagDBOutput *)"
-0x004564F0,640,tagdbdat.obj,game,todo,"protected: int __thiscall cTagDBDatabase::MatchPartialSetRecursively(class cTagDBInput *, class cTagDBOutput *, int, float)"
+0x004564A0,80,tagdbdat.obj,game,partial,"public: virtual int __thiscall cTagDBDatabase::MatchPartialSet(class cTagDBInput *, class cTagDBOutput *)"
+0x004564F0,640,tagdbdat.obj,game,partial,"protected: int __thiscall cTagDBDatabase::MatchPartialSetRecursively(class cTagDBInput *, class cTagDBOutput *, int, float)"
 0x00456770,160,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::TransformData(void (__cdecl *)(struct sTagDBData *))
 0x00456810,144,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::TransformKeys(void (__cdecl *)(class cTagDBKey *))
 0x004568A0,112,tagdbdat.obj,game,todo,public: virtual class ITagDBDatabase * __thiscall cTagDBDatabase::CopyWithFilter(void (__cdecl *)(class cTagDBKey *))
 0x00456910,544,tagdbdat.obj,game,todo,"protected: void __thiscall cTagDBDatabase::CopyWithFilterRecursively(class cTagDBDatabase *, void (__cdecl *)(class cTagDBKey *), class cDynArray<class cTagDBKey> *, int)"
-0x00456B30,272,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::Load(struct ITagFile *)
+0x00456B30,272,tagdbdat.obj,game,partial,public: virtual void __thiscall cTagDBDatabase::Load(struct ITagFile *)
 0x00456C40,160,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::Save(struct ITagFile *)
 0x00456CE0,112,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::Clear(void)
 0x00456D50,16,tagdbdat.obj,game,todo,public: virtual void __thiscall cTagDBDatabase::Dump(void)
@@ -2255,7 +2255,7 @@ address,size,module,category,status,name
 0x00457050,32,tagdbdat.obj,game,todo,class ITagDBDatabase * __cdecl NewITagDBDatabase(void)
 0x00457070,64,tagdbdat.obj,game,todo,"public: class cBranch & __thiscall cDABase<class cBranch, 1, class cDAClsSrvFns<class cBranch>>::operator[](int)"
 0x004570B0,224,tagdbin.obj,game,todo,public: void __thiscall cTagDBInput::Sort(void)
-0x00457190,272,tagdbkey.obj,game,todo,public: int __thiscall cTagDBKey::Match(class cTagDBInputTag const *) const
+0x00457190,272,tagdbkey.obj,game,partial,public: int __thiscall cTagDBKey::Match(class cTagDBInputTag const *) const
 0x004572A0,32,tagdbkst.obj,game,todo,public: __thiscall cTagDBKeySet::cTagDBKeySet(void)
 0x004572C0,0,tagdbkst.obj,game,todo,public: virtual void * __thiscall cTagDBKeySet::`vector deleting dtor'(unsigned int)
 0x004572C0,32,tagdbkst.obj,game,todo,public: virtual void * __thiscall cTagDBKeySet::`scalar deleting dtor'(unsigned int)
@@ -7430,9 +7430,9 @@ address,size,module,category,status,name
 0x00535370,192,motdb.obj,game,todo,private: void __thiscall cMotionDatabase::Clear(void)
 0x00535430,64,motdb.obj,game,todo,public: void __thiscall cMotionDatabase::TokenLocalToGlobal(class cTagDBKey *)
 0x00535470,64,motdb.obj,game,todo,public: void __thiscall cMotionDatabase::TokenGlobalToLocal(class cTagDBKey *)
-0x005354B0,512,motdb.obj,game,todo,"public: virtual int __thiscall cMotionDatabase::GetBestMatch(int, class cTagDBInput *, class cMotionSchema **, enum eMotDBMatchType)"
+0x005354B0,512,motdb.obj,game,partial,"public: virtual int __thiscall cMotionDatabase::GetBestMatch(int, class cTagDBInput *, class cMotionSchema **, enum eMotDBMatchType)"
 0x005356B0,256,motdb.obj,game,todo,public: virtual int __thiscall cMotionDatabase::BuildFromAscii(void)
-0x005357B0,352,motdb.obj,game,todo,public: virtual int __thiscall cMotionDatabase::Load(struct ITagFile *)
+0x005357B0,352,motdb.obj,game,partial,public: virtual int __thiscall cMotionDatabase::Load(struct ITagFile *)
 0x00535910,224,motdb.obj,game,todo,public: virtual int __thiscall cMotionDatabase::Save(struct ITagFile *)
 0x005359F0,80,motdb.obj,game,todo,public: virtual void __thiscall cMotionDatabase::CreateTagDatabase(int)
 0x00535A40,112,motdb.obj,game,todo,"public: virtual void __thiscall cMotionDatabase::RegisterTag(struct Label const *, struct sTagInfo const *)"
@@ -7451,18 +7451,18 @@ address,size,module,category,status,name
 0x00536140,112,motdmnge.obj,game,todo,MotDmngeUnlock
 0x005362C0,80,motmngr.obj,game,todo,MotionManagerInit
 0x00536310,64,motmngr.obj,game,todo,MotionManagerClose
-0x00536350,272,motmngr.obj,game,todo,MotionManagerLoad
+0x00536350,272,motmngr.obj,game,partial,MotionManagerLoad
 0x00536460,48,motschem.obj,game,todo,public: __thiscall cMotionSchema::cMotionSchema(void)
 0x00536490,64,motschem.obj,game,todo,public: __thiscall cMotionSchema::~cMotionSchema(void)
 0x005364D0,96,motschem.obj,game,todo,public: int __thiscall cMotionSchema::GetRandomMotion(int *) const
 0x00536530,144,motschem.obj,game,todo,"public: int __thiscall cMotionSchema::GetRandomMotionInRange(int, int, int *) const"
-0x005365C0,80,motschem.obj,game,todo,"public: int __thiscall cMotionSchema::GetMotion(int, int *) const"
+0x005365C0,80,motschem.obj,game,partial,"public: int __thiscall cMotionSchema::GetMotion(int, int *) const"
 0x00536610,176,motschem.obj,game,todo,public: int __thiscall cMotionSchema::Save(struct ITagFile *)
-0x005366C0,208,motschem.obj,game,todo,"public: int __thiscall cMotionSchema::Load(struct ITagFile *, class cNameMap *)"
+0x005366C0,208,motschem.obj,game,partial,"public: int __thiscall cMotionSchema::Load(struct ITagFile *, class cNameMap *)"
 0x00536790,128,motschem.obj,game,todo,"public: void __thiscall cMotionSchema::AddMotion(struct Label const *, struct sMotStuff const *)"
 0x00536810,240,motschem.obj,game,todo,public: void __thiscall cMotionSchema::SetupRunTimeData(class cNameMap *)
 0x00536900,96,motset.obj,game,todo,public: __thiscall cMpsMotion::cMpsMotion(struct mps_motion *)
-0x00536960,256,motset.obj,game,todo,public: void __thiscall cMpsMotion::Read(struct ITagFile *)
+0x00536960,256,motset.obj,game,partial,public: void __thiscall cMpsMotion::Read(struct ITagFile *)
 0x00536A60,160,motset.obj,game,todo,public: void __thiscall cMpsMotion::Write(struct ITagFile *)
 0x00536B00,160,motset.obj,game,todo,public: __thiscall cMotionSet::cMotionSet(void)
 0x00536BA0,0,motset.obj,game,todo,public: virtual void * __thiscall IMotionSet::`vector deleting dtor'(unsigned int)
@@ -7487,7 +7487,7 @@ address,size,module,category,status,name
 0x00537280,544,motset.obj,game,todo,"private: void __thiscall cMotionSet::HackComputeMotPhys(int, int)"
 0x005374A0,304,motset.obj,game,todo,private: void __thiscall cMotionSet::SetupRunTimeData(void)
 0x005375D0,80,motset.obj,game,todo,private: void __thiscall cMotionSet::DippyComputeAllMotPhys(void)
-0x00537620,384,motset.obj,game,todo,public: virtual int __thiscall cMotionSet::Load(struct ITagFile *)
+0x00537620,384,motset.obj,game,partial,public: virtual int __thiscall cMotionSet::Load(struct ITagFile *)
 0x005377A0,224,motset.obj,game,todo,public: virtual int __thiscall cMotionSet::Save(struct ITagFile *)
 0x00537880,80,motset.obj,game,todo,"public: virtual int __thiscall cMotionSet::GetRunHandle(int, int *)"
 0x005378D0,176,motset.obj,game,todo,public: virtual void __thiscall cMotionSet::Clear(void)
@@ -7495,7 +7495,7 @@ address,size,module,category,status,name
 0x00537D90,224,motset.obj,game,todo,"private: int __thiscall cMotionSet::SetupMotion(struct Label const *, int, int *)"
 0x00537E70,128,motset.obj,game,todo,"public: virtual void __thiscall cMotionSet::RegisterVirtualMotion(struct Label const *, struct mps_motion const *)"
 0x00537EF0,544,motset.obj,game,todo,class IMotionSet * __cdecl NewMotionSet(void)
-0x00538110,944,motset.obj,game,todo,MotCompRotCallback
+0x00538110,944,motset.obj,game,partial,MotCompRotCallback
 0x005384C0,64,motset.obj,game,todo,"public: static void __cdecl cDAClsSrvFns<class cMpsMotion>::PostSetSize(class cMpsMotion *, unsigned int, unsigned int)"
 0x00538500,32,motset.obj,game,todo,public: void * __thiscall cMpsMotion::`scalar deleting dtor'(unsigned int)
 0x00538520,48,motset.obj,game,todo,"protected: int __thiscall cDABase<class cMpsMotion, 4, class cDAClsSrvFns<class cMpsMotion>>::Resize(unsigned int)"
@@ -12913,17 +12913,17 @@ address,size,module,category,status,name
 0x006139A0,48,qt.obj,tech,todo,quat_mag
 0x006139D0,464,mpmot.obj,tech,todo,mp_start_motion
 0x00613BA0,176,mpmot.obj,tech,todo,mp_alloc_motion
-0x00613C50,352,mpmot.obj,tech,todo,mp_setup_motion
+0x00613C50,352,mpmot.obj,tech,partial,mp_setup_motion
 0x00613DB0,176,mpmot.obj,tech,todo,mp_stop_all_motions
 0x00613E60,176,mpmot.obj,tech,todo,mp_setup_current_pose
 0x00613F10,32,mpmot.obj,tech,todo,mp_get_main_motion
 0x00613F30,80,mpmot.obj,tech,todo,mp_get_xlat_at_frame
 0x00613F80,192,mpupdate.obj,tech,todo,mp_make_callbacks
 0x00614040,96,mpupdate.obj,tech,todo,mp_initial_update
-0x006140A0,1120,mpupdate.obj,tech,todo,mp_update
+0x006140A0,1120,mpupdate.obj,tech,partial,mp_update
 0x00614500,736,mpupdate.obj,tech,todo,mp_update_list
 0x006147E0,752,mpupdate.obj,tech,partial,mp_apply_motion
-0x00614AD0,208,mpupdate.obj,tech,todo,mp_get_motion_data
+0x00614AD0,208,mpupdate.obj,tech,partial,mp_get_motion_data
 0x00614BA0,288,mpupdate.obj,tech,todo,mp_change_heading
 0x00614CC0,224,mpupdate.obj,tech,todo,mp_kill_motions
 0x00614DA0,16,mpstack.obj,tech,todo,mp_stack_init
@@ -12931,7 +12931,7 @@ address,size,module,category,status,name
 0x00614DD0,32,mpstack.obj,tech,todo,mp_stack_pop
 0x00614DF0,96,mpstack.obj,tech,todo,mp_evaluate_motions
 0x00614E50,64,mpstack.obj,tech,todo,mp_evaluate_stack
-0x00614E90,752,mpstack.obj,tech,todo,mp_evaluate_motion
+0x00614E90,752,mpstack.obj,tech,partial,mp_evaluate_motion
 0x00615180,272,mpstack.obj,tech,todo,mp_evaluate_transition
 0x00615290,160,mpstack.obj,tech,todo,mp_blend_motions
 0x00615330,624,mpstack.obj,tech,todo,mp_place_effector

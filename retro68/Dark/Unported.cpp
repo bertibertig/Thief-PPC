@@ -270,6 +270,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
     sPortDebugCamera camera;
     sPortalStats stats;
     ulong serial = (ulong)-1, newSerial, frames = 0, frameTime = 0, benchTime = 0;
+    ulong simTime = 0;
     DWORD last = GetTickCount(), now, start;
     int first = TRUE, bench, benchTotal, benchCells = 0, benchPolys = 0, benchSurfaces = 0;
 
@@ -315,6 +316,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
             if (dt > 0.2f)
                 dt = 0.2f;
             MoveCamera(&camera, dt);
+            simTime += (ulong)(dt * 1000.0f);
             // bench N: a whole turn in N frames.
             if ((bench = PortDebugBenchFrames(&benchTotal)) > 0) {
                 camera.heading += 360.0f / benchTotal;
@@ -330,6 +332,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
         if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
             continue;
         start = GetTickCount();
+        rendobj_update(simTime);
         portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);
         offscreen->Unlock(NULL);
         s_pPrimary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);
@@ -446,12 +449,16 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
         zip = OpenArchive("fam.crf");
         {
             // The object models and their textures (obj.crf), the AI and
-            // creature meshes (mesh.crf).
+            // creature meshes (mesh.crf), the motions' capture data
+            // (motions.crf).
             cZipStorage *obj = OpenArchive("obj.crf");
             cZipStorage *mesh = OpenArchive("mesh.crf");
+            cZipStorage *motions = OpenArchive("motions.crf");
 
-            if (StandInLoadMission(mission, zip, obj, mesh))
+            if (StandInLoadMission(mission, zip, obj, mesh, motions))
                 StandInGameMode(directDraw);
+            if (motions)
+                motions->Release();
             if (mesh)
                 mesh->Release();
             if (obj)

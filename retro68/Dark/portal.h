@@ -35,5 +35,7 @@ void portal_flush_surfaces(void);
 // the object stand-in and the textures are loaded.
 void rendobj_init_mission(void);
 void rendobj_free(void);
+// The creatures' motions at sim time ms (before each frame).
+void rendobj_update(unsigned long ms);
 
 #endif

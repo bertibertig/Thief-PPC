@@ -548,9 +548,25 @@ extra content later).
     joint quaternion is the identity, only the root is turned, and the
     motion lists are empty. The arms are spread.
   - In the reference, the keeper in the cross room stands with its arms
-    down: the AI starts its idle motion as the game begins. So matching
-    the reference needs the motion system (motion database, `mp`
-    motions, the AI's motor). Until then the port shows the rest pose.
+    down: the AI starts its idle motion as the game begins.
+- **Motions** (format in `re/formats/motion.md`): `motiondb.bin` (block
+  "MotDBase" 1.8) holds the motion set (554 motions), 113 tags, 9 actor
+  types, the tag trees and 457 schemas. The capture data is
+  `<name>_.mc` in `res/motions.crf`.
+  - The idle motion: the humanoid tree (actor type 0) matched with the
+    tag `Stand` (value 0) gives a schema whose first motion is
+    `BH111o48`. The community's motion schema sources (`.mos`) agree.
+  - The port plays it looped from the mission's start for the four
+    humanoids (`StandInAnimateCreatures`, a stand-in for the AI motor);
+    ropes have no motion. A creature in view is posed again each frame.
+    Its lights stay the ones chosen for its position.
+  - Checked against thiefref at the library guard (obj 119): arms down,
+    sword hanging in the right hand, as in the reference.
+  - The guard's clothes differ: the reference shows a blue tabard with an
+    emblem, the port the mesh's own textures. This is most likely a
+    texture replacement property on the guard (todo).
+  - On the PowerBook the frame time at the keeper is unchanged (52 ms,
+    `bench 72`).
 - **Segment transforms** (`mm_transform_seg_any` 0x0062C840):
   - Rigid segments use the joint's position and orientation
     (`cCreature::MeshJointPosCallback` 0x00540940).

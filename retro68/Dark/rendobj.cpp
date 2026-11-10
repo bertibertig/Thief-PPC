@@ -64,6 +64,12 @@
 #define MAX_NEAR 4
 #define MAX_USED 8
 
+struct sUsedLight {
+    mxs_vector loc;             // near: position, far: direction × bright / dist²
+    float bright;
+    int near;
+};
+
 struct sRendObj {
     const sStandInObject *obj;
     sMdModel *model;            // or
@@ -76,6 +82,12 @@ struct sRendObj {
     mxs_vector *normal;         // polygon normals in world space (mesh: per polygon)
     float *normalOffset;        // normal·(subobject origin) (mesh: minus the plane's d)
     float *light;               // per light entry (mesh: vertex), 0..1
+    // The lights chosen for the object (ml_multi_set_lights_for_object).
+    sUsedLight used[MAX_USED];
+    int numUsed, ambientOnly, unlit;
+    float ambient;
+    int animated;               // a creature whose motion plays
+    ulong stamp;                // the frame its mesh was posed for
 };
 
 // A mesh polygon to draw and its depth (sortpoly.c: the sum of the
@@ -88,6 +100,7 @@ struct sSortPgon {
 static sRendObj *s_pObj;
 static int s_nObj;
 static int s_nShadowed, s_nLit;
+static ulong s_nStamp;                 // bumped when the creatures move
 
 // Camera-space points and the normals' camera side of the object drawn.
 static sPortalPoint *s_pCam;
@@ -354,12 +367,6 @@ static float Spotlight(const mxs_vector *loc, const mls_multi_light *l)
     return (dot - l->outer) / (l->inner - l->outer);
 }
 
-struct sUsedLight {
-    mxs_vector loc;             // near: position, far: direction × bright / dist²
-    float bright;
-    int near;
-};
-
 // The light entries: the md model's light entries, a mesh's vertices.
 static int LightCount(const sRendObj *r)
 {
@@ -382,28 +389,31 @@ static float LightIllum(const sRendObj *r, int k)
     return r->model->mats[r->model->lights[k].mat].illum * r->obj->selfIllum;
 }
 
-static void LightObject(sRendObj *r)
+// The lights for the object at its position (once: the objects do not
+// move; a creature's vertices move but its lights stay those of its
+// position).
+static void ChooseLights(sRendObj *r)
 {
     const sStandInObject *o = r->obj;
-    int count = LightCount(r);
     mls_multi_light in[MAX_LIGHTS];
-    sUsedLight used[MAX_USED];
+    sUsedLight *used = r->used;
     float farBright[MAX_LIGHTS], total = 0, added = 0, ambient = StandInMissionAmbient();
     uchar order[MAX_LIGHTS], isNear[MAX_LIGHTS];
-    int n = 0, numUsed = 0, numNear = 0, ambientOnly = FALSE, i, j, k;
+    int n = 0, numUsed = 0, numNear = 0, i, j;
     Location loc;
     int cell;
 
+    r->ambientOnly = r->unlit = FALSE;
+    r->numUsed = 0;
     if (o->hasExtraLight) {
         ambient += o->extraLight;
         if (ambient > 1.0f)
             ambient = 1.0f;
         if (!o->extraAdditive)
-            ambientOnly = TRUE;
+            r->ambientOnly = TRUE;
     }
     if (o->renderType == kRenderUnlit) {
-        for (k = 0; k < count; ++k)
-            r->light[k] = 1.0f;
+        r->unlit = TRUE;
         return;
     }
     loc.vec = o->pos;
@@ -483,7 +493,22 @@ static void LightObject(sRendObj *r)
     }
     for (; i < n; ++i)
         ambient += farBright[order[i]] * 0.5f;
-    // ml_multi_light_cback per light entry (normals waiting in r->light).
+    r->numUsed = numUsed;
+    r->ambient = ambient;
+}
+
+// ml_multi_light_cback per light entry (normals waiting in r->light).
+static void ShadeObject(sRendObj *r)
+{
+    const sUsedLight *used = r->used;
+    float ambient = r->ambient;
+    int count = LightCount(r), numUsed = r->numUsed, ambientOnly = r->ambientOnly, i, k;
+
+    if (r->unlit) {
+        for (k = 0; k < count; ++k)
+            r->light[k] = 1.0f;
+        return;
+    }
     for (k = 0; k < count; ++k) {
         mxs_vector nrm, p;
         float out = ambient, illum;
@@ -716,7 +741,10 @@ void rendobj_init_mission(void)
             r->light = (float *)f_malloc(sizeof(float) * 3 * (nv + 1));
             ObjectTrans(o, &t);
             TransformMesh(r, &t);
-            LightObject(r);
+            ChooseLights(r);
+            ShadeObject(r);
+            r->animated = StandInCreatureAnimated(o->obj);
+            r->stamp = s_nStamp;
             WorldBox(r, &t);
             FindCells(r);
             if (r->numCells == 0) {
@@ -752,7 +780,8 @@ void rendobj_init_mission(void)
         memset(r->light, 0, sizeof(float) * 3 * (m->numLights + 1));
         ObjectTrans(o, &t);
         TransformSubobj(r, &t, 0, 0);
-        LightObject(r);
+        ChooseLights(r);
+        ShadeObject(r);
         WorldBox(r, &t);
         FindCells(r);
         if (r->numCells == 0) {
@@ -959,13 +988,29 @@ static void RenderMesh(const sRendObj *r, const sPortalClip *clip)
     }
 }
 
+// The creatures' motions at sim time ms: a creature that is drawn is posed
+// again when its frame is stale (its lights stay those of its position).
+void rendobj_update(unsigned long ms)
+{
+    if (StandInAnimateCreatures(ms))
+        ++s_nStamp;
+}
+
 void rendobj_render(int i, const sPortalClip *clip)
 {
-    const sRendObj *r = &s_pObj[i];
+    sRendObj *r = &s_pObj[i];
     const sMdModel *m = r->model;
     int k;
 
     if (r->mesh) {
+        if (r->animated && r->stamp != s_nStamp) {
+            sTrans t;
+
+            ObjectTrans(r->obj, &t);
+            TransformMesh(r, &t);
+            ShadeObject(r);
+            r->stamp = s_nStamp;
+        }
         ++portal_stats.objects;
         RenderMesh(r, clip);
         return;
