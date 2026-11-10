@@ -1,0 +1,23 @@
+# m3.8: water in the software renderer: the pool of the training mission
+# from above (the transparent water/ surface over the floor seen through
+# the haze clut) and from inside (the world above through the haze), the
+# same as
+#   tools/thiefref.sh goto pool_above   (and key l: the game's dump)
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_8.txt --mission 1
+timeout 240
+fly 1
+wait 3000
+goto -7.00,204.00,3.00,270.0,0.0,0.0
+wait 1500
+shot m3_8_pool_above
+goto -7.00,195.00,-5.00,270.0,-20.0,0.0
+wait 1500
+shot m3_8_pool_under
+bench 72
+wait 45000
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m3_8_start_room
+mark m3_8 done
+quit

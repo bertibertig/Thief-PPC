@@ -10,3 +10,5 @@ big_hall       -120.00 75.00 5.60  90.0 0.0 0.0  # large dark hall north of the 
 archery_yard   -140.00 220.00 5.60 180.0 0.0 0.0  # open yard: sky, targets, brick walls
 sky_view          0.00 270.00 26.60 90.0 0.0 0.0  # nothing but sky (sky renderer)
 wood_room      -180.00 280.00 5.60  90.0 0.0 0.0  # wooden room, skylight
+pool_above       -7.00 204.00 3.00  270.0 0.0 0.0  # above the flowing pool, looking along it (water surface, haze)
+pool_under       -7.00 195.00 -5.00 270.0 -20.0 0.0 # in the pool, looking up through the surface

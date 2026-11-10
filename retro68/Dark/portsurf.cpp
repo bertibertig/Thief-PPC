@@ -16,6 +16,12 @@
 // their current intensity (animlgt.cpp). The original keeps the surfaces in a
 // fixed pool; this cache frees the ones the last frame did not use when
 // its budget runs out.
+//
+// Cluts: the 8-bit mappers send each pixel through the cell's g2pt_clut
+// (water haze). Here a clut becomes 16-bit tables once (the palette and
+// the light rows through it, a few kept by content), and a surface is
+// built through its cell's tables, so it costs nothing per pixel; a
+// surface seen through another clut is built again.
 
 #include "portal_.h"
 
@@ -28,6 +34,12 @@
 tPortalLtab portal_ltab;
 const ushort *portal_cur_anim_light_index_list;
 ushort portal_unlit[256];
+const sPortalClut16 *portal_cur_clut;
+
+#define CLUT16_CACHE 4
+static sPortalClut16 s_aClut16[CLUT16_CACHE];
+static int s_nClut16Next;
+static ulong s_nClut16Serial;
 
 #define MAX_SURFACES 8192
 #define SURFACE_BUDGET (4L * 1024 * 1024)
@@ -68,12 +80,39 @@ int portal_render_init(int width, int height, int rgb555)
     portal_height = height;
     for (i = 0; i < 256; ++i)
         portal_unlit[i] = Colour16(pal + i * 3, rgb555);
+    for (i = 0; i < CLUT16_CACHE; ++i)
+        s_aClut16[i].serial = 0;
     for (row = 0; row < PORTAL_LIGHT_ROWS; ++row)
         for (i = 0; i < 256; ++i)
             portal_ltab[row][i] = portal_unlit[grd_light_table[row * 256 + i]];
     ThiefLogAlways("portal: colour tables in %lu ms", (unsigned long)(GetTickCount() - start));
     portal_mip_setup();
     return TRUE;
+}
+
+void portal_set_clut(const uchar *clut)
+{
+    sPortalClut16 *c;
+    int i, row;
+
+    portal_cur_clut = NULL;
+    if (clut == NULL)
+        return;
+    for (i = 0; i < CLUT16_CACHE; ++i)
+        if (s_aClut16[i].serial && memcmp(s_aClut16[i].clut, clut, 256) == 0) {
+            portal_cur_clut = &s_aClut16[i];
+            return;
+        }
+    c = &s_aClut16[s_nClut16Next];
+    s_nClut16Next = (s_nClut16Next + 1) % CLUT16_CACHE;
+    memcpy(c->clut, clut, 256);
+    c->serial = ++s_nClut16Serial;
+    for (i = 0; i < 256; ++i)
+        c->unlit[i] = portal_unlit[clut[i]];
+    for (row = 0; row < PORTAL_LIGHT_ROWS; ++row)
+        for (i = 0; i < 256; ++i)
+            c->ltab[row][i] = c->unlit[grd_light_table[row * 256 + i]];
+    portal_cur_clut = c;
 }
 
 static void FreeSlot(int n)
@@ -169,6 +208,7 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
     int ppl = 64 >> (mip + 2), log, w, h, n, x, y, i, j;
     sPortalSurface *surface;
     const uchar *lightmap, *l;
+    const ushort (*ltab)[256];
     ushort *out;
     int xmask, ymask, xbase, ybase;
 
@@ -180,7 +220,7 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
         return NULL;
     if (render->cached_surface) {
         surface = &s_aSlot[render->cached_surface].surface;
-        if (surface->mip == mip) {
+        if (surface->mip == mip && surface->clut == (portal_cur_clut ? portal_cur_clut->serial : 0)) {
             surface->frame = portal_frame;
             return surface;
         }
@@ -197,11 +237,13 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
     surface->h = (short)h;
     surface->mip = (short)mip;
     surface->frame = portal_frame;
+    surface->clut = portal_cur_clut ? portal_cur_clut->serial : 0;
     s_aSlot[n].owner = render;
     render->cached_surface = (ushort)n;
     s_nBytes += (long)w * h * 2;
     ++portal_stats.surfaces;
 
+    ltab = portal_cur_clut ? portal_cur_clut->ltab : portal_ltab;
     for (log = 0; (1 << log) < ppl; ++log)
         ;
     lightmap = Lightmap(lt);
@@ -224,7 +266,7 @@ sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt,
                 int light = left << log, step = right - left, tx = (xbase + x * ppl) & xmask;
 
                 for (i = 0; i < ppl; ++i) {
-                    out[i] = portal_ltab[light >> (8 + 2 * log)][src[(tx + i) & xmask]];
+                    out[i] = ltab[light >> (8 + 2 * log)][src[(tx + i) & xmask]];
                     light += step;
                 }
                 left += dleft;

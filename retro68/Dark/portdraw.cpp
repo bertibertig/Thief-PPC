@@ -16,6 +16,14 @@
 // sky box faces of the FAMILY chunk's sky are drawn into it. The mapper
 // is the port's own C (perspective divide every 16 pixels, like the
 // original's subdivision), not the original's assembler.
+//
+// The cell's clut (g2pt_clut): a cell of a hazing medium (water) is seen
+// through its haze clut plus compute_water_clut after the chain it was
+// reached by (portal.cpp), other cells through that chain alone; the
+// polygons and the cell's objects are drawn through it (portsurf.cpp
+// turns it into 16-bit tables). A transparent texture (BMF_TRANS, the
+// water surfaces) leaves its index 0 texels out and ignores the clut
+// (ptmap_transp).
 
 #include "portal_.h"
 
@@ -196,6 +204,7 @@ struct sSource {
     const uchar *texture;       // raw texture (wrapped) through
     const ushort *clut;         // a light table row
     int w, h, wlog;
+    int trans;                  // texel 0 is transparent
 };
 
 static short s_aLeft[1024], s_aRight[1024];
@@ -250,10 +259,21 @@ static void DrawSpan(ushort *to, int count, float fx, float fy, const sMapping *
 
             ds = (ds - s) / len;
             dt = (dt - t) / len;
-            for (i = 0; i < len; ++i) {
-                to[i] = clut[bits[(((t >> 16) & hmask) << wlog) + ((s >> 16) & wmask)]];
-                s += ds;
-                t += dt;
+            if (src->trans) {
+                for (i = 0; i < len; ++i) {
+                    uchar c = bits[(((t >> 16) & hmask) << wlog) + ((s >> 16) & wmask)];
+
+                    if (c)
+                        to[i] = clut[c];
+                    s += ds;
+                    t += dt;
+                }
+            } else {
+                for (i = 0; i < len; ++i) {
+                    to[i] = clut[bits[(((t >> 16) & hmask) << wlog) + ((s >> 16) & wmask)]];
+                    s += ds;
+                    t += dt;
+                }
             }
         }
         to += len;
@@ -542,7 +562,7 @@ void portal_draw_model_poly(int n, const sPortalModelVertex *v, grs_bitmap *text
         end = LightFix(il + didx * (count - 1));
         c = count > 1 ? (end - light) / (count - 1) : 0;
         DrawModelSpan(portal_screen + y * portal_screen_row + s_aLeft[y], count, fx, fy, &m, tex,
-                      portal_ltab, colour, light, c);
+                      portal_cur_clut ? portal_cur_clut->ltab : portal_ltab, colour, light, c);
     }
 }
 
@@ -645,6 +665,7 @@ static void DrawSky(const sScreenPoly *poly)
         src.surface = NULL;
         src.texture = tex->bits;
         src.clut = portal_unlit;
+        src.trans = FALSE;
         src.w = tex->w;
         src.h = tex->h;
         src.wlog = tex->wlog;
@@ -652,14 +673,46 @@ static void DrawSky(const sScreenPoly *poly)
     }
 }
 
-void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
+// A hacked system for mapping distance in water to a clut id: 1.37 always
+// takes the entry for a middling distance (64 >> 3).
+static const uchar water_clut[32] = {   // Dromed.exe 0x006EC240
+    0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11
+};
+
+// Dromed.exe 0x0054D260
+int compute_water_clut(void)
+{
+    return water_clut[64 >> 3];
+}
+
+void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip, ClutChain *chain)
 {
     PortalCell *r = wr_cell[cell];
     sPortalPoint in[PORTAL_MAX_VERTS], out[PORTAL_MAX_VERTS + 8];
     int i, k, n, voff = 0;
     ulong changed = r->changed_anim_light_bitmask;
+    const uchar *clut = NULL;
 
     portal_cur_anim_light_index_list = r->anim_light_index_list;
+    if (r->medium == 255) {
+        clut = pt_clut_list[255];
+    } else {
+        uchar haze = r->motion_index ? pt_motion_haze_clut[r->motion_index] : 0;
+
+        if (!haze)
+            haze = pt_medium_haze_clut[r->medium];
+        if (haze) {
+            ClutChain temp;
+
+            temp.clut_id = (uchar)(haze + compute_water_clut());
+            temp.clut_id2 = 0;
+            temp.next = chain->clut_id ? chain : NULL;
+            clut = pt_get_clut(&temp);
+        } else if (chain->clut_id) {
+            clut = pt_get_clut(chain);
+        }
+    }
+    portal_set_clut(clut);
     for (i = 0; i < r->num_render_polys; voff += r->poly_list[i].num_vertices, ++i) {
         PortalPolygon *poly = &r->poly_list[i];
         PortalPolyRender *render = &r->render_list[i];
@@ -733,13 +786,17 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip)
             src.surface = surface->bits;
             src.texture = NULL;
             src.clut = NULL;
+            src.trans = FALSE;
             src.w = surface->w;
             src.h = surface->h;
             src.wlog = 0;
         } else {
             src.surface = NULL;
             src.texture = texture[mip].bits;
-            src.clut = portal_unlit;
+            src.trans = texture[mip].flags & BMF_TRANS;
+            // The transparent mapper has no clut (g2pt pt_main.c
+            // 0x005E0070 chains none).
+            src.clut = portal_cur_clut && !src.trans ? portal_cur_clut->unlit : portal_unlit;
             src.w = texture[mip].w;
             src.h = texture[mip].h;
             src.wlog = texture[mip].wlog;

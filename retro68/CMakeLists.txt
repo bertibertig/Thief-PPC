@@ -127,6 +127,7 @@ set(THIEF_GAME_SOURCES
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
+    Dark/pt_clut.cpp
     Dark/rand.cpp
     Dark/render.cpp
     Dark/rendobj.cpp

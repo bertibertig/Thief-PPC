@@ -861,6 +861,59 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   which also saves a pass over every such texture at load time; the
   frame costs the same either way.
 
+## Water in the software renderer (2026-11-10, m3.8)
+
+- **The surface texture.** The software modes take the `waterhw`
+  family's textures from `fam\water\` instead (`fam_name_examine_dir`
+  0x004100E0, `family_reload_water` 0x004108C0; the pair of names at
+  0x006A1C80, index = hardware mode). The training mission's TXLIST
+  names `waterhw\blin` and `blout` (ids 73, 74). In `water\` both are
+  65 % index 0, with grey streaks (indices 7, 8, 168–170).
+- **Transparency.** `cImageResource::LoadData` (0x00642C70) sets
+  `BMF_TRANS` (flags bit 0) on every 8-bit image with an index 0
+  anywhere. In the training mission only the two water textures have
+  one. `create_mipmapped_texture` (0x00420260) gives a `BMF_TRANS`
+  texture its full size only. The water surface polygons have flag 4
+  (not lit), so they are drawn from the raw texture with the
+  transparent mapper (`ptmap_transp` 0x005E0070, chosen by
+  0x005DFDF0). That mapper leaves index 0 out and chains no clut.
+- **Cluts.** `init_color_tables` (0x0043F6C0) points clut ids 192..255
+  (`pt_clut_list` 0x00F8EB20) at the rows of the same number. It clears
+  the medium entry, exit and haze cluts (256 bytes each) and sets
+  `pt_medium_haze_clut[2]` (water) to `GetWaterBankClut(0)`, 192.
+  - `add_region` (0x0054ACB0) gives a newly reached cell its source's
+    `ClutChain`. Through a portal with a `clut_id` (the water surface),
+    it adds the source medium's exit clut, else its motion or medium
+    haze plus `compute_water_clut`, and the new medium's entry clut,
+    which is applied first. A second way into a cell changes nothing.
+  - `draw_region` (0x0054D360) draws a hazing cell through its haze
+    clut plus `compute_water_clut` after the chain, other cells through
+    the chain alone, and medium 255 through `pt_clut_list[255]`.
+  - `compute_water_clut` (0x0054D260) ignores its distances and returns
+    `water_clut[8]` = 4 (table at 0x006EC240). Water is therefore seen
+    through row 196, half-way to the bank's colour.
+  - `pt_get_clut` (0x00549650) composes a chain into one of 4 cached
+    tables: clut, then clut2, then each earlier link.
+- **Per flow group.** `cFlowColorProp::RebuildConcrete` sets
+  `pt_motion_haze_clut[flow]` to the bank's rows. The training
+  mission's flow groups have `FlowColor` banks 0–2, and its
+  `WATERBANKS` chunk gives all four banks RGB 40, 50, 10 (alpha 0.35),
+  the default. So every bank's rows are equal there.
+- **Port.**
+  - `Dark/pt_clut.cpp`; the chain is in `portal.cpp`'s cell state;
+    `draw_region` picks the cell's clut.
+  - `portsurf.cpp` turns a clut into 16-bit tables once (palette and
+    light rows through it, 4 kept by content).
+  - A surface is built through its cell's tables and rebuilt only when
+    it is seen through another clut, so the haze costs nothing per
+    pixel.
+  - `texmem.cpp` loads `waterhw` from `water`, sets `BMF_TRANS` and
+    keeps one level for such textures.
+- **Against the game's dumps** (pool from above and from inside): the
+  same picture except where the streaks lie. 1.37 moves the water
+  texture (cell motion, `FLOW_TEX`/`CELL_MOTION`), and the port does
+  not yet.
+
 ## Animated lights (2026-11-10)
 
 - **Property.** `P$AnimLight` (litprop.cpp `sAnimLightProp`, 68 bytes):

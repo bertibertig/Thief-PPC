@@ -208,6 +208,14 @@ The stand-in startup loads the mission directly (as thiefref does with
       - Mip levels are averaged in `DARKPAL`.
       Both tables equal the reference's, read from memory. The tables
       take 39 ms on the PowerBook.
+- [x] m3.8: water in the software renderer (2026-11-10,
+      `docs/milestones/m3.8/`, `tests/autotest/m3_8.txt` on the
+      PowerBook against the game's dumps; findings "Water in the
+      software renderer"): the `water` family for `waterhw`,
+      transparent textures, the medium clut chain (`Dark/pt_clut.cpp`,
+      `add_region`, `draw_region`), 16-bit clut tables in
+      `portsurf.cpp`. 47 ms per frame in the pool. Open: the flowing
+      texture (cell motion).
 - [x] Animated lights (2026-11-10, findings "Animated lights"):
       `Dark/animlgt.cpp` (timer of all ten modes, intensity, changed
       cells), `Dark/litprop.cpp` (P$AnimLight, frame update),
@@ -273,13 +281,17 @@ The stand-in startup loads the mission directly (as thiefref does with
         bounding sphere. Objects now take their cells from the world
         bounding box as the original does (`PortalCellsInArea`,
         `portal_crosses_bbox`).
-- [ ] Renderer parts not done: water and haze
-      cluts (`pt_medium_*_clut`, ids 247/248; `g_tluc`'s water rows
-      are built, the medium cluts are not set; the `WaterColor`
-      property is not read), polygon flags beyond
-      `RENDER_DOESNT_LIGHT`, cell motion (`portal_cell_motion`), the star
-      sky, a surface 240+ pixels falls back to the raw texture as in 1.37
-      (no coarser mip), the 2-pixel surface border (the port clamps).
+- [ ] Renderer parts not done:
+      - cell motion (`portal_cell_motion`, `FLOW_TEX`, `CELL_MOTION`):
+        the water surface's texture does not flow yet (m3.8);
+      - water properties not read: `FlowColor` (`pt_motion_haze_clut`),
+        `WATERBANKS`, `WaterColor` (all equal to the default in the
+        training mission);
+      - `BMF_TRANS` on lit polygons and on object textures (none in the
+        training mission), and the sky behind a clut (drawn unhazed);
+      - polygon flags beyond `RENDER_DOESNT_LIGHT`, the star sky;
+      - a surface 240+ pixels falls back to the raw texture as in 1.37
+        (no coarser mip), the 2-pixel surface border (the port clamps).
 - [ ] Renderer speed: the mapper is plain C (divide every 16 pixels);
       textures' inverse palettes take most of the 1.3 s texture load
       (build once per palette, or a faster nearest-colour search); world

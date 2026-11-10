@@ -16,6 +16,8 @@
 
 #include "h2ocolor.h"
 #include "ipal.h"
+#include "portal.h"
+#include "pt_clut.h"
 
 uchar g_tluc[256][256];       // Dromed.exe 0x007BC3B0
 uchar *grd_light_table;       // 0x00FFB2D8: row 128 of g_tluc
@@ -72,17 +74,25 @@ static void build_tluc_table(uchar tluc[256][256])
 }
 
 // Dromed.exe 0x0043F6C0, through RendererPalChange (0x0043F2C0) once the
-// game palette is in slot 0. The original also points the
-// 64 medium cluts (0x00F8EE20) at rows 192.. and clears the haze, exit
-// and entry cluts; the media are not drawn yet.
+// game palette is in slot 0. Clut ids 192..255 are the rows of the
+// same number (the water banks among them); only water hazes, through
+// bank 0's rows.
 int init_color_tables(const uchar *palette)
 {
+    int i;
+
     memcpy(s_aPalette, palette, sizeof(s_aPalette));
     // palmgr_get_ipal(0): slot 0's inverse palette (calc_ipal).
     if (gr_calc_ipal(s_aPalette, s_aInverse) != 0)
         return FALSE;
     build_tluc_table(g_tluc);
+    for (i = 192; i < 256; ++i)
+        pt_clut_list[i] = g_tluc[i];
+    memset(pt_medium_haze_clut, 0, sizeof(pt_medium_haze_clut));
+    memset(pt_medium_exit_clut, 0, sizeof(pt_medium_exit_clut));
+    memset(pt_medium_entry_clut, 0, sizeof(pt_medium_entry_clut));
     grd_light_table = g_tluc[128];
     g2pt_tluc_table = g_tluc[0];
+    pt_medium_haze_clut[MEDIA_WATER] = (uchar)GetWaterBankClut(0);
     return TRUE;
 }

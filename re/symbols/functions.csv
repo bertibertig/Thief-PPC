@@ -436,7 +436,7 @@ address,size,module,category,status,name
 0x0040FF70,16,esndprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IESndTagProperty, &struct _GUID const IID_IESndTagProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x0040FF80,320,family.obj,game,todo,_familyRemapFromResName
 0x004100C0,32,family.obj,game,todo,familyDiskTexBlockBuild
-0x004100E0,272,family.obj,game,todo,fam_name_examine_dir
+0x004100E0,272,family.obj,game,partial,fam_name_examine_dir (only waterhw -> water at TXLIST load, texmem.cpp)
 0x004101F0,48,family.obj,game,todo,fam_name_examine
 0x00410220,48,family.obj,game,todo,fam_name_cb
 0x00410250,192,family.obj,game,partial,familyDiskTexBlockLoad
@@ -1665,7 +1665,7 @@ address,size,module,category,status,name
 0x0043F420,304,render.obj,game,todo,PickDistanceFunction
 0x0043F550,320,render.obj,game,partial,"unsigned char __cdecl compute_color_mix(int, int, int, int, long) (ipal path only)"
 0x0043F690,672,render.obj,game,reconstructed,GetWaterBankClut
-0x0043F6C0,128,render.obj,game,partial,init_color_tables (static; medium cluts not set)
+0x0043F6C0,128,render.obj,game,reconstructed,init_color_tables (static)
 0x0043F740,,render.obj,game,reconstructed,build_tluc_table (static)
 0x0043F930,32,render.obj,game,todo,public: virtual void __thiscall cSkyMode::Update(void)
 0x0043F950,48,render.obj,game,todo,public: virtual void __thiscall cSkyMode::Reset(void)
@@ -7954,7 +7954,8 @@ address,size,module,category,status,name
 0x005490B0,112,pt_mem.obj,game,todo,portal_set_mem_rect_row
 0x00549140,720,pt_mem.obj,game,todo,portal_allocate_mem_rect
 0x00549410,576,pt_mem.obj,game,todo,portal_free_mem_rect
-0x00549650,528,pt_clut.obj,game,todo,pt_get_clut
+0x00549650,528,pt_clut.obj,game,reconstructed,pt_get_clut
+0x005497F0,,pt_clut.obj,game,partial,compare_clut_chain (static; written from the source, not checked against 1.37)
 0x00549860,496,portal.obj,game,partial,explore_portals
 0x00549A50,224,portal.obj,game,todo,deal_with_unsplit_object
 0x00549B30,96,portal.obj,game,todo,deal_with_object_leftover
@@ -8011,7 +8012,7 @@ address,size,module,category,status,name
 0x0054D0F0,128,portdraw.obj,game,todo,draw_background_hack
 0x0054D170,128,portdraw.obj,game,todo,draw_wireframe
 0x0054D1F0,112,portdraw.obj,game,todo,draw_cell_wireframe
-0x0054D260,16,portdraw.obj,game,todo,compute_water_clut
+0x0054D260,16,portdraw.obj,game,reconstructed,compute_water_clut
 0x0054D270,240,portdraw.obj,game,todo,portal_preload_lightmaps
 0x0054D360,2528,portdraw.obj,game,partial,draw_region
 0x0054DD40,960,portdraw.obj,game,todo,draw_region_lgd3d

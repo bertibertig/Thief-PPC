@@ -13,6 +13,13 @@
 // (render.cpp). The mip levels are the port's own (2x2 box filter
 // through the game palette's inverse); the original's mipmap.c builds
 // them while loading as well.
+//
+// Water surfaces: the software modes take the textures of the family
+// "waterhw" from "water" (fam_name_examine_dir 0x004100E0 through
+// family_reload_water 0x004108C0: same names, mostly index 0 there). An
+// 8-bit image with an index 0 anywhere is transparent
+// (cImageResource::LoadData 0x00642C70 sets BMF_TRANS) and keeps only
+// its full size (create_mipmapped_texture 0x00420260).
 
 #include "texmem.h"
 
@@ -175,8 +182,9 @@ static grs_bitmap *MakeMips(const grs_bitmap *source, int slot)
     grs_bitmap *mips;
     uchar *bits;
 
-    while (levels < TEXMEM_MAX_MIPS && (w >> levels) >= 4 && (h >> levels) >= 4)
-        ++levels;
+    if (!(source->flags & BMF_TRANS))
+        while (levels < TEXMEM_MAX_MIPS && (w >> levels) >= 4 && (h >> levels) >= 4)
+            ++levels;
     for (i = 0; i < levels; ++i)
         size += (w >> i) * (h >> i);
     mips = (grs_bitmap *)f_malloc(sizeof(grs_bitmap) * (TEXMEM_MAX_MIPS + 1) + size);
@@ -190,6 +198,7 @@ static grs_bitmap *MakeMips(const grs_bitmap *source, int slot)
         mips[i].bits = bits;
         mips[i].type = BMT_FLAT8;
         mips[i].align = (uchar)slot;
+        mips[i].flags = source->flags;
         mips[i].w = (short)lw;
         mips[i].h = (short)lh;
         mips[i].row = (ushort)lw;
@@ -265,6 +274,8 @@ static grs_bitmap *LoadPcx(cZipStorage *fam, const char *family, const char *nam
         s_Mem.Free(bm);
         return NULL;
     }
+    if (bm->type == BMT_FLAT8 && memchr(bm->bits, 0, (size_t)bm->row * bm->h) != NULL)
+        bm->flags |= BMF_TRANS;
     mips = MakeMips(bm, slot);
     s_Mem.Free(bm);
     return mips;
@@ -375,6 +386,9 @@ int TexmemLoadMission(ITagFile *file, cZipStorage *fam)
         }
         if (!family[0])
             continue;
+        // The software renderer's water (the port has no other yet).
+        if (_stricmp(family, "waterhw") == 0)
+            strcpy(family, "water");
         // texmemSetPalette(family, "full"): the family's palette.
         if (strcmp(family, lastFamily) != 0) {
             strcpy(lastFamily, family);

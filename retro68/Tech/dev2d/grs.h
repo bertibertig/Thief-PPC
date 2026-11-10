@@ -19,6 +19,9 @@ enum {
     BMT_SCREEN = 11  /* the screen's flat type */
 };
 
+/* Bitmap flags (grs_bitmap.flags). */
+#define BMF_TRANS 1         /* index 0 is transparent */
+
 typedef struct grs_bitmap {
     unsigned char *bits;    /* +0x00 */
     unsigned char type;     /* +0x04 BMT_xxx */

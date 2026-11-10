@@ -6,6 +6,7 @@
 
 #include "portal.h"
 #include "grs.h"
+#include "pt_clut.h"
 
 // A clip region (portclip.c): an octagon, the bounds of x, y, x+y and
 // x-y in screen pixels.
@@ -37,8 +38,11 @@ extern ulong portal_frame;
 void portal_to_camera(const mxs_vector *world, sPortalPoint *point);
 void portal_dir_to_camera(const mxs_vector *world, mxs_vector *camera);
 
-// portdraw.cpp: the polygons of one cell, back to front.
-void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip);
+// portdraw.cpp: the polygons of one cell, back to front, seen through
+// the cluts of clut and the cell's own haze.
+void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip, ClutChain *clut);
+// The clut id offset for a distance through water (fixed in 1.37).
+int compute_water_clut(void);
 // Near-plane clip of a camera-space polygon, then projection; returns
 // the vertex count (0: nothing in front of the camera).
 int portal_clip_near(int n, const sPortalPoint *in, sPortalPoint *out);
@@ -74,7 +78,20 @@ struct sPortalSurface {
     short w, h;
     short mip;
     ulong frame;
+    ulong clut;         // serial of the clut it was built through, 0 none
 };
+// A clut (g2pt_clut) in 16 bits: the game palette's colours and the
+// light rows seen through it.
+struct sPortalClut16 {
+    uchar clut[256];
+    ulong serial;
+    ushort unlit[256];
+    tPortalLtab ltab;
+};
+// The clut draw_region draws its cell (and the cell's objects) through,
+// NULL for none.
+extern const sPortalClut16 *portal_cur_clut;
+void portal_set_clut(const uchar *clut);
 // The lit surface of a polygon at a mip level, NULL when it does not fit
 // the cache (the original then draws the raw texture).
 sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt, grs_bitmap *texture, int mip);

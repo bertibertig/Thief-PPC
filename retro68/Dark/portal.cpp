@@ -13,14 +13,24 @@
 // already explored goes back to the unexplored ones). Then the cells are
 // drawn in the reverse order (draw_region, portdraw.cpp). Regions are
 // octagons as in portclip.c. Objects (rendobj.cpp) are drawn after the
-// nearest of their cells. Water/haze cluts and the lgd3d path are not
-// reconstructed yet.
+// nearest of their cells. The lgd3d path is not reconstructed yet.
+//
+// Media: a cell reached through a portal with a clut_id (a medium
+// boundary such as a water surface) adds the clut of the medium it is
+// left through (its exit clut, else its motion or medium haze plus
+// compute_water_clut) and the entry clut of the new medium to the chain
+// it inherits (ClutChain, pt_clut.h); draw_region adds the cell's own
+// haze. Only the first way into a cell counts (the original's "TODO: we
+// should merge the clut info"). The distance through the medium
+// (ZWATER, compute_portal_z) is not kept: compute_water_clut ignores
+// it in 1.37.
 
 #include "portal_.h"
 
 #include <math.h>
 #include <string.h>
 
+#include "pt_clut.h"
 #include "texmem.h"
 
 mxs_vector portal_camera_loc;
@@ -30,6 +40,12 @@ ushort *portal_screen;
 int portal_screen_row;
 sPortalStats portal_stats;
 ulong portal_frame;
+
+// portal.c
+uchar pt_medium_entry_clut[256];
+uchar pt_medium_exit_clut[256];
+uchar pt_medium_haze_clut[256];
+uchar pt_motion_haze_clut[256];
 
 static mxs_vector s_Right, s_Down, s_Forward;
 
@@ -45,6 +61,7 @@ struct sCellState {
     sPortalClip clip;
     sPortalPoint *points;   // the cell's vertices in camera space
     int order;              // place in s_aActive once sorted
+    ClutChain clut;         // the cluts between the camera and the cell
 };
 
 static sCellState s_aState[MAX_REGIONS];
@@ -201,7 +218,37 @@ static void ClipUnion(sPortalClip *a, const sPortalClip *b)
     }
 }
 
-static void AddRegion(int cell, const sPortalClip *clip)
+// A medium boundary between cells from and to: the exit (or haze) clut
+// of from's medium and the entry clut of to's; with both, the entry clut
+// is applied first.
+static void AddMediumClut(sCellState *s, const PortalCell *from, const PortalCell *to, ClutChain *before)
+{
+    uchar clut = pt_medium_exit_clut[from->medium], clut2;
+
+    if (!clut) {
+        uchar haze = from->motion_index ? pt_motion_haze_clut[from->motion_index] : 0;
+
+        if (!haze)
+            haze = pt_medium_haze_clut[from->medium];
+        if (haze)
+            clut = (uchar)(haze + compute_water_clut());
+    }
+    clut2 = pt_medium_entry_clut[to->medium];
+    if (clut2) {
+        uchar first = clut2;
+
+        clut2 = clut;
+        clut = first;
+    }
+    if (clut) {
+        s->clut.next = before->clut_id ? before : NULL;
+        s->clut.clut_id = clut;
+        s->clut.clut_id2 = clut2;
+    }
+}
+
+// add_region: from cell src (-1 for the camera's cell) through portal p.
+static void AddRegion(int cell, const sPortalClip *clip, int src, const PortalPolygon *p)
 {
     sCellState *s = &s_aState[cell];
     int i, incoming;
@@ -212,6 +259,13 @@ static void AddRegion(int cell, const sPortalClip *clip)
         s->frame = portal_frame;
         s->visited = FALSE;
         s->clip = *clip;
+        s->clut.next = NULL;
+        s->clut.clut_id = s->clut.clut_id2 = 0;
+        if (src >= 0) {
+            s->clut = s_aState[src].clut;
+            if (p->clut_id)
+                AddMediumClut(s, wr_cell[src], wr_cell[cell], &s_aState[src].clut);
+        }
         // Entries from active cells that already point here.
         incoming = 0;
         for (i = s_nSorted; i < s_nActive; ++i)
@@ -322,7 +376,7 @@ static void ExplorePortals(int cell)
             if (k < 4)
                 continue;
         }
-        AddRegion(p->destination, &c);
+        AddRegion(p->destination, &c, cell, p);
     }
 }
 
@@ -402,15 +456,16 @@ void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch,
     all.lo[3] = (float)-portal_height;
     all.hi[3] = (float)portal_width;
     s_nActive = s_nSorted = s_nOutgoing = s_nPoints = 0;
-    AddRegion(cell, &all);
+    AddRegion(cell, &all, -1, NULL);
     while (s_nSorted < s_nActive)
         ExplorePortals(SelectNextRegion());
     PlaceObjects();
     // Back to front, each cell's objects after its polygons.
     for (i = s_nSorted - 1; i >= 0; --i) {
+        sCellState *s = &s_aState[s_aActive[i]];
         int o;
 
-        draw_region(s_aActive[i], s_aState[s_aActive[i]].points, &s_aState[s_aActive[i]].clip);
+        draw_region(s_aActive[i], s->points, &s->clip, &s->clut);
         for (o = s_aObjHead[i]; o >= 0; o = s_aObjNext[o])
             rendobj_render(o, &s_aObjClip[o]);
     }

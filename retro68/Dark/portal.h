@@ -24,6 +24,16 @@ struct sPortalStats {
     int objects;        // objects drawn
 };
 
+// The clut ids (pt_clut.h) of the media (port.h): entry and exit are
+// simulated translucent surfaces, haze a medium seen through, from
+// haze_clut on by distance. The motion haze cluts (by cell
+// motion_index) come before the medium's when set.
+extern uchar pt_medium_entry_clut[256];
+extern uchar pt_medium_exit_clut[256];
+extern uchar pt_medium_haze_clut[256];
+extern uchar pt_motion_haze_clut[256];
+#define MEDIA_WATER 2
+
 // The light tables from the game palette (texmem.h) for the screen's
 // pixel format; FALSE without a palette.
 int portal_render_init(int width, int height, int rgb555);
