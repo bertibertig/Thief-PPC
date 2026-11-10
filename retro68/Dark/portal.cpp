@@ -12,8 +12,9 @@
 // the region with the one it has (PortalClipUnion 0x00553280; a cell
 // already explored goes back to the unexplored ones). Then the cells are
 // drawn in the reverse order (draw_region, portdraw.cpp). Regions are
-// octagons as in portclip.c. Objects, water/haze cluts and the
-// lgd3d path are not reconstructed yet.
+// octagons as in portclip.c. Objects (rendobj.cpp) are drawn after the
+// nearest of their cells. Water/haze cluts and the lgd3d path are not
+// reconstructed yet.
 
 #include "portal_.h"
 
@@ -43,6 +44,7 @@ struct sCellState {
     int numOutgoing;
     sPortalClip clip;
     sPortalPoint *points;   // the cell's vertices in camera space
+    int order;              // place in s_aActive once sorted
 };
 
 static sCellState s_aState[MAX_REGIONS];
@@ -50,6 +52,13 @@ static int s_aActive[MAX_ACTIVE];
 static int s_nActive, s_nSorted;
 static ushort s_aOutgoing[MAX_OUTGOING];
 static int s_nOutgoing;
+
+// The objects to draw after each sorted cell, far to near.
+#define MAX_OBJECTS 1024
+static int s_aObjHead[MAX_ACTIVE];
+static int s_aObjNext[MAX_OBJECTS];
+static float s_aObjDist[MAX_OBJECTS];
+static sPortalClip s_aObjClip[MAX_OBJECTS];
 
 // The camera space vertices of the frame's cells.
 #define POINT_POOL 65536
@@ -317,6 +326,46 @@ static void ExplorePortals(int cell)
     }
 }
 
+// Each object goes after the nearest of its cells that this frame draws
+// (the last drawn), clipped to the union of those cells' regions.
+static void PlaceObjects(void)
+{
+    int i, k, n = rendobj_count();
+
+    if (n > MAX_OBJECTS)
+        n = MAX_OBJECTS;
+    for (i = 0; i < s_nSorted; ++i) {
+        s_aState[s_aActive[i]].order = i;
+        s_aObjHead[i] = -1;
+    }
+    for (i = 0; i < n; ++i) {
+        int count, best = -1, *link;
+        const short *cells = rendobj_cells(i, &count);
+
+        for (k = 0; k < count; ++k) {
+            sCellState *s = &s_aState[cells[k]];
+
+            if (s->frame != portal_frame || !s->visited)
+                continue;
+            if (best < 0) {
+                s_aObjClip[i] = s->clip;
+                best = s->order;
+            } else {
+                ClipUnion(&s_aObjClip[i], &s->clip);
+                if (s->order < best)
+                    best = s->order;
+            }
+        }
+        if (best < 0)
+            continue;
+        s_aObjDist[i] = rendobj_distance2(i);
+        for (link = &s_aObjHead[best]; *link >= 0 && s_aObjDist[*link] > s_aObjDist[i]; link = &s_aObjNext[*link])
+            ;
+        s_aObjNext[i] = *link;
+        *link = i;
+    }
+}
+
 void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch, sPortalStats *stats)
 {
     Location loc;
@@ -356,9 +405,15 @@ void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch,
     AddRegion(cell, &all);
     while (s_nSorted < s_nActive)
         ExplorePortals(SelectNextRegion());
-    // Back to front.
-    for (i = s_nSorted - 1; i >= 0; --i)
+    PlaceObjects();
+    // Back to front, each cell's objects after its polygons.
+    for (i = s_nSorted - 1; i >= 0; --i) {
+        int o;
+
         draw_region(s_aActive[i], s_aState[s_aActive[i]].points, &s_aState[s_aActive[i]].clip);
+        for (o = s_aObjHead[i]; o >= 0; o = s_aObjNext[o])
+            rendobj_render(o, &s_aObjClip[o]);
+    }
     portal_stats.cells = s_nSorted;
     if (stats)
         *stats = portal_stats;

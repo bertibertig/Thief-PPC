@@ -75,6 +75,7 @@ static cZipStorage *OpenArchive(const char *name)
 }
 
 static IDirectDrawSurface *s_pPrimary;
+static int s_bGameMode;        // the game mode runs: clicks do not close
 
 static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -84,7 +85,9 @@ static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam,
             PostMessageA(window, WM_CLOSE, 0, 0);
         return 0;
     case WM_LBUTTONDOWN:
-        PostMessageA(window, WM_CLOSE, 0, 0);
+        // A click closes the stand-in screens, not the game mode.
+        if (!s_bGameMode)
+            PostMessageA(window, WM_CLOSE, 0, 0);
         return 0;
     case WM_CLOSE:
         PostQuitMessage(0);
@@ -192,15 +195,71 @@ static void PlayIntro(void)
 
 // The game mode until the loop modes, the player and physics exist: the
 // software portal renderer (portal.cpp) draws the world from the test
-// camera (PortDebug.h), which the keys move freely: Up/Down walk, Left/
-// Right turn, R/F rise and fall, PageUp/PageDown look up and down, Shift
-// runs. The window's messages (Escape or a click closes it) and the test
-// hooks' script commands (goto, where) are handled while messages are
-// pumped. A frame is drawn every time round, like the game's loop; after
-// each goto and every 64 frames its numbers are logged.
+// camera (PortDebug.h), which flies freely with Thief's default keys and
+// the mouse: W/S or Up/Down forward and back, A/D strafe, Left/Right
+// turn, the mouse turns and looks up and down (the pointer is hidden and
+// kept in the middle of the screen), Space/C or R/F rise and fall,
+// PageUp/PageDown look, End levels the view, Shift runs. No collision:
+// the camera passes walls (outside the world the screen is black).
+// Escape quits; the test hooks' script commands (goto, where, bench) run
+// while messages are pumped. A frame is drawn every time round, like the
+// game's loop; after each goto and every 64 frames its numbers are logged.
 static int KeyDown(int key)
 {
     return (GetAsyncKeyState(key) & 0x8000) != 0;
+}
+
+#define MOUSE_DEGREES_PER_PIXEL 0.25f
+
+// One frame's movement of the free camera (dt in seconds).
+static void MoveCamera(sPortDebugCamera *camera, float dt)
+{
+    const float toRad = 3.14159265f / 180.0f;
+    float speed = KeyDown(VK_SHIFT) ? 40.0f : 15.0f, walk = 0, strafe = 0, rise = 0, ch, sh;
+    POINT pointer;
+
+    if (KeyDown(VK_LEFT))
+        camera->heading += 90.0f * dt;
+    if (KeyDown(VK_RIGHT))
+        camera->heading -= 90.0f * dt;
+    if (KeyDown(VK_PRIOR))
+        camera->pitch -= 60.0f * dt;
+    if (KeyDown(VK_NEXT))
+        camera->pitch += 60.0f * dt;
+    if (KeyDown(VK_END))
+        camera->pitch = 0;
+    // Mouse look: the pointer's way from the middle, then back there.
+    if (GetCursorPos(&pointer) && (pointer.x != BOOT_WIDTH / 2 || pointer.y != BOOT_HEIGHT / 2)) {
+        camera->heading -= (pointer.x - BOOT_WIDTH / 2) * MOUSE_DEGREES_PER_PIXEL;
+        camera->pitch += (pointer.y - BOOT_HEIGHT / 2) * MOUSE_DEGREES_PER_PIXEL;
+        SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
+    }
+    if (camera->pitch > 89.0f)
+        camera->pitch = 89.0f;
+    if (camera->pitch < -89.0f)
+        camera->pitch = -89.0f;
+    if (KeyDown(VK_UP) || KeyDown('W'))
+        walk += speed * dt;
+    if (KeyDown(VK_DOWN) || KeyDown('S'))
+        walk -= speed * dt;
+    if (KeyDown('A'))
+        strafe += speed * dt;
+    if (KeyDown('D'))
+        strafe -= speed * dt;
+    if (KeyDown(VK_SPACE) || KeyDown('R'))
+        rise += speed * dt;
+    if (KeyDown('C') || KeyDown('F'))
+        rise -= speed * dt;
+    ch = (float)cos(camera->heading * toRad);
+    sh = (float)sin(camera->heading * toRad);
+    // Heading 0 looks along +x, +y is to the left.
+    camera->pos.x += walk * ch - strafe * sh;
+    camera->pos.y += walk * sh + strafe * ch;
+    camera->pos.z += rise;
+    while (camera->heading >= 360.0f)
+        camera->heading -= 360.0f;
+    while (camera->heading < 0.0f)
+        camera->heading += 360.0f;
 }
 
 static void StandInGameMode(IDirectDraw *directDraw)
@@ -226,13 +285,18 @@ static void StandInGameMode(IDirectDraw *directDraw)
         ThiefLogAlways("boot: no renderer (palette, camera or surface missing)");
         offscreen = NULL;
     }
-    ThiefLogAlways("boot: game mode stand-in: software renderer, free camera (arrows walk/turn, R/F up/down, "
-                   "PageUp/PageDown look, Shift runs), Escape quits");
+    ThiefLogAlways("boot: game mode stand-in: software renderer, free camera (W/A/S/D and arrows move, mouse looks, "
+                   "Space/C up/down, Shift runs), Escape quits");
+    s_bGameMode = TRUE;
+    ShowCursor(FALSE);
+    SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
     for (;;) {
         while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
             if (message.message == WM_QUIT) {
                 if (offscreen)
                     offscreen->Release();
+                ShowCursor(TRUE);
+                s_bGameMode = FALSE;
                 return;
             }
             TranslateMessage(&message);
@@ -246,38 +310,11 @@ static void StandInGameMode(IDirectDraw *directDraw)
         newSerial = PortDebugCameraSerial();
         camera = *PortDebugCamera();
         {
-            float dt = (now - last) * 0.001f, speed = KeyDown(VK_SHIFT) ? 40.0f : 15.0f, walk = 0, rise = 0;
-            const float toRad = 3.14159265f / 180.0f;
+            float dt = (now - last) * 0.001f;
 
             if (dt > 0.2f)
                 dt = 0.2f;
-            if (KeyDown(VK_LEFT))
-                camera.heading += 90.0f * dt;
-            if (KeyDown(VK_RIGHT))
-                camera.heading -= 90.0f * dt;
-            if (KeyDown(VK_PRIOR))
-                camera.pitch -= 60.0f * dt;
-            if (KeyDown(VK_NEXT))
-                camera.pitch += 60.0f * dt;
-            if (camera.pitch > 89.0f)
-                camera.pitch = 89.0f;
-            if (camera.pitch < -89.0f)
-                camera.pitch = -89.0f;
-            if (KeyDown(VK_UP))
-                walk += speed * dt;
-            if (KeyDown(VK_DOWN))
-                walk -= speed * dt;
-            if (KeyDown('R'))
-                rise += speed * dt;
-            if (KeyDown('F'))
-                rise -= speed * dt;
-            camera.pos.x += walk * (float)cos(camera.heading * toRad);
-            camera.pos.y += walk * (float)sin(camera.heading * toRad);
-            camera.pos.z += rise;
-            if (camera.heading >= 360.0f)
-                camera.heading -= 360.0f;
-            if (camera.heading < 0.0f)
-                camera.heading += 360.0f;
+            MoveCamera(&camera, dt);
             // bench N: a whole turn in N frames.
             if ((bench = PortDebugBenchFrames(&benchTotal)) > 0) {
                 camera.heading += 360.0f / benchTotal;
@@ -311,9 +348,9 @@ static void StandInGameMode(IDirectDraw *directDraw)
                                benchPolys / benchTotal, benchSurfaces / benchTotal);
         }
         if (first || serial != newSerial || (frames & 63) == 0)
-            ThiefLogAlways("render: frame %lu in %lu ms (avg %lu): cell %d, %d cells, %d polygons, %d surfaces built, "
+            ThiefLogAlways("render: frame %lu in %lu ms (avg %lu): cell %d, %d cells, %d polygons, %d objects, %d surfaces built, "
                            "camera %.2f %.2f %.2f %.1f %.1f", frames, (unsigned long)(GetTickCount() - start),
-                           frameTime / frames, stats.cell, stats.cells, stats.polys, stats.surfaces, camera.pos.x,
+                           frameTime / frames, stats.cell, stats.cells, stats.polys, stats.objects, stats.surfaces, camera.pos.x,
                            camera.pos.y, camera.pos.z, camera.heading, camera.pitch);
         first = FALSE;
         serial = newSerial;
@@ -407,8 +444,15 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
             zip->Release();
         }
         zip = OpenArchive("fam.crf");
-        if (StandInLoadMission(mission, zip))
-            StandInGameMode(directDraw);
+        {
+            // The object models and their textures (obj.crf).
+            cZipStorage *obj = OpenArchive("obj.crf");
+
+            if (StandInLoadMission(mission, zip, obj))
+                StandInGameMode(directDraw);
+            if (obj)
+                obj->Release();
+        }
         if (zip)
             zip->Release();
     }

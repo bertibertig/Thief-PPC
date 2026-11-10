@@ -21,6 +21,7 @@ struct sPortalStats {
     int surfaces;       // lit surfaces built this frame
     int surfaceBytes;   // bytes in the surface cache
     int cell;           // the camera's cell (-1 outside the world)
+    int objects;        // objects drawn
 };
 
 // The light tables from the game palette (texmem.h) for the screen's
@@ -30,5 +31,9 @@ int portal_render_init(int width, int height, int rgb555);
 void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch, sPortalStats *stats);
 // Drop all cached surfaces (new mission).
 void portal_flush_surfaces(void);
+// The objects of the loaded mission (rendobj.cpp): after the world rep,
+// the object stand-in and the textures are loaded.
+void rendobj_init_mission(void);
+void rendobj_free(void);
 
 #endif

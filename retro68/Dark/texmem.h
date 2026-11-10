@@ -37,6 +37,16 @@ int TexmemLoadPalette(cZipStorage *pal);
 int TexmemSlotCount(void);
 const uchar *TexmemSlotPalette(int slot);
 
+// The slot of the game palette (DARKPAL), -1 before TexmemLoadPalette;
+// the object textures are drawn with it.
+int TexmemGameSlot(void);
+// The slot's inverse palette: RGB 5:5:5 -> nearest index (not 0).
+const uchar *TexmemSlotInverse(int slot);
+// Mip levels of an 8-bit bitmap in a slot's palette (one block for
+// f_free, like TexmemGet's), NULL unless both sides are powers of two
+// of at least 4.
+grs_bitmap *TexmemMakeMips(const grs_bitmap *source, int slot);
+
 // TXLIST and FAMILY of an open mission, textures from fam.crf; TRUE when
 // the texture list was read (missing files are logged and left empty).
 int TexmemLoadMission(ITagFile *file, cZipStorage *fam);

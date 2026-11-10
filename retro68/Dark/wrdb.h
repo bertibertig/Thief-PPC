@@ -170,4 +170,7 @@ float PortalDistPointFromPlane(const PortalPlane *plane, const mxs_vector *point
 int PortalTestLocationInsidePlane(const PortalPlane *plane, const mxs_vector *point);
 int PortalTestInCell(int cell, const mxs_vector *point);
 
+// wrcast.cpp: does the segment from (in cell) reach to through portals?
+int PortalRaycast(int cell, const mxs_vector *from, const mxs_vector *to);
+
 #endif

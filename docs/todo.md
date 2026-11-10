@@ -186,7 +186,7 @@ The stand-in startup loads the mission directly (as thiefref does with
       commands (`add_hp`, `ai_aware_of_player`, ...) with the command
       system. More named positions per mission as the renderer and the
       training's segments need them (`thiefref.sh where NAME`).
-- [ ] Release m3.1 and m3.2 (private releases with the build).
+- [ ] Release m3.1, m3.2 and m3.3 (private releases with the build).
 - [x] m3.2: textures, software portal renderer, sky on the PowerBook
       (2026-11-08, `tests/autotest/m3_2.txt`): `Dark/texmem.cpp`
       (TXLIST, FAMILY, `fam.crf` through the zip storage, family palette
@@ -204,7 +204,40 @@ The stand-in startup loads the mission directly (as thiefref does with
 - [ ] Animated lights: every animated lightmap is added at full
       brightness (`compute_lightmap` scales by the light's current level,
       animlgt not reconstructed).
-- [ ] Renderer parts not done: objects (`md`, `rendobj`), water and haze
+- [x] m3.3: objects on the PowerBook (2026-11-08,
+      `tests/autotest/m3_3.txt`): `Dark/UnportedObjects.cpp` (stand-in
+      property/link reader: `P$Position`, `P$ModelName`, `P$Scale`,
+      `P$RenderTyp`, `P$SelfIllum`, `P$ExtraLigh`, `L$MetaProp`
+      inheritance, `L$Contains`), `objmodel.cpp` (LGMD v3/v4),
+      `Tech/namedres/gif.cpp`, `rendobj.cpp` (object lighting,
+      `render_node_b2f`, placement by bounding sphere), `wrcast.cpp`
+      (`PortalRaycast`), `portal_draw_model_poly`. 42–48 ms per frame.
+- [x] Free camera with keyboard and mouse (W/A/S/D, arrows, mouse look,
+      Space/C, Shift; `tests/autotest/m3_input.txt`), 2026-11-08.
+- [x] zlib 1.1.3 raw inflate returns Z_BUF_ERROR at the end of some
+      `obj.crf` entries (targetb.bin, compass2.bin) with the output
+      complete: a dummy byte after the last chunk (`zipstrm.cpp`), as
+      minizip does (2026-11-08).
+- [ ] Objects not done (m3.3):
+      - AI and mesh models (`mguard`, `expkeep`, `rope`: `.bin` "LGMM" in
+        `mesh.crf`, the mesh renderer and its joint poses).
+      - Particles (`FX_particle`, the torch flames).
+      - Script states (the start room's door is opened by a script in the
+        reference) and doors' `P$TransDoor`/`P$RotDoor` positions.
+      - Shadows of objects on objects (`ObjShadow`).
+      - Texture palette index 0 transparency and texture replacement
+        properties.
+      - Animated lights on objects.
+      - Splitting objects between cells (the port draws each after one
+        cell, clipped to the union of the cells it reaches).
+      - The real object system (`objsys`, property and link managers)
+        instead of the stand-in reader.
+- [ ] World renderer: gaps where nothing is drawn (black) near the
+      camera at `goto -117,201,6,141,-10,0` in the archery yard: two
+      shards in the sky and a patch on the ground next to the dummy's
+      base; not from objects (still there with every object skipped).
+      Probably portal regions clipped wrongly near the camera (m3.2).
+- [ ] Renderer parts not done: water and haze
       cluts (`pt_medium_*_clut`, ids 247/248), polygon flags beyond
       `RENDER_DOESNT_LIGHT`, cell motion (`portal_cell_motion`), the star
       sky, a surface 240+ pixels falls back to the raw texture as in 1.37
@@ -223,8 +256,8 @@ The stand-in startup loads the mission directly (as thiefref does with
       then the real startup chain (`entrywin` WinMain → `_AppMain` →
       CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
       sound/sndsrc, input) replacing the stand-in WinMain.
-- [ ] Objects (`md` models, `rendobj`), then walk through the training
-      mission against thiefref software mode (m3.x).
+- [ ] Walk through the training mission against thiefref software mode
+      (m3.x).
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game

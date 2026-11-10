@@ -23,7 +23,10 @@ static void ZFreeInterface(voidpf, voidpf block)
     f_free(block);
 }
 
-// Dromed.exe 0x0064DE20
+// Dromed.exe 0x0064DE20. Port fix: zlib 1.1.x's raw inflate reads one
+// byte ahead and returns Z_BUF_ERROR at the end of some streams (in
+// obj.crf targetb.bin and compass2.bin) although the output is complete;
+// as minizip does, a zero byte follows the last chunk.
 long ZInflateStreamToMem(IStoreStream *stream, long compressedSize, void *buffer, long size)
 {
     z_stream z;
@@ -33,7 +36,7 @@ long ZInflateStreamToMem(IStoreStream *stream, long compressedSize, void *buffer
 
     if (compressedSize == 0)
         return 0;
-    input = (uchar *)f_malloc(ZIP_READ_BUFFER);
+    input = (uchar *)f_malloc(ZIP_READ_BUFFER + 1);
     chunk = compressedSize < ZIP_READ_BUFFER ? compressedSize : ZIP_READ_BUFFER;
     chunk = stream->Read(chunk, (char *)input);
     if (chunk == 0) {
@@ -42,8 +45,10 @@ long ZInflateStreamToMem(IStoreStream *stream, long compressedSize, void *buffer
         return 0;
     }
     consumed = chunk;
-    if (chunk == compressedSize)
+    if (chunk == compressedSize) {
         flush = Z_FINISH;
+        input[chunk++] = 0;
+    }
     memset(&z, 0, sizeof(z));
     z.next_in = input;
     z.avail_in = (uInt)chunk;
@@ -61,9 +66,11 @@ long ZInflateStreamToMem(IStoreStream *stream, long compressedSize, void *buffer
             if (chunk >= ZIP_READ_BUFFER)
                 chunk = ZIP_READ_BUFFER;
             chunk = stream->Read(chunk, (char *)input);
+            consumed += chunk;
+            if (consumed >= compressedSize)
+                input[chunk++] = 0;
             z.next_in = input;
             z.avail_in = (uInt)chunk;
-            consumed += chunk;
         }
         result = inflate(&z, flush);
         if (result == Z_STREAM_END) {

@@ -211,6 +211,30 @@ static grs_bitmap *MakeMips(const grs_bitmap *source, int slot)
     return mips;
 }
 
+int TexmemGameSlot(void)
+{
+    static int slot = -1;
+
+    if (!s_bPalette)
+        return -1;
+    if (slot < 0 || slot >= s_nSlots || memcmp(s_aSlot[slot].colours, s_aPalette, 768) != 0)
+        slot = FindSlot(s_aPalette);
+    return slot;
+}
+
+const uchar *TexmemSlotInverse(int slot)
+{
+    return slot >= 0 && slot < s_nSlots ? s_aSlot[slot].inverse : NULL;
+}
+
+grs_bitmap *TexmemMakeMips(const grs_bitmap *source, int slot)
+{
+    if (slot < 0 || slot >= s_nSlots || (source->w & (source->w - 1)) || (source->h & (source->h - 1)) ||
+        source->w < 4 || source->h < 4)
+        return NULL;
+    return MakeMips(source, slot);
+}
+
 static grs_bitmap *LoadPcx(cZipStorage *fam, const char *family, const char *name, int slot)
 {
     char path[64];

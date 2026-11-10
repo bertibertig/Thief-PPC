@@ -467,6 +467,56 @@ extra content later).
   Neither the family palette nor DARKPAL, nor colour × row / 15 at full
   precision, explains them. See "Open questions".
 
+## Objects: properties, models and lighting (2026-11-08, m3.3)
+
+- **Properties and links.**
+  - `P$<name>` chunks hold entries of (object s32, size u32, data).
+  - Link chunks (`L$MetaProp`, `L$Contains`) hold 14-byte entries:
+    id u32, source s32, destination s32, flavor u16.
+  - `LD$MetaProp` starts with a u32 data size, then a priority s32 for
+    each link.
+  - Inheritance: the object's own value first, then its donors, highest
+    priority first. Priority 0 is the archetype; positive priorities
+    (metaproperties) sit above it.
+  - `dark.gam` (named by the mission's `GAM_FILE` chunk) holds the
+    archetypes, `miss1.mis` the concrete objects.
+  - `L$Contains` destinations are in an inventory and are not drawn,
+    such as the player's compass.
+  - Render types: 0 normal, 1 not drawn, 2 unlit, 3 editor only.
+- **Ambient light.** `RENDPARAMS` 1.0 has the palette name (16 bytes),
+  then the ambient float at +0x10 (0.078 in miss1). This is checked in
+  `setup_object_lighting` 0x00424D00.
+- **Models.** See `re/formats/md.md`.
+  - Most object textures use DARKPAL (876 of 1029); the rest are
+    remapped through the inverse palette.
+  - Orientation (`mx_ang2mat`) is Rz(heading)·Ry(pitch)·Rx(bank), as
+    columns, times the `P$Scale`.
+  - Normals go through the inverse transpose.
+- **Object lighting** (`setup_object_lighting`, mlight
+  `ml_multi_set_lights_for_object` 0x00420B30):
+  1. Start from the ambient. Add `ExtraLight`; if it is not additive,
+     the object gets only that ambient.
+  2. Take the lights of the cell the object is in (its `light_indices`
+     list, entry 0 is the count). Each light must pass the radius test,
+     the spotlight cone and a shadow ray through the portals
+     (`PortalRaycast` 0x00546090, `location_sees_light`).
+  3. Use at most 8 lights, until they reach 95 % of the total
+     brightness. The 4 strongest within 3 radii are near lights; the
+     rest are added to the ambient at half strength.
+  4. A near light gives brightness / |d|² per vertex, times the dot
+     product with the normal. A far light gives n · (dir × bright / d²).
+  5. Clamp to 0..1, then add the material's `illum` × `SelfIllum`.
+  6. The light row is i × 16 (`grd_light_table_size`).
+- **Placement in the portal renderer.** Each object is drawn after the
+  nearest visible cell that its bounding sphere reaches, clipped to the
+  union of those cells' regions. The port does not split objects.
+- **zlib.** The original links zlib 1.1.2; the port has 1.1.3. Its raw
+  inflate (window bits −15) reads one byte past the end of the stream.
+  - For `targetb.bin` and `compass2.bin` in `obj.crf`, this returns
+    Z_BUF_ERROR at the end although the output is complete.
+  - The port appends a zero byte after the last chunk, as minizip does.
+  - It is not known whether DromEd asserts there too.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

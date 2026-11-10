@@ -263,14 +263,15 @@ static void DrawSpan(ushort *to, int count, float fx, float fy, const sMapping *
     }
 }
 
-// Scan conversion of a convex screen polygon (pixel centres inside).
-static void DrawPoly(const sScreenPoly *p, const sMapping *m, const sSource *src)
+// Scan conversion of a convex screen polygon (pixel centres inside):
+// s_aLeft/s_aRight of the rows [*ymin, *ymax); FALSE when empty.
+static int ScanPoly(const sScreenPoly *p, int *pymin, int *pymax)
 {
     int i, y, y0, y1, ymin, ymax;
     float top = p->y[0], bottom = p->y[0];
 
     if (p->n < 3)
-        return;
+        return FALSE;
     for (i = 1; i < p->n; ++i) {
         if (p->y[i] < top)
             top = p->y[i];
@@ -284,7 +285,7 @@ static void DrawPoly(const sScreenPoly *p, const sMapping *m, const sSource *src
     if (ymax > portal_height)
         ymax = portal_height;
     if (ymin >= ymax)
-        return;
+        return FALSE;
     for (y = ymin; y < ymax; ++y) {
         s_aLeft[y] = 32767;
         s_aRight[y] = -32768;
@@ -324,10 +325,225 @@ static void DrawPoly(const sScreenPoly *p, const sMapping *m, const sSource *src
                 s_aRight[y] = (short)xi;
         }
     }
+    *pymin = ymin;
+    *pymax = ymax;
+    return TRUE;
+}
+
+static void DrawPoly(const sScreenPoly *p, const sMapping *m, const sSource *src)
+{
+    int y, ymin, ymax;
+
+    if (!ScanPoly(p, &ymin, &ymax))
+        return;
     for (y = ymin; y < ymax; ++y)
         if (s_aRight[y] > s_aLeft[y])
             DrawSpan(portal_screen + y * portal_screen_row + s_aLeft[y], s_aRight[y] - s_aLeft[y],
                      s_aLeft[y] + 0.5f, y + 0.5f, m, src);
+}
+
+// Model polygons (rendobj.cpp). The original draws them through r3d and
+// the g2 lit mappers: Gouraud light linear on the screen, light row =
+// i * grd_light_table_size (16; tmsetup.c i_scale), 16-bit through the
+// palette's light table. Here the light is a plane over the screen (from
+// the polygon's largest fan triangle) and the texture mapping comes from
+// three vertices' uv in camera space, perspective correct like the
+// terrain's.
+
+// Near-plane clip keeping the light.
+static int ClipNearLit(int n, const sPortalModelVertex *in, sPortalModelVertex *out)
+{
+    int i, m = 0;
+
+    for (i = 0; i < n; ++i) {
+        const sPortalModelVertex *a = &in[i], *b = &in[(i + 1) % n];
+
+        if (a->z >= NEAR_Z)
+            out[m++] = *a;
+        if ((a->z >= NEAR_Z) != (b->z >= NEAR_Z)) {
+            float t = (NEAR_Z - a->z) / (b->z - a->z);
+
+            out[m].x = a->x + (b->x - a->x) * t;
+            out[m].y = a->y + (b->y - a->y) * t;
+            out[m].z = NEAR_Z;
+            out[m].i = a->i + (b->i - a->i) * t;
+            out[m].u = out[m].v = 0;
+            ++m;
+        }
+    }
+    return m;
+}
+
+static void DrawModelSpan(ushort *to, int count, float fx, float fy, const sMapping *m, const grs_bitmap *tex,
+                          const ushort (*ltab)[256], int colour, int light, int dlight)
+{
+    if (tex == NULL) {
+        int i;
+
+        for (i = 0; i < count; ++i, light += dlight)
+            to[i] = ltab[light >> 16][colour];
+        return;
+    }
+    {
+        float U = m->su.x * fx + m->su.y * fy + m->su.z;
+        float V = m->sv.x * fx + m->sv.y * fy + m->sv.z;
+        float W = m->w.x * fx + m->w.y * fy + m->w.z;
+        float iw = 1.0f / W, s0 = U * iw, t0 = V * iw;
+        const uchar *bits = tex->bits;
+        int wmask = tex->w - 1, hmask = tex->h - 1, wlog = tex->wlog;
+
+        while (count > 0) {
+            int len = count < SPAN ? count : SPAN, s, t, ds, dt, i;
+            float s1, t1;
+
+            U += m->su.x * len;
+            V += m->sv.x * len;
+            W += m->w.x * len;
+            iw = 1.0f / W;
+            s1 = U * iw;
+            t1 = V * iw;
+            s = ToFix(s0);
+            t = ToFix(t0);
+            ds = (ToFix(s1) - s) / len;
+            dt = (ToFix(t1) - t) / len;
+            for (i = 0; i < len; ++i) {
+                to[i] = ltab[light >> 16][bits[(((t >> 16) & hmask) << wlog) + ((s >> 16) & wmask)]];
+                s += ds;
+                t += dt;
+                light += dlight;
+            }
+            to += len;
+            count -= len;
+            s0 = s1;
+            t0 = t1;
+        }
+    }
+}
+
+static inline int LightFix(float i)
+{
+    // Rows 0..15 in 16.16, kept just below row 16.
+    int l = (int)(i * (16.0f * 65536.0f));
+
+    return l < 0 ? 0 : l > 0xFFFFF ? 0xFFFFF : l;
+}
+
+void portal_draw_model_poly(int n, const sPortalModelVertex *v, grs_bitmap *texture, int colour,
+                            const sPortalClip *clip)
+{
+    sPortalModelVertex out[PORTAL_MAX_VERTS + 8];
+    sScreenPoly sp;
+    sMapping m;
+    const grs_bitmap *tex = NULL;
+    float sx[PORTAL_MAX_VERTS + 8], sy[PORTAL_MAX_VERTS + 8], best = 0, didx = 0, didy = 0, i0, x0, y0;
+    int k, c, y, ymin, ymax, slot = TexmemGameSlot();
+
+    if (slot < 0)
+        return;
+    if (texture) {
+        // The vertex pair with the largest uv parallelogram against v[0].
+        mxs_vector e1, e2, U, V, P;
+        float det = 0, du1 = 0, dv1 = 0, du2 = 0, dv2 = 0, zmin = 1e30f, tpp, lu, lv;
+        int a = -1, b = -1, mip = 0;
+
+        for (k = 1; k + 1 < n; ++k) {
+            float d1u = v[k].u - v[0].u, d1v = v[k].v - v[0].v, d2u = v[k + 1].u - v[0].u, d2v = v[k + 1].v - v[0].v;
+            float d = d1u * d2v - d2u * d1v;
+
+            if (fabsf(d) > fabsf(det)) {
+                det = d;
+                a = k;
+                b = k + 1;
+                du1 = d1u;
+                dv1 = d1v;
+                du2 = d2u;
+                dv2 = d2v;
+            }
+        }
+        if (a < 0 || fabsf(det) < 1e-8f)
+            return;
+        e1.x = v[a].x - v[0].x;
+        e1.y = v[a].y - v[0].y;
+        e1.z = v[a].z - v[0].z;
+        e2.x = v[b].x - v[0].x;
+        e2.y = v[b].y - v[0].y;
+        e2.z = v[b].z - v[0].z;
+        U.x = (dv2 * e1.x - dv1 * e2.x) / det;
+        U.y = (dv2 * e1.y - dv1 * e2.y) / det;
+        U.z = (dv2 * e1.z - dv1 * e2.z) / det;
+        V.x = (du1 * e2.x - du2 * e1.x) / det;
+        V.y = (du1 * e2.y - du2 * e1.y) / det;
+        V.z = (du1 * e2.z - du2 * e1.z) / det;
+        P.x = v[0].x - v[0].u * U.x - v[0].v * V.x;
+        P.y = v[0].y - v[0].u * U.y - v[0].v * V.y;
+        P.z = v[0].z - v[0].u * U.z - v[0].v * V.z;
+        // Mip level: texels per pixel at the nearest vertex.
+        for (k = 0; k < n; ++k)
+            if (v[k].z < zmin)
+                zmin = v[k].z;
+        if (zmin < NEAR_Z)
+            zmin = NEAR_Z;
+        lu = sqrtf(U.x * U.x + U.y * U.y + U.z * U.z);
+        lv = sqrtf(V.x * V.x + V.y * V.y + V.z * V.z);
+        tpp = zmin / portal_focal * (lu > 0 ? texture->w / lu : 0);
+        if (lv > 0 && zmin / portal_focal * texture->h / lv > tpp)
+            tpp = zmin / portal_focal * texture->h / lv;
+        while (tpp >= 2.0f && mip + 1 < TEXMEM_MAX_MIPS && texture[mip + 1].w != 0) {
+            tpp *= 0.5f;
+            ++mip;
+        }
+        tex = &texture[mip];
+        SetupMapping(&P, &U, &V, (float)tex->w, (float)tex->h, &m);
+    }
+    n = ClipNearLit(n, v, out);
+    if (n < 3)
+        return;
+    for (k = 0; k < n; ++k) {
+        float iz = portal_focal / out[k].z;
+
+        sx[k] = portal_cx + out[k].x * iz;
+        sy[k] = portal_cy + out[k].y * iz;
+    }
+    // The light plane from the fan triangle with the largest area.
+    i0 = out[0].i;
+    x0 = sx[0];
+    y0 = sy[0];
+    for (k = 1; k + 1 < n; ++k) {
+        float ax = sx[k] - x0, ay = sy[k] - y0, bx = sx[k + 1] - x0, by = sy[k + 1] - y0;
+        float area = ax * by - bx * ay;
+
+        if (fabsf(area) > fabsf(best)) {
+            float di1 = out[k].i - i0, di2 = out[k + 1].i - i0;
+
+            best = area;
+            didx = (di1 * by - di2 * ay) / area;
+            didy = (di2 * ax - di1 * bx) / area;
+        }
+    }
+    if (fabsf(best) < 0.01f)
+        return;
+    sp.n = n;
+    for (k = 0; k < n; ++k) {
+        sp.x[k] = sx[k];
+        sp.y[k] = sy[k];
+    }
+    ClipOctagon(&sp, clip);
+    if (!ScanPoly(&sp, &ymin, &ymax))
+        return;
+    ++portal_stats.polys;
+    for (y = ymin; y < ymax; ++y) {
+        int count = s_aRight[y] - s_aLeft[y], light, end;
+        float fx = s_aLeft[y] + 0.5f, fy = y + 0.5f, il;
+
+        if (count <= 0)
+            continue;
+        il = i0 + (fx - x0) * didx + (fy - y0) * didy;
+        light = LightFix(il);
+        end = LightFix(il + didx * (count - 1));
+        c = count > 1 ? (end - light) / (count - 1) : 0;
+        DrawModelSpan(portal_screen + y * portal_screen_row + s_aLeft[y], count, fx, fy, &m, tex,
+                      portal_ltab816[slot], colour, light, c);
+    }
 }
 
 // The background hack (portbg.c): a cube around the camera whose six

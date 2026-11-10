@@ -82,6 +82,7 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/lgalloc/stdalloc.cpp
     Tech/lg/lglog.cpp
     Tech/namedres/filestrm.cpp
+    Tech/namedres/gif.cpp
     Tech/namedres/pathutil.cpp
     Tech/namedres/pcx.cpp
     Tech/namedres/storezip.cpp
@@ -97,18 +98,22 @@ set(THIEF_GAME_SOURCES
     Dark/init.cpp
     Dark/main.cpp
     Dark/movie.cpp
+    Dark/objmodel.cpp
     Dark/pickgame.cpp
     Dark/portal.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
+    Dark/rendobj.cpp
     Dark/texmem.cpp
     Dark/wrbsp.cpp
+    Dark/wrcast.cpp
     Dark/wrfunc.cpp
     Dark/wrloop.cpp
     # Stand-ins for what is not reconstructed yet.
     Dark/Unported.cpp
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
+    Dark/UnportedObjects.cpp
     # The port's test hooks (no original counterpart).
     Dark/PortDebug.cpp
 )

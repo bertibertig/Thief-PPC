@@ -1,0 +1,48 @@
+# m3.3: the training mission's objects (UnportedObjects.cpp, objmodel.cpp,
+# rendobj.cpp, wrcast.cpp) in the software portal renderer, at the test
+# positions of m3.2 and three more with objects (trees, the weapons
+# table, the chandelier). The same views in the reference:
+#   tools/thiefref.sh goto X,Y,Z,H,P,B; tools/thiefref.sh shot
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_3.txt --mission 1
+# bench turns the camera once around (frame time with objects).
+timeout 300
+wait 3000
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m3_3_start_room
+goto 2.000,0.000,8.100,180.0,0.0,0.0
+wait 1500
+shot m3_3_hall_east
+goto -55.000,0.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m3_3_cross_room
+goto -120.000,75.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m3_3_big_hall
+goto -140.000,220.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m3_3_archery_yard
+goto -180.000,280.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m3_3_wood_room
+goto -30.000,165.000,8.000,270.0,10.0,0.0
+wait 1500
+shot m3_3_trees
+goto -116.000,197.000,14.000,180.0,30.0,0.0
+wait 1500
+shot m3_3_weapons
+goto -114.000,70.000,10.000,90.0,-25.0,0.0
+wait 1500
+shot m3_3_chandelier
+goto 28.50,6.50,5.60,208.1,0.0,0.0
+bench 72
+wait 45000
+goto -140.00,220.00,5.60,180.0,0.0,0.0
+bench 72
+wait 45000
+goto -114.00,70.00,10.00,90.0,-25.0,0.0
+bench 72
+wait 45000
+mark m3_3 done
+quit

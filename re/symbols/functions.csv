@@ -877,10 +877,10 @@ address,size,module,category,status,name
 0x00420670,16,missrend.obj,game,todo,GetMissionRenderParams
 0x00420680,64,missrend.obj,game,todo,SetMissionRenderParams
 0x004206C0,112,mlight.obj,game,todo,ml_multi_compute_lights_in_object_space
-0x00420730,960,mlight.obj,game,todo,ml_multi_light_cback
+0x00420730,960,mlight.obj,game,partial,ml_multi_light_cback
 0x00420AF0,16,mlight.obj,game,todo,ml_multi_light_obj
 0x00420B00,48,mlight.obj,game,todo,ml_multi_light_on_object
-0x00420B30,864,mlight.obj,game,todo,ml_multi_set_lights_for_object
+0x00420B30,864,mlight.obj,game,partial,ml_multi_set_lights_for_object
 0x00420E90,160,mlight.obj,game,todo,md_multi_light_cback
 0x00420F30,64,mlight.obj,game,todo,mm_multi_light_cback
 0x00420F70,48,mlight.obj,game,todo,ml_init_multi_lighting
@@ -979,13 +979,13 @@ address,size,module,category,status,name
 0x004249C0,144,objlight.obj,editor?,skip?,add_object_spotlight
 0x00424A50,32,objlight.obj,editor?,skip?,set_object_light
 0x00424A70,32,objlight.obj,editor?,skip?,is_object_light_defined
-0x00424A90,96,objlight.obj,editor?,skip?,location_sees_light
+0x00424A90,96,objlight.obj,game,partial,location_sees_light
 0x00424AF0,304,objlight.obj,editor?,skip?,objGetShadows
 0x00424C20,64,objlight.obj,editor?,skip?,objShadowUncache
 0x00424C60,64,objlight.obj,editor?,skip?,ObjShadowClearCache
 0x00424CA0,64,objlight.obj,editor?,skip?,ObjShadowInit
 0x00424CE0,32,objlight.obj,editor?,skip?,ObjShadowTerm
-0x00424D00,1072,objlight.obj,editor?,skip?,setup_object_lighting
+0x00424D00,1072,objlight.obj,game,partial,setup_object_lighting
 0x00425130,560,objlight.obj,editor?,skip?,compute_object_lighting
 0x00425360,944,objlight.obj,editor?,skip?,blame_object_lighting
 0x00425960,80,objmodel.obj,game,todo,objmodelIncRef
@@ -1002,7 +1002,7 @@ address,size,module,category,status,name
 0x004267F0,96,objmodel.obj,game,todo,objmodelShutdown
 0x00426850,48,objmodel.obj,game,todo,objmodelReset
 0x00426880,32,objmodel.obj,game,todo,objmodelFreeAllModels
-0x004268A0,688,objmodel.obj,game,todo,objmodelLoadModel
+0x004268A0,688,objmodel.obj,game,partial,objmodelLoadModel
 0x00426B50,80,objmodel.obj,game,todo,objmodelLoadModelIntoHandle
 0x00426BA0,176,objmodel.obj,game,todo,objmodel_command
 0x00426C50,112,objmodel.obj,game,todo,objmodel_set_debug_tex
@@ -7881,7 +7881,7 @@ address,size,module,category,status,name
 0x00545D70,288,wrcast.obj,game,todo,_PortalConvexHullZXPosY
 0x00545E90,288,wrcast.obj,game,todo,_PortalConvexHullZXNegY
 0x00545FB0,224,wrcast.obj,game,todo,_PortalRaycastSetHullTest
-0x00546090,1104,wrcast.obj,game,todo,PortalRaycast
+0x00546090,1104,wrcast.obj,game,partial,PortalRaycast
 0x005464E0,1072,wrcast.obj,game,todo,PortalRaycastRefs
 0x00546910,208,wrcast.obj,game,todo,PortalRaycastFindPolygon
 0x005469E0,112,wrcast.obj,game,todo,PortalPointInPolygon
@@ -11104,7 +11104,7 @@ address,size,module,category,status,name
 0x005D3990,208,matang.obj,tech,todo,mx_rot_x_mat
 0x005D3A60,208,matang.obj,tech,todo,mx_rot_y_mat
 0x005D3B30,208,matang.obj,tech,todo,mx_rot_z_mat
-0x005D3C00,80,matang.obj,tech,todo,mx_ang2mat
+0x005D3C00,80,matang.obj,tech,partial,mx_ang2mat
 0x005D3C50,96,matang.obj,tech,todo,mx_mat2ang
 0x005D3CB0,96,matang.obj,tech,todo,mx_mat2rad
 0x005D3D10,112,matvec.obj,tech,todo,mx_mat_eltmuleq_vec
@@ -12948,7 +12948,7 @@ address,size,module,category,status,name
 0x00615F50,240,render.obj,tech,todo,md_start_subobj
 0x00616040,64,render.obj,tech,todo,md_end_subobj
 0x00616080,96,render.obj,tech,todo,traverse_subobjs
-0x006160E0,608,render.obj,tech,todo,render_node_b2f
+0x006160E0,608,render.obj,tech,partial,render_node_b2f
 0x00616340,576,render.obj,tech,todo,render_node_f2b
 0x00616580,160,render.obj,tech,todo,md_render_model
 0x00616620,80,render.obj,tech,todo,md_buffsize
@@ -12960,7 +12960,7 @@ address,size,module,category,status,name
 0x006169C0,96,render.obj,tech,todo,md_eval_vhot_subobj
 0x00616A20,64,render.obj,tech,todo,md_eval_vhots
 0x00616A60,16,render.obj,tech,todo,md_set_pgon_callback
-0x00616A70,640,render.obj,tech,todo,md_render_pgon_render_callback
+0x00616A70,640,render.obj,tech,partial,md_render_pgon_render_callback
 0x00616CF0,32,render.obj,tech,todo,md_set_render_pgon_callback
 0x00616D10,16,render.obj,tech,todo,md_render_back_to_front
 0x00616D20,16,render.obj,tech,todo,md_set_light_callback
@@ -12977,7 +12977,7 @@ address,size,module,category,status,name
 0x006178F0,48,fancy.obj,tech,todo,md_fancy_render_model
 0x00617920,48,fancy.obj,tech,todo,md_fancy_cliphappy_render_model
 0x00617950,80,utils.obj,tech,todo,md_mat_colors_set
-0x006179A0,768,cbacks.obj,tech,todo,md_render_pgon
+0x006179A0,768,cbacks.obj,tech,partial,md_render_pgon
 0x00617CA0,400,filefind.obj,tech,todo,dmp_find_free_file
 0x00617E30,48,pcxdump.obj,tech,todo,dmp_pcx_file
 0x00617E60,960,pcxdump.obj,tech,todo,dmp_pcx_dump_screen

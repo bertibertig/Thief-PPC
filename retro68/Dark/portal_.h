@@ -43,6 +43,23 @@ void draw_region(int cell, const sPortalPoint *points, const sPortalClip *clip);
 // the vertex count (0: nothing in front of the camera).
 int portal_clip_near(int n, const sPortalPoint *in, sPortalPoint *out);
 void portal_mip_setup(void);
+// A model polygon (rendobj.cpp): camera-space vertices with light (0..1)
+// and texture coordinates (1.0 = the texture's size), drawn through the
+// game palette's light table with the texture's mip levels, or solid in
+// colour when texture is NULL; clipped to the near plane and clip.
+struct sPortalModelVertex {
+    float x, y, z;
+    float u, v;
+    float i;
+};
+void portal_draw_model_poly(int n, const sPortalModelVertex *v, grs_bitmap *texture, int colour,
+                            const sPortalClip *clip);
+
+// rendobj.cpp: the objects to draw, each in the cells it reaches.
+int rendobj_count(void);
+const short *rendobj_cells(int i, int *count);
+float rendobj_distance2(int i);
+void rendobj_render(int i, const sPortalClip *clip);
 
 // portsurf.cpp
 // The 16-bit light tables of the palette slots (texmem.h): light row ×

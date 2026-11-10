@@ -5,7 +5,8 @@
 // the datapath, then a load message to every database client: the world
 // rep (wrloop.cpp), the textures (texsave.cpp), the object system,
 // properties, links, ...). Of those clients the world rep and the texture
-// list are reconstructed. This stand-in opens the
+// list are reconstructed; the objects the renderer draws come from the
+// object stand-in (UnportedObjects.cpp). This stand-in opens the
 // mission with the reconstructed tag file library, hands it to the world
 // rep loader and reads the player start the way the object system would
 // find it: the PlayerFactory link's source (L$PlayerFac) and its position
@@ -15,12 +16,15 @@
 #include "UnportedMission.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #include "cfgtool.h"
+#include "objmodel.h"
 #include "PortDebug.h"
 #include "portal.h"
 #include "tagfile.h"
 #include "texmem.h"
+#include "UnportedObjects.h"
 #include "wrdb.h"
 
 // The player start: the PlayerFactory link's source object and its
@@ -63,8 +67,28 @@ static int ReadPlayerStart(ITagFile *file, sPortDebugCamera *camera)
     return FALSE;
 }
 
-int StandInLoadMission(int mission, cZipStorage *fam)
+// The mission's game system: GAM_FILE (256 chars, "dark.gam"), opened
+// through the datapath like the mission; NULL when missing.
+static ITagFile *OpenGameSys(ITagFile *file)
 {
+    static const TagFileTag tag = { "GAM_FILE" };
+    VersionNum version = { 0x7FFF, 0 };
+    char name[257], path[256];
+
+    strcpy(name, "dark.gam");
+    if (file->OpenBlock(&tag, &version) == 0) {
+        memset(name, 0, sizeof(name));
+        file->Read(name, 256);
+        file->CloseBlock();
+    }
+    if (!find_file_in_config_path(path, name, "load_path"))
+        strcpy(path, name);
+    return TagFileOpen(path, kTagOpenRead);
+}
+
+int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj)
+{
+    ITagFile *gam;
     char name[16], path[256];
     ITagFile *file;
     DWORD start;
@@ -98,6 +122,20 @@ int StandInLoadMission(int mission, cZipStorage *fam)
     // texture_Load (texsave.cpp 0x00459640), another database client.
     portal_flush_surfaces();
     TexmemLoadMission(file, fam);
+    // The object system's clients: the game system's archetypes, then the
+    // mission's objects; the models from obj.crf.
+    start = GetTickCount();
+    gam = OpenGameSys(file);
+    if (gam == NULL)
+        ThiefLogAlways("mission: no game system");
+    StandInLoadObjects(gam, file);
+    if (gam)
+        gam->Release();
+    ThiefLogAlways("mission: objects read in %lu ms", (unsigned long)(GetTickCount() - start));
+    start = GetTickCount();
+    if (ObjModelInit(obj))
+        rendobj_init_mission();
+    ThiefLogAlways("mission: models loaded in %lu ms", (unsigned long)(GetTickCount() - start));
     if (ReadPlayerStart(file, &camera))
         PortDebugSetCamera(&camera, "player start");
     else

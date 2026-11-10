@@ -1,0 +1,31 @@
+# Free camera input in the game mode (Unported.cpp): mouse look (pointer
+# kept in the middle), W/A/S/D, Space. Run with
+#   tools/machw.py autotest tests/autotest/m3_input.txt --mission 1
+# The log's "camera (where)" lines must show: heading 170 after the move
+# right, pitch -10 after the move up, then movement along heading 170,
+# a step to the right (+y) and up; the click must not end the game.
+timeout 120
+wait 3000
+goto 2,0,8.1,180,0,0
+wait 500
+where
+move 360 240
+wait 500
+where
+move 320 200
+wait 500
+where
+key W
+wait 600
+where
+key D
+wait 600
+where
+key Space
+wait 600
+where
+click 100 100
+wait 1000
+where
+shot m3_input
+quit
