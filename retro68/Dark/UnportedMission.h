@@ -6,6 +6,6 @@ class cZipStorage;
 
 // miss<n>.mis: the world rep, its textures (fam.crf), the objects with
 // their models (dark.gam, obj.crf) and the player start; TRUE when loaded.
-int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj);
+int StandInLoadMission(int mission, cZipStorage *fam, cZipStorage *obj, cZipStorage *mesh);
 
 #endif

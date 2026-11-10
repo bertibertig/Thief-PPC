@@ -3,8 +3,8 @@
 Status 2026-11-08: read by `retro68/Dark/objmodel.cpp`, drawn by
 `rendobj.cpp` (m3.3). The files are in `res/obj.crf` (zip, Deflate) at
 the root. Their textures are GIFs in `txt16\` (tried first) and `txt\`.
-AI and creature models are a different format ("LGMM" in `mesh.crf`)
-and are not covered here.
+AI and creature models are a different format ("LGMM" in `mesh.crf`,
+`mm.md`).
 
 All values are little-endian and packed (no padding).
 

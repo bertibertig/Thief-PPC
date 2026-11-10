@@ -41,16 +41,22 @@
 //   (objGetShadows 0x00424AF0, location_sees_light: PortalRaycast,
 //   wrcast.cpp); the original's second test against objects that cast
 //   shadows (ObjRaycastC with the ObjShadow property) is left out.
+// - Meshes (mm library, the creatures' "LGMM" models): the segments
+//   posed by the creature's joints (UnportedCreatures.cpp), lit per vertex
+//   like the md light entries, the visible triangles drawn farthest first
+//   (RenderMesh).
 // The objects do not move yet, so their world points, normals and light
 // values are computed once per mission.
 
 #include "portal_.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "objmodel.h"
 #include "texmem.h"
+#include "UnportedCreatures.h"
 #include "UnportedObjects.h"
 
 #define MAX_OBJ_CELLS 24
@@ -60,15 +66,23 @@
 
 struct sRendObj {
     const sStandInObject *obj;
-    sMdModel *model;
+    sMdModel *model;            // or
+    sMmModel *mesh;
     float radius;
     mxs_vector bmin, bmax;      // world bounding box
     short cells[MAX_OBJ_CELLS];
     int numCells;
-    mxs_vector *world;          // points
-    mxs_vector *normal;         // polygon normals in world space
-    float *normalOffset;        // normal·(subobject origin)
-    float *light;               // per light entry, 0..1
+    mxs_vector *world;          // points (mesh: vertices)
+    mxs_vector *normal;         // polygon normals in world space (mesh: per polygon)
+    float *normalOffset;        // normal·(subobject origin) (mesh: minus the plane's d)
+    float *light;               // per light entry (mesh: vertex), 0..1
+};
+
+// A mesh polygon to draw and its depth (sortpoly.c: the sum of the
+// vertices' camera depths, the farthest first).
+struct sSortPgon {
+    float depth;
+    int index;
 };
 
 static sRendObj *s_pObj;
@@ -79,6 +93,8 @@ static int s_nShadowed, s_nLit;
 static sPortalPoint *s_pCam;
 static float *s_pSide;
 static int s_nCamSize, s_nSideSize;
+static sSortPgon *s_pSort;
+static int s_nSortSize;
 
 struct sTrans {
     float m[9];                 // columns
@@ -214,6 +230,103 @@ static void TransformSubobj(sRendObj *r, const sTrans *parent, int i, int depth)
     }
 }
 
+// mm_transform_seg_any (0x0062C840) for every segment: a creature's
+// joints come from its pose (cCreature::MeshJointPosCallback 0x00540940:
+// the joint's position and orientation; MeshStretchyJointCallback
+// 0x005409E0: the joint's position,
+// its parent's orientation and its relative orientation, by which
+// mm_transform_weighted_data_chunk turns each vertex as far as its
+// weight). Meshes on objects that are no creature take the object's
+// transform for every joint. Vertex normals go into r->light until lit.
+static void TransformMesh(sRendObj *r, const sTrans *object)
+{
+    const sMmModel *m = r->mesh;
+    const sStandInCreature *c = StandInCreature(r->obj->obj);
+    float nm[9], sum = 0;
+    int i, k;
+
+    NormalMatrix(object, nm);
+    for (i = 0; i < m->numSmatsegs; ++i) {
+        const sMmSmatseg *g = &m->smatsegs[i];
+        const sMmSeg *seg = &m->segs[g->seg];
+        int joint = seg->joint;
+        sTrans t = *object;
+        float tn[9];
+
+        memcpy(tn, nm, sizeof(tn));
+        if (c && joint < c->numJoints) {
+            int stretchy = (seg->flags & MM_SEG_STRETCHY) && c->parent;
+
+            memcpy(t.m, c->orient[stretchy ? c->parent[joint] : joint], sizeof(t.m));
+            memcpy(tn, t.m, sizeof(tn));
+            t.v = c->joint[joint];
+            if (stretchy) {
+                for (k = g->vertStart; k < g->vertStart + g->verts; ++k) {
+                    sTrans b;
+                    mxs_vector v;
+
+                    CretSlerpMatrix(b.m, c->rel[joint], m->weights[g->weightStart + k - g->vertStart]);
+                    b.v.x = b.v.y = b.v.z = 0;
+                    TransPoint(&b, &m->verts[k], &v);
+                    TransPoint(&t, &v, &r->world[k]);
+                    TransPoint(&b, &m->uvns[k].norm, &v);
+                    NormalTrans(t.m, &v, &v, TRUE);
+                    r->light[k * 3] = v.x;
+                    r->light[k * 3 + 1] = v.y;
+                    r->light[k * 3 + 2] = v.z;
+                }
+                continue;
+            }
+        }
+        for (k = g->vertStart; k < g->vertStart + g->verts; ++k) {
+            mxs_vector n;
+
+            TransPoint(&t, &m->verts[k], &r->world[k]);
+            NormalTrans(tn, &m->uvns[k].norm, &n, TRUE);
+            r->light[k * 3] = n.x;
+            r->light[k * 3 + 1] = n.y;
+            r->light[k * 3 + 2] = n.z;
+        }
+        for (k = g->pgonStart; k < g->pgonStart + g->pgons; ++k) {
+            const sMmPgon *p = &m->pgons[k];
+            const mxs_vector *a = &m->verts[p->v[0]], *b = &m->verts[p->v[1]], *d = &m->verts[p->v[2]];
+            const mxs_vector *n = &m->norms[p->norm];
+
+            NormalTrans(tn, n, &r->normal[k], FALSE);
+            r->normalOffset[k] = r->normal[k].x * t.v.x + r->normal[k].y * t.v.y + r->normal[k].z * t.v.z - p->d;
+            // The winding against the stored normal, for the stretchy
+            // polygons below.
+            sum += ((b->y - a->y) * (d->z - a->z) - (b->z - a->z) * (d->y - a->y)) * n->x +
+                   ((b->z - a->z) * (d->x - a->x) - (b->x - a->x) * (d->z - a->z)) * n->y +
+                   ((b->x - a->x) * (d->y - a->y) - (b->y - a->y) * (d->x - a->x)) * n->z;
+        }
+    }
+    // mm_transform_stretchy_normals (0x0062C620): the stretchy polygons' facing from
+    // their transformed vertices (the original on the screen, the port by
+    // the plane through them).
+    for (i = 0; i < m->numSmatsegs; ++i) {
+        const sMmSmatseg *g = &m->smatsegs[i];
+
+        if (!(c && m->segs[g->seg].joint < c->numJoints && (m->segs[g->seg].flags & MM_SEG_STRETCHY) && c->parent))
+            continue;
+        for (k = g->pgonStart; k < g->pgonStart + g->pgons; ++k) {
+            const sMmPgon *p = &m->pgons[k];
+            const mxs_vector *a = &r->world[p->v[0]], *b = &r->world[p->v[1]], *d = &r->world[p->v[2]];
+            mxs_vector *n = &r->normal[k];
+
+            n->x = (b->y - a->y) * (d->z - a->z) - (b->z - a->z) * (d->y - a->y);
+            n->y = (b->z - a->z) * (d->x - a->x) - (b->x - a->x) * (d->z - a->z);
+            n->z = (b->x - a->x) * (d->y - a->y) - (b->y - a->y) * (d->x - a->x);
+            if (sum < 0) {
+                n->x = -n->x;
+                n->y = -n->y;
+                n->z = -n->z;
+            }
+            r->normalOffset[k] = n->x * a->x + n->y * a->y + n->z * a->z;
+        }
+    }
+}
+
 static float Dist2(const mxs_vector *a, const mxs_vector *b)
 {
     float x = a->x - b->x, y = a->y - b->y, z = a->z - b->z;
@@ -247,10 +360,32 @@ struct sUsedLight {
     int near;
 };
 
+// The light entries: the md model's light entries, a mesh's vertices.
+static int LightCount(const sRendObj *r)
+{
+    return r->mesh ? r->mesh->numVerts : r->model->numLights;
+}
+
+static mxs_vector LightPoint(const sRendObj *r, int k)
+{
+    if (r->mesh)
+        return r->world[k];
+    return r->model->lights[k].point < r->model->numPoints ? r->world[r->model->lights[k].point] : r->obj->pos;
+}
+
+// md_multi_light_cback's self-illumination of version 4 materials (the
+// meshes' version 2 materials are not read for it yet).
+static float LightIllum(const sRendObj *r, int k)
+{
+    if (r->mesh || r->model->lights[k].mat >= r->model->numMats)
+        return 0;
+    return r->model->mats[r->model->lights[k].mat].illum * r->obj->selfIllum;
+}
+
 static void LightObject(sRendObj *r)
 {
     const sStandInObject *o = r->obj;
-    const sMdModel *m = r->model;
+    int count = LightCount(r);
     mls_multi_light in[MAX_LIGHTS];
     sUsedLight used[MAX_USED];
     float farBright[MAX_LIGHTS], total = 0, added = 0, ambient = StandInMissionAmbient();
@@ -267,7 +402,7 @@ static void LightObject(sRendObj *r)
             ambientOnly = TRUE;
     }
     if (o->renderType == kRenderUnlit) {
-        for (k = 0; k < m->numLights; ++k)
+        for (k = 0; k < count; ++k)
             r->light[k] = 1.0f;
         return;
     }
@@ -349,14 +484,14 @@ static void LightObject(sRendObj *r)
     for (; i < n; ++i)
         ambient += farBright[order[i]] * 0.5f;
     // ml_multi_light_cback per light entry (normals waiting in r->light).
-    for (k = 0; k < m->numLights; ++k) {
+    for (k = 0; k < count; ++k) {
         mxs_vector nrm, p;
-        float out = ambient;
+        float out = ambient, illum;
 
         nrm.x = r->light[k * 3];
         nrm.y = r->light[k * 3 + 1];
         nrm.z = r->light[k * 3 + 2];
-        p = m->lights[k].point < m->numPoints ? r->world[m->lights[k].point] : o->pos;
+        p = LightPoint(r, k);
         if (!ambientOnly)
             for (i = 0; i < numUsed; ++i) {
                 const sUsedLight *u = &used[i];
@@ -381,20 +516,16 @@ static void LightObject(sRendObj *r)
             out = 1.0f;
         else if (out < 0)
             out = 0;
-        // md_multi_light_cback: self-illumination of version 4 materials.
-        if (m->lights[k].mat < m->numMats) {
-            float illum = m->mats[m->lights[k].mat].illum * o->selfIllum;
-
-            if (illum > 0) {
-                out += illum;
-                if (out > 1.0f)
-                    out = 1.0f;
-            }
+        illum = LightIllum(r, k);
+        if (illum > 0) {
+            out += illum;
+            if (out > 1.0f)
+                out = 1.0f;
         }
         r->light[k * 3] = out;
     }
     // Compact: one value per entry.
-    for (k = 0; k < m->numLights; ++k)
+    for (k = 0; k < count; ++k)
         r->light[k] = r->light[k * 3];
 }
 
@@ -442,6 +573,27 @@ static void WorldBox(sRendObj *r, const sTrans *t)
     const sMdModel *m = r->model;
     int i;
 
+    if (r->mesh) {
+        // The vertices as posed (the creature's bounding data).
+        r->bmin = r->bmax = r->obj->pos;
+        for (i = 0; i < r->mesh->numVerts; ++i) {
+            const mxs_vector *w = &r->world[i];
+
+            if (w->x < r->bmin.x)
+                r->bmin.x = w->x;
+            if (w->y < r->bmin.y)
+                r->bmin.y = w->y;
+            if (w->z < r->bmin.z)
+                r->bmin.z = w->z;
+            if (w->x > r->bmax.x)
+                r->bmax.x = w->x;
+            if (w->y > r->bmax.y)
+                r->bmax.y = w->y;
+            if (w->z > r->bmax.z)
+                r->bmax.z = w->z;
+        }
+        return;
+    }
     for (i = 0; i < 8; ++i) {
         mxs_vector corner, w;
 
@@ -518,6 +670,17 @@ void rendobj_free(void)
     s_nObj = 0;
 }
 
+// Grows a per-polygon or per-point buffer to n entries.
+static void *Grow(void *p, int *size, int n, size_t entry)
+{
+    if (*size >= n)
+        return p;
+    if (p)
+        f_free(p);
+    *size = n;
+    return f_malloc(entry * (n > 0 ? n : 1));
+}
+
 void rendobj_init_mission(void)
 {
     int i, count = StandInObjectCount(), polys = 0, cells = 0;
@@ -531,19 +694,53 @@ void rendobj_init_mission(void)
     for (i = 0; i < count; ++i) {
         const sStandInObject *o = StandInObject(i);
         sMdModel *m = ObjModelGet(o->model);
+        sMmModel *mesh = m ? NULL : ObjModelGetMesh(o->model);
         sRendObj *r = &s_pObj[s_nObj];
         float s = o->scale.x;
         sTrans t;
 
+        if (o->scale.y > s)
+            s = o->scale.y;
+        if (o->scale.z > s)
+            s = o->scale.z;
+        if (mesh) {
+            int nv = mesh->numVerts, np = mesh->numPgons;
+
+            memset(r, 0, sizeof(*r));
+            r->obj = o;
+            r->mesh = mesh;
+            r->radius = mesh->radius * s;
+            r->world = (mxs_vector *)f_malloc(sizeof(mxs_vector) * (nv + 1));
+            r->normal = (mxs_vector *)f_malloc(sizeof(mxs_vector) * (np + 1));
+            r->normalOffset = (float *)f_malloc(sizeof(float) * (np + 1));
+            r->light = (float *)f_malloc(sizeof(float) * 3 * (nv + 1));
+            ObjectTrans(o, &t);
+            TransformMesh(r, &t);
+            LightObject(r);
+            WorldBox(r, &t);
+            FindCells(r);
+            if (r->numCells == 0) {
+                ThiefLog("rendobj: obj %ld mesh %s outside the world", o->obj, o->model);
+                f_free(r->world);
+                f_free(r->normal);
+                f_free(r->normalOffset);
+                f_free(r->light);
+                continue;
+            }
+            ThiefLog("rendobj: obj %ld mesh %s, %d cells, box %.1f %.1f %.1f .. %.1f %.1f %.1f", o->obj, o->model,
+                     r->numCells, r->bmin.x, r->bmin.y, r->bmin.z, r->bmax.x, r->bmax.y, r->bmax.z);
+            polys += np;
+            cells += r->numCells;
+            s_pCam = (sPortalPoint *)Grow(s_pCam, &s_nCamSize, nv, sizeof(sPortalPoint));
+            s_pSort = (sSortPgon *)Grow(s_pSort, &s_nSortSize, np, sizeof(sSortPgon));
+            ++s_nObj;
+            continue;
+        }
         if (m == NULL || m->numSubobjs == 0)
             continue;
         memset(r, 0, sizeof(*r));
         r->obj = o;
         r->model = m;
-        if (o->scale.y > s)
-            s = o->scale.y;
-        if (o->scale.z > s)
-            s = o->scale.z;
         r->radius = m->radius * s;
         r->world = (mxs_vector *)f_malloc(sizeof(mxs_vector) * (m->numPoints + 1));
         r->normal = (mxs_vector *)f_malloc(sizeof(mxs_vector) * (m->numNorms + 1));
@@ -567,18 +764,8 @@ void rendobj_init_mission(void)
         }
         polys += m->numPgons;
         cells += r->numCells;
-        if (s_nCamSize < m->numPoints) {
-            if (s_pCam)
-                f_free(s_pCam);
-            s_nCamSize = m->numPoints;
-            s_pCam = (sPortalPoint *)f_malloc(sizeof(sPortalPoint) * s_nCamSize);
-        }
-        if (s_nSideSize < m->numNorms) {
-            if (s_pSide)
-                f_free(s_pSide);
-            s_nSideSize = m->numNorms;
-            s_pSide = (float *)f_malloc(sizeof(float) * s_nSideSize);
-        }
+        s_pCam = (sPortalPoint *)Grow(s_pCam, &s_nCamSize, m->numPoints, sizeof(sPortalPoint));
+        s_pSide = (float *)Grow(s_pSide, &s_nSideSize, m->numNorms, sizeof(float));
         ++s_nObj;
     }
     ThiefLogAlways("rendobj: %d objects drawn, %d polygons, %d cell references, %d lights reach them, %d shadowed, "
@@ -716,11 +903,73 @@ static void RenderNode(const sRendObj *r, ulong n, const sPortalClip *clip, int 
     }
 }
 
+static int CompareDepth(const void *a, const void *b)
+{
+    float x = ((const sSortPgon *)a)->depth, y = ((const sSortPgon *)b)->depth;
+
+    return (y > x) - (y < x);
+}
+
+// mm's software pipeline: _mm_poly_transform, mm_polysort_global
+// (0x0062C090: the visible triangles by depth, farthest first),
+// mm_render_pgon_smatr_block (texture or colour material, lit per vertex).
+static void RenderMesh(const sRendObj *r, const sPortalClip *clip)
+{
+    const sMmModel *m = r->mesh;
+    int n = 0, i, k;
+
+    for (k = 0; k < m->numVerts; ++k)
+        portal_to_camera(&r->world[k], &s_pCam[k]);
+    for (k = 0; k < m->numPgons; ++k) {
+        const mxs_vector *nrm = &r->normal[k];
+        const sMmPgon *p = &m->pgons[k];
+
+        if (nrm->x * portal_camera_loc.x + nrm->y * portal_camera_loc.y + nrm->z * portal_camera_loc.z -
+                r->normalOffset[k] <= 0)
+            continue;
+        s_pSort[n].depth = s_pCam[p->v[0]].z + s_pCam[p->v[1]].z + s_pCam[p->v[2]].z;
+        s_pSort[n].index = k;
+        ++n;
+    }
+    qsort(s_pSort, n, sizeof(s_pSort[0]), CompareDepth);
+    for (i = 0; i < n; ++i) {
+        const sMmPgon *p = &m->pgons[s_pSort[i].index];
+        const sMmMat *mat = &m->mats[p->mat < m->numMats ? p->mat : 0];
+        sPortalModelVertex v[3];
+        grs_bitmap *texture = NULL;
+        int colour = 0;
+
+        if (mat->type == 0) {
+            if ((texture = mat->texture) == NULL)
+                continue;
+        } else {
+            colour = ObjModelColour(mat->ipal);
+        }
+        for (k = 0; k < 3; ++k) {
+            const sPortalPoint *c = &s_pCam[p->v[k]];
+
+            v[k].x = c->x;
+            v[k].y = c->y;
+            v[k].z = c->z;
+            v[k].i = r->light[p->v[k]];
+            v[k].u = m->uvns[p->v[k]].u;
+            v[k].v = m->uvns[p->v[k]].v;
+        }
+        portal_draw_model_poly(3, v, texture, colour, clip);
+    }
+}
+
 void rendobj_render(int i, const sPortalClip *clip)
 {
     const sRendObj *r = &s_pObj[i];
     const sMdModel *m = r->model;
     int k;
+
+    if (r->mesh) {
+        ++portal_stats.objects;
+        RenderMesh(r, clip);
+        return;
+    }
 
     for (k = 0; k < m->numPoints; ++k)
         portal_to_camera(&r->world[k], &s_pCam[k]);

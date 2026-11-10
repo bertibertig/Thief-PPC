@@ -1,0 +1,30 @@
+# m3.4: the creatures' meshes (objmodel.cpp LGMM from mesh.crf,
+# UnportedCreatures.cpp CRET_SYSTEM poses, rendobj.cpp mesh path) in the
+# software portal renderer: the keeper in the cross room, the guard in
+# the library corridor, a rope in the archery yard. The poses are the
+# saved rest poses (no motions yet), so the arms are spread where the
+# reference shows the idle motion.
+# The same views in the reference:
+#   tools/thiefref.sh goto X,Y,Z,H,P,B; tools/thiefref.sh shot
+# Run with
+#   tools/machw.py autotest tests/autotest/m3_4.txt --mission 1
+# bench turns the camera once around (frame time with a mesh in view).
+timeout 200
+wait 3000
+goto -55.000,0.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m3_4_cross_room
+goto -66.000,0.000,9.000,180.0,0.0,0.0
+wait 1500
+shot m3_4_keeper
+goto -116.000,266.000,3.500,180.0,0.0,0.0
+wait 1500
+shot m3_4_guard
+goto -29.000,178.000,15.000,180.0,0.0,0.0
+wait 1500
+shot m3_4_rope
+goto -66.00,0.00,9.00,180.0,0.0,0.0
+bench 72
+wait 45000
+mark m3_4 done
+quit

@@ -1,0 +1,35 @@
+// Thief PPC: stand-in for the creature system (UnportedCreatures.cpp): the
+// pose each creature was saved in, as the mesh renderer's joint callbacks
+// need it.
+#ifndef UNPORTEDCREATURES_H
+#define UNPORTEDCREATURES_H
+
+#include "wrdb.h"
+
+struct ITagFile;
+
+#define CRET_MAX_JOINTS 48      // multiped.h MAX_JOINTS
+
+struct sStandInCreature {
+    long obj;
+    int type;                   // index into the Dark creature descriptors
+    int numJoints;
+    mxs_vector joint[CRET_MAX_JOINTS];      // world positions
+    float orient[CRET_MAX_JOINTS][9];       // world orientations, columns
+    float rel[CRET_MAX_JOINTS + 1][4];      // mp rel_orients, w x y z
+    const int *parent;                      // pJointParents
+};
+
+// CRET_SYSTEM of mis, placed at the objects' positions (StandInLoadObjects
+// first); TRUE when the block was there.
+int StandInLoadCreatures(ITagFile *mis);
+void StandInFreeCreatures(void);
+// The creature on obj, NULL when it is none or its type is not supported.
+const sStandInCreature *StandInCreature(long obj);
+// qt.c quat_to_matrix (q: w x y z, m: columns).
+void CretQuatToMatrix(float *m, const float *q);
+// The matrix of quat_slerp(identity, q, t), as the stretchy segments
+// bend their vertices (mm_transform_weighted_data_chunk).
+void CretSlerpMatrix(float *m, const float *q, float t);
+
+#endif

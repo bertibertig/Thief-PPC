@@ -1,7 +1,8 @@
-// Thief PPC: the object models (render\objmodel.c, the md library's
-// model format mds.h): .bin files ("LGMD", versions 3 and 4) from
-// res\obj.crf with their textures (GIF, obj.crf txt16\ or txt\), read
-// field by field into native structures.
+// Thief PPC: the object models (render\objmodel.c): the md library's
+// models (mds.h, .bin files "LGMD" versions 3 and 4) from res\obj.crf and
+// the mm library's meshes (mms.h, "LGMM" version 1 and 2, the creatures)
+// from res\mesh.crf, each with its textures (GIF, txt16\ or txt\ of its
+// archive), read field by field into native structures.
 #ifndef OBJMODEL_H
 #define OBJMODEL_H
 
@@ -86,10 +87,66 @@ struct sMdModel {
     signed char slotMat[256];   // material slot -> material, -1 none
 };
 
-// Opens obj.crf (TRUE when there) and the palette slot of the object
-// textures; models load on first use and stay until ObjModelFreeAll.
-int ObjModelInit(cZipStorage *obj);
-// A model by name (P$ModelName), NULL when the file is missing or broken.
+// mms_segment: the vertices of one joint; stretchy ones bend between the
+// joint and its parent by the vertices' weights.
+#define MM_SEG_STRETCHY 0x01
+
+struct sMmSeg {
+    uchar joint, flags;
+};
+
+// mms_smatr: texture (type 0) or colour (type 1, RGB 5:5:5 in ipal).
+struct sMmMat {
+    uchar type;
+    ulong ipal;
+    grs_bitmap *texture;
+};
+
+// mms_smatseg: the polygons and vertices of one material in one segment.
+struct sMmSmatseg {
+    ushort pgons, pgonStart, verts, vertStart, weightStart;
+    ushort mat, seg;
+};
+
+// mms_pgon: a triangle with its plane (normal index, d) in the space of
+// its segment.
+struct sMmPgon {
+    ushort v[3];
+    ushort mat;
+    float d;
+    ushort norm;
+};
+
+// mms_uvn: the vertex's texture position and its normal (packed 10:10:10
+// like the md lights).
+struct sMmUvn {
+    float u, v;
+    mxs_vector norm;
+};
+
+struct sMmModel {
+    char name[16];
+    ulong version;
+    float radius;
+    int numSegs, numMats, numSmatsegs, numPgons, numVerts, numWeights;
+    sMmSeg *segs;
+    sMmMat *mats;
+    sMmSmatseg *smatsegs;
+    sMmPgon *pgons;
+    mxs_vector *norms;
+    mxs_vector *verts;           // in the space of the vertex's joint
+    sMmUvn *uvns;
+    float *weights;
+};
+
+// Opens obj.crf and mesh.crf (TRUE when obj.crf is there) and the palette
+// slot of the object textures; models load on first use and stay until
+// ObjModelFreeAll.
+int ObjModelInit(cZipStorage *obj, cZipStorage *mesh);
+// A mesh by name (P$ModelName) from mesh.crf, NULL when missing or broken.
+sMmModel *ObjModelGetMesh(const char *name);
+// A model by name (P$ModelName), NULL when the file is missing or broken
+// (or a mesh: ObjModelGetMesh).
 sMdModel *ObjModelGet(const char *name);
 void ObjModelFreeAll(void);
 // Node fields (little-endian, unaligned).

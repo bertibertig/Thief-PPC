@@ -1,0 +1,371 @@
+// Thief PPC: stand-in for the creature system (Phase 3).
+//
+// The original keeps a cCreature per AI, rope and other jointed object
+// and drives its multiped (mp library) with motions every frame. Until
+// that runs, this stand-in reads the pose each creature was saved in and
+// computes its joints the way the load does:
+//
+//   CRET_SYSTEM (CreaturesRead 0x0053BDF0, creature.cpp)
+//     version s32; version >= 7: motion swizzle count s32 and entries
+//     creature count s32, then per creature:
+//       obj s32, type s32
+//       version >= 3: torsos s32, limbs s32, torso[] (268 bytes),
+//         limb[] (302 bytes), primScale f32
+//       version >= 4: tracking obj s32, tracking location 3 f32,
+//         head orientation 9 f32
+//       version >= 8: physics scale f32; >= 9: ballistic style s32;
+//       >= 10: maximum angular velocity s32
+//       version >= 6: motor state (44 bytes), then the multiped's save
+//         buffer: size s32, then (mp_read_multiped) global orientation
+//         9 f32, joints s32, joint map u8[joints], relative orientations
+//         4 f32 (w x y z) per joint and one for the root, motion list
+//
+//   torso   joint s32, parent s32, fixed points s32, joint ids s32[16],
+//           points 3 f32 [16]
+//   limb    torso s32, bend s32, segments s32, joint ids s16[17],
+//           unit vectors 3 f32 [16], lengths f32[16] (packed)
+//
+// mp_read_multiped (0x00612E60) applies the relative orientations with
+// the global position at zero (mp_apply_motion 0x006147E0): the root
+// quaternion is the world orientation, each torso's is its own times its
+// parent's, each limb segment's its own times the previous one's; fixed
+// points and segment ends are rotated by those orientations. The root joint is the butt;
+// MoveButt (0x0053D7E0) then puts it at the object's position. The
+// quaternion product and matrix are qt.c's quat_mul (0x00613520) and
+// quat_to_matrix (0x00613280), the bend quat_slerp (0x00613910).
+//
+// The training mission's saved poses are the rest pose (every joint's
+// rotation the identity, only the root turned) with no motions: in the
+// game the AI starts its idle motion at once, so until motions play the
+// creatures stand with their arms spread.
+//
+// The joint parents (pJointParents of the creature descriptors) are those
+// of the humanoid (DromEd.exe 0x006E31A8) and the rope (0x006E7A08), the
+// types the training mission has; other types are left out.
+
+#include "UnportedCreatures.h"
+
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "UnportedObjects.h"
+#include "tagfile.h"
+
+enum { kCretHumanoid = 0, kCretRope = 10 };
+
+#define TORSO_SIZE 268
+#define LIMB_SIZE 302
+#define MOTOR_SIZE 44
+#define TORSO_POINTS 16
+#define LIMB_SEGS 16
+
+static const int s_aHumanoidParents[20] = {
+    2, 3, 4, 5, 6, 7, 8, 8, 8, 18, 18, 18, 10, 11, 12, 13, 14, 15, 8, 9,
+};
+
+static const int s_aRopeParents[9] = { 0, 0, 1, 2, 3, 4, 5, 6, 7 };
+
+static sStandInCreature *s_pCreature;
+static int s_nCreatures;
+
+static ulong LE32(const uchar *p)
+{
+    return (ulong)p[0] | (ulong)p[1] << 8 | (ulong)p[2] << 16 | (ulong)p[3] << 24;
+}
+
+static ushort LE16(const uchar *p)
+{
+    return (ushort)(p[0] | p[1] << 8);
+}
+
+static float LEFloat(const uchar *p)
+{
+    ulong u = LE32(p);
+    float f;
+
+    memcpy(&f, &u, 4);
+    return f;
+}
+
+static void LEVector(const uchar *p, mxs_vector *v)
+{
+    v->x = LEFloat(p);
+    v->y = LEFloat(p + 4);
+    v->z = LEFloat(p + 8);
+}
+
+// A whole block, NULL when missing.
+static uchar *ReadBlock(ITagFile *file, const char *name, ulong *size)
+{
+    TagFileTag tag;
+    VersionNum version = { 0x7FFF, 0 };
+    uchar *data;
+
+    memset(&tag, 0, sizeof(tag));
+    strncpy(tag.label, name, sizeof(tag.label));
+    *size = 0;
+    if (file == NULL || file->OpenBlock(&tag, &version) != 0)
+        return NULL;
+    *size = file->TellFromEnd();
+    data = (uchar *)f_malloc(*size ? *size : 1);
+    if (data && *size)
+        file->Read((char *)data, (int)*size);
+    file->CloseBlock();
+    return data;
+}
+
+// quat_mul (0x00613520): dest = p q, w x y z.
+static void QuatMul(float *dest, const float *p, const float *q)
+{
+    float r[4];
+
+    r[0] = p[0] * q[0] - (p[1] * q[1] + p[2] * q[2] + p[3] * q[3]);
+    r[1] = q[1] * p[0] + p[1] * q[0] + (p[2] * q[3] - p[3] * q[2]);
+    r[2] = q[2] * p[0] + p[2] * q[0] + (p[3] * q[1] - p[1] * q[3]);
+    r[3] = q[3] * p[0] + p[3] * q[0] + (p[1] * q[2] - p[2] * q[1]);
+    memcpy(dest, r, sizeof(r));
+}
+
+// quat_to_matrix (0x00613280): m[3 * i + j] = mat[i][j], columns like
+// mxs_matrix.
+void CretQuatToMatrix(float *m, const float *q)
+{
+    float xs = q[1] * 2, ys = q[2] * 2, zs = q[3] * 2;
+    float wx = q[0] * xs, wy = q[0] * ys, wz = q[0] * zs;
+    float xx = q[1] * xs, xy = q[1] * ys, xz = q[1] * zs;
+    float yy = q[2] * ys, yz = q[2] * zs, zz = q[3] * zs;
+
+    m[0] = 1.0f - (yy + zz);
+    m[3] = xy + wz;
+    m[6] = xz - wy;
+    m[1] = xy - wz;
+    m[4] = 1.0f - (xx + zz);
+    m[7] = yz + wx;
+    m[2] = xz + wy;
+    m[5] = yz - wx;
+    m[8] = 1.0f - (xx + yy);
+}
+
+void CretSlerpMatrix(float *m, const float *q, float t)
+{
+    float r[4], c = q[0], s1, s2, omega, so;
+
+    // From the identity: the shorter arc, as quat_slerp picks it.
+    s1 = (1 - q[0]) * (1 - q[0]) + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
+    s2 = (1 + q[0]) * (1 + q[0]) + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
+    float sign = s1 > s2 ? -1.0f : 1.0f;
+
+    c *= sign;
+    if (1.0f - c > 1e-4f && 1.0f + c > 1e-4f) {
+        omega = acosf(c);
+        so = sinf(omega);
+        s1 = sinf((1 - t) * omega) / so;
+        s2 = sinf(t * omega) / so * sign;
+    } else {
+        s1 = 1 - t;
+        s2 = t * sign;
+    }
+    r[0] = s1 + s2 * q[0];
+    r[1] = s2 * q[1];
+    r[2] = s2 * q[2];
+    r[3] = s2 * q[3];
+    CretQuatToMatrix(m, r);
+}
+
+static void MatMulVec(mxs_vector *out, const float *m, const mxs_vector *v)
+{
+    out->x = m[0] * v->x + m[3] * v->y + m[6] * v->z;
+    out->y = m[1] * v->x + m[4] * v->y + m[7] * v->z;
+    out->z = m[2] * v->x + m[5] * v->y + m[8] * v->z;
+}
+
+// mp_apply_motion (0x006147E0) with the global position at zero and no
+// stop joint.
+// t/l: the torso and limb records; FALSE when a joint id is out of range.
+static int ApplyPose(sStandInCreature *c, const uchar *t, int torsos, const uchar *l, int limbs)
+{
+    float q[CRET_MAX_JOINTS + 1][4], m[9];
+    int nj = c->numJoints, i, j, joint, parent, k, next;
+    mxs_vector v;
+
+    memset(c->joint, 0, sizeof(c->joint));
+    for (i = 0; i < nj; ++i) {
+        q[i][0] = 1;
+        q[i][1] = q[i][2] = q[i][3] = 0;
+    }
+    memcpy(q[nj], c->rel[nj], sizeof(q[nj]));
+    for (i = 0; i < torsos; ++i, t += TORSO_SIZE) {
+        joint = (int)LE32(t);
+        parent = (int)LE32(t + 4);
+        k = (int)LE32(t + 8);
+        if (joint < 0 || joint >= nj || parent >= i || k < 0 || k > TORSO_POINTS)
+            return FALSE;
+        if (parent < 0)
+            QuatMul(q[joint], c->rel[joint], q[nj]);
+        else
+            QuatMul(q[joint], c->rel[joint], q[LE32(t - (i - parent) * TORSO_SIZE)]);
+        CretQuatToMatrix(m, q[joint]);
+        for (j = 0; j < k; ++j) {
+            int id = (int)LE32(t + 12 + j * 4);
+            mxs_vector pt;
+
+            if (id < 0 || id >= nj)
+                return FALSE;
+            LEVector(t + 12 + TORSO_POINTS * 4 + j * 12, &pt);
+            MatMulVec(&v, m, &pt);
+            c->joint[id].x = c->joint[joint].x + v.x;
+            c->joint[id].y = c->joint[joint].y + v.y;
+            c->joint[id].z = c->joint[joint].z + v.z;
+        }
+    }
+    for (i = 0; i < limbs; ++i, l += LIMB_SIZE) {
+        int torso = (int)LE32(l), segs = (int)LE32(l + 8), prev;
+
+        if (torso < 0 || torso >= torsos || segs < 0 || segs > LIMB_SEGS)
+            return FALSE;
+        prev = (int)LE32(t - (torsos - torso) * TORSO_SIZE);
+        for (j = 0; j < segs; ++j) {
+            mxs_vector seg;
+            float len;
+
+            joint = (short)LE16(l + 12 + j * 2);
+            next = (short)LE16(l + 12 + (j + 1) * 2);
+            if (joint < 0 || joint >= nj || next < 0 || next >= nj)
+                return FALSE;
+            QuatMul(q[joint], c->rel[joint], q[prev]);
+            LEVector(l + 46 + j * 12, &seg);
+            len = LEFloat(l + 46 + LIMB_SEGS * 12 + j * 4);
+            seg.x *= len;
+            seg.y *= len;
+            seg.z *= len;
+            CretQuatToMatrix(m, q[joint]);
+            MatMulVec(&v, m, &seg);
+            c->joint[next].x = c->joint[joint].x + v.x;
+            c->joint[next].y = c->joint[joint].y + v.y;
+            c->joint[next].z = c->joint[joint].z + v.z;
+            prev = joint;
+        }
+    }
+    for (i = 0; i < nj; ++i)
+        CretQuatToMatrix(c->orient[i], q[i]);
+    return TRUE;
+}
+
+static const sStandInObject *FindObject(long obj)
+{
+    int i;
+
+    for (i = 0; i < StandInObjectCount(); ++i)
+        if (StandInObject(i)->obj == obj)
+            return StandInObject(i);
+    return NULL;
+}
+
+int StandInLoadCreatures(ITagFile *mis)
+{
+    uchar *b;
+    ulong size, p;
+    long version, count, i;
+
+    StandInFreeCreatures();
+    if ((b = ReadBlock(mis, "CRET_SYSTEM", &size)) == NULL)
+        return FALSE;
+    p = 4;
+    version = size >= 4 ? (long)LE32(b) : 0;
+    if (version >= 7) {
+        // sMotSwizzle: motion number s32, name char[16] (not used here).
+        p += 4 + (size >= 8 ? LE32(b + 4) : 0) * 20;
+    }
+    if (version < 6 || p + 4 > size) {
+        ThiefLogAlways("creatures: CRET_SYSTEM version %ld not read", version);
+        f_free(b);
+        return TRUE;
+    }
+    count = (long)LE32(b + p);
+    p += 4;
+    s_pCreature = (sStandInCreature *)f_malloc(sizeof(sStandInCreature) * (count > 0 ? count : 1));
+    for (i = 0; i < count && p + 16 <= size; ++i) {
+        sStandInCreature *c = &s_pCreature[s_nCreatures];
+        const uchar *torsos, *limbs;
+        long nt, nl, buf;
+        int j, nj;
+        const sStandInObject *o;
+
+        c->obj = (long)LE32(b + p);
+        c->type = (int)LE32(b + p + 4);
+        nt = (long)LE32(b + p + 8);
+        nl = (long)LE32(b + p + 12);
+        p += 16;
+        if (nt < 1 || nl < 0 || nt > 16 || nl > 16 || p + nt * TORSO_SIZE + nl * LIMB_SIZE + 4 > size)
+            break;
+        torsos = b + p;
+        limbs = torsos + nt * TORSO_SIZE;
+        p += nt * TORSO_SIZE + nl * LIMB_SIZE + 4;
+        if (version >= 4)
+            p += 4 + 12 + 36;
+        if (version >= 8)
+            p += 4;
+        if (version >= 9)
+            p += 4;
+        if (version >= 10)
+            p += 4;
+        p += MOTOR_SIZE;
+        if (p + 4 > size)
+            break;
+        buf = (long)LE32(b + p);
+        p += 4;
+        if (buf < 40 || p + buf > size)
+            break;
+        nj = (int)LE32(b + p + 36);
+        if (nj > 0 && nj <= CRET_MAX_JOINTS && 40 + nj + 16 * (nj + 1) <= buf) {
+            const uchar *qp = b + p + 40 + nj;
+
+            c->numJoints = nj;
+            for (j = 0; j <= nj; ++j) {
+                c->rel[j][0] = LEFloat(qp + j * 16);
+                c->rel[j][1] = LEFloat(qp + j * 16 + 4);
+                c->rel[j][2] = LEFloat(qp + j * 16 + 8);
+                c->rel[j][3] = LEFloat(qp + j * 16 + 12);
+            }
+            c->parent = c->type == kCretHumanoid && nj == 20 ? s_aHumanoidParents
+                        : c->type == kCretRope && nj == 9    ? s_aRopeParents
+                                                             : NULL;
+            o = FindObject(c->obj);
+            if (c->parent && o && ApplyPose(c, torsos, (int)nt, limbs, (int)nl)) {
+                // MoveButt: the butt (root, at zero) to the object.
+                for (j = 0; j < nj; ++j) {
+                    c->joint[j].x += o->pos.x;
+                    c->joint[j].y += o->pos.y;
+                    c->joint[j].z += o->pos.z;
+                }
+                ThiefLog("creatures: obj %ld type %d at %.1f %.1f %.1f", c->obj, c->type, o->pos.x, o->pos.y, o->pos.z);
+                ++s_nCreatures;
+            } else {
+                ThiefLogAlways("creatures: obj %ld type %d (%d joints) left out", c->obj, c->type, nj);
+            }
+        }
+        p += buf;
+    }
+    ThiefLogAlways("creatures: %d of %ld posed", s_nCreatures, count);
+    f_free(b);
+    return TRUE;
+}
+
+void StandInFreeCreatures(void)
+{
+    if (s_pCreature)
+        f_free(s_pCreature);
+    s_pCreature = NULL;
+    s_nCreatures = 0;
+}
+
+const sStandInCreature *StandInCreature(long obj)
+{
+    int i;
+
+    for (i = 0; i < s_nCreatures; ++i)
+        if (s_pCreature[i].obj == obj)
+            return &s_pCreature[i];
+    return NULL;
+}

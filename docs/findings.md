@@ -532,6 +532,47 @@ extra content later).
   - The port appends a zero byte after the last chunk, as minizip does.
   - It is not known whether DromEd asserts there too.
 
+## Creature meshes and poses (2026-11-10, m3.4 in progress)
+
+- **Meshes** (`mesh.crf`, "LGMM", mm library; format in
+  `re/formats/mm.md`): the training mission's creatures use `expkeep`
+  (three keepers), `mguard` (one guard) and `rope` (two ropes). All are
+  version 1 meshes; the textures are GIFs in the archive's `txt16\`.
+  Vertices are stored in the space of their segment's joint.
+- **Poses.** `CRET_SYSTEM` (version 9 in `miss1.mis`) keeps every
+  creature's torso and limb lengths and the multiped's save buffer (the
+  relative joint orientations). Applying them as `mp_read_multiped`
+  (0x00612E60) does gives the joints; the root (butt) sits at the
+  object's position (`MoveButt` 0x0053D7E0).
+  - All six creatures in `miss1.mis` are saved in the rest pose: every
+    joint quaternion is the identity, only the root is turned, and the
+    motion lists are empty. The arms are spread.
+  - In the reference, the keeper in the cross room stands with its arms
+    down: the AI starts its idle motion as the game begins. So matching
+    the reference needs the motion system (motion database, `mp`
+    motions, the AI's motor). Until then the port shows the rest pose.
+- **Segment transforms** (`mm_transform_seg_any` 0x0062C840):
+  - Rigid segments use the joint's position and orientation
+    (`cCreature::MeshJointPosCallback` 0x00540940).
+  - Stretchy segments (`MeshStretchyJointCallback` 0x005409E0) use the
+    joint's position and the parent joint's orientation. Each vertex is
+    first turned by `slerp(identity, joint's relative orientation,
+    weight)`.
+  - Joint parents: the humanoid table is at DromEd.exe 0x006E31A8
+    (LTOE..HEAD: 2 3 4 5 6 7 8 8 8 18 18 18 10 11 12 13 14 15 8 9), the
+    rope's at 0x006E7A08 (0 0 1 2 3 4 5 6 7).
+  - Meshes on objects that are not creatures take the object's transform
+    for every joint.
+- **Drawing** (software pipeline): the triangles facing the camera are
+  sorted by the sum of their vertices' depths, farthest first
+  (`mm_polysort_global` 0x0062C090). Rigid triangles face the camera by
+  their stored plane; stretchy ones by their transformed vertices
+  (`mm_transform_stretchy_normals` 0x0062C620, on the screen in the
+  original). Vertices are lit like the md light entries.
+- **Reference rendering.** In the reference software renderer the keeper's
+  texture shows as coloured speckles; the port draws the GIF cleanly. Not
+  analysed yet (todo).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

@@ -7637,13 +7637,13 @@ address,size,module,category,status,name
 0x0053BC30,32,creature.obj,game,todo,CreatureSelfPropelled
 0x0053BC50,48,creature.obj,game,todo,CreatureFromObj
 0x0053BC80,48,creature.obj,game,todo,CreatureGetRenderHandle
-0x0053BCB0,64,creature.obj,game,todo,CreatureMeshJointPosCallback
-0x0053BCF0,64,creature.obj,game,todo,CreatureMeshStretchyJointCallback
+0x0053BCB0,64,creature.obj,game,partial,CreatureMeshJointPosCallback
+0x0053BCF0,64,creature.obj,game,partial,CreatureMeshStretchyJointCallback
 0x0053BD30,48,creature.obj,game,todo,CreatureAbortWeaponMotion
 0x0053BD60,48,creature.obj,game,todo,GetSubModelPos
 0x0053BD90,32,creature.obj,game,todo,CreatureSetFocusObj
 0x0053BDB0,64,creature.obj,game,todo,CreatureSetFocusLoc
-0x0053BDF0,496,creature.obj,game,todo,CreaturesRead
+0x0053BDF0,496,creature.obj,game,partial,CreaturesRead
 0x0053BFE0,544,creature.obj,game,todo,CreaturesWrite
 0x0053C200,592,creature.obj,game,todo,"public: __thiscall cCreature::cCreature(int, int)"
 0x0053C450,32,creature.obj,game,todo,public: virtual void __thiscall cCreature::StartMotion(int)
@@ -7676,7 +7676,7 @@ address,size,module,category,status,name
 0x0053D5D0,64,creature.obj,game,todo,public: virtual int __thiscall cCreature::GetCurrentMotion(void)
 0x0053D610,368,creature.obj,game,todo,protected: virtual void __thiscall cCreature::ComputeBoundingData(void)
 0x0053D780,96,creature.obj,game,todo,"public: virtual void __thiscall cCreature::GetFeetJointIDs(int *, int **) const"
-0x0053D7E0,832,creature.obj,game,todo,"public: int __thiscall cCreature::MoveButt(struct mxs_vector const *, struct _mxs_angvec const *, int)"
+0x0053D7E0,832,creature.obj,game,partial,"public: int __thiscall cCreature::MoveButt(struct mxs_vector const *, struct _mxs_angvec const *, int)"
 0x0053DB20,704,creature.obj,game,todo,public: void __thiscall cCreature::SlamPhysicsModels(void)
 0x0053DDE0,256,creature.obj,game,todo,protected: int __thiscall cCreature::UpdateObjPosition(void)
 0x0053DEE0,32,creature.obj,game,todo,public: void __thiscall cCreature::FlushRelativeState(void)
@@ -7705,8 +7705,8 @@ address,size,module,category,status,name
 0x00540700,512,creature.obj,game,todo,public: virtual void __thiscall cCreature::StopMotion(int)
 0x00540900,16,creature.obj,game,todo,public: virtual float __thiscall cCreature::GetRadius(void)
 0x00540910,48,creature.obj,game,todo,"public: virtual void __thiscall cCreature::GetWorldBBox(struct mxs_vector *, struct mxs_vector *)"
-0x00540940,160,creature.obj,game,todo,"public: virtual void __thiscall cCreature::MeshJointPosCallback(int, struct mxs_trans *)"
-0x005409E0,160,creature.obj,game,todo,"public: virtual void __thiscall cCreature::MeshStretchyJointCallback(int, struct mxs_trans *, struct quat *)"
+0x00540940,160,creature.obj,game,partial,"public: virtual void __thiscall cCreature::MeshJointPosCallback(int, struct mxs_trans *)"
+0x005409E0,160,creature.obj,game,partial,"public: virtual void __thiscall cCreature::MeshStretchyJointCallback(int, struct mxs_trans *, struct quat *)"
 0x00540A80,80,creature.obj,game,todo,public: void __thiscall cCreature::QueueCompletedMotion(struct _sCreatureMotionEndNode const *)
 0x00540AD0,128,creature.obj,game,todo,public: void __thiscall cCreature::ProcessCompletedMotions(void)
 0x00540B50,80,creature.obj,game,todo,public: void __thiscall cCreature::HackProcessCompletedMotions(void)
@@ -12890,7 +12890,7 @@ address,size,module,category,status,name
 0x00612CB0,80,mpinit.obj,tech,todo,mp_free_multiped
 0x00612D00,144,mpinit.obj,tech,todo,mp_get_write_buffsize
 0x00612D90,208,mpinit.obj,tech,todo,mp_write_multiped
-0x00612E60,400,mpinit.obj,tech,todo,mp_read_multiped
+0x00612E60,400,mpinit.obj,tech,partial,mp_read_multiped
 0x00612FF0,64,mpinit.obj,tech,todo,mp_get_multiped_motions
 0x00613030,80,mpinit.obj,tech,todo,mp_add_motion
 0x00613080,192,mpinit.obj,tech,todo,mp_build_tables
@@ -12900,14 +12900,14 @@ address,size,module,category,status,name
 0x00613230,32,mpinit.obj,tech,todo,mp_set_capture_callbacks
 0x00613250,16,mpinit.obj,tech,todo,mp_set_rot_filter_callback
 0x00613260,32,mpinit.obj,tech,todo,mp_set_motion_start_end_callbacks
-0x00613280,304,qt.obj,tech,todo,quat_to_matrix
+0x00613280,304,qt.obj,tech,partial,quat_to_matrix
 0x006133B0,288,qt.obj,tech,todo,quat_from_matrix
 0x006134D0,80,qt.obj,tech,todo,quat_create
-0x00613520,160,qt.obj,tech,todo,quat_mul
+0x00613520,160,qt.obj,tech,partial,quat_mul
 0x006135C0,32,qt.obj,tech,todo,quat_scale
 0x006135E0,448,qt.obj,tech,todo,quat_slerp_cached_info
 0x006137A0,368,qt.obj,tech,todo,quat_get_slerp_info
-0x00613910,80,qt.obj,tech,todo,quat_slerp
+0x00613910,80,qt.obj,tech,partial,quat_slerp
 0x00613960,32,qt.obj,tech,todo,quat_copy
 0x00613980,32,qt.obj,tech,todo,quat_identity
 0x006139A0,48,qt.obj,tech,todo,quat_mag
@@ -12922,7 +12922,7 @@ address,size,module,category,status,name
 0x00614040,96,mpupdate.obj,tech,todo,mp_initial_update
 0x006140A0,1120,mpupdate.obj,tech,todo,mp_update
 0x00614500,736,mpupdate.obj,tech,todo,mp_update_list
-0x006147E0,752,mpupdate.obj,tech,todo,mp_apply_motion
+0x006147E0,752,mpupdate.obj,tech,partial,mp_apply_motion
 0x00614AD0,208,mpupdate.obj,tech,todo,mp_get_motion_data
 0x00614BA0,288,mpupdate.obj,tech,todo,mp_change_heading
 0x00614CC0,224,mpupdate.obj,tech,todo,mp_kill_motions
@@ -13306,10 +13306,10 @@ address,size,module,category,status,name
 0x0062B6A0,1472,render.obj,tech,todo,mm_ray_hit_detect
 0x0062BC60,576,debug.obj,tech,todo,mm_dbg_draw_joints
 0x0062BEA0,496,debug.obj,tech,todo,mm_dbg_draw_seg_colored_verts
-0x0062C090,368,sortpoly.obj,tech,todo,mm_polysort_global
+0x0062C090,368,sortpoly.obj,tech,partial,mm_polysort_global
 0x0062C200,1056,xformseg.obj,tech,todo,mm_setup_xform_funcs
-0x0062C620,544,xformseg.obj,tech,todo,mm_transform_stretchy_normals
-0x0062C840,720,xformseg.obj,tech,todo,mm_transform_seg_any
+0x0062C620,544,xformseg.obj,tech,partial,mm_transform_stretchy_normals
+0x0062C840,720,xformseg.obj,tech,partial,mm_transform_seg_any
 0x0062CB10,560,xformseg.obj,tech,todo,mm_o2w_seg_any
 0x0062CD90,160,scrptman.obj,game,todo,_ScriptManCreate
 0x0062CE30,16,scrptman.obj,game,todo,public: virtual __thiscall cScrServiceTable::~cScrServiceTable(void)

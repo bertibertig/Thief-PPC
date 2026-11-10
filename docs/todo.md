@@ -218,9 +218,24 @@ The stand-in startup loads the mission directly (as thiefref does with
       `obj.crf` entries (targetb.bin, compass2.bin) with the output
       complete: a dummy byte after the last chunk (`zipstrm.cpp`), as
       minizip does (2026-11-08).
+- [ ] m3.4: creature meshes (2026-11-10, `tests/autotest/m3_4.txt`,
+      `result=pass` on the PowerBook, 52 ms per frame at the keeper):
+      `objmodel.cpp` reads LGMM from `mesh.crf`, `UnportedCreatures.cpp`
+      poses them from `CRET_SYSTEM`, `rendobj.cpp` draws them (rigid and
+      stretchy segments, lit per vertex, sorted by depth). Keepers, guard
+      and ropes are in place, textured and lit. Not done before m3.4 can
+      be ticked:
+      - Motions: the saved poses are the rest pose (arms spread); the
+        reference shows the idle motion. Needs the motion database
+        (`motions.crf`), the `mp` motion playback and the AI's choice of
+        idle motion.
+      - The reference software renderer draws the keeper's texture as
+        coloured speckles; find out why (palette of mesh textures in
+        8-bit?) and which is right.
+      - Version 2 materials' self-illumination and alpha are not read.
+      - Weapons held by creatures are placed as separate objects at their
+        own positions (the guard's sword), not attached to the hand.
 - [ ] Objects not done (m3.3):
-      - AI and mesh models (`mguard`, `expkeep`, `rope`: `.bin` "LGMM" in
-        `mesh.crf`, the mesh renderer and its joint poses).
       - Particles (`FX_particle`, the torch flames).
       - Script states (the start room's door is opened by a script in the
         reference) and doors' `P$TransDoor`/`P$RotDoor` positions.

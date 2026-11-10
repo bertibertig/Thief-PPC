@@ -18,6 +18,16 @@
 // (12), lights (8: material u16, point u16, normal packed 10:10:10),
 // normals (12), polygons (12 + 2 * num * (2 or 3) bytes, version 4 one
 // more: the material) and nodes, all at the header's offsets.
+//
+// A mesh (mms.h, "LGMM"; objmodelLoadModel loads both kinds by the
+// header) is a 68-byte header (counts, then the offsets of the
+// segment/material map, segments, materials, single-material segments,
+// polygons, polygon normals, vertices, vertex uv and normals, weights),
+// segments (20 bytes: bbox, joint, flags, data chunk), materials (40 bytes
+// in version 1, 56 with alpha and self-illumination in version 2),
+// single-material segments (16: data chunk, material, segment), triangles
+// (16), normals and vertices (12), uvn (12: u, v, packed normal) and
+// weights (4). Meshes and their textures come from mesh.crf.
 
 #include "objmodel.h"
 
@@ -47,9 +57,16 @@ struct sModelSlot {
     sMdModel *model;            // NULL: tried, missing
 };
 
+struct sMeshSlot {
+    char name[16];
+    sMmModel *mesh;             // NULL: tried, missing
+};
+
 static sModelSlot s_aModel[MAX_MODELS];
 static int s_nModels;
-static cZipStorage *s_pObj;
+static sMeshSlot s_aMesh[MAX_MODELS];
+static int s_nMeshes;
+static cZipStorage *s_pObj, *s_pMesh;
 static int s_nSlot = -1;
 
 static ulong LE32(const uchar *p)
@@ -71,6 +88,14 @@ static float LEFloat(const uchar *p)
     return f;
 }
 
+// X_NORM, Y_NORM, Z_NORM: 10 bits each, 1:1:8 fixed point.
+static void UnpackNormal(ulong norm, mxs_vector *v)
+{
+    v->x = (short)((norm >> 16) & 0xFFC0) / 16384.0f;
+    v->y = (short)((norm >> 6) & 0xFFC0) / 16384.0f;
+    v->z = (short)((norm << 4) & 0xFFC0) / 16384.0f;
+}
+
 static void LEVector(const uchar *p, mxs_vector *v)
 {
     v->x = LEFloat(p);
@@ -78,10 +103,11 @@ static void LEVector(const uchar *p, mxs_vector *v)
     v->z = LEFloat(p + 8);
 }
 
-int ObjModelInit(cZipStorage *obj)
+int ObjModelInit(cZipStorage *obj, cZipStorage *mesh)
 {
     ObjModelFreeAll();
     s_pObj = obj;
+    s_pMesh = mesh;
     s_nSlot = TexmemGameSlot();
     return obj != NULL && s_nSlot >= 0;
 }
@@ -93,16 +119,16 @@ uchar ObjModelColour(ulong ipal)
     return inverse ? inverse[ipal & 0x7FFF] : 0;
 }
 
-static IStoreStream *OpenStream(const char *folder, const char *name)
+static IStoreStream *OpenStream(cZipStorage *zip, const char *folder, const char *name)
 {
     IStore *store;
     IStoreStream *stream;
 
-    if (s_pObj == NULL)
+    if (zip == NULL)
         return NULL;
     if (folder == NULL)
-        return s_pObj->OpenStream(name, 0);
-    store = s_pObj->GetSubstorage(folder, 0);
+        return zip->OpenStream(name, 0);
+    store = zip->GetSubstorage(folder, 0);
     if (store == NULL)
         return NULL;
     stream = store->OpenStream(name, 0);
@@ -111,7 +137,7 @@ static IStoreStream *OpenStream(const char *folder, const char *name)
 }
 
 // A texture by its material name (with extension), in the game palette.
-static grs_bitmap *LoadTexture(const char *name)
+static grs_bitmap *LoadTexture(cZipStorage *zip, const char *name)
 {
     static const char *const folders[2] = { "txt16", "txt" };
     IStoreStream *stream = NULL;
@@ -120,7 +146,7 @@ static grs_bitmap *LoadTexture(const char *name)
     int i;
 
     for (i = 0; i < 2 && stream == NULL; ++i)
-        stream = OpenStream(folders[i], name);
+        stream = OpenStream(zip, folders[i], name);
     if (stream == NULL)
         return NULL;
     bm = ResGifReadImage(stream, &s_Mem, colours);
@@ -172,6 +198,26 @@ static void FreeModel(sMdModel *m)
     f_free(m);
 }
 
+static void FreeMesh(sMmModel *m)
+{
+    int i;
+
+    if (m == NULL)
+        return;
+    for (i = 0; i < m->numMats; ++i)
+        if (m->mats[i].texture)
+            f_free(m->mats[i].texture);
+    f_free(m->segs);
+    f_free(m->mats);
+    f_free(m->smatsegs);
+    f_free(m->pgons);
+    f_free(m->norms);
+    f_free(m->verts);
+    f_free(m->uvns);
+    f_free(m->weights);
+    f_free(m);
+}
+
 void ObjModelFreeAll(void)
 {
     int i;
@@ -179,6 +225,9 @@ void ObjModelFreeAll(void)
     for (i = 0; i < s_nModels; ++i)
         FreeModel(s_aModel[i].model);
     s_nModels = 0;
+    for (i = 0; i < s_nMeshes; ++i)
+        FreeMesh(s_aMesh[i].mesh);
+    s_nMeshes = 0;
 }
 
 static void *Alloc0(size_t size)
@@ -311,7 +360,7 @@ static sMdModel *Parse(const uchar *d, ulong size)
             mat->illum = LEFloat(d + amatOff + amatSize * i + 4);
         }
         if (mat->type == 0)
-            mat->texture = LoadTexture(name);
+            mat->texture = LoadTexture(s_pObj, name);
         if (mat->type == 0 && mat->texture == NULL)
             ThiefLogAlways("objmodel: %s: texture %s missing", m->name, name);
         m->slotMat[mat->num] = (signed char)i;
@@ -329,10 +378,7 @@ static sMdModel *Parse(const uchar *d, ulong size)
 
         m->lights[i].mat = LE16(s);
         m->lights[i].point = LE16(s + 2);
-        // X_NORM, Y_NORM, Z_NORM: 10 bits each, 1:1:8 fixed point.
-        m->lights[i].norm.x = (short)((norm >> 16) & 0xFFC0) / 16384.0f;
-        m->lights[i].norm.y = (short)((norm >> 6) & 0xFFC0) / 16384.0f;
-        m->lights[i].norm.z = (short)((norm << 4) & 0xFFC0) / 16384.0f;
+        UnpackNormal(norm, &m->lights[i].norm);
     }
     m->norms = (mxs_vector *)Alloc0(sizeof(mxs_vector) * m->numNorms);
     for (i = 0; i < m->numNorms; ++i)
@@ -417,8 +463,7 @@ sMdModel *ObjModelGet(const char *name)
     slot->name[sizeof(slot->name) - 1] = 0;
     slot->model = NULL;
     sprintf(file, "%.15s.bin", name);
-    if ((stream = OpenStream(NULL, file)) == NULL) {
-        ThiefLogAlways("objmodel: %s not in obj.crf", file);
+    if ((stream = OpenStream(s_pObj, NULL, file)) == NULL) {
         return NULL;
     }
     size = stream->GetSize();
@@ -432,4 +477,152 @@ sMdModel *ObjModelGet(const char *name)
     if (slot->model == NULL)
         ThiefLogAlways("objmodel: %s is broken", file);
     return slot->model;
+}
+
+// A mesh file (see the top of the file); NULL when an offset or index
+// runs past the data.
+static sMmModel *ParseMesh(const uchar *d, ulong size)
+{
+    sMmModel *m;
+    ulong segOff, matOff, smatsegOff, pgonOff, normOff, vertOff, uvnOff, weightOff, matSize;
+    int i, k, norms;
+
+    if (size < 68 || memcmp(d, "LGMM", 4) != 0)
+        return NULL;
+    m = (sMmModel *)Alloc0(sizeof(sMmModel));
+    m->version = LE32(d + 4);
+    m->radius = LEFloat(d + 8);
+    m->numSegs = d[21];
+    m->numMats = d[22];
+    m->numSmatsegs = d[23];
+    m->numPgons = LE16(d + 24);
+    m->numVerts = LE16(d + 26);
+    m->numWeights = LE16(d + 28);
+    segOff = LE32(d + 36);
+    matOff = LE32(d + 40);
+    smatsegOff = LE32(d + 44);
+    pgonOff = LE32(d + 48);
+    normOff = LE32(d + 52);
+    vertOff = LE32(d + 56);
+    uvnOff = LE32(d + 60);
+    weightOff = LE32(d + 64);
+    matSize = m->version >= 2 ? 56 : 40;
+    // The polygon normals fill the gap up to the vertices.
+    norms = vertOff > normOff ? (int)((vertOff - normOff) / 12) : 0;
+    if (m->version < 1 || m->version > 2 || segOff + 20 * m->numSegs > size || matOff + matSize * m->numMats > size ||
+        smatsegOff + 16 * m->numSmatsegs > size || pgonOff + 16 * m->numPgons > size ||
+        normOff + 12 * norms > size || vertOff + 12 * m->numVerts > size || uvnOff + 12 * m->numVerts > size ||
+        weightOff + 4 * m->numWeights > size) {
+        FreeMesh(m);
+        return NULL;
+    }
+    m->segs = (sMmSeg *)Alloc0(sizeof(sMmSeg) * m->numSegs);
+    for (i = 0; i < m->numSegs; ++i) {
+        m->segs[i].joint = d[segOff + i * 20 + 4];
+        m->segs[i].flags = d[segOff + i * 20 + 7];
+    }
+    m->mats = (sMmMat *)Alloc0(sizeof(sMmMat) * m->numMats);
+    for (i = 0; i < m->numMats; ++i) {
+        const uchar *s = d + matOff + i * matSize;
+        ulong at = m->version >= 2 ? 36 : 20;
+        char name[17];
+
+        memcpy(name, s, 16);
+        name[16] = 0;
+        m->mats[i].type = s[at + 4];
+        m->mats[i].ipal = LE32(s + at);
+        if (m->mats[i].type == 0) {
+            m->mats[i].texture = LoadTexture(s_pMesh, name);
+            if (m->mats[i].texture == NULL)
+                ThiefLogAlways("objmodel: mesh texture %s missing", name);
+        }
+    }
+    m->smatsegs = (sMmSmatseg *)Alloc0(sizeof(sMmSmatseg) * m->numSmatsegs);
+    for (i = 0; i < m->numSmatsegs; ++i) {
+        const uchar *s = d + smatsegOff + i * 16;
+        sMmSmatseg *g = &m->smatsegs[i];
+
+        g->pgons = LE16(s);
+        g->pgonStart = LE16(s + 2);
+        g->verts = LE16(s + 4);
+        g->vertStart = LE16(s + 6);
+        g->weightStart = LE16(s + 8);
+        g->mat = LE16(s + 12);
+        g->seg = LE16(s + 14);
+        if (g->pgonStart + g->pgons > m->numPgons || g->vertStart + g->verts > m->numVerts || g->seg >= m->numSegs ||
+            g->mat >= m->numMats ||
+            ((m->segs[g->seg].flags & MM_SEG_STRETCHY) && g->weightStart + g->verts > m->numWeights)) {
+            FreeMesh(m);
+            return NULL;
+        }
+    }
+    m->pgons = (sMmPgon *)Alloc0(sizeof(sMmPgon) * m->numPgons);
+    for (i = 0; i < m->numPgons; ++i) {
+        const uchar *s = d + pgonOff + i * 16;
+        sMmPgon *p = &m->pgons[i];
+
+        for (k = 0; k < 3; ++k)
+            p->v[k] = LE16(s + k * 2);
+        p->mat = LE16(s + 6);
+        p->d = LEFloat(s + 8);
+        p->norm = LE16(s + 12);
+        if (p->v[0] >= m->numVerts || p->v[1] >= m->numVerts || p->v[2] >= m->numVerts || p->norm >= norms) {
+            FreeMesh(m);
+            return NULL;
+        }
+    }
+    m->norms = (mxs_vector *)Alloc0(sizeof(mxs_vector) * (norms ? norms : 1));
+    for (i = 0; i < norms; ++i)
+        LEVector(d + normOff + i * 12, &m->norms[i]);
+    m->verts = (mxs_vector *)Alloc0(sizeof(mxs_vector) * m->numVerts);
+    m->uvns = (sMmUvn *)Alloc0(sizeof(sMmUvn) * m->numVerts);
+    for (i = 0; i < m->numVerts; ++i) {
+        LEVector(d + vertOff + i * 12, &m->verts[i]);
+        m->uvns[i].u = LEFloat(d + uvnOff + i * 12);
+        m->uvns[i].v = LEFloat(d + uvnOff + i * 12 + 4);
+        UnpackNormal(LE32(d + uvnOff + i * 12 + 8), &m->uvns[i].norm);
+    }
+    m->weights = (float *)Alloc0(sizeof(float) * m->numWeights);
+    for (i = 0; i < m->numWeights; ++i)
+        m->weights[i] = LEFloat(d + weightOff + i * 4);
+    return m;
+}
+
+sMmModel *ObjModelGetMesh(const char *name)
+{
+    char file[32];
+    IStoreStream *stream;
+    uchar *data;
+    long size;
+    sMeshSlot *slot;
+    int i;
+
+    for (i = 0; i < s_nMeshes; ++i)
+        if (strcasecmp(s_aMesh[i].name, name) == 0)
+            return s_aMesh[i].mesh;
+    if (s_nMeshes == MAX_MODELS)
+        return NULL;
+    slot = &s_aMesh[s_nMeshes++];
+    strncpy(slot->name, name, sizeof(slot->name) - 1);
+    slot->name[sizeof(slot->name) - 1] = 0;
+    slot->mesh = NULL;
+    sprintf(file, "%.15s.bin", name);
+    if ((stream = OpenStream(s_pMesh, NULL, file)) == NULL) {
+        ThiefLogAlways("objmodel: %s not in mesh.crf either", file);
+        return NULL;
+    }
+    size = stream->GetSize();
+    data = (uchar *)f_malloc((size_t)(size > 0 ? size : 1));
+    if (data && size > 0 && stream->Read(size, (char *)data) == size) {
+        slot->mesh = ParseMesh(data, (ulong)size);
+        if (slot->mesh)
+            memcpy(slot->mesh->name, slot->name, sizeof(slot->mesh->name));
+    }
+    stream->Close();
+    stream->Release();
+    if (data)
+        f_free(data);
+    if (slot->mesh == NULL)
+        ThiefLogAlways("objmodel: mesh %s is broken", file);
+    return slot->mesh;
 }

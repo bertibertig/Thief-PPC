@@ -114,6 +114,7 @@ set(THIEF_GAME_SOURCES
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
     Dark/UnportedObjects.cpp
+    Dark/UnportedCreatures.cpp
     # The port's test hooks (no original counterpart).
     Dark/PortDebug.cpp
 )

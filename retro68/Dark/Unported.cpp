@@ -445,11 +445,15 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
         }
         zip = OpenArchive("fam.crf");
         {
-            // The object models and their textures (obj.crf).
+            // The object models and their textures (obj.crf), the AI and
+            // creature meshes (mesh.crf).
             cZipStorage *obj = OpenArchive("obj.crf");
+            cZipStorage *mesh = OpenArchive("mesh.crf");
 
-            if (StandInLoadMission(mission, zip, obj))
+            if (StandInLoadMission(mission, zip, obj, mesh))
                 StandInGameMode(directDraw);
+            if (mesh)
+                mesh->Release();
             if (obj)
                 obj->Release();
         }
