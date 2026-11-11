@@ -12,6 +12,7 @@
 static const char kFile[] = "x:\\prj\\tech\\libsrc\\comtools\\genagg.cpp";
 
 DEFINE_LG_GUID(IID_IUnknown, 0);
+extern "C" const GUID GUID_NULL = { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 DEFINE_LG_GUID(IID_IAggregate, 10);
 DEFINE_LG_GUID(IID_IAggregateMemberControl, 11);
 

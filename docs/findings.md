@@ -1101,6 +1101,45 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   - A `QueryInterface` through the aggregate AddRefs the aggregate, not
     the member.
 
+- **Loop dispatcher** (darkloop, `dispatch.cpp`; 2026-11-11):
+  - A dispatcher (`cLoopDispatch`, one per running mode) holds the mode's
+    clients plus the base mode's, one list per message bit. Each list is
+    sorted by priority, lowest first, with the CRT `qsort`, then by the
+    clients' constraints (`sLoopClientDesc` +0x4C, kind 1 = before).
+    The dispatcher always takes `kMsgStart`/`kMsgEnd`; it sends
+    `kMsgStart` when made and `kMsgEnd` (reverse) when destroyed.
+  - A client ID without a client may name a mode; its clients are added
+    in its place (`AddClientsFromMode` 0x0061A810). IDs already present
+    are skipped.
+  - `SendMessage` 0x0061B700: forward or reverse by `flags & 1`; a client
+    answering 1 stops it with `E_FAIL`; `S_FALSE` when the dispatcher
+    does not take the message.
+  - Posted messages: 16 entries (`cLoopQueue`); `ProcessQueue` stops at
+    the first send that is not `S_OK` (an uninterested `S_FALSE`
+    included) and leaves the rest queued. `PostSimpleMessage` passes
+    flags 0, so the message goes in reverse order.
+  - `cLoop::Go` 0x00619570 per frame: `kMsgBeginFrame`, the normal or
+    pause frame (game shell `PumpEvents` around it), the queue,
+    `kMsgEndFrame` (reverse). Mode changes take effect after the frame:
+    the old mode gets `kMsgExitMode` or `kMsgSuspendMode` (reverse), the
+    new one `kMsgEnterMode` or `kMsgResumeMode` at the start of the next
+    frame, then `kMsgMinorModeChange`. `ChangeMode` makes the new
+    dispatcher at once (its clients get `kMsgStart` during the call).
+    `kLoopModeUnwindTo` ends the stacked modes above the target at once
+    and resumes the target with its own minor mode.
+  - 1.37 quirks kept: every mode change sets the unpause request, and
+    the pause handling sets the paused bit for unpausing too
+    (0x006197C8), so `IsPaused` stays TRUE and `Pause(TRUE)` has no
+    effect after the first mode change. `ChangeMode` never releases the
+    mode it looked up (a reference leak). `Terminate` leaves the stacked
+    modes alone. `cLoop::gm_pLoop` is not cleared on destruction (the
+    port clears it).
+  - `DispatchMsg` 0x0040C2A0 sends forward to the current dispatcher;
+    without a mode, to a dispatcher of the base mode for the messages
+    0xFFFF0C00 (Load/Save and the application's), rebuilt when the base
+    mode changes. `DispatchMsgAllClients` makes a dispatcher of
+    `LOOPID_AllClients` for the one message.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

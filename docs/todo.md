@@ -41,9 +41,15 @@ in the phase sections stay the detailed record.
               `HashThing`. Host test `tests/host/comtools_test.cpp`; the
               Mac build links. `comconn` (connection sets) follows with
               its first user.
-       2. [ ] darkloop (`loopman`, `loopdisp`, `loopmode`, `loopfact`,
-              `loopque`; 97) and `dispatch.cpp`; host test with dummy
-              clients. The core of step 2 starts here.
+       2. [x] darkloop and `dispatch.cpp` (2026-11-11): `loopman`,
+              `loopdisp`, `loopmode`, `loopfact`, `loopque`, `gloopcli`
+              (96 of 101 functions; the timing diagnostics are left out), the
+              `IGameShell` interface and `tm_get_millisec` (platform
+              clock until the game shell exists). Host test
+              `tests/host/loop_test.cpp` (priorities, constraints,
+              push/resume/unwind, queue, minor modes, `DispatchMsg`
+              before and during `Go`), ASan-clean; both Mac builds link.
+              Nothing in the game creates the loop manager yet (1.9).
        3. [ ] Object system core: `objsys`, `objquery`, `objremap`,
               `donorq`, `object` (tech).
        4. [ ] Properties: `dataops`, `propstor`, `property`, `propman`,

@@ -69,6 +69,7 @@ set(THIEF_TECH_C_SOURCES
     Tech/dev2d/ipal.c
     Tech/dstruct/hash.c
     Tech/tagfile/vernum.c
+    Tech/timer/tmwin32.c
 )
 set(THIEF_TECH_CXX_SOURCES
     Tech/appcore/appcore.cpp
@@ -78,6 +79,12 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/cpptools/dynarray.cpp
     Tech/cpptools/hashset.cpp
     Tech/cpptools/pdynarr.cpp
+    Tech/darkloop/gloopcli.cpp
+    Tech/darkloop/loopdisp.cpp
+    Tech/darkloop/loopfact.cpp
+    Tech/darkloop/loopman.cpp
+    Tech/darkloop/loopmode.cpp
+    Tech/darkloop/loopque.cpp
     Tech/lg/appagg.cpp
     Tech/lg/datapath.cpp
     Tech/lg/hashfns.cpp
@@ -108,6 +115,7 @@ set(THIEF_GAME_C_SOURCES
 set(THIEF_GAME_SOURCES
     Dark/animlgt.cpp
     Dark/bspsphr.cpp
+    Dark/dispatch.cpp
     Dark/fcytagdb.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
@@ -167,8 +175,10 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/appcore"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/comtools"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/compapis"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/config"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/cpptools"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/darkloop"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dstruct"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgalloc"
@@ -176,6 +186,7 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/tagfile"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/timer"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.1.3"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo"
     "-idirafter;${CMAKE_CURRENT_SOURCE_DIR}/Platform/win32-include")

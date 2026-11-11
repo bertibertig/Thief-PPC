@@ -73,6 +73,7 @@ public:
 
     NODE Insert(NODE node) { return (NODE)cHashSetBase::Insert((tHashSetNode)node); }
     NODE Search(KEY key) const { return (NODE)cHashSetBase::Search((tHashSetKey)key); }
+    NODE RemoveByKey(KEY key) { return (NODE)RemoveByHandle(FindIndex((tHashSetKey)key)); }
     NODE GetFirst(tHashSetHandle &handle) const { return (NODE)cHashSetBase::GetFirst(handle); }
     NODE GetNext(tHashSetHandle &handle) const { return (NODE)cHashSetBase::ScanNext(handle); }
 

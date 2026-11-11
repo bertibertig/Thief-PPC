@@ -27,6 +27,8 @@ inline int IsEqualGUID(const GUID *left, const GUID *right)
 }
 
 DECLARE_LG_GUID(IID_IUnknown);
+// objbase's all-zero GUID (genagg.cpp).
+DECLARE_LG_GUID(GUID_NULL);
 
 #define SafeRelease(p)          \
     do {                        \
