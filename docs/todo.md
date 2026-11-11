@@ -96,8 +96,23 @@ in the phase sections stay the detailed record.
               The Mac debug build links. `bintrait` (inherited link
               queries) follows with its first user; `lnktrait` is editor
               only.
-       7. [ ] `dbfile`, `filevar`, `quest`/`questprp`,
-              `DarkPrepLevelForDifficulty`.
+       7. [x] `dbfile`, `filevar`, `quest`/`questprp`,
+              `DarkPrepLevelForDifficulty` (2026-11-11): also
+              `quesloop` and `drkdiff`. That is 97 functions
+              reconstructed and 1 partial (file variable client without
+              the campaign); 6 editor commands are left out. Locks,
+              doors, script messages and contents are stand-ins
+              (`UnportedSim.cpp`). Host test
+              `tests/host/dbfile_test.cpp`, ASan-clean: file variables
+              (swap, version, game filter), the quest database
+              (subscriptions, save/load, `QUEST_DB`), the difficulty
+              preparation, and `dbSaveTagFile`. With the game data,
+              `dbLoad("miss1.mis")` loads `dark.gam` through `GAM_FILE`
+              (5934 MetaProp links, the four `QUEST_DB` entries), and
+              expert difficulty destroys object 215. The Mac debug build
+              links. Still open: the object system's loop client
+              (0x00425720) with the game loop (1.9/2). Nothing in the
+              game calls `dbLoad` yet (1.9).
        8. [ ] The properties and relations in `dark.gam`/`miss*.mis`
               registered with their layouts; host test over all 17
               missions: every `P$`/`L$`/`LD$` chunk read to its end,
@@ -434,8 +449,9 @@ The stand-in startup loads the mission directly (as thiefref does with
         instead of the stand-in reader: critical path 1. Done so far
         (2026-11-11, host-tested, not yet used by the game): the
         object system core (1.3), the property system (1.4), the
-        link system (1.5) and traits (1.6); `dbfile` and the switch of
-        the consumers follow (1.7–1.9).
+        link system (1.5), traits (1.6) and `dbfile`, file variables,
+        quest data and the difficulty (1.7). The layouts of the
+        properties and the switch of the consumers follow (1.8–1.9).
 - [x] Black areas in the archery yard at `goto -117,201,6,141,-10,0`
       (2026-11-10, checked on the PowerBook, view `m3_3_dummy` in
       `tests/autotest/m3_3.txt`):

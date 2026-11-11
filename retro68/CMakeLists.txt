@@ -118,9 +118,12 @@ set(THIEF_GAME_SOURCES
     Dark/animlgt.cpp
     Dark/bspsphr.cpp
     Dark/dataops.cpp
+    Dark/dbfile.cpp
     Dark/dispatch.cpp
     Dark/donorq.cpp
+    Dark/drkdiff.cpp
     Dark/fcytagdb.cpp
+    Dark/filevar.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
     Dark/init.cpp
@@ -175,6 +178,9 @@ set(THIEF_GAME_SOURCES
     Dark/propsave.cpp
     Dark/propstor.cpp
     Dark/pt_clut.cpp
+    Dark/quesloop.cpp
+    Dark/quest.cpp
+    Dark/questprp.cpp
     Dark/querynul.cpp
     Dark/rand.cpp
     Dark/relation.cpp
@@ -202,6 +208,7 @@ set(THIEF_GAME_SOURCES
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
     Dark/UnportedObjects.cpp
+    Dark/UnportedSim.cpp
     Dark/wrbsp.cpp
     Dark/wrcast.cpp
     Dark/wrfunc.cpp

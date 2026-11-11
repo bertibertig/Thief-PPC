@@ -272,25 +272,25 @@ address,size,module,category,status,name
 0x0040AAB0,48,dappsink.obj,game,todo,private: virtual void __stdcall cDarkAppAdviseSink::OnQuit(void)
 0x0040AAE0,16,dappsink.obj,game,todo,private: virtual void __stdcall cDarkAppAdviseSink::OnCommand(unsigned int)
 0x0040AB20,16,dappsink.obj,game,todo,AppAdvise
-0x0040AB30,112,dbfile.obj,game,todo,dbFind
-0x0040ABA0,32,dbfile.obj,game,todo,dbCurrentFile
-0x0040ABC0,192,dbfile.obj,game,todo,"int __cdecl ReadMissionHeader(struct ITagFile *, char *, char *)"
-0x0040AC80,48,dbfile.obj,game,todo,dbOpenFile
-0x0040ACB0,16,dbfile.obj,game,todo,class cDBFileFactory * __cdecl dbSetFileFactory(class cDBFileFactory *)
-0x0040ACC0,304,dbfile.obj,game,todo,dbSave
-0x0040ADF0,544,dbfile.obj,game,todo,dbSaveTagFile
-0x0040B010,208,dbfile.obj,game,todo,dbLoad
-0x0040B0E0,144,dbfile.obj,game,todo,dbMergeLoad
-0x0040B170,160,dbfile.obj,game,todo,dbLoadTagFile
-0x0040B210,1072,dbfile.obj,game,todo,dbMergeLoadTagFile
-0x0040B640,112,dbfile.obj,game,todo,dbReset
-0x0040B6B0,48,dbfile.obj,game,todo,dbBuildDefault
-0x0040B6E0,960,dbfile.obj,game,todo,save_world
-0x0040BAA0,1024,dbfile.obj,game,todo,load_file
-0x0040BEA0,80,dbfile.obj,game,todo,load_gamesys
-0x0040BEF0,144,dbfile.obj,game,todo,new_world
-0x0040BF80,128,dbfile.obj,game,todo,void __cdecl dispatch_noise(char *)
-0x0040C000,32,dbfile.obj,game,todo,dbfile_setup_commands
+0x0040AB30,112,dbfile.obj,game,reconstructed,dbFind
+0x0040ABA0,32,dbfile.obj,game,reconstructed,dbCurrentFile
+0x0040ABC0,192,dbfile.obj,game,reconstructed,"int __cdecl ReadMissionHeader(struct ITagFile *, char *, char *)"
+0x0040AC80,48,dbfile.obj,game,reconstructed,dbOpenFile
+0x0040ACB0,16,dbfile.obj,game,reconstructed,class cDBFileFactory * __cdecl dbSetFileFactory(class cDBFileFactory *)
+0x0040ACC0,304,dbfile.obj,game,reconstructed,dbSave
+0x0040ADF0,544,dbfile.obj,game,reconstructed,dbSaveTagFile
+0x0040B010,208,dbfile.obj,game,reconstructed,dbLoad
+0x0040B0E0,144,dbfile.obj,game,reconstructed,dbMergeLoad
+0x0040B170,160,dbfile.obj,game,reconstructed,dbLoadTagFile
+0x0040B210,1072,dbfile.obj,game,reconstructed,dbMergeLoadTagFile
+0x0040B640,112,dbfile.obj,game,reconstructed,dbReset
+0x0040B6B0,48,dbfile.obj,game,reconstructed,dbBuildDefault
+0x0040B6E0,960,dbfile.obj,game,skip?,save_world
+0x0040BAA0,1024,dbfile.obj,game,skip?,load_file
+0x0040BEA0,80,dbfile.obj,game,skip?,load_gamesys
+0x0040BEF0,144,dbfile.obj,game,skip?,new_world
+0x0040BF80,128,dbfile.obj,game,skip?,void __cdecl dispatch_noise(char *)
+0x0040C000,32,dbfile.obj,game,skip?,dbfile_setup_commands
 0x0040C020,80,diskfree.obj,game,todo,compute_free_diskspace
 0x0040C070,320,diskfree.obj,game,todo,CheckForDiskspaceAndMessage
 0x0040C1B0,192,dispatch.obj,game,reconstructed,DispatchInit
@@ -531,17 +531,17 @@ address,size,module,category,status,name
 0x00412C70,560,filemenu.obj,game,todo,FileDialog
 0x00412EA0,240,filemenu.obj,game,todo,"long __stdcall FileMenuWndProc(struct HWND__*, unsigned int, unsigned int, long)"
 0x00412F90,400,filemenu.obj,game,todo,FileMenu
-0x00413120,160,filevar.obj,game,todo,public: __thiscall cFileVarBase::cFileVarBase(void)
-0x004131C0,320,filevar.obj,game,todo,public: virtual __thiscall cFileVarBase::~cFileVarBase(void)
-0x00413300,32,filevar.obj,game,todo,public: virtual void __thiscall cFileVarBase::Reset(void)
-0x00413320,176,filevar.obj,game,todo,protected: int __thiscall cFileVarBase::SetupFile(struct ITagFile *)
-0x004133D0,16,filevar.obj,game,todo,protected: void __thiscall cFileVarBase::CleanupFile(struct ITagFile *)
-0x004133E0,160,filevar.obj,game,todo,"public: void __thiscall cFileVarBase::DatabaseMsg(unsigned long, struct ITagFile *)"
-0x00413480,64,filevar.obj,game,todo,public: static class cSimpleDList<class cFileVarBase *> * __cdecl cFileVarBase::AllFileVars(void)
-0x004134C0,48,filevar.obj,game,todo,public: virtual struct sLoopClientDesc const * __stdcall cFileVarClient::GetDescription(void)
-0x004134F0,0,filevar.obj,game,todo,public: virtual void * __thiscall cFileVarClient::`vector deleting dtor'(unsigned int)
-0x004134F0,32,filevar.obj,game,todo,public: virtual void * __thiscall cFileVarClient::`scalar deleting dtor'(unsigned int)
-0x00413510,320,filevar.obj,game,todo,"public: virtual int __stdcall cFileVarClient::ReceiveMessage(int, struct tLoopMessageData__*)"
+0x00413120,160,filevar.obj,game,reconstructed,public: __thiscall cFileVarBase::cFileVarBase(void)
+0x004131C0,320,filevar.obj,game,reconstructed,public: virtual __thiscall cFileVarBase::~cFileVarBase(void)
+0x00413300,32,filevar.obj,game,reconstructed,public: virtual void __thiscall cFileVarBase::Reset(void)
+0x00413320,176,filevar.obj,game,reconstructed,protected: int __thiscall cFileVarBase::SetupFile(struct ITagFile *)
+0x004133D0,16,filevar.obj,game,reconstructed,protected: void __thiscall cFileVarBase::CleanupFile(struct ITagFile *)
+0x004133E0,160,filevar.obj,game,reconstructed,"public: void __thiscall cFileVarBase::DatabaseMsg(unsigned long, struct ITagFile *)"
+0x00413480,64,filevar.obj,game,reconstructed,public: static class cSimpleDList<class cFileVarBase *> * __cdecl cFileVarBase::AllFileVars(void)
+0x004134C0,48,filevar.obj,game,reconstructed,public: virtual struct sLoopClientDesc const * __stdcall cFileVarClient::GetDescription(void)
+0x004134F0,0,filevar.obj,game,reconstructed,public: virtual void * __thiscall cFileVarClient::`vector deleting dtor'(unsigned int)
+0x004134F0,32,filevar.obj,game,reconstructed,public: virtual void * __thiscall cFileVarClient::`scalar deleting dtor'(unsigned int)
+0x00413510,320,filevar.obj,game,partial,"public: virtual int __stdcall cFileVarClient::ReceiveMessage(int, struct tLoopMessageData__*)"
 0x00413650,960,flinder.obj,game,todo,CreateFlinders
 0x00413A10,176,flowarch.obj,game,todo,FlowGroupPropInit
 0x00413AC0,16,flowarch.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cFlowProp::DescribeType(void) const
@@ -1581,77 +1581,77 @@ address,size,module,category,status,name
 0x0043CB40,16,pupprop.obj,game,todo,"public: __thiscall cUnknownProperty<struct IPuppetProperty, &struct _GUID const IID_IPuppetProperty>::cUnknownProperty<struct IPuppetProperty, &struct _GUID const IID_IPuppetProperty>(void)"
 0x0043CB50,16,pupprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cPuppetProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0043CB60,16,pupprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IPuppetProperty, &struct _GUID const IID_IPuppetProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x0043CBC0,352,quest.obj,game,todo,public: virtual long __stdcall cQuestDataNode::SendMsgs(int) const
-0x0043CD20,0,quest.obj,game,todo,public: virtual void * __thiscall sQuestMsg::`vector deleting dtor'(unsigned int)
-0x0043CD20,144,quest.obj,game,todo,public: virtual void * __thiscall sQuestMsg::`scalar deleting dtor'(unsigned int)
-0x0043CDB0,224,quest.obj,game,todo,"public: virtual long __stdcall cQuestData::Create(char const *, int, int)"
-0x0043CE90,144,quest.obj,game,todo,"public: virtual long __stdcall cQuestData::Set(char const *, int)"
-0x0043CF20,112,quest.obj,game,todo,public: virtual int __stdcall cQuestData::Get(char const *)
-0x0043CF90,608,quest.obj,game,todo,"public: virtual long __stdcall cQuestData::SubscribeMsg(int, char const *, int)"
-0x0043D1F0,528,quest.obj,game,todo,"public: virtual long __stdcall cQuestData::UnsubscribeMsg(int, char const *)"
-0x0043D400,400,quest.obj,game,todo,public: virtual long __stdcall cQuestData::UnsubscribeAll(void)
-0x0043D590,384,quest.obj,game,todo,public: virtual long __stdcall cQuestData::Delete(char const *)
-0x0043D710,80,quest.obj,game,todo,public: virtual long __stdcall cQuestData::DeleteAll(void)
-0x0043D760,96,quest.obj,game,todo,public: virtual long __stdcall cQuestData::DeleteAllType(int)
-0x0043D7C0,176,quest.obj,game,todo,"public: virtual int __stdcall cQuestData::Save(long (__cdecl *)(void *, unsigned int, unsigned int), int)"
-0x0043D870,224,quest.obj,game,todo,"public: virtual int __stdcall cQuestData::Load(long (__cdecl *)(void *, unsigned int, unsigned int), int)"
-0x0043D950,48,quest.obj,game,todo,"public: static void __cdecl cQuestData::ObjListener(int, unsigned long, void *)"
-0x0043D980,320,quest.obj,game,todo,public: virtual long __stdcall cQuestData::ObjDeleteListener(int)
-0x0043DAC0,160,quest.obj,game,todo,public: virtual long __stdcall cQuestData::ObjSpewListen(int)
-0x0043DB60,256,quest.obj,game,todo,void __cdecl QuestDataCreate(void)
-0x0043DC60,16,quest.obj,game,todo,private: virtual struct tHashSetKey__* __thiscall cQuestDataHash::GetKey(struct tHashSetNode__*) const
-0x0043DC70,80,quest.obj,game,todo,public: virtual long __stdcall cQuestData::Init(void)
-0x0043DCC0,16,quest.obj,game,todo,public: virtual long __stdcall cQuestData::Term(void)
-0x0043DCD0,112,quest.obj,game,todo,public: virtual int __stdcall cQuestData::Exists(char const *)
-0x0043DD40,144,quest.obj,game,todo,public: virtual struct IQuestDataIter * __stdcall cQuestData::Iter(int)
-0x0043DDD0,32,quest.obj,game,todo,public: virtual int __stdcall cQuestDataIter::Done(void)
-0x0043DDF0,80,quest.obj,game,todo,public: virtual long __stdcall cQuestDataIter::Next(void)
-0x0043DE40,32,quest.obj,game,todo,public: virtual char const * __stdcall cQuestDataIter::Name(void)
-0x0043DE60,32,quest.obj,game,todo,public: virtual int __stdcall cQuestDataIter::Value(void)
-0x0043DE80,0,quest.obj,game,todo,public: virtual void * __thiscall cQuestDataIter::`vector deleting dtor'(unsigned int)
-0x0043DE80,32,quest.obj,game,todo,public: virtual void * __thiscall cQuestDataIter::`scalar deleting dtor'(unsigned int)
-0x0043DEA0,0,quest.obj,game,todo,public: virtual void * __thiscall cQuestData::`vector deleting dtor'(unsigned int)
-0x0043DEA0,112,quest.obj,game,todo,public: virtual void * __thiscall cQuestData::`scalar deleting dtor'(unsigned int)
-0x0043DF10,32,quest.obj,game,todo,public: __thiscall cStrIHashSet<class cQuestDataNode *>::cStrIHashSet<class cQuestDataNode *>(unsigned int)
-0x0043DF30,96,quest.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IQuestDataIter, &struct _GUID const IID_IQuestDataIter, 0>::QueryInterface(struct _GUID const &, void **)"
-0x0043DF90,0,quest.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct IQuestData>::`vector deleting dtor'(unsigned int)
-0x0043DF90,32,quest.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct IQuestData>::`scalar deleting dtor'(unsigned int)
-0x0043DFB0,224,quest.obj,game,todo,"public: virtual void __thiscall cHashSet<class cQuestDataNode *, char const *, class cCaselessStringHashFuncs>::DestroyAll(void)"
-0x0043E090,192,quest.obj,game,todo,"private: int __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::Lookup(int const &, class cSimpleDList<class cQuestDataNode *> *&) const"
-0x0043E150,0,quest.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::`vector deleting dtor'(unsigned int)"
-0x0043E150,64,quest.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
-0x0043E190,128,quest.obj,game,todo,public: void __thiscall cSimpleDList<int>::Prepend(int const &)
-0x0043E210,80,quest.obj,game,todo,public: void __thiscall cSimpleDList<int>::Delete(class cSimpleDListNode<int> &)
-0x0043E260,656,quest.obj,game,todo,"public: short __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::Insert(int const &, class cSimpleDList<class cQuestDataNode *> *const &)"
-0x0043E4F0,16,quest.obj,game,todo,[thunk]: public: virtual void * __thiscall cQuestData::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x0043E500,240,quesloop.obj,game,todo,QuestDataLoadTagFile
-0x0043E5F0,480,quesloop.obj,game,todo,QuestDataSaveTagFile
-0x0043E820,208,questprp.obj,game,todo,public: virtual struct IObjectQuery * __stdcall cQVarProp::QueryAllMatches(enum eQVarMatch)
-0x0043E8F0,32,questprp.obj,game,todo,public: virtual int __stdcall cQuestObjQuery::Done(void)
-0x0043E910,96,questprp.obj,game,todo,public: virtual long __stdcall cQuestObjQuery::Next(void)
-0x0043E970,0,questprp.obj,game,todo,public: virtual void * __thiscall cQuestObjQuery::`vector deleting dtor'(unsigned int)
-0x0043E970,80,questprp.obj,game,todo,public: virtual void * __thiscall cQuestObjQuery::`scalar deleting dtor'(unsigned int)
-0x0043E9C0,0,questprp.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::`vector deleting dtor'(unsigned int)"
-0x0043E9C0,32,questprp.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::`scalar deleting dtor'(unsigned int)"
-0x0043E9E0,192,questprp.obj,game,todo,CreateQuestVarProperty
-0x0043EAA0,16,questprp.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cQVarProp::DescribeType(void) const
-0x0043EAB0,80,questprp.obj,game,todo,public: virtual int __stdcall cQVarProp::Matches(int)
-0x0043EB00,0,questprp.obj,game,todo,public: virtual void * __thiscall cQVarProp::`vector deleting dtor'(unsigned int)
-0x0043EB00,208,questprp.obj,game,todo,public: virtual void * __thiscall cQVarProp::`scalar deleting dtor'(unsigned int)
-0x0043EBD0,64,questprp.obj,game,todo,"public: virtual void __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::Notify(unsigned long, void *)"
-0x0043EC10,16,questprp.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::DescribeType(void) const"
-0x0043EC20,128,questprp.obj,game,todo,"public: virtual long __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::QueryInterface(struct _GUID const &, void **)"
-0x0043ECA0,96,questprp.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::QueryInterface(struct _GUID const &, void **)"
-0x0043ED00,48,questprp.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::Release(void)"
-0x0043ED30,96,questprp.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::QueryInterface(struct _GUID const &, void **)"
-0x0043ED90,48,questprp.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::Release(void)"
-0x0043EDC0,0,questprp.obj,game,todo,"protected: virtual void * __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::`vector deleting dtor'(unsigned int)"
-0x0043EDC0,144,questprp.obj,game,todo,"protected: virtual void * __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::`scalar deleting dtor'(unsigned int)"
-0x0043EE50,0,questprp.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::`vector deleting dtor'(unsigned int)"
-0x0043EE50,32,questprp.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::`scalar deleting dtor'(unsigned int)"
-0x0043EE70,160,questprp.obj,game,todo,"protected: __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
-0x0043EF10,16,questprp.obj,game,todo,"[thunk]: public: virtual void * __thiscall cGenericProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, int>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x0043EF20,16,questprp.obj,game,todo,[thunk]: public: virtual void * __thiscall cQVarProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x0043CBC0,352,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestDataNode::SendMsgs(int) const
+0x0043CD20,0,quest.obj,game,reconstructed,public: virtual void * __thiscall sQuestMsg::`vector deleting dtor'(unsigned int)
+0x0043CD20,144,quest.obj,game,reconstructed,public: virtual void * __thiscall sQuestMsg::`scalar deleting dtor'(unsigned int)
+0x0043CDB0,224,quest.obj,game,reconstructed,"public: virtual long __stdcall cQuestData::Create(char const *, int, int)"
+0x0043CE90,144,quest.obj,game,reconstructed,"public: virtual long __stdcall cQuestData::Set(char const *, int)"
+0x0043CF20,112,quest.obj,game,reconstructed,public: virtual int __stdcall cQuestData::Get(char const *)
+0x0043CF90,608,quest.obj,game,reconstructed,"public: virtual long __stdcall cQuestData::SubscribeMsg(int, char const *, int)"
+0x0043D1F0,528,quest.obj,game,reconstructed,"public: virtual long __stdcall cQuestData::UnsubscribeMsg(int, char const *)"
+0x0043D400,400,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::UnsubscribeAll(void)
+0x0043D590,384,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::Delete(char const *)
+0x0043D710,80,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::DeleteAll(void)
+0x0043D760,96,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::DeleteAllType(int)
+0x0043D7C0,176,quest.obj,game,reconstructed,"public: virtual int __stdcall cQuestData::Save(long (__cdecl *)(void *, unsigned int, unsigned int), int)"
+0x0043D870,224,quest.obj,game,reconstructed,"public: virtual int __stdcall cQuestData::Load(long (__cdecl *)(void *, unsigned int, unsigned int), int)"
+0x0043D950,48,quest.obj,game,reconstructed,"public: static void __cdecl cQuestData::ObjListener(int, unsigned long, void *)"
+0x0043D980,320,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::ObjDeleteListener(int)
+0x0043DAC0,160,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::ObjSpewListen(int)
+0x0043DB60,256,quest.obj,game,reconstructed,void __cdecl QuestDataCreate(void)
+0x0043DC60,16,quest.obj,game,reconstructed,private: virtual struct tHashSetKey__* __thiscall cQuestDataHash::GetKey(struct tHashSetNode__*) const
+0x0043DC70,80,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::Init(void)
+0x0043DCC0,16,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestData::Term(void)
+0x0043DCD0,112,quest.obj,game,reconstructed,public: virtual int __stdcall cQuestData::Exists(char const *)
+0x0043DD40,144,quest.obj,game,reconstructed,public: virtual struct IQuestDataIter * __stdcall cQuestData::Iter(int)
+0x0043DDD0,32,quest.obj,game,reconstructed,public: virtual int __stdcall cQuestDataIter::Done(void)
+0x0043DDF0,80,quest.obj,game,reconstructed,public: virtual long __stdcall cQuestDataIter::Next(void)
+0x0043DE40,32,quest.obj,game,reconstructed,public: virtual char const * __stdcall cQuestDataIter::Name(void)
+0x0043DE60,32,quest.obj,game,reconstructed,public: virtual int __stdcall cQuestDataIter::Value(void)
+0x0043DE80,0,quest.obj,game,reconstructed,public: virtual void * __thiscall cQuestDataIter::`vector deleting dtor'(unsigned int)
+0x0043DE80,32,quest.obj,game,reconstructed,public: virtual void * __thiscall cQuestDataIter::`scalar deleting dtor'(unsigned int)
+0x0043DEA0,0,quest.obj,game,reconstructed,public: virtual void * __thiscall cQuestData::`vector deleting dtor'(unsigned int)
+0x0043DEA0,112,quest.obj,game,reconstructed,public: virtual void * __thiscall cQuestData::`scalar deleting dtor'(unsigned int)
+0x0043DF10,32,quest.obj,game,reconstructed,public: __thiscall cStrIHashSet<class cQuestDataNode *>::cStrIHashSet<class cQuestDataNode *>(unsigned int)
+0x0043DF30,96,quest.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IQuestDataIter, &struct _GUID const IID_IQuestDataIter, 0>::QueryInterface(struct _GUID const &, void **)"
+0x0043DF90,0,quest.obj,game,reconstructed,public: virtual void * __thiscall cCTDelegating<struct IQuestData>::`vector deleting dtor'(unsigned int)
+0x0043DF90,32,quest.obj,game,reconstructed,public: virtual void * __thiscall cCTDelegating<struct IQuestData>::`scalar deleting dtor'(unsigned int)
+0x0043DFB0,224,quest.obj,game,reconstructed,"public: virtual void __thiscall cHashSet<class cQuestDataNode *, char const *, class cCaselessStringHashFuncs>::DestroyAll(void)"
+0x0043E090,192,quest.obj,game,reconstructed,"private: int __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::Lookup(int const &, class cSimpleDList<class cQuestDataNode *> *&) const"
+0x0043E150,0,quest.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::`vector deleting dtor'(unsigned int)"
+0x0043E150,64,quest.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
+0x0043E190,128,quest.obj,game,reconstructed,public: void __thiscall cSimpleDList<int>::Prepend(int const &)
+0x0043E210,80,quest.obj,game,reconstructed,public: void __thiscall cSimpleDList<int>::Delete(class cSimpleDListNode<int> &)
+0x0043E260,656,quest.obj,game,reconstructed,"public: short __thiscall cHashTable<int, class cSimpleDList<class cQuestDataNode *> *, class cHashTableFunctions<int>>::Insert(int const &, class cSimpleDList<class cQuestDataNode *> *const &)"
+0x0043E4F0,16,quest.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cQuestData::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x0043E500,240,quesloop.obj,game,reconstructed,QuestDataLoadTagFile
+0x0043E5F0,480,quesloop.obj,game,reconstructed,QuestDataSaveTagFile
+0x0043E820,208,questprp.obj,game,reconstructed,public: virtual struct IObjectQuery * __stdcall cQVarProp::QueryAllMatches(enum eQVarMatch)
+0x0043E8F0,32,questprp.obj,game,reconstructed,public: virtual int __stdcall cQuestObjQuery::Done(void)
+0x0043E910,96,questprp.obj,game,reconstructed,public: virtual long __stdcall cQuestObjQuery::Next(void)
+0x0043E970,0,questprp.obj,game,reconstructed,public: virtual void * __thiscall cQuestObjQuery::`vector deleting dtor'(unsigned int)
+0x0043E970,80,questprp.obj,game,reconstructed,public: virtual void * __thiscall cQuestObjQuery::`scalar deleting dtor'(unsigned int)
+0x0043E9C0,0,questprp.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::`vector deleting dtor'(unsigned int)"
+0x0043E9C0,32,questprp.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::`scalar deleting dtor'(unsigned int)"
+0x0043E9E0,192,questprp.obj,game,reconstructed,CreateQuestVarProperty
+0x0043EAA0,16,questprp.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cQVarProp::DescribeType(void) const
+0x0043EAB0,80,questprp.obj,game,reconstructed,public: virtual int __stdcall cQVarProp::Matches(int)
+0x0043EB00,0,questprp.obj,game,reconstructed,public: virtual void * __thiscall cQVarProp::`vector deleting dtor'(unsigned int)
+0x0043EB00,208,questprp.obj,game,reconstructed,public: virtual void * __thiscall cQVarProp::`scalar deleting dtor'(unsigned int)
+0x0043EBD0,64,questprp.obj,game,reconstructed,"public: virtual void __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::Notify(unsigned long, void *)"
+0x0043EC10,16,questprp.obj,game,reconstructed,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::DescribeType(void) const"
+0x0043EC20,128,questprp.obj,game,reconstructed,"public: virtual long __stdcall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::QueryInterface(struct _GUID const &, void **)"
+0x0043ECA0,96,questprp.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::QueryInterface(struct _GUID const &, void **)"
+0x0043ED00,48,questprp.obj,game,reconstructed,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::Release(void)"
+0x0043ED30,96,questprp.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::QueryInterface(struct _GUID const &, void **)"
+0x0043ED90,48,questprp.obj,game,reconstructed,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IObjectQuery, &struct _GUID const IID_IObjectQuery, 0>::Release(void)"
+0x0043EDC0,0,questprp.obj,game,reconstructed,"protected: virtual void * __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::`vector deleting dtor'(unsigned int)"
+0x0043EDC0,144,questprp.obj,game,reconstructed,"protected: virtual void * __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::`scalar deleting dtor'(unsigned int)"
+0x0043EE50,0,questprp.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::`vector deleting dtor'(unsigned int)"
+0x0043EE50,32,questprp.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, 0>::`scalar deleting dtor'(unsigned int)"
+0x0043EE70,160,questprp.obj,game,reconstructed,"protected: __thiscall cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>::cProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
+0x0043EF10,16,questprp.obj,game,reconstructed,"[thunk]: public: virtual void * __thiscall cGenericProperty<struct IQuestVarProperty, &struct _GUID const IID_IQuestVarProperty, int>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
+0x0043EF20,16,questprp.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cQVarProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0043EF30,240,r3app.obj,game,todo,r3SysCreate
 0x0043F020,112,render.obj,game,todo,SetZNearFar
 0x0043F090,64,render.obj,game,todo,do_set_gamma
@@ -9223,9 +9223,9 @@ address,size,module,category,status,name
 0x0058CE60,16,drkdebrf.obj,game,todo,DebriefInit
 0x0058CE70,208,drkdebrf.obj,game,todo,DebriefTerm
 0x0058CF40,64,drkdebrf.obj,game,todo,"public: struct _DrawElement & __thiscall cDABase<struct _DrawElement, 4, class cDARawSrvFns<struct _DrawElement>>::operator[](int)"
-0x0058CFD0,144,drkdiff.obj,game,todo,DarkDifficultyInit
-0x0058D060,112,drkdiff.obj,game,todo,DarkDifficultyTerm
-0x0058D0D0,928,drkdiff.obj,game,todo,DarkPrepLevelForDifficulty
+0x0058CFD0,144,drkdiff.obj,game,reconstructed,DarkDifficultyInit
+0x0058D060,112,drkdiff.obj,game,reconstructed,DarkDifficultyTerm
+0x0058D0D0,928,drkdiff.obj,game,reconstructed,DarkPrepLevelForDifficulty
 0x0058D7C0,80,drkgame.obj,game,todo,dark_sim_update_frame
 0x0058D810,80,drkgame.obj,game,todo,dark_rend_update_frame
 0x0058D860,432,drkgame.obj,game,todo,dark_start_gamemode

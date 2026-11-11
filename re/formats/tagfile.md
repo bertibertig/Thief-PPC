@@ -46,5 +46,16 @@ TOC. `miss1.mis` has 490 chunks, `dark.gam` 379.
 - `TXLIST` (v1.0): textures of the mission, see `txlist.md`.
 - `ScrModules`: the OSM script modules the mission loads (`miss1.mis`:
   `miss01`).
+- `FILE_TYPE` (v0.1): the partitions the file holds, u32 (`miss1.mis`
+  0x31900, `dark.gam` 0x40200; `dbfile.cpp`, see findings "Database
+  files, file variables, quest data, difficulty").
+- `GAM_FILE`, `MAP_FILE`, `MIS_FILE` (v0.1): the file a part is in, a
+  256-byte zero-padded name (`miss1.mis`: `GAM_FILE` = `dark.gam`).
+- `QUEST_DB` (mission) / `QUEST_CMP` (campaign), v0.1 exactly: quest
+  entries until the block ends, each `len` (s32, the name's length with
+  its NUL), the name, `value` (s32). `miss1.mis`: `map_min_page` 1,
+  `map_max_page` 1, `goal_state_0` 0, `goal_visible_0` 1.
+- File variables (`cFileVar`): one block per variable, named by its
+  descriptor, the structure raw (little-endian fields).
 - Others seen and not yet decoded: `BRLIST`, `MultiBrush`, `ObjVec`,
   `AIPATH`, `ROOM_DB`, `PHYS_SYSTEM`, `PLAYER`, `TXTPAT_DB`, `OBJ_MAP`.

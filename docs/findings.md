@@ -1355,6 +1355,97 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     `HitPoints` donors of every object agree with a plain depth-first
     search in 34506 lookups (cold cache, warm cache, concrete objects
     cached).
+- **Database files, file variables, quest data, difficulty** (`dbfile`,
+  `filevar`, `quest`, `quesloop`, `questprp`, `drkdiff`; 2026-11-11,
+  critical path step 1.7):
+  - Partitions: mission 0x10000, map 0x20000, game system 0x40000,
+    object partitions in bits 8..15. File types: MIS 0x11100, MAP
+    0x20900, GAM 0x40200, everything 0x71F00. MIS and MAP share bit
+    0x100, so `dbSaveTagFile` 0x0040ADF0 (`filetype & 0x20900`) writes
+    no `MAP_FILE` for a mission saved alone; the port does the same.
+  - `dbMergeLoadTagFile` 0x0040B210 goes through the parts
+    {GAM "gamesys", MIS|MAP "mission"}. A part the file itself holds
+    (`part & ~contents & 0xFFFF0000` == 0) is loaded from it. Otherwise
+    the part's name block, or for the game system the mission header,
+    names the file, found through `dbFind` 0x0040AB30 (save_dir, then
+    load_path) or the file factory. A part that cannot be opened stops
+    the load with 0. Each part gets a load and then a post-load message.
+    `miss1.mis` loads `dark.gam` this way. The messages are
+    `0 40201 40204 31901 31904 404 4`: the reset, the game system, the
+    mission, kind 4 for the partitions no file had (0x400), and the
+    final kind 4.
+  - `dbLoadTagFile` calls `ISimManager::SuspendSim` (port GUID 0x319,
+    only the interface) only when the sim manager is there.
+  - Port guards: `dbLoad` 0x0040B010 with a file factory takes the
+    current file's name from a buffer 1.37 never fills; the port uses
+    the name it was given. `ReadMissionHeader` takes a NULL name.
+  - The object system's loop client (static, 0x00425720, desc 0x006A8F08
+    "Object system client", priority 0x4000) forwards database messages
+    to `IObjectSystem::DatabaseNotify(msg | 0x80000000, file)`
+    (0x00425890). It is not reconstructed yet (it comes with the game
+    loop); `tests/host/dbfile_test.cpp` has a stand-in.
+  - File variables: `sFileVarDesc` {file (mission, game system,
+    campaign), tag, friendly name, type name, version, last good
+    version, game}. `SetupFile` 0x00413320 skips a variable whose game
+    is not config `game`, and a block older than the last good version.
+    1.37 reads and writes the structure raw. The port adds a `dataops`
+    layout to the descriptor and swaps through it. The client (desc
+    0x006A2860 "File Variable Client", priority 0x1000) treats a message
+    without partitions as mission | game system. Left out: campaign
+    variables (`ICampaign`, registered on the application init message
+    0x200000).
+  - Quest data (port GUIDs `IID_IQuestData` 0x31B, iterator 0x31C):
+    - Storage: a caseless string hash set (101 buckets) of nodes {name,
+      value, type, subscribers}, and per object an open hash table to
+      its nodes.
+    - `Create` and `Set` always notify the subscribers, newest first,
+      even when the value does not change. `Set` on a missing name makes
+      a campaign entry. `SubscribeMsg` on a missing name makes the
+      entry with value 0. A second subscribe is S_FALSE.
+    - `Save` writes the entries of the type, and with the mission also
+      the unknown-type ones.
+    - The loop client (callback, "Quest Data System", 0x4000): a reset
+      drops the mission entries and all subscriptions; load and save
+      with the mission partition move `QUEST_DB` (version exactly 0.1,
+      0x0043E580).
+    - Port guards: the delete loops advance before they delete, and
+      `Load` refuses name lengths ≤ 0 or > 1024.
+    - The "QuestChange" script message is a stand-in until the script
+      manager.
+  - Quest variable properties (`IQuestVarProperty`, port GUID 0x31D,
+    slots `Matches` 0x5C and `QueryAllMatches` 0x60; type "tQVarVal"):
+    an int property that matches when bit `quest[qvar]` of its value is
+    set. `CreateQuestVarProperty` 0x0043E9E0.
+  - `drkdiff`: five such properties on "Difficulty" ("DiffDestroy",
+    "DiffLock", "DiffClose", "DiffTurnOn", "DiffScript"; flags 0x11,
+    list storage). `DarkPrepLevelForDifficulty` 0x0058D0D0 runs in this
+    order:
+    1. Destroys the matching concrete objects and their contents, with
+       the object system locked.
+    2. Sets each DiffLock object locked when it matches, unlocked when
+       not.
+    3. Closes or opens the DiffClose doors.
+    4. Sends "TurnOn" or "TurnOff".
+    5. Sends the difficulty to the DiffScript scripts.
+    6. Walks `GOAL_STATE_n` from 0 while it exists, and sets a goal
+       outside `GOAL_MIN_DIFF_n`/`GOAL_MAX_DIFF_n` to state 2 and
+       invisible.
+
+    Locks, doors, scripts and contents are stand-ins
+    (`UnportedSim.cpp`). In `miss1.mis` only `P$DiffDestr` has data:
+    object 215, value 4 (expert only).
+  - Left out (editor): `save_world`, `load_file`, `load_gamesys`,
+    `new_world`, `dispatch_noise`, the `process_difficulty` command.
+  - Host test `tests/host/dbfile_test.cpp` (ASan clean; real loop
+    manager and dispatcher, the database stack of steps 1.3–1.6) covers
+    file variables, the quest database, the difficulty preparation and
+    `dbSaveTagFile`. With `THIEF_ROOT`, `dbLoad("miss1.mis")` loads
+    `dark.gam` and the mission (0x71B00). The test then checks:
+    - 5934 MetaProp links. The blocks hold 5935; one `dark.gam` link
+      from concrete object 1 is dropped, because object 1 does not exist
+      yet while the game system loads (0x004ECEA0).
+    - 233 concrete objects and the four `QUEST_DB` entries.
+    - That difficulty 2 destroys object 215 and difficulty 0 keeps it.
 
 ## Open questions
 
