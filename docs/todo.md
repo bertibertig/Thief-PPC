@@ -71,12 +71,28 @@ in the phase sections stay the detailed record.
               `SymName`/`HitPoints`/`ModelName`/`Scale` from
               `dark.gam`/`miss1.mis`; the Mac debug build links.
               `propobsv` follows with its first user.
-       5. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
-              `traitnul`, `traitprp`, `traitlnk`, `bintrait`, `lnktrait`,
-              `donorq`.
-       6. [ ] Links: `relation`, `linkman`, `linkstor`, `linkset`,
-              `linkdata`, `linkdb`, `lnkbyobj`, `linkboth`, `linkarry`,
-              `lnkquery`, `linkqdb`, `link`, `linkprop`, `proplink`.
+       5. [x] Link system (2026-11-11): `relation`, `relinver`,
+              `relnull`, `linkman`, `linkstor`, `linkdata`, `linkdb`,
+              `linkset`, `lnkbyobj`, `linkboth`, `linkarry`, `lnkquery`,
+              `linkqdb`, `querynul`, `link` (228 functions, the rest
+              folded or debug-only). `re/formats/links.md`. One port
+              fix: the query database counts of the link manager (findings
+              "Link system"). Host test `tests/host/link_test.cpp`,
+              ASan-clean: all 58 relations of `dark.gam`/`miss1.mis` load
+              6561 links and 6431 data records, as many as the blocks can
+              give. The Mac debug build links. `linkprop`, `proplink` and
+              `osetlnkq` follow with their first users (traits, 1.8).
+       6. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
+              `traitnul`, `traitprp`, `traitlnk`, `donorq` and the donor
+              cache `trcache` (`IID_IDonorCache`, its own aggregate
+              member); `bintrait` (inherited link queries) needs the link
+              query factories of 5, `lnktrait` is editor only. The
+              trait manager keeps archetypes and metaproperties in the
+              `MetaProp` relation (`ILinkManager::GetRelationNamed`,
+              `IRelation::Listen`, per-object link sets in
+              `traitlnk`'s `MetaPropTable`, priority-sorted link
+              queries), so the link core (5) comes first (analysis and
+              owner's decision 2026-11-11).
        7. [ ] `dbfile`, `filevar`, `quest`/`questprp`,
               `DarkPrepLevelForDifficulty`.
        8. [ ] The properties and relations in `dark.gam`/`miss*.mis`
@@ -412,7 +428,11 @@ The stand-in startup loads the mission directly (as thiefref does with
       - Splitting objects between cells (the port draws each after one
         cell, clipped to the union of the cells it reaches).
       - The real object system (`objsys`, property and link managers)
-        instead of the stand-in reader.
+        instead of the stand-in reader: critical path 1. Done so far
+        (2026-11-11, host-tested, not yet used by the game): the
+        object system core (1.3), the property system (1.4) and the
+        link system (1.5); traits, `dbfile` and the switch of the
+        consumers follow (1.6–1.9).
 - [x] Black areas in the archery yard at `goto -117,201,6,141,-10,0`
       (2026-11-10, checked on the PowerBook, view `m3_3_dummy` in
       `tests/autotest/m3_3.txt`):
@@ -447,7 +467,11 @@ The stand-in startup loads the mission directly (as thiefref does with
       `_AppMain`), dispdev (150), dev2d (234, 18 asm), g2 (322, 198 asm);
       then the real startup chain (`entrywin` WinMain → `_AppMain` →
       CoreEngineCreateObjects/AppInit, comtools aggregates, gameshell,
-      sound/sndsrc, input) replacing the stand-in WinMain.
+      sound/sndsrc, input) replacing the stand-in WinMain. Done
+      (critical path 1.1/1.2, 2026-11-11, host-tested): the comtools
+      aggregate (`genagg`, `interset`, `pguidset`, `appagg`) and
+      darkloop with `dispatch.cpp`; the game does not create them yet
+      (1.9, 2).
 - [ ] Measure the 8→16-bit present on the PowerBook with the profiler
       (full 640x480 frame); if it matters, a CLUT screen mode instead.
 - [ ] `LoadDirectInput` failing (no joystick) must leave the game

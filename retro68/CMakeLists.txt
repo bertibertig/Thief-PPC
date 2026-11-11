@@ -113,6 +113,8 @@ set(THIEF_GAME_C_SOURCES
     Dark/phmodata.c
 )
 set(THIEF_GAME_SOURCES
+    # Stand-ins for what is not reconstructed yet.
+    # The port's test hooks (no original counterpart).
     Dark/animlgt.cpp
     Dark/bspsphr.cpp
     Dark/dataops.cpp
@@ -121,8 +123,19 @@ set(THIEF_GAME_SOURCES
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
     Dark/init.cpp
+    Dark/link.cpp
+    Dark/linkarry.cpp
+    Dark/linkboth.cpp
+    Dark/linkdata.cpp
+    Dark/linkdb.cpp
     Dark/linkguid.cpp
+    Dark/linkman.cpp
+    Dark/linkqdb.cpp
+    Dark/linkset.cpp
+    Dark/linkstor.cpp
     Dark/litprop.cpp
+    Dark/lnkbyobj.cpp
+    Dark/lnkquery.cpp
     Dark/main.cpp
     Dark/medmotn.cpp
     Dark/motdb.cpp
@@ -148,6 +161,7 @@ set(THIEF_GAME_SOURCES
     Dark/plyrmode.cpp
     Dark/plyrmov.cpp
     Dark/portal.cpp
+    Dark/PortDebug.cpp
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/portwatr.cpp
@@ -160,7 +174,11 @@ set(THIEF_GAME_SOURCES
     Dark/propsave.cpp
     Dark/propstor.cpp
     Dark/pt_clut.cpp
+    Dark/querynul.cpp
     Dark/rand.cpp
+    Dark/relation.cpp
+    Dark/relinver.cpp
+    Dark/relnull.cpp
     Dark/render.cpp
     Dark/rendobj.cpp
     Dark/simtime.cpp
@@ -170,18 +188,15 @@ set(THIEF_GAME_SOURCES
     Dark/tagdbkey.cpp
     Dark/texmem.cpp
     Dark/traitiid.cpp
+    Dark/Unported.cpp
+    Dark/UnportedCreatures.cpp
+    Dark/UnportedMenu.cpp
+    Dark/UnportedMission.cpp
+    Dark/UnportedObjects.cpp
     Dark/wrbsp.cpp
     Dark/wrcast.cpp
     Dark/wrfunc.cpp
     Dark/wrloop.cpp
-    # Stand-ins for what is not reconstructed yet.
-    Dark/Unported.cpp
-    Dark/UnportedMenu.cpp
-    Dark/UnportedMission.cpp
-    Dark/UnportedObjects.cpp
-    Dark/UnportedCreatures.cpp
-    # The port's test hooks (no original counterpart).
-    Dark/PortDebug.cpp
 )
 
 # Quoted includes only for project headers (-iquote), so Mac headers never

@@ -128,17 +128,14 @@ public:
     virtual LinkID RemapOnLoad(LinkID id) { return id; }
     virtual LinkID GetSingleLink(RelationID, ObjID, ObjID) { return 0; }
     virtual int AnyLinks(RelationID, ObjID, ObjID) { return FALSE; }
-    virtual HRESULT AddRelation(IRelation *) { return S_OK; }
+    virtual RelationID AddRelation(IRelation *) { return RELID_NULL; }
     virtual HRESULT RemoveRelation(RelationID) { return S_OK; }
     virtual HRESULT ReplaceRelation(RelationID, IRelation *) { return S_OK; }
-    virtual HRESULT AddQueryDB(IRelationQueryDatabase *, ulong) { return S_OK; }
-    virtual HRESULT RemoveQueryDB(IRelationQueryDatabase *, ulong) { return S_OK; }
-    virtual HRESULT Lock() { return S_OK; }
-    virtual HRESULT Unlock() { return S_OK; }
+    virtual HRESULT AddQueryDB(ILinkQueryDatabase *, ulong) { return S_OK; }
+    virtual HRESULT RemoveQueryDB(ILinkQueryDatabase *, ulong) { return S_OK; }
+    virtual int Lock() { return 0; }
+    virtual HRESULT Unlock(int) { return S_OK; }
     virtual long GetLockCount() { return 0; }
-    virtual int LinkValid(LinkID, int) { return FALSE; }
-    virtual int LinkBirth(LinkID) { return 0; }
-    virtual int LinkDeath(LinkID) { return 0; }
 };
 
 static std::map<ObjID, ObjID> s_Archetypes;

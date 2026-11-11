@@ -1230,6 +1230,64 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     `HitPoints`, `ModelName` and `Scale` blocks of `dark.gam` and
     `miss1.mis` load 5631/64/945/74 values, as many as the blocks hold,
     and every name finds its object.
+- **Link system** (`relation`, `relinver`, `relnull`, `linkman`,
+  `linkstor`, `linkdata`, `linkdb`, `linkset`, `lnkbyobj`, `linkboth`,
+  `linkarry`, `lnkquery`, `linkqdb`, `querynul`, `link`; 2026-11-11;
+  format details in `re/formats/links.md`):
+  - A `LinkID` is flavor (signed 12 bits, bits 20..31) | partition
+    (bits 16..19) | index (16 bits). Partition 0 holds links whose ends
+    are both abstract, 1 the rest; a negative flavor is the inverse
+    relation, which sees each link from its destination
+    (`LINKID_INVERT`).
+  - Link manager (`IID_ILinkManager` + `IID_ILinkManagerInternal`,
+    priority 0x4000): relations by ID (null relation "NULL"/"None" at 0
+    and in removed slots) and in a caseless name set of 101 buckets;
+    `GetRelationNamed` strips leading "~" and returns the inverse.
+    `cLinkManagerKnower::linkMan` 0x007DCC4C is set by `Init`, which
+    also makes the shared databases (`LinkDatabases::DBs` 0x007DCC48:
+    links by source, by destination, by object pair, and the managed
+    link data table, 101 buckets keyed with `HashPtr`). `End` removes
+    every relation whatever holds it.
+  - Standard relations keep their links in a `LinkArray` (three
+    partitions of (source, dest) pairs, free entries chained through
+    `dest`), their data in the shared table, and one query database
+    per case (none/source/dest/both known). `CreateRelationFromLinkStore`
+    gives a relation that answers the source or destination case its
+    own by-source database. The store and the array's query database come
+    from one delegate object (`cLinkArrayDelegate`), created lazily by
+    its `QueryInterface`. The array store's `RemoveRelation` cannot
+    clear the relation (`SetRelation` refuses a second one): kept.
+  - `AddFull` sends Birth, plus Modify when data is given. `Remove`
+    under a lock (`ILinkManager::Lock`, a serial) only records the
+    death: the link stays until the last `Unlock`, and queries made
+    after the death skip it (`LinkValid`). Links born after a query's
+    lock are skipped too. Every query takes a lock of its own.
+  - `ILinkManager::Query` with flavor 0 runs the query databases of the
+    case and, turned around (`Inverse`), those of the opposite case:
+    with only the destination known it also returns the links from
+    that object, inverted.
+  - `cLinksByObjQuery` (no source given) skips the first full table
+    slot and stops when the first object's matches run out (1.37 as
+    it is; only queries over every relation reach it).
+  - Port fix: `AddQueryDB` starts a new entry at count 0 and
+    `RemoveQueryDB` drops it when the count reaches 0. A database added
+    once therefore stays after its removal, and the private database of
+    a removed relation is used after it is freed. The port counts from
+    1.
+  - `L$`/`LD$` loads drop links whose ends do not exist after remapping
+    or lie outside the load partition. `dark.gam` has one `MetaProp`
+    link from object 1 that is dropped this way. The mission's
+    `OBJ_MAP` finds the game system's names only after its post-load
+    (`dbMergeLoadTagFile` sends kind 4 after each file).
+  - Host test `tests/host/link_test.cpp` (real object system, property
+    and link managers, fake trait manager; ASan clean) covers IDs,
+    names, inverses, every query case, listeners, locks, object
+    deletion, save and load. With `THIEF_ROOT` all 58 relations of
+    `dark.gam`/`miss1.mis` load 6561 links, every record that can
+    load, and 6431/6431 data records match the bytes on disk.
+  - Left out for now: `linkprop` (property-backed relations),
+    `proplink` (linked properties) and `osetlnkq`; they come with
+    their first users.
 
 ## Open questions
 

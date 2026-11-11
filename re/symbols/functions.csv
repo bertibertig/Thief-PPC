@@ -5815,65 +5815,65 @@ address,size,module,category,status,name
 0x004E6820,16,dataops.obj,game,reconstructed,public: virtual long __stdcall cFixedSizeDataOps::BlockSize(struct sDatum)
 0x004E6830,112,dataops.obj,game,reconstructed,"public: virtual long __stdcall cFixedSizeDataOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
 0x004E68A0,48,dataops.obj,game,reconstructed,"public: virtual long __stdcall cFixedSizeDataOps::Write(struct sDatum, struct IDataOpsFile *)"
-0x004E68D0,32,link.obj,game,todo,LinkDestroy
-0x004E68F0,32,link.obj,game,todo,LinkQuery
-0x004E6910,96,link.obj,game,todo,LinkDestroyMany
-0x004E6970,48,linkarry.obj,game,todo,public: int __thiscall LinkArray::InUse(long)
-0x004E69A0,288,linkarry.obj,game,todo,"public: long __thiscall LinkArray::Add(int, int)"
-0x004E6AC0,608,linkarry.obj,game,todo,"public: void __thiscall LinkArray::AddAtID(long, int, int)"
-0x004E6D20,128,linkarry.obj,game,todo,public: void __thiscall LinkArray::Remove(long)
-0x004E6DA0,32,linkarry.obj,game,todo,public: int __thiscall LinkArray::SetRelation(short)
-0x004E6DC0,80,linkarry.obj,game,todo,public: void __thiscall LinkArray::Clear(void)
-0x004E6E10,32,linkarry.obj,game,todo,public: __thiscall LinkArray::Iterator::Iterator(class LinkArray &)
-0x004E6E30,112,linkarry.obj,game,todo,private: void __thiscall LinkArray::Iterator::Skip(void)
+0x004E68D0,32,link.obj,game,reconstructed,LinkDestroy
+0x004E68F0,32,link.obj,game,reconstructed,LinkQuery
+0x004E6910,96,link.obj,game,reconstructed,LinkDestroyMany
+0x004E6970,48,linkarry.obj,game,reconstructed,public: int __thiscall LinkArray::InUse(long)
+0x004E69A0,288,linkarry.obj,game,reconstructed,"public: long __thiscall LinkArray::Add(int, int)"
+0x004E6AC0,608,linkarry.obj,game,reconstructed,"public: void __thiscall LinkArray::AddAtID(long, int, int)"
+0x004E6D20,128,linkarry.obj,game,reconstructed,public: void __thiscall LinkArray::Remove(long)
+0x004E6DA0,32,linkarry.obj,game,reconstructed,public: int __thiscall LinkArray::SetRelation(short)
+0x004E6DC0,80,linkarry.obj,game,reconstructed,public: void __thiscall LinkArray::Clear(void)
+0x004E6E10,32,linkarry.obj,game,reconstructed,public: __thiscall LinkArray::Iterator::Iterator(class LinkArray &)
+0x004E6E30,112,linkarry.obj,game,reconstructed,private: void __thiscall LinkArray::Iterator::Skip(void)
 0x004E6EA0,16,linkarry.obj,game,todo,public: int __thiscall LinkArray::Iterator::Done(void) const
-0x004E6EB0,32,linkarry.obj,game,todo,public: void __thiscall LinkArray::Iterator::Next(void)
-0x004E6ED0,32,linkarry.obj,game,todo,public: long __thiscall LinkArray::Iterator::ID(void) const
-0x004E6EF0,112,linkarry.obj,game,todo,public: void __thiscall LinkArray::Iterator::Link(struct sLink *) const
-0x004E6F60,32,linkarry.obj,game,todo,"public: virtual long __stdcall cLinkArrayQueryDatabase::QueryInterface(struct _GUID const &, void **)"
-0x004E6F80,464,linkarry.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cLinkArrayQueryDatabase::QueryComplex(int, int, short, int)"
-0x004E7150,32,linkarry.obj,game,todo,public: virtual void * __stdcall cBaseLinkQuery::Data(void) const
-0x004E7170,16,linkarry.obj,game,todo,public: virtual struct ILinkQuery * __stdcall cBaseLinkQuery::Inverse(void)
-0x004E7180,16,linkarry.obj,game,todo,public: virtual int __stdcall cLinkArrayQuery::Done(void) const
-0x004E7190,48,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayQuery::Link(struct sLink *) const
-0x004E71C0,384,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayQuery::Next(void)
-0x004E7340,16,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayQuery::ID(void) const
-0x004E7350,0,linkarry.obj,game,todo,public: virtual void * __thiscall cLinkArrayQuery::`vector deleting dtor'(unsigned int)
-0x004E7350,64,linkarry.obj,game,todo,public: virtual void * __thiscall cLinkArrayQuery::`scalar deleting dtor'(unsigned int)
-0x004E7390,32,linkarry.obj,game,todo,"public: virtual long __stdcall cLinkArrayLinkStore::QueryInterface(struct _GUID const &, void **)"
-0x004E73B0,16,linkarry.obj,game,todo,public: virtual unsigned long __stdcall cLinkArrayLinkStore::AddRef(void)
-0x004E73C0,16,linkarry.obj,game,todo,public: virtual unsigned long __stdcall cLinkArrayLinkStore::Release(void)
-0x004E73D0,48,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayLinkStore::AddRelation(short)
-0x004E7400,32,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayLinkStore::RemoveRelation(short)
-0x004E7420,64,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayLinkStore::Add(struct sLink *)
-0x004E7460,96,linkarry.obj,game,todo,"public: virtual long __stdcall cLinkArrayLinkStore::AddAtID(long, struct sLink *)"
-0x004E74C0,80,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayLinkStore::Remove(long)
-0x004E7510,192,linkarry.obj,game,todo,"public: virtual int __stdcall cLinkArrayLinkStore::Get(long, struct sLink *)"
-0x004E75D0,480,linkarry.obj,game,todo,public: virtual struct ILinkQuery * __stdcall cLinkArrayLinkStore::GetAll(short)
-0x004E77B0,64,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayLinkStore::Reset(short)
-0x004E77F0,48,linkarry.obj,game,todo,public: virtual unsigned long __stdcall cLinkArrayDelegateBase::Release(void)
-0x004E7820,240,linkarry.obj,game,todo,"public: virtual long __stdcall cLinkArrayDelegate::QueryInterface(struct _GUID const &, void **)"
-0x004E7910,32,linkarry.obj,game,todo,public: virtual long __stdcall cLinkArrayQueryDatabase::AddRelation(short)
-0x004E7930,32,linkarry.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cLinkArrayQueryDatabase::Query(int, int, short)"
-0x004E7950,272,linkboth.obj,game,todo,public: __thiscall cBothKnownQueryDatabase::cBothKnownQueryDatabase(class cBothObjTable *)
-0x004E7A60,0,linkboth.obj,game,todo,public: virtual void * __thiscall cBothObjTable::`vector deleting dtor'(unsigned int)
-0x004E7A60,256,linkboth.obj,game,todo,public: virtual void * __thiscall cBothObjTable::`scalar deleting dtor'(unsigned int)
+0x004E6EB0,32,linkarry.obj,game,reconstructed,public: void __thiscall LinkArray::Iterator::Next(void)
+0x004E6ED0,32,linkarry.obj,game,reconstructed,public: long __thiscall LinkArray::Iterator::ID(void) const
+0x004E6EF0,112,linkarry.obj,game,reconstructed,public: void __thiscall LinkArray::Iterator::Link(struct sLink *) const
+0x004E6F60,32,linkarry.obj,game,reconstructed,"public: virtual long __stdcall cLinkArrayQueryDatabase::QueryInterface(struct _GUID const &, void **)"
+0x004E6F80,464,linkarry.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cLinkArrayQueryDatabase::QueryComplex(int, int, short, int)"
+0x004E7150,32,linkarry.obj,game,reconstructed,public: virtual void * __stdcall cBaseLinkQuery::Data(void) const
+0x004E7170,16,linkarry.obj,game,reconstructed,public: virtual struct ILinkQuery * __stdcall cBaseLinkQuery::Inverse(void)
+0x004E7180,16,linkarry.obj,game,reconstructed,public: virtual int __stdcall cLinkArrayQuery::Done(void) const
+0x004E7190,48,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayQuery::Link(struct sLink *) const
+0x004E71C0,384,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayQuery::Next(void)
+0x004E7340,16,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayQuery::ID(void) const
+0x004E7350,0,linkarry.obj,game,reconstructed,public: virtual void * __thiscall cLinkArrayQuery::`vector deleting dtor'(unsigned int)
+0x004E7350,64,linkarry.obj,game,reconstructed,public: virtual void * __thiscall cLinkArrayQuery::`scalar deleting dtor'(unsigned int)
+0x004E7390,32,linkarry.obj,game,reconstructed,"public: virtual long __stdcall cLinkArrayLinkStore::QueryInterface(struct _GUID const &, void **)"
+0x004E73B0,16,linkarry.obj,game,reconstructed,public: virtual unsigned long __stdcall cLinkArrayLinkStore::AddRef(void)
+0x004E73C0,16,linkarry.obj,game,reconstructed,public: virtual unsigned long __stdcall cLinkArrayLinkStore::Release(void)
+0x004E73D0,48,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayLinkStore::AddRelation(short)
+0x004E7400,32,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayLinkStore::RemoveRelation(short)
+0x004E7420,64,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayLinkStore::Add(struct sLink *)
+0x004E7460,96,linkarry.obj,game,reconstructed,"public: virtual long __stdcall cLinkArrayLinkStore::AddAtID(long, struct sLink *)"
+0x004E74C0,80,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayLinkStore::Remove(long)
+0x004E7510,192,linkarry.obj,game,reconstructed,"public: virtual int __stdcall cLinkArrayLinkStore::Get(long, struct sLink *)"
+0x004E75D0,480,linkarry.obj,game,reconstructed,public: virtual struct ILinkQuery * __stdcall cLinkArrayLinkStore::GetAll(short)
+0x004E77B0,64,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayLinkStore::Reset(short)
+0x004E77F0,48,linkarry.obj,game,reconstructed,public: virtual unsigned long __stdcall cLinkArrayDelegateBase::Release(void)
+0x004E7820,240,linkarry.obj,game,reconstructed,"public: virtual long __stdcall cLinkArrayDelegate::QueryInterface(struct _GUID const &, void **)"
+0x004E7910,32,linkarry.obj,game,reconstructed,public: virtual long __stdcall cLinkArrayQueryDatabase::AddRelation(short)
+0x004E7930,32,linkarry.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cLinkArrayQueryDatabase::Query(int, int, short)"
+0x004E7950,272,linkboth.obj,game,reconstructed,public: __thiscall cBothKnownQueryDatabase::cBothKnownQueryDatabase(class cBothObjTable *)
+0x004E7A60,0,linkboth.obj,game,reconstructed,public: virtual void * __thiscall cBothObjTable::`vector deleting dtor'(unsigned int)
+0x004E7A60,256,linkboth.obj,game,reconstructed,public: virtual void * __thiscall cBothObjTable::`scalar deleting dtor'(unsigned int)
 0x004E7B60,0,linkboth.obj,game,todo,public: virtual void * __thiscall cBothKnownQueryDatabase::`vector deleting dtor'(unsigned int)
 0x004E7B60,32,linkboth.obj,game,todo,public: virtual void * __thiscall cBothKnownQueryDatabase::`scalar deleting dtor'(unsigned int)
-0x004E7B80,160,linkboth.obj,game,todo,public: virtual __thiscall cBothKnownQueryDatabase::~cBothKnownQueryDatabase(void)
+0x004E7B80,160,linkboth.obj,game,reconstructed,public: virtual __thiscall cBothKnownQueryDatabase::~cBothKnownQueryDatabase(void)
 0x004E7C20,0,linkboth.obj,game,todo,public: virtual void * __thiscall cBaseLinkQueryDatabase::`vector deleting dtor'(unsigned int)
 0x004E7C20,32,linkboth.obj,game,todo,public: virtual void * __thiscall cBaseLinkQueryDatabase::`scalar deleting dtor'(unsigned int)
-0x004E7C40,160,linkboth.obj,game,todo,public: virtual long __stdcall cBothKnownQueryDatabase::AddRelation(short)
-0x004E7CE0,560,linkboth.obj,game,todo,"public: virtual long __stdcall cBothKnownQueryDatabase::Add(long, struct sLink *)"
-0x004E7F10,368,linkboth.obj,game,todo,"public: virtual long __stdcall cBothKnownQueryDatabase::Remove(long, struct sLink *)"
-0x004E8080,528,linkboth.obj,game,todo,public: virtual long __stdcall cBothKnownQueryDatabase::Reset(short)
+0x004E7C40,160,linkboth.obj,game,reconstructed,public: virtual long __stdcall cBothKnownQueryDatabase::AddRelation(short)
+0x004E7CE0,560,linkboth.obj,game,reconstructed,"public: virtual long __stdcall cBothKnownQueryDatabase::Add(long, struct sLink *)"
+0x004E7F10,368,linkboth.obj,game,reconstructed,"public: virtual long __stdcall cBothKnownQueryDatabase::Remove(long, struct sLink *)"
+0x004E8080,528,linkboth.obj,game,reconstructed,public: virtual long __stdcall cBothKnownQueryDatabase::Reset(short)
 0x004E8290,96,linkboth.obj,game,todo,public: void * __thiscall cLinkSet::`scalar deleting dtor'(unsigned int)
-0x004E82F0,432,linkboth.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cBothKnownQueryDatabase::QueryComplex(int, int, short, int)"
-0x004E84A0,32,linkboth.obj,game,todo,CreateBothKnownLinkQueryDatabase
+0x004E82F0,432,linkboth.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cBothKnownQueryDatabase::QueryComplex(int, int, short, int)"
+0x004E84A0,32,linkboth.obj,game,reconstructed,CreateBothKnownLinkQueryDatabase
 0x004E84C0,192,linkboth.obj,game,todo,"protected: int __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::find_elem(struct sTwoObjKey const &, int *) const"
 0x004E8580,560,linkboth.obj,game,todo,"protected: short __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::Grow(int)"
 0x004E87B0,128,linkboth.obj,game,todo,"protected: void __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::Init(void)"
-0x004E8830,64,linkboth.obj,game,todo,"protected: static struct sTwoObjKey & __cdecl cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::SomeKey(void)"
+0x004E8830,64,linkboth.obj,game,reconstructed,"protected: static struct sTwoObjKey & __cdecl cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::SomeKey(void)"
 0x004E8870,176,linkboth.obj,game,todo,"public: __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>(int)"
 0x004E8920,48,linkboth.obj,game,todo,"public: virtual __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::~cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>(void)"
 0x004E8950,176,linkboth.obj,game,todo,"public: void __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::Clear(int)"
@@ -5881,142 +5881,142 @@ address,size,module,category,status,name
 0x004E8A20,32,linkboth.obj,game,todo,"public: int __thiscall cHashIter<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::Done(void)"
 0x004E8A40,0,linkboth.obj,game,todo,"public: virtual void * __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::`vector deleting dtor'(unsigned int)"
 0x004E8A40,64,linkboth.obj,game,todo,"public: virtual void * __thiscall cHashTable<struct sTwoObjKey, class cLinkSet *, struct sTwoObjKey>::`scalar deleting dtor'(unsigned int)"
-0x004E8A80,560,lnkbyobj.obj,game,todo,"public: void __thiscall LinksByObj::AddLink(int, long)"
-0x004E8CB0,400,lnkbyobj.obj,game,todo,"public: void __thiscall LinksByObj::RemoveLink(int, long)"
-0x004E8E40,304,lnkbyobj.obj,game,todo,public: void __thiscall LinksByObj::RemoveRelation(short)
-0x004E8F70,32,lnkbyobj.obj,game,todo,public: virtual int __stdcall cLinksByObjQuery::Done(void) const
-0x004E8F90,32,lnkbyobj.obj,game,todo,public: virtual long __stdcall cLinksByObjQuery::Link(struct sLink *) const
-0x004E8FB0,320,lnkbyobj.obj,game,todo,public: virtual long __stdcall cLinksByObjQuery::Next(void)
-0x004E90F0,256,lnkbyobj.obj,game,todo,"public: __thiscall cFromObjQueryDatabase::cFromObjQueryDatabase(class LinksByObj *, int)"
-0x004E91F0,16,lnkbyobj.obj,game,todo,"protected: virtual int __thiscall LinksByObj::CompareLinks(long, long)"
+0x004E8A80,560,lnkbyobj.obj,game,reconstructed,"public: void __thiscall LinksByObj::AddLink(int, long)"
+0x004E8CB0,400,lnkbyobj.obj,game,reconstructed,"public: void __thiscall LinksByObj::RemoveLink(int, long)"
+0x004E8E40,304,lnkbyobj.obj,game,reconstructed,public: void __thiscall LinksByObj::RemoveRelation(short)
+0x004E8F70,32,lnkbyobj.obj,game,reconstructed,public: virtual int __stdcall cLinksByObjQuery::Done(void) const
+0x004E8F90,32,lnkbyobj.obj,game,reconstructed,public: virtual long __stdcall cLinksByObjQuery::Link(struct sLink *) const
+0x004E8FB0,320,lnkbyobj.obj,game,reconstructed,public: virtual long __stdcall cLinksByObjQuery::Next(void)
+0x004E90F0,256,lnkbyobj.obj,game,reconstructed,"public: __thiscall cFromObjQueryDatabase::cFromObjQueryDatabase(class LinksByObj *, int)"
+0x004E91F0,16,lnkbyobj.obj,game,reconstructed,"protected: virtual int __thiscall LinksByObj::CompareLinks(long, long)"
 0x004E9200,0,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cFromObjQueryDatabase::`vector deleting dtor'(unsigned int)
 0x004E9200,32,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cFromObjQueryDatabase::`scalar deleting dtor'(unsigned int)
-0x004E9220,48,lnkbyobj.obj,game,todo,public: virtual __thiscall cFromObjQueryDatabase::~cFromObjQueryDatabase(void)
-0x004E9250,32,lnkbyobj.obj,game,todo,"public: virtual long __stdcall cFromObjQueryDatabase::Add(long, struct sLink *)"
-0x004E9270,32,lnkbyobj.obj,game,todo,"public: virtual long __stdcall cFromObjQueryDatabase::Remove(long, struct sLink *)"
-0x004E9290,32,lnkbyobj.obj,game,todo,public: virtual long __stdcall cFromObjQueryDatabase::Reset(short)
-0x004E92B0,384,lnkbyobj.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cFromObjQueryDatabase::QueryComplex(int, int, short, int)"
-0x004E9430,16,lnkbyobj.obj,game,todo,public: virtual long __stdcall cLinksByObjQuery::ID(void) const
+0x004E9220,48,lnkbyobj.obj,game,reconstructed,public: virtual __thiscall cFromObjQueryDatabase::~cFromObjQueryDatabase(void)
+0x004E9250,32,lnkbyobj.obj,game,reconstructed,"public: virtual long __stdcall cFromObjQueryDatabase::Add(long, struct sLink *)"
+0x004E9270,32,lnkbyobj.obj,game,reconstructed,"public: virtual long __stdcall cFromObjQueryDatabase::Remove(long, struct sLink *)"
+0x004E9290,32,lnkbyobj.obj,game,reconstructed,public: virtual long __stdcall cFromObjQueryDatabase::Reset(short)
+0x004E92B0,384,lnkbyobj.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cFromObjQueryDatabase::QueryComplex(int, int, short, int)"
+0x004E9430,16,lnkbyobj.obj,game,reconstructed,public: virtual long __stdcall cLinksByObjQuery::ID(void) const
 0x004E9440,0,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cLinksByObjQuery::`vector deleting dtor'(unsigned int)
 0x004E9440,64,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cLinksByObjQuery::`scalar deleting dtor'(unsigned int)
-0x004E9480,256,lnkbyobj.obj,game,todo,"public: __thiscall cToObjQueryDatabase::cToObjQueryDatabase(class LinksByObj *, int)"
+0x004E9480,256,lnkbyobj.obj,game,reconstructed,"public: __thiscall cToObjQueryDatabase::cToObjQueryDatabase(class LinksByObj *, int)"
 0x004E9580,0,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cToObjQueryDatabase::`vector deleting dtor'(unsigned int)
 0x004E9580,32,lnkbyobj.obj,game,todo,public: virtual void * __thiscall cToObjQueryDatabase::`scalar deleting dtor'(unsigned int)
-0x004E95A0,48,lnkbyobj.obj,game,todo,public: virtual __thiscall cToObjQueryDatabase::~cToObjQueryDatabase(void)
-0x004E95D0,80,lnkbyobj.obj,game,todo,"public: virtual long __stdcall cToObjQueryDatabase::Add(long, struct sLink *)"
-0x004E9620,80,lnkbyobj.obj,game,todo,"public: virtual long __stdcall cToObjQueryDatabase::Remove(long, struct sLink *)"
-0x004E9670,32,lnkbyobj.obj,game,todo,public: virtual long __stdcall cToObjQueryDatabase::Reset(short)
-0x004E9690,400,lnkbyobj.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cToObjQueryDatabase::QueryComplex(int, int, short, int)"
+0x004E95A0,48,lnkbyobj.obj,game,reconstructed,public: virtual __thiscall cToObjQueryDatabase::~cToObjQueryDatabase(void)
+0x004E95D0,80,lnkbyobj.obj,game,reconstructed,"public: virtual long __stdcall cToObjQueryDatabase::Add(long, struct sLink *)"
+0x004E9620,80,lnkbyobj.obj,game,reconstructed,"public: virtual long __stdcall cToObjQueryDatabase::Remove(long, struct sLink *)"
+0x004E9670,32,lnkbyobj.obj,game,reconstructed,public: virtual long __stdcall cToObjQueryDatabase::Reset(short)
+0x004E9690,400,lnkbyobj.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cToObjQueryDatabase::QueryComplex(int, int, short, int)"
 0x004E9820,192,lnkbyobj.obj,game,todo,"private: int __thiscall cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>::Lookup(int const &, class cLinkSet *&) const"
 0x004E98E0,144,lnkbyobj.obj,game,todo,"public: __thiscall cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>::cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>(int)"
 0x004E9970,48,lnkbyobj.obj,game,todo,"public: virtual __thiscall cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>::~cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>(void)"
 0x004E99A0,656,lnkbyobj.obj,game,todo,"public: short __thiscall cHashTable<int, class cLinkSet *, class cScalarHashFunctions<int>>::Insert(int const &, class cLinkSet *const &)"
-0x004E9C30,16,linkdb.obj,game,todo,public: static class LinkDatabases * __cdecl LinkDatabases::DBs(void)
-0x004E9C40,16,linkdb.obj,game,todo,public: static void __cdecl LinkDatabases::SetDBs(class LinkDatabases *)
-0x004E9C50,224,linkdb.obj,game,todo,MakeLinkDatabases
+0x004E9C30,16,linkdb.obj,game,reconstructed,public: static class LinkDatabases * __cdecl LinkDatabases::DBs(void)
+0x004E9C40,16,linkdb.obj,game,reconstructed,public: static void __cdecl LinkDatabases::SetDBs(class LinkDatabases *)
+0x004E9C50,224,linkdb.obj,game,reconstructed,MakeLinkDatabases
 0x004E9D30,0,linkdb.obj,game,todo,public: virtual void * __thiscall LinkDatabases::`vector deleting dtor'(unsigned int)
 0x004E9D30,32,linkdb.obj,game,todo,public: virtual void * __thiscall LinkDatabases::`scalar deleting dtor'(unsigned int)
-0x004E9D50,16,linkdb.obj,game,todo,public: virtual class LinkDataTable & __thiscall RealLinkDatabases::DataTable(void)
-0x004E9D60,32,linkdb.obj,game,todo,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::ByObjQDB(void)
-0x004E9D80,32,linkdb.obj,game,todo,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::ToObjQDB(void)
-0x004E9DA0,32,linkdb.obj,game,todo,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::BothObjQDB(void)
-0x004E9DC0,0,linkdb.obj,game,todo,public: virtual void * __thiscall RealLinkDatabases::`vector deleting dtor'(unsigned int)
-0x004E9DC0,256,linkdb.obj,game,todo,public: virtual void * __thiscall RealLinkDatabases::`scalar deleting dtor'(unsigned int)
-0x004E9EC0,32,linkdb.obj,game,todo,CreateKnownSourceLinkQueryDatabase
-0x004E9EE0,32,linkdb.obj,game,todo,CreateKnownDestLinkQueryDatabase
-0x004E9F00,16,linkdb.obj,game,todo,SharedKnownSourceLinkQueryDatabase
-0x004E9F10,16,linkdb.obj,game,todo,SharedKnownDestLinkQueryDatabase
-0x004E9F20,16,linkdb.obj,game,todo,SharedBothKnownLinkQueryDatabase
-0x004E9F30,160,linkdata.obj,game,todo,"public: virtual long __stdcall cLargeLinkDataStore::Set(long, void *)"
-0x004E9FD0,112,linkdata.obj,game,todo,public: virtual void * __stdcall cLargeLinkDataStore::Get(long)
-0x004EA040,272,linkdata.obj,game,todo,public: virtual long __stdcall cLargeLinkDataStore::Remove(long)
-0x004EA150,80,linkdata.obj,game,todo,CreateManagedLinkDataStore
-0x004EA1A0,32,linkman.obj,game,todo,private: virtual long __stdcall cLinkManager::cComplexAggregateControl::Init(void)
-0x004EA1C0,32,linkman.obj,game,todo,private: virtual long __stdcall cLinkManager::cComplexAggregateControl::End(void)
-0x004EA1E0,48,linkman.obj,game,todo,private: virtual unsigned long __stdcall cLinkManager::cComplexAggregateControl::Release(void)
-0x004EA210,464,linkman.obj,game,todo,public: __thiscall cLinkManager::cLinkManager(struct IUnknown *)
+0x004E9D50,16,linkdb.obj,game,reconstructed,public: virtual class LinkDataTable & __thiscall RealLinkDatabases::DataTable(void)
+0x004E9D60,32,linkdb.obj,game,reconstructed,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::ByObjQDB(void)
+0x004E9D80,32,linkdb.obj,game,reconstructed,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::ToObjQDB(void)
+0x004E9DA0,32,linkdb.obj,game,reconstructed,public: virtual struct ILinkQueryDatabase * __thiscall RealLinkDatabases::BothObjQDB(void)
+0x004E9DC0,0,linkdb.obj,game,reconstructed,public: virtual void * __thiscall RealLinkDatabases::`vector deleting dtor'(unsigned int)
+0x004E9DC0,256,linkdb.obj,game,reconstructed,public: virtual void * __thiscall RealLinkDatabases::`scalar deleting dtor'(unsigned int)
+0x004E9EC0,32,linkdb.obj,game,reconstructed,CreateKnownSourceLinkQueryDatabase
+0x004E9EE0,32,linkdb.obj,game,reconstructed,CreateKnownDestLinkQueryDatabase
+0x004E9F00,16,linkdb.obj,game,reconstructed,SharedKnownSourceLinkQueryDatabase
+0x004E9F10,16,linkdb.obj,game,reconstructed,SharedKnownDestLinkQueryDatabase
+0x004E9F20,16,linkdb.obj,game,reconstructed,SharedBothKnownLinkQueryDatabase
+0x004E9F30,160,linkdata.obj,game,reconstructed,"public: virtual long __stdcall cLargeLinkDataStore::Set(long, void *)"
+0x004E9FD0,112,linkdata.obj,game,reconstructed,public: virtual void * __stdcall cLargeLinkDataStore::Get(long)
+0x004EA040,272,linkdata.obj,game,reconstructed,public: virtual long __stdcall cLargeLinkDataStore::Remove(long)
+0x004EA150,80,linkdata.obj,game,reconstructed,CreateManagedLinkDataStore
+0x004EA1A0,32,linkman.obj,game,reconstructed,private: virtual long __stdcall cLinkManager::cComplexAggregateControl::Init(void)
+0x004EA1C0,32,linkman.obj,game,reconstructed,private: virtual long __stdcall cLinkManager::cComplexAggregateControl::End(void)
+0x004EA1E0,48,linkman.obj,game,reconstructed,private: virtual unsigned long __stdcall cLinkManager::cComplexAggregateControl::Release(void)
+0x004EA210,464,linkman.obj,game,reconstructed,public: __thiscall cLinkManager::cLinkManager(struct IUnknown *)
 0x004EA3E0,0,linkman.obj,game,todo,public: virtual void * __thiscall cLinkManager::`vector deleting dtor'(unsigned int)
 0x004EA3E0,32,linkman.obj,game,todo,public: virtual void * __thiscall cLinkManager::`scalar deleting dtor'(unsigned int)
 0x004EA400,224,linkman.obj,game,todo,public: virtual __thiscall cLinkManager::~cLinkManager(void)
-0x004EA4E0,192,linkman.obj,game,todo,public: virtual short __stdcall cLinkManager::AddRelation(struct IRelation *)
-0x004EA5A0,352,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::ReplaceRelation(short, struct IRelation *)"
-0x004EA700,336,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::RemoveRelation(short)
-0x004EA850,256,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::AddQueryDB(struct ILinkQueryDatabase *, unsigned long)"
-0x004EA950,336,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::RemoveQueryDB(struct ILinkQueryDatabase *, unsigned long)"
-0x004EAAA0,64,linkman.obj,game,todo,public: virtual int __stdcall cLinkManager::Lock(void)
-0x004EAAE0,624,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::Unlock(int)
-0x004EAD50,16,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::GetLockCount(void)
-0x004EAD60,720,linkman.obj,game,todo,public: virtual int __stdcall cLinkManager::LinkDeath(long)
-0x004EB030,688,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::LinkBirth(long)
-0x004EB2E0,448,linkman.obj,game,todo,"public: virtual int __stdcall cLinkManager::LinkValid(long, int)"
-0x004EB4A0,176,linkman.obj,game,todo,public: virtual struct IRelation * __stdcall cLinkManager::GetRelation(short)
-0x004EB550,240,linkman.obj,game,todo,public: virtual struct IRelation * __stdcall cLinkManager::GetRelationNamed(char const *)
-0x004EB640,32,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::IterStart(struct sRelationIter *)
-0x004EB660,144,linkman.obj,game,todo,"public: virtual int __stdcall cLinkManager::IterNext(struct sRelationIter *, short *)"
-0x004EB6F0,224,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::Notify(unsigned long, void *)"
-0x004EB7D0,64,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::Add(int, int, short)"
-0x004EB810,64,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::AddFull(int, int, short, void *)"
-0x004EB850,64,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::Remove(long)
-0x004EB890,80,linkman.obj,game,todo,"public: virtual int __stdcall cLinkManager::Get(long, struct sLink *) const"
-0x004EB8E0,80,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::SetData(long, void *)"
-0x004EB930,64,linkman.obj,game,todo,public: virtual void * __stdcall cLinkManager::GetData(long)
-0x004EB970,64,linkman.obj,game,todo,"public: virtual long __stdcall cLinkManager::GetSingleLink(short, int, int)"
-0x004EB9B0,64,linkman.obj,game,todo,"public: virtual int __stdcall cLinkManager::AnyLinks(short, int, int)"
-0x004EB9F0,32,linkman.obj,game,todo,public: virtual int __stdcall cAllQuery::Done(void) const
-0x004EBA10,80,linkman.obj,game,todo,public: virtual long __stdcall cAllQuery::Link(struct sLink *) const
-0x004EBA60,160,linkman.obj,game,todo,private: void __thiscall cAllQuery::Skip(void)
-0x004EBB00,160,linkman.obj,game,todo,public: virtual long __stdcall cAllQuery::Next(void)
-0x004EBBA0,208,linkman.obj,game,todo,public: virtual struct ILinkQuery * __stdcall cAllQuery::Inverse(void)
-0x004EBC70,64,linkman.obj,game,todo,public: virtual long __stdcall cAllQuery::ID(void) const
-0x004EBCB0,64,linkman.obj,game,todo,public: virtual void * __stdcall cAllQuery::Data(void) const
-0x004EBCF0,0,linkman.obj,game,todo,public: virtual void * __thiscall cAllQuery::`vector deleting dtor'(unsigned int)
-0x004EBCF0,224,linkman.obj,game,todo,public: virtual void * __thiscall cAllQuery::`scalar deleting dtor'(unsigned int)
-0x004EBDD0,576,linkman.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cLinkManager::Query(int, int, short)"
-0x004EC010,160,linkman.obj,game,todo,public: virtual long __stdcall cLinkManager::RemapOnLoad(long)
-0x004EC0B0,144,linkman.obj,game,todo,"protected: void __thiscall cLinkManager::save_relation_ids(struct ITagFile *, unsigned long)"
-0x004EC140,400,linkman.obj,game,todo,"protected: void __thiscall cLinkManager::load_relation_ids(struct ITagFile *, unsigned long)"
-0x004EC2D0,32,linkman.obj,game,todo,protected: long __thiscall cLinkManager::Init(void)
-0x004EC2F0,192,linkman.obj,game,todo,protected: long __thiscall cLinkManager::End(void)
-0x004EC3B0,80,linkman.obj,game,todo,LinkManagerCreate
+0x004EA4E0,192,linkman.obj,game,reconstructed,public: virtual short __stdcall cLinkManager::AddRelation(struct IRelation *)
+0x004EA5A0,352,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::ReplaceRelation(short, struct IRelation *)"
+0x004EA700,336,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::RemoveRelation(short)
+0x004EA850,256,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::AddQueryDB(struct ILinkQueryDatabase *, unsigned long)"
+0x004EA950,336,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::RemoveQueryDB(struct ILinkQueryDatabase *, unsigned long)"
+0x004EAAA0,64,linkman.obj,game,reconstructed,public: virtual int __stdcall cLinkManager::Lock(void)
+0x004EAAE0,624,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::Unlock(int)
+0x004EAD50,16,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::GetLockCount(void)
+0x004EAD60,720,linkman.obj,game,reconstructed,public: virtual int __stdcall cLinkManager::LinkDeath(long)
+0x004EB030,688,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::LinkBirth(long)
+0x004EB2E0,448,linkman.obj,game,reconstructed,"public: virtual int __stdcall cLinkManager::LinkValid(long, int)"
+0x004EB4A0,176,linkman.obj,game,reconstructed,public: virtual struct IRelation * __stdcall cLinkManager::GetRelation(short)
+0x004EB550,240,linkman.obj,game,reconstructed,public: virtual struct IRelation * __stdcall cLinkManager::GetRelationNamed(char const *)
+0x004EB640,32,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::IterStart(struct sRelationIter *)
+0x004EB660,144,linkman.obj,game,reconstructed,"public: virtual int __stdcall cLinkManager::IterNext(struct sRelationIter *, short *)"
+0x004EB6F0,224,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::Notify(unsigned long, void *)"
+0x004EB7D0,64,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::Add(int, int, short)"
+0x004EB810,64,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::AddFull(int, int, short, void *)"
+0x004EB850,64,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::Remove(long)
+0x004EB890,80,linkman.obj,game,reconstructed,"public: virtual int __stdcall cLinkManager::Get(long, struct sLink *) const"
+0x004EB8E0,80,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::SetData(long, void *)"
+0x004EB930,64,linkman.obj,game,reconstructed,public: virtual void * __stdcall cLinkManager::GetData(long)
+0x004EB970,64,linkman.obj,game,reconstructed,"public: virtual long __stdcall cLinkManager::GetSingleLink(short, int, int)"
+0x004EB9B0,64,linkman.obj,game,reconstructed,"public: virtual int __stdcall cLinkManager::AnyLinks(short, int, int)"
+0x004EB9F0,32,linkman.obj,game,reconstructed,public: virtual int __stdcall cAllQuery::Done(void) const
+0x004EBA10,80,linkman.obj,game,reconstructed,public: virtual long __stdcall cAllQuery::Link(struct sLink *) const
+0x004EBA60,160,linkman.obj,game,reconstructed,private: void __thiscall cAllQuery::Skip(void)
+0x004EBB00,160,linkman.obj,game,reconstructed,public: virtual long __stdcall cAllQuery::Next(void)
+0x004EBBA0,208,linkman.obj,game,reconstructed,public: virtual struct ILinkQuery * __stdcall cAllQuery::Inverse(void)
+0x004EBC70,64,linkman.obj,game,reconstructed,public: virtual long __stdcall cAllQuery::ID(void) const
+0x004EBCB0,64,linkman.obj,game,reconstructed,public: virtual void * __stdcall cAllQuery::Data(void) const
+0x004EBCF0,0,linkman.obj,game,reconstructed,public: virtual void * __thiscall cAllQuery::`vector deleting dtor'(unsigned int)
+0x004EBCF0,224,linkman.obj,game,reconstructed,public: virtual void * __thiscall cAllQuery::`scalar deleting dtor'(unsigned int)
+0x004EBDD0,576,linkman.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cLinkManager::Query(int, int, short)"
+0x004EC010,160,linkman.obj,game,reconstructed,public: virtual long __stdcall cLinkManager::RemapOnLoad(long)
+0x004EC0B0,144,linkman.obj,game,reconstructed,"protected: void __thiscall cLinkManager::save_relation_ids(struct ITagFile *, unsigned long)"
+0x004EC140,400,linkman.obj,game,reconstructed,"protected: void __thiscall cLinkManager::load_relation_ids(struct ITagFile *, unsigned long)"
+0x004EC2D0,32,linkman.obj,game,reconstructed,protected: long __thiscall cLinkManager::Init(void)
+0x004EC2F0,192,linkman.obj,game,reconstructed,protected: long __thiscall cLinkManager::End(void)
+0x004EC3B0,80,linkman.obj,game,reconstructed,LinkManagerCreate
 0x004EC400,32,linkman.obj,game,todo,"public: __thiscall cHashSet<struct IRelation *, char const *, class cCaselessStringHashFuncs>::cHashSet<struct IRelation *, char const *, class cCaselessStringHashFuncs>(unsigned int)"
 0x004EC420,656,linkman.obj,game,todo,"public: short __thiscall cHashTable<long, int, class cScalarHashFunctions<long>>::Insert(long const &, int const &)"
 0x004EC6B0,0,linkman.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, int, class cScalarHashFunctions<long>>::`vector deleting dtor'(unsigned int)"
 0x004EC6B0,64,linkman.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, int, class cScalarHashFunctions<long>>::`scalar deleting dtor'(unsigned int)"
-0x004EC6F0,48,linkset.obj,game,todo,public: virtual long __stdcall cSimpleLinkSetQuery::Link(struct sLink *) const
-0x004EC720,32,linkset.obj,game,todo,private: int __thiscall cSimpleLinkSetQuery::Eligible(long)
-0x004EC740,112,linkset.obj,game,todo,public: virtual long __stdcall cSimpleLinkSetQuery::Next(void)
-0x004EC7B0,32,linkset.obj,game,todo,public: virtual int __stdcall cLinkSetQuery::Done(void) const
-0x004EC7D0,48,linkset.obj,game,todo,public: virtual long __stdcall cLinkSetQuery::Link(struct sLink *) const
-0x004EC800,240,linkset.obj,game,todo,private: int __thiscall cLinkSetQuery::Eligible(long)
-0x004EC8F0,112,linkset.obj,game,todo,public: virtual long __stdcall cLinkSetQuery::Next(void)
-0x004EC960,128,linkset.obj,game,todo,public: struct ILinkQuery * __thiscall cLinkSet::Query(int)
-0x004EC9E0,16,linkset.obj,game,todo,public: virtual long __stdcall cSimpleLinkSetQuery::ID(void) const
+0x004EC6F0,48,linkset.obj,game,reconstructed,public: virtual long __stdcall cSimpleLinkSetQuery::Link(struct sLink *) const
+0x004EC720,32,linkset.obj,game,reconstructed,private: int __thiscall cSimpleLinkSetQuery::Eligible(long)
+0x004EC740,112,linkset.obj,game,reconstructed,public: virtual long __stdcall cSimpleLinkSetQuery::Next(void)
+0x004EC7B0,32,linkset.obj,game,reconstructed,public: virtual int __stdcall cLinkSetQuery::Done(void) const
+0x004EC7D0,48,linkset.obj,game,reconstructed,public: virtual long __stdcall cLinkSetQuery::Link(struct sLink *) const
+0x004EC800,240,linkset.obj,game,reconstructed,private: int __thiscall cLinkSetQuery::Eligible(long)
+0x004EC8F0,112,linkset.obj,game,reconstructed,public: virtual long __stdcall cLinkSetQuery::Next(void)
+0x004EC960,128,linkset.obj,game,reconstructed,public: struct ILinkQuery * __thiscall cLinkSet::Query(int)
+0x004EC9E0,16,linkset.obj,game,reconstructed,public: virtual long __stdcall cSimpleLinkSetQuery::ID(void) const
 0x004EC9F0,0,linkset.obj,game,todo,public: virtual void * __thiscall cSimpleLinkSetQuery::`vector deleting dtor'(unsigned int)
 0x004EC9F0,48,linkset.obj,game,todo,public: virtual void * __thiscall cSimpleLinkSetQuery::`scalar deleting dtor'(unsigned int)
-0x004ECA20,160,linkset.obj,game,todo,"public: struct ILinkQuery * __thiscall cLinkSet::PatternQuery(struct sLinkTemplate const *, int)"
-0x004ECAC0,16,linkset.obj,game,todo,public: virtual long __stdcall cLinkSetQuery::ID(void) const
+0x004ECA20,160,linkset.obj,game,reconstructed,"public: struct ILinkQuery * __thiscall cLinkSet::PatternQuery(struct sLinkTemplate const *, int)"
+0x004ECAC0,16,linkset.obj,game,reconstructed,public: virtual long __stdcall cLinkSetQuery::ID(void) const
 0x004ECAD0,0,linkset.obj,game,todo,public: virtual void * __thiscall cLinkSetQuery::`vector deleting dtor'(unsigned int)
 0x004ECAD0,48,linkset.obj,game,todo,public: virtual void * __thiscall cLinkSetQuery::`scalar deleting dtor'(unsigned int)
-0x004ECB20,96,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkStore::QueryInterface(struct _GUID const &, void **)"
-0x004ECB80,800,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkStore::Save(short, struct IUnknown *, int)"
-0x004ECEA0,624,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkStore::Load(short, struct IUnknown *, int)"
-0x004ED110,96,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkDataStore::QueryInterface(struct _GUID const &, void **)"
-0x004ED170,480,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkDataStore::Save(short, struct IUnknown *, int)"
+0x004ECB20,96,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkStore::QueryInterface(struct _GUID const &, void **)"
+0x004ECB80,800,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkStore::Save(short, struct IUnknown *, int)"
+0x004ECEA0,624,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkStore::Load(short, struct IUnknown *, int)"
+0x004ED110,96,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkDataStore::QueryInterface(struct _GUID const &, void **)"
+0x004ED170,480,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkDataStore::Save(short, struct IUnknown *, int)"
 0x004ED350,0,linkstor.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IDataOpsFile, &struct _GUID const IID_IDataOpsFile, 0>::`vector deleting dtor'(unsigned int)"
 0x004ED350,32,linkstor.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IDataOpsFile, &struct _GUID const IID_IDataOpsFile, 0>::`scalar deleting dtor'(unsigned int)"
-0x004ED370,640,linkstor.obj,game,todo,"public: virtual long __stdcall cBaseLinkDataStore::Load(short, struct IUnknown *, int)"
-0x004ED5F0,96,linkstor.obj,game,todo,public: virtual long __stdcall cBaseLinkDataStore::Reset(short)
-0x004ED650,32,linkstor.obj,game,todo,ClearLinkMappingTable
-0x004ED670,560,linkstor.obj,game,todo,AddLinkMappingToTable
-0x004ED8A0,224,linkstor.obj,game,todo,LinkRemapOnLoad
+0x004ED370,640,linkstor.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkDataStore::Load(short, struct IUnknown *, int)"
+0x004ED5F0,96,linkstor.obj,game,reconstructed,public: virtual long __stdcall cBaseLinkDataStore::Reset(short)
+0x004ED650,32,linkstor.obj,game,reconstructed,ClearLinkMappingTable
+0x004ED670,560,linkstor.obj,game,reconstructed,AddLinkMappingToTable
+0x004ED8A0,224,linkstor.obj,game,reconstructed,LinkRemapOnLoad
 0x004ED980,96,linkstor.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDataOpsFile, &struct _GUID const IID_IDataOpsFile, 0>::QueryInterface(struct _GUID const &, void **)"
 0x004ED9E0,0,linkstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, long, class cHashFunctions>::`vector deleting dtor'(unsigned int)"
 0x004ED9E0,64,linkstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, long, class cHashFunctions>::`scalar deleting dtor'(unsigned int)"
 0x004EDA20,512,linkstor.obj,game,todo,"protected: short __thiscall cHashTable<long, long, class cHashFunctions>::Grow(int)"
-0x004EDC20,96,linkqdb.obj,game,todo,"public: virtual long __stdcall cBaseLinkQueryDatabase::QueryInterface(struct _GUID const &, void **)"
-0x004EDC80,48,linkqdb.obj,game,todo,public: virtual unsigned long __stdcall cBaseLinkQueryDatabase::Release(void)
+0x004EDC20,96,linkqdb.obj,game,reconstructed,"public: virtual long __stdcall cBaseLinkQueryDatabase::QueryInterface(struct _GUID const &, void **)"
+0x004EDC80,48,linkqdb.obj,game,reconstructed,public: virtual unsigned long __stdcall cBaseLinkQueryDatabase::Release(void)
 0x004EDCB0,64,linkprop.obj,game,todo,public: virtual __thiscall cPropertyLinkQuery::~cPropertyLinkQuery(void)
-0x004EDCF0,64,linkprop.obj,game,todo,public: virtual long __stdcall cBaseLinkQuery::Link(struct sLink *) const
+0x004EDCF0,64,linkprop.obj,game,reconstructed,public: virtual long __stdcall cBaseLinkQuery::Link(struct sLink *) const
 0x004EDD30,32,linkprop.obj,game,todo,public: virtual int __stdcall cPropertyLinkQuery::Done(void) const
 0x004EDD50,48,linkprop.obj,game,todo,public: virtual long __stdcall cPropertyLinkQuery::ID(void) const
 0x004EDD80,0,linkprop.obj,game,todo,public: virtual void * __thiscall cPropertyLinkQuery::`vector deleting dtor'(unsigned int)
@@ -6080,102 +6080,102 @@ address,size,module,category,status,name
 0x004EEF60,64,proplink.obj,game,todo,CreateLinkedProperty
 0x004EEFA0,160,proplink.obj,game,todo,"protected: __thiscall cProperty<struct IIntProperty, &struct _GUID const IID_IIntProperty>::cProperty<struct IIntProperty, &struct _GUID const IID_IIntProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
 0x004EF040,16,proplink.obj,game,todo,[thunk]: public: virtual void * __thiscall cLinkProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x004EF050,48,lnkquery.obj,game,todo,public: virtual unsigned long __stdcall cUnknownLinkQuery::Release(void)
-0x004EF080,64,lnkquery.obj,game,todo,public: __thiscall cBaseLinkQuery::cBaseLinkQuery(int)
+0x004EF050,48,lnkquery.obj,game,reconstructed,public: virtual unsigned long __stdcall cUnknownLinkQuery::Release(void)
+0x004EF080,64,lnkquery.obj,game,reconstructed,public: __thiscall cBaseLinkQuery::cBaseLinkQuery(int)
 0x004EF0C0,0,lnkquery.obj,game,todo,public: virtual void * __thiscall cBaseLinkQuery::`vector deleting dtor'(unsigned int)
 0x004EF0C0,32,lnkquery.obj,game,todo,public: virtual void * __thiscall cBaseLinkQuery::`scalar deleting dtor'(unsigned int)
-0x004EF0E0,48,lnkquery.obj,game,todo,public: virtual __thiscall cBaseLinkQuery::~cBaseLinkQuery(void)
+0x004EF0E0,48,lnkquery.obj,game,reconstructed,public: virtual __thiscall cBaseLinkQuery::~cBaseLinkQuery(void)
 0x004EF110,0,lnkquery.obj,game,todo,public: virtual void * __thiscall cUnknownLinkQuery::`vector deleting dtor'(unsigned int)
 0x004EF110,32,lnkquery.obj,game,todo,public: virtual void * __thiscall cUnknownLinkQuery::`scalar deleting dtor'(unsigned int)
-0x004EF130,16,lnkquery.obj,game,todo,public: virtual unsigned long __stdcall cDelegatedLinkQuery::AddRef(void)
-0x004EF140,16,lnkquery.obj,game,todo,public: virtual unsigned long __stdcall cDelegatedLinkQuery::Release(void)
-0x004EF150,96,querynul.obj,game,todo,"private: virtual long __stdcall cNullLinkQuery::QueryInterface(struct _GUID const &, void **)"
-0x004EF1B0,16,querynul.obj,game,todo,public: virtual int __stdcall cNullLinkQuery::Done(void) const
+0x004EF130,16,lnkquery.obj,game,reconstructed,public: virtual unsigned long __stdcall cDelegatedLinkQuery::AddRef(void)
+0x004EF140,16,lnkquery.obj,game,reconstructed,public: virtual unsigned long __stdcall cDelegatedLinkQuery::Release(void)
+0x004EF150,96,querynul.obj,game,reconstructed,"private: virtual long __stdcall cNullLinkQuery::QueryInterface(struct _GUID const &, void **)"
+0x004EF1B0,16,querynul.obj,game,reconstructed,public: virtual int __stdcall cNullLinkQuery::Done(void) const
 0x004EF1C0,16,querynul.obj,game,todo,public: virtual long __stdcall cNullLinkQuery::Next(void)
-0x004EF1D0,32,querynul.obj,game,todo,CreateEmptyLinkQuery
-0x004EF1F0,32,querynul.obj,game,todo,public: virtual struct ILinkQuery * __stdcall cNullLinkQuery::Inverse(void)
-0x004EF210,96,relation.obj,game,todo,"public: virtual long __stdcall cUnknownRelation::QueryInterface(struct _GUID const &, void **)"
-0x004EF270,48,relation.obj,game,todo,public: virtual unsigned long __stdcall cUnknownRelation::Release(void)
+0x004EF1D0,32,querynul.obj,game,reconstructed,CreateEmptyLinkQuery
+0x004EF1F0,32,querynul.obj,game,reconstructed,public: virtual struct ILinkQuery * __stdcall cNullLinkQuery::Inverse(void)
+0x004EF210,96,relation.obj,game,reconstructed,"public: virtual long __stdcall cUnknownRelation::QueryInterface(struct _GUID const &, void **)"
+0x004EF270,48,relation.obj,game,reconstructed,public: virtual unsigned long __stdcall cUnknownRelation::Release(void)
 0x004EF2A0,16,relation.obj,game,todo,public: virtual struct sRelationDesc const * __stdcall cBaseRelation::Describe(void) const
 0x004EF2B0,16,relation.obj,game,todo,public: virtual struct sRelationDataDesc const * __stdcall cBaseRelation::DescribeData(void) const
 0x004EF2C0,16,relation.obj,game,todo,public: virtual short __stdcall cBaseRelation::GetID(void) const
-0x004EF2D0,64,relation.obj,game,todo,public: virtual struct IRelation * __stdcall cBaseRelation::Inverse(void)
-0x004EF310,96,relation.obj,game,todo,"public: virtual long __stdcall cBaseRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
-0x004EF370,192,relation.obj,game,todo,"public: void __thiscall cBaseRelation::CallListeners(unsigned long, long, struct sLink *)"
-0x004EF430,256,relation.obj,game,todo,"public: virtual long __stdcall cBaseRelation::GetSingleLink(int, int)"
-0x004EF530,64,relation.obj,game,todo,"public: virtual int __stdcall cBaseRelation::AnyLinks(int, int)"
-0x004EF570,32,relation.obj,game,todo,private: void __thiscall cLinkQueryDatabaseSet::Init(void)
-0x004EF590,32,relation.obj,game,todo,public: __thiscall cLinkQueryDatabaseSet::~cLinkQueryDatabaseSet(void)
-0x004EF5B0,64,relation.obj,game,todo,"public: __thiscall cLinkQueryDatabaseSet::cLinkQueryDatabaseSet(struct ILinkQueryDatabase *, struct ILinkQueryDatabase *, struct ILinkQueryDatabase *, struct ILinkQueryDatabase *)"
-0x004EF5F0,48,relation.obj,game,todo,public: __thiscall cLinkQueryDatabaseSet::cLinkQueryDatabaseSet(class cLinkQueryDatabaseSet const &)
-0x004EF620,240,relation.obj,game,todo,private: void __thiscall cStandardRelation::Init(void)
+0x004EF2D0,64,relation.obj,game,reconstructed,public: virtual struct IRelation * __stdcall cBaseRelation::Inverse(void)
+0x004EF310,96,relation.obj,game,reconstructed,"public: virtual long __stdcall cBaseRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
+0x004EF370,192,relation.obj,game,reconstructed,"public: void __thiscall cBaseRelation::CallListeners(unsigned long, long, struct sLink *)"
+0x004EF430,256,relation.obj,game,reconstructed,"public: virtual long __stdcall cBaseRelation::GetSingleLink(int, int)"
+0x004EF530,64,relation.obj,game,reconstructed,"public: virtual int __stdcall cBaseRelation::AnyLinks(int, int)"
+0x004EF570,32,relation.obj,game,reconstructed,private: void __thiscall cLinkQueryDatabaseSet::Init(void)
+0x004EF590,32,relation.obj,game,reconstructed,public: __thiscall cLinkQueryDatabaseSet::~cLinkQueryDatabaseSet(void)
+0x004EF5B0,64,relation.obj,game,reconstructed,"public: __thiscall cLinkQueryDatabaseSet::cLinkQueryDatabaseSet(struct ILinkQueryDatabase *, struct ILinkQueryDatabase *, struct ILinkQueryDatabase *, struct ILinkQueryDatabase *)"
+0x004EF5F0,48,relation.obj,game,reconstructed,public: __thiscall cLinkQueryDatabaseSet::cLinkQueryDatabaseSet(class cLinkQueryDatabaseSet const &)
+0x004EF620,240,relation.obj,game,reconstructed,private: void __thiscall cStandardRelation::Init(void)
 0x004EF710,0,relation.obj,game,todo,public: virtual void * __thiscall cUnknownRelation::`vector deleting dtor'(unsigned int)
 0x004EF710,32,relation.obj,game,todo,public: virtual void * __thiscall cUnknownRelation::`scalar deleting dtor'(unsigned int)
 0x004EF730,0,relation.obj,game,todo,public: virtual void * __thiscall cBaseRelation::`vector deleting dtor'(unsigned int)
 0x004EF730,80,relation.obj,game,todo,public: virtual void * __thiscall cBaseRelation::`scalar deleting dtor'(unsigned int)
 0x004EF780,0,relation.obj,game,todo,public: virtual void * __thiscall cStandardRelation::`vector deleting dtor'(unsigned int)
 0x004EF780,32,relation.obj,game,todo,public: virtual void * __thiscall cStandardRelation::`scalar deleting dtor'(unsigned int)
-0x004EF7A0,192,relation.obj,game,todo,"public: __thiscall cStandardRelation::cStandardRelation(struct sRelationDesc const &, struct sRelationDataDesc const &, struct IUnknown *, class cLinkQueryDatabaseSet const &, struct IUnknown *)"
-0x004EF860,144,relation.obj,game,todo,public: virtual __thiscall cStandardRelation::~cStandardRelation(void)
-0x004EF8F0,144,relation.obj,game,todo,public: virtual long __stdcall cStandardRelation::SetID(short)
-0x004EF980,32,relation.obj,game,todo,"public: virtual long __stdcall cStandardRelation::Add(int, int)"
-0x004EF9A0,208,relation.obj,game,todo,"public: virtual long __stdcall cStandardRelation::AddFull(int, int, void *)"
-0x004EFA70,176,relation.obj,game,todo,public: virtual long __stdcall cStandardRelation::Remove(long)
-0x004EFB20,32,relation.obj,game,todo,"public: virtual int __stdcall cStandardRelation::Get(long, struct sLink *) const"
-0x004EFB40,48,relation.obj,game,todo,"public: virtual long __stdcall cStandardRelation::SetData(long, void *)"
-0x004EFB70,112,relation.obj,game,todo,public: virtual void * __stdcall cStandardRelation::GetData(long)
-0x004EFBE0,64,relation.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cStandardRelation::Query(int, int) const"
-0x004EFC20,544,relation.obj,game,todo,"public: virtual long __stdcall cStandardRelation::Notify(unsigned long, void *)"
+0x004EF7A0,192,relation.obj,game,reconstructed,"public: __thiscall cStandardRelation::cStandardRelation(struct sRelationDesc const &, struct sRelationDataDesc const &, struct IUnknown *, class cLinkQueryDatabaseSet const &, struct IUnknown *)"
+0x004EF860,144,relation.obj,game,reconstructed,public: virtual __thiscall cStandardRelation::~cStandardRelation(void)
+0x004EF8F0,144,relation.obj,game,reconstructed,public: virtual long __stdcall cStandardRelation::SetID(short)
+0x004EF980,32,relation.obj,game,reconstructed,"public: virtual long __stdcall cStandardRelation::Add(int, int)"
+0x004EF9A0,208,relation.obj,game,reconstructed,"public: virtual long __stdcall cStandardRelation::AddFull(int, int, void *)"
+0x004EFA70,176,relation.obj,game,reconstructed,public: virtual long __stdcall cStandardRelation::Remove(long)
+0x004EFB20,32,relation.obj,game,reconstructed,"public: virtual int __stdcall cStandardRelation::Get(long, struct sLink *) const"
+0x004EFB40,48,relation.obj,game,reconstructed,"public: virtual long __stdcall cStandardRelation::SetData(long, void *)"
+0x004EFB70,112,relation.obj,game,reconstructed,public: virtual void * __stdcall cStandardRelation::GetData(long)
+0x004EFBE0,64,relation.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cStandardRelation::Query(int, int) const"
+0x004EFC20,544,relation.obj,game,reconstructed,"public: virtual long __stdcall cStandardRelation::Notify(unsigned long, void *)"
 0x004EFE40,336,relation.obj,game,todo,"private: virtual void __thiscall cStandardRelation::SendLinkMsg(unsigned long, long, struct sLink *)"
-0x004EFF90,208,relation.obj,game,todo,CreateRelationFromLinkStore
-0x004F0060,32,relation.obj,game,todo,CreateStandardRelation
-0x004F0080,304,relation.obj,game,todo,CreateCustomRelation
+0x004EFF90,208,relation.obj,game,reconstructed,CreateRelationFromLinkStore
+0x004F0060,32,relation.obj,game,reconstructed,CreateStandardRelation
+0x004F0080,304,relation.obj,game,reconstructed,CreateCustomRelation
 0x004F01B0,0,relation.obj,game,todo,public: virtual void * __thiscall cLinkArrayDelegateBase::`vector deleting dtor'(unsigned int)
 0x004F01B0,32,relation.obj,game,todo,public: virtual void * __thiscall cLinkArrayDelegateBase::`scalar deleting dtor'(unsigned int)
-0x004F01D0,0,relation.obj,game,todo,public: virtual void * __thiscall cLinkArrayDelegate::`vector deleting dtor'(unsigned int)
-0x004F01D0,112,relation.obj,game,todo,public: virtual void * __thiscall cLinkArrayDelegate::`scalar deleting dtor'(unsigned int)
-0x004F0240,128,relinver.obj,game,todo,public: __thiscall cInverseRelation::cInverseRelation(struct IRelation *)
+0x004F01D0,0,relation.obj,game,reconstructed,public: virtual void * __thiscall cLinkArrayDelegate::`vector deleting dtor'(unsigned int)
+0x004F01D0,112,relation.obj,game,reconstructed,public: virtual void * __thiscall cLinkArrayDelegate::`scalar deleting dtor'(unsigned int)
+0x004F0240,128,relinver.obj,game,reconstructed,public: __thiscall cInverseRelation::cInverseRelation(struct IRelation *)
 0x004F02C0,0,relinver.obj,game,todo,public: virtual void * __thiscall cInverseRelation::`vector deleting dtor'(unsigned int)
 0x004F02C0,32,relinver.obj,game,todo,public: virtual void * __thiscall cInverseRelation::`scalar deleting dtor'(unsigned int)
-0x004F02E0,48,relinver.obj,game,todo,public: virtual __thiscall cInverseRelation::~cInverseRelation(void)
+0x004F02E0,48,relinver.obj,game,reconstructed,public: virtual __thiscall cInverseRelation::~cInverseRelation(void)
 0x004F0310,0,relinver.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IRelation, &struct _GUID const IID_IRelation, 0>::`vector deleting dtor'(unsigned int)"
 0x004F0310,32,relinver.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IRelation, &struct _GUID const IID_IRelation, 0>::`scalar deleting dtor'(unsigned int)"
-0x004F0330,16,relinver.obj,game,todo,public: virtual struct sRelationDesc const * __stdcall cInverseRelation::Describe(void) const
-0x004F0340,32,relinver.obj,game,todo,public: virtual short __stdcall cInverseRelation::GetID(void) const
-0x004F0360,32,relinver.obj,game,todo,public: virtual long __stdcall cInverseRelation::SetID(short)
-0x004F0380,16,relinver.obj,game,todo,public: virtual struct sRelationDataDesc const * __stdcall cInverseRelation::DescribeData(void) const
-0x004F0390,32,relinver.obj,game,todo,public: virtual struct IRelation * __stdcall cInverseRelation::Inverse(void)
-0x004F03B0,64,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::Add(int, int)"
-0x004F03F0,80,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::AddFull(int, int, void *)"
-0x004F0440,64,relinver.obj,game,todo,public: virtual long __stdcall cInverseRelation::Remove(long)
-0x004F0480,128,relinver.obj,game,todo,"public: virtual int __stdcall cInverseRelation::Get(long, struct sLink *) const"
-0x004F0500,80,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::SetData(long, void *)"
-0x004F0550,64,relinver.obj,game,todo,public: virtual void * __stdcall cInverseRelation::GetData(long)
-0x004F0590,32,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::Notify(unsigned long, void *)"
-0x004F05B0,256,relinver.obj,game,todo,"protected: static void __stdcall cInverseRelation::Listener(struct sRelationListenMsg *, void *)"
-0x004F06B0,160,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
-0x004F0750,32,relinver.obj,game,todo,"public: virtual long __stdcall cInverseRelation::GetSingleLink(int, int)"
-0x004F0770,32,relinver.obj,game,todo,"public: virtual int __stdcall cInverseRelation::AnyLinks(int, int)"
-0x004F0790,16,relinver.obj,game,todo,public: virtual unsigned long __stdcall cInverseQuery::AddRef(void)
-0x004F07A0,48,relinver.obj,game,todo,public: virtual unsigned long __stdcall cInverseQuery::Release(void)
-0x004F07D0,16,relinver.obj,game,todo,public: virtual int __stdcall cInverseQuery::Done(void) const
-0x004F07E0,48,relinver.obj,game,todo,public: virtual long __stdcall cInverseQuery::Link(struct sLink *) const
-0x004F0810,16,relinver.obj,game,todo,public: virtual long __stdcall cInverseQuery::Next(void)
-0x004F0820,64,relinver.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cInverseRelation::Query(int, int) const"
-0x004F0860,64,relinver.obj,game,todo,CreateInverseLinkQuery
-0x004F08A0,64,relinver.obj,game,todo,public: virtual long __stdcall cInverseQuery::ID(void) const
-0x004F08E0,16,relinver.obj,game,todo,public: virtual void * __stdcall cInverseQuery::Data(void) const
-0x004F08F0,32,relinver.obj,game,todo,public: virtual struct ILinkQuery * __stdcall cInverseQuery::Inverse(void)
+0x004F0330,16,relinver.obj,game,reconstructed,public: virtual struct sRelationDesc const * __stdcall cInverseRelation::Describe(void) const
+0x004F0340,32,relinver.obj,game,reconstructed,public: virtual short __stdcall cInverseRelation::GetID(void) const
+0x004F0360,32,relinver.obj,game,reconstructed,public: virtual long __stdcall cInverseRelation::SetID(short)
+0x004F0380,16,relinver.obj,game,reconstructed,public: virtual struct sRelationDataDesc const * __stdcall cInverseRelation::DescribeData(void) const
+0x004F0390,32,relinver.obj,game,reconstructed,public: virtual struct IRelation * __stdcall cInverseRelation::Inverse(void)
+0x004F03B0,64,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::Add(int, int)"
+0x004F03F0,80,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::AddFull(int, int, void *)"
+0x004F0440,64,relinver.obj,game,reconstructed,public: virtual long __stdcall cInverseRelation::Remove(long)
+0x004F0480,128,relinver.obj,game,reconstructed,"public: virtual int __stdcall cInverseRelation::Get(long, struct sLink *) const"
+0x004F0500,80,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::SetData(long, void *)"
+0x004F0550,64,relinver.obj,game,reconstructed,public: virtual void * __stdcall cInverseRelation::GetData(long)
+0x004F0590,32,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::Notify(unsigned long, void *)"
+0x004F05B0,256,relinver.obj,game,reconstructed,"protected: static void __stdcall cInverseRelation::Listener(struct sRelationListenMsg *, void *)"
+0x004F06B0,160,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
+0x004F0750,32,relinver.obj,game,reconstructed,"public: virtual long __stdcall cInverseRelation::GetSingleLink(int, int)"
+0x004F0770,32,relinver.obj,game,reconstructed,"public: virtual int __stdcall cInverseRelation::AnyLinks(int, int)"
+0x004F0790,16,relinver.obj,game,reconstructed,public: virtual unsigned long __stdcall cInverseQuery::AddRef(void)
+0x004F07A0,48,relinver.obj,game,reconstructed,public: virtual unsigned long __stdcall cInverseQuery::Release(void)
+0x004F07D0,16,relinver.obj,game,reconstructed,public: virtual int __stdcall cInverseQuery::Done(void) const
+0x004F07E0,48,relinver.obj,game,reconstructed,public: virtual long __stdcall cInverseQuery::Link(struct sLink *) const
+0x004F0810,16,relinver.obj,game,reconstructed,public: virtual long __stdcall cInverseQuery::Next(void)
+0x004F0820,64,relinver.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cInverseRelation::Query(int, int) const"
+0x004F0860,64,relinver.obj,game,reconstructed,CreateInverseLinkQuery
+0x004F08A0,64,relinver.obj,game,reconstructed,public: virtual long __stdcall cInverseQuery::ID(void) const
+0x004F08E0,16,relinver.obj,game,reconstructed,public: virtual void * __stdcall cInverseQuery::Data(void) const
+0x004F08F0,32,relinver.obj,game,reconstructed,public: virtual struct ILinkQuery * __stdcall cInverseQuery::Inverse(void)
 0x004F0910,0,relinver.obj,game,todo,public: virtual void * __thiscall cInverseQuery::`vector deleting dtor'(unsigned int)
 0x004F0910,64,relinver.obj,game,todo,public: virtual void * __thiscall cInverseQuery::`scalar deleting dtor'(unsigned int)
-0x004F0950,96,relinver.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IRelation, &struct _GUID const IID_IRelation, 0>::QueryInterface(struct _GUID const &, void **)"
+0x004F0950,96,relinver.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IRelation, &struct _GUID const IID_IRelation, 0>::QueryInterface(struct _GUID const &, void **)"
 0x004F09B0,48,relinver.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IRelation, &struct _GUID const IID_IRelation, 0>::Release(void)"
-0x004F09E0,16,relnull.obj,game,todo,public: virtual struct sRelationDesc const * __stdcall cNullRelation::Describe(void) const
-0x004F09F0,16,relnull.obj,game,todo,public: virtual short __stdcall cNullRelation::GetID(void) const
-0x004F0A00,16,relnull.obj,game,todo,public: virtual struct sRelationDataDesc const * __stdcall cNullRelation::DescribeData(void) const
-0x004F0A10,32,relnull.obj,game,todo,public: virtual struct IRelation * __stdcall cNullRelation::Inverse(void)
-0x004F0A30,48,relnull.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cNullRelation::Query(int, int) const"
-0x004F0A60,16,relnull.obj,game,todo,"public: virtual long __stdcall cNullRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
+0x004F09E0,16,relnull.obj,game,reconstructed,public: virtual struct sRelationDesc const * __stdcall cNullRelation::Describe(void) const
+0x004F09F0,16,relnull.obj,game,reconstructed,public: virtual short __stdcall cNullRelation::GetID(void) const
+0x004F0A00,16,relnull.obj,game,reconstructed,public: virtual struct sRelationDataDesc const * __stdcall cNullRelation::DescribeData(void) const
+0x004F0A10,32,relnull.obj,game,reconstructed,public: virtual struct IRelation * __stdcall cNullRelation::Inverse(void)
+0x004F0A30,48,relnull.obj,game,reconstructed,"public: virtual struct ILinkQuery * __stdcall cNullRelation::Query(int, int) const"
+0x004F0A60,16,relnull.obj,game,reconstructed,"public: virtual long __stdcall cNullRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
 0x004F0A70,176,prcniter.obj,game,todo,private: int __thiscall cConcreteIter::RawNext(int *)
 0x004F0B20,256,property.obj,game,reconstructed,"public: long __thiscall cStoredProperty::QI(struct IUnknown *, struct _GUID const &, void **)"
 0x004F0C20,16,property.obj,game,skip?,public: virtual struct sPropTimeStats * __stdcall cStoredPropertyStats::GetTimeStats(void)

@@ -1,26 +1,19 @@
-// Thief PPC: src\object\linkman.h: the link manager, the aggregate member
-// that owns every relation (vtable 0x00686930 in Dromed.exe). The link
-// system is critical-path step 1.6, which checks the parameters of the
-// slots after Notify (0x14); the object system calls only Notify.
+// Thief PPC: src\object\linkman.h and linkint.h: the link manager, the
+// aggregate member that owns every relation (vtable 0x00686930 in
+// Dromed.exe), and the internal interface the relations, stores and
+// queries reach it through (cLinkManagerKnower::linkMan).
 #ifndef LINKMAN_H
 #define LINKMAN_H
 
-#include "comtools.h"
-#include "objtype.h"
+#include "linkbase.h"
 
 DECLARE_LG_GUID(IID_ILinkManager);
+DECLARE_LG_GUID(IID_ILinkManagerInternal);
 
-typedef long LinkID;
-typedef short RelationID;
-typedef ulong eRelationNotifyMsg;
-typedef void *RelationNotifyData;
 struct IRelation;
 struct ILinkQuery;
-struct IRelationQueryDatabase;
-struct sLink;
-struct sRelationIter;
 
-// Vtable slots 0x0C..0x74.
+// Vtable slots 0x0C..0x68.
 struct ILinkManager : public IUnknown {
     virtual IRelation *GetRelation(RelationID id) = 0;
     virtual IRelation *GetRelationNamed(const char *name) = 0;
@@ -38,17 +31,30 @@ struct ILinkManager : public IUnknown {
     virtual LinkID RemapOnLoad(LinkID id) = 0;
     virtual LinkID GetSingleLink(RelationID id, ObjID source, ObjID dest) = 0;
     virtual int AnyLinks(RelationID id, ObjID source, ObjID dest) = 0;
-    virtual HRESULT AddRelation(IRelation *relation) = 0;
+    virtual RelationID AddRelation(IRelation *relation) = 0;
     virtual HRESULT RemoveRelation(RelationID id) = 0;
     virtual HRESULT ReplaceRelation(RelationID id, IRelation *relation) = 0;
-    virtual HRESULT AddQueryDB(IRelationQueryDatabase *db, ulong kinds) = 0;
-    virtual HRESULT RemoveQueryDB(IRelationQueryDatabase *db, ulong kinds) = 0;
-    virtual HRESULT Lock() = 0;
-    virtual HRESULT Unlock() = 0;
+    virtual HRESULT AddQueryDB(ILinkQueryDatabase *db, ulong cases) = 0;
+    virtual HRESULT RemoveQueryDB(ILinkQueryDatabase *db, ulong cases) = 0;
+    // Queries made under a lock skip the links born after it, and links
+    // removed under a lock die when the last lock goes.
+    virtual int Lock() = 0;
+    virtual HRESULT Unlock(int lock) = 0;
     virtual long GetLockCount() = 0;
-    virtual int LinkValid(LinkID id, int birth) = 0;
-    virtual int LinkBirth(LinkID id) = 0;
+};
+
+// Slots 0x6C..0x74.
+struct ILinkManagerInternal : public ILinkManager {
+    virtual int LinkValid(LinkID id, int lock) = 0;
+    virtual HRESULT LinkBirth(LinkID id) = 0;
+    // TRUE: the link dies when the last lock goes.
     virtual int LinkDeath(LinkID id) = 0;
 };
+
+// Dromed.exe 0x007DCC4C (cLinkManagerKnower::linkMan): set by the link
+// manager's Init, cleared by its End.
+extern ILinkManagerInternal *g_pLinkMan;
+
+HRESULT LinkManagerCreate();
 
 #endif
