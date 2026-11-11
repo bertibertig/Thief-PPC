@@ -1528,6 +1528,63 @@ is made the way its module makes it in 1.37.
       and their donors. The only differences are the 85 ExtraLight
       objects above.
 
+## The game on the real database (2026-11-11, critical path step 1.9)
+
+  - `CoreEngineCreateObjects` (0x0041C5A0) creates the database's
+    aggregate members in this order: property manager (call at
+    0x0041C853), link manager, trait manager, object system, donor
+    cache (0x0041C867). The loop manager comes before them and the
+    quest data after them. The port's stand-in startup
+    (`StandInCreateDatabase`, `Dark/Unported.cpp`) uses the same order,
+    then runs the aggregate's init, `DarkDifficultyInit` and
+    `UnportedPropsInit`. A stand-in base loop mode holds the object
+    system, file variable and quest data clients until the game loop
+    (step 2).
+  - The object system's loop client (`Dark/objloop.cpp`, desc
+    0x006A8F08: "Object system client", priority 0x4000, messages
+    0x68F3C2, callback client) is only reconstructed for database
+    messages (0x00425890). Left out for now: its application init (the
+    property modules), the object references on reset and post load,
+    and the physics ref resize.
+  - Mission loop state kPrepMission (in `cMissionLoopClient::OnFrame`
+    0x00591440): it deletes the quest variable `MISSION_COMPLETE` (string
+    reference at 0x0059161A), then calls `DarkPrepLevelForDifficulty`
+    (0x00591624). The New Game screen puts the difficulty into quest
+    data as the campaign variable "Difficulty". The stand-in mission
+    load does both around `dbLoad`.
+  - The renderer's object list, the animated lights, the creatures'
+    positions and the player start come from the property system
+    (`Dark/UnportedObjProps.cpp`) in ascending object order. That is the
+    order of the old reader, which went through the mission's
+    `P$Position` block. `AnimLight` values are now in native byte order
+    (litprop).
+  - Training mission on the host: the database load takes 136 ms, then
+    89 objects, 9 animated lights, 6 creatures and player start object
+    5, the same as before. On normal difficulty, missions 2/4/15 draw
+    5/11/13 fewer objects, because `DiffDestroy` removes 7/12/22
+    positioned objects there. The old reader never prepared the
+    difficulty.
+  - Mac OS does not open a file a second time while it is open (Linux
+    does). The stand-in mission load keeps `miss1.mis` open for the world
+    rep and the textures, so it hands the open file to
+    `dbLoadTagFile`. Calling `dbLoad` would open it again by name and
+    fail ("db: cannot open miss1.mis").
+  - Load time on the PowerBook (debug build, `-O2`): the database load
+    takes 6.0 s, of which 4.8 s is `dark.gam` and 1.1 s the mission. The
+    old tag file reader needed 0.3–0.6 s. Profile of the host (`-O2`,
+    gprof over the 17 missions):
+    - About a quarter of the time is `cObjectSystem::notify_obj`, which
+      calls `cPropertyManager::Notify` for every object message, and
+      that walks all 254 properties (30 million iterator steps).
+    - Another 15 % is `LinksByObj::AddLink` (from/to query databases).
+
+    The original works the same way. Making it faster is in docs/todo.md
+    (Polish).
+  - The host shots at the ten m3.3 positions are byte-identical to the
+    old build at five positions. At the other five they differ by as
+    much as two runs of the same build differ (animated creatures and
+    lights).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

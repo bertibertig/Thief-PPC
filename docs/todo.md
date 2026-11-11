@@ -22,8 +22,8 @@ phases below waits. Derived from the mission's own data:
 In order; each step ends in a PowerBook test against thiefref. The items
 in the phase sections stay the detailed record.
 
-1. [ ] Object system and database load. Reconstruct `objsys` and the
-       property/link managers, and `dbfile`/`filevar` with the load
+1. [x] Object system and database load (2026-11-11, m3.10).
+       Reconstruct `objsys` and the property/link managers, and `dbfile`/`filevar` with the load
        clients for `dark.gam` + `miss1.mis` (metaprop inheritance,
        `DarkPrepLevelForDifficulty`). This replaces
        `UnportedObjects.cpp`/`UnportedMission.cpp`, and every later step
@@ -128,9 +128,18 @@ in the phase sections stay the detailed record.
               debug build links. Still open: the 77 partial layouts
               (with their modules, see below), and the 33 relation
               descriptors built on the stack (query cases assumed).
-       9. [ ] Consumers switched (`rendobj`, `litprop`, creatures, the
-              player start), `UnportedObjects.cpp` removed; PowerBook
-              autotests with unchanged frames, load time measured.
+       9. [x] Consumers switched (2026-11-11, milestone m3.10): the
+              game creates the database at startup (in 1.37's order),
+              and loads the mission through `dbLoadTagFile`, with the
+              difficulty and `DarkPrepLevelForDifficulty`. The
+              object system's loop client is `objloop.cpp`.
+              `rendobj`, `litprop`, the creatures and the player start
+              read the properties (`UnportedObjProps.cpp`), and
+              `UnportedObjects.cpp` is gone. On the PowerBook `m3_3.txt`
+              passes with the same 89 objects, 9 lights, 6 creatures and
+              start object 5. Database load time: 6.0 s, against
+              0.3–0.6 s for the old reader (Polish). The host shots are
+              unchanged apart from animation noise.
 2. [ ] Game loop and input. Reconstruct the real startup chain as far as
        game mode needs: `appcore`, `gameshell`, the loop modes, the sim
        manager (`SIM_MAN`/`SIM_TIME`), the command system with
@@ -570,6 +579,15 @@ belongs here.
 
 
 ## Polish (final phase)
+
+- Database load time on the PowerBook: 6.0 s for `dark.gam` and
+  `miss1.mis`, against 0.3–0.6 s with the old tag file reader
+  (critical path step 1.9). The time goes to the property manager's
+  notification of all 254 properties per object message and to the link
+  query databases (findings "The game on the real database"). Measure
+  with `THIEF_PROFILE` on the PowerBook, then make the hot paths faster
+  without changing behaviour. Candidates: notify only the properties
+  that listen, and batch the query database adds during a load.
 
 - 16-bit screen instead of 1.37's 8-bit one. `DARKPAL`'s darkest
   entries have no RGB555 value, so dark scenes come out up to 3 levels

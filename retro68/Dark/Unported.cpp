@@ -41,6 +41,23 @@
 #include "texmem.h"
 #include "UnportedMenu.h"
 #include "UnportedMission.h"
+#include "UnportedProps.h"
+
+#include "appagg.h"
+#include "appcore.h"
+#include "dispatch.h"
+#include "drkdiff.h"
+#include "filevar.h"
+#include "iobjsys.h"
+#include "linkman.h"
+#include "loopapi.h"
+#include "objloop.h"
+#include "quesloop.h"
+#include "questapi.h"
+#include "traitman.h"
+#include "trcache.h"
+
+HRESULT PropertyManagerCreate();
 
 #define BOOT_WIDTH 640
 #define BOOT_HEIGHT 480
@@ -50,6 +67,62 @@
 extern "C" void CreateDark(void)
 {
     ThiefLogAlways("boot: CreateDark (not reconstructed)");
+}
+
+DEFINE_LG_GUID(LOOPMODE_StandInBase, 0x321);
+
+// CoreEngineCreateObjects' database part (Dromed.exe 0x0041C5A0, in its
+// order: the loop manager, then the property, link and trait managers,
+// the object system, the donor cache, the quest data), the aggregate's
+// init, and the property modules' inits the game makes before a load:
+// the difficulty properties (DarkDifficultyInit) and the stand-in
+// registration of the properties not reconstructed yet. Until the game
+// loop (critical path 2), a stand-in base mode holds the database's loop
+// clients (the object system, the file variables, the quest data) so
+// that dbLoad's messages reach them.
+static void StandInCreateDatabase(void)
+{
+    static tLoopClientID *kBase[] = { &LOOPID_ObjSys, &LOOPID_FileVar, &LOOPID_Quest };
+    static const sLoopClientDesc *kDescs[] = { &ObjSysLoopClientDesc, &FileVarClientDesc, &QuestDataLoopClientDesc,
+                                               NULL };
+    IAggregate *aggregate;
+    ILoopManager *manager;
+    ILoopClientFactory *factory;
+    tLoopClientCookie cookie;
+    sLoopModeDesc desc;
+    DWORD start = GetTickCount();
+
+    if (AppAggregateCreate(&IID_IAggregate) != S_OK) {
+        ThiefLogAlways("boot: no application aggregate");
+        return;
+    }
+    aggregate = AppGetObj(IAggregate);
+    LoopManagerCreate(&IID_ILoopManager, NULL, aggregate, 16);
+    PropertyManagerCreate();
+    LinkManagerCreate();
+    TraitManagerCreate();
+    ObjectSystemCreate();
+    DonorCacheCreate();
+    QuestDataCreate();
+    aggregate->Init();
+    aggregate->Release();
+    DarkDifficultyInit();
+    UnportedPropsInit();
+    manager = AppGetObj(ILoopManager);
+    factory = CreateLoopFactory(kDescs);
+    manager->AddClientFactory(factory, &cookie);
+    factory->Release();
+    memset(&desc, 0, sizeof(desc));
+    desc.name.pID = &LOOPMODE_StandInBase;
+    strcpy(desc.name.szName, "Base");
+    desc.ppClientIDs = kBase;
+    desc.nClients = 3;
+    manager->AddMode(&desc);
+    manager->SetBaseMode(&LOOPMODE_StandInBase);
+    manager->Release();
+    DispatchInit();
+    ThiefLogAlways("boot: database created in %lu ms (%d stand-in properties, %d relations)",
+                   (unsigned long)(GetTickCount() - start), UnportedPropCount(), UnportedRelationCount());
 }
 
 // A .crf archive (found through the config's resname_base, ".\patches+.\res"
@@ -491,6 +564,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
     CoreEngineCreateObjects(argc, argv);
     ThiefLogAlways("boot: config read in %lu ms", (unsigned long)(GetTickCount() - start));
     LogConfig();
+    StandInCreateDatabase();
     PortDebugInit();
     mission = PortDebugMission();
     memset(&windowClass, 0, sizeof(windowClass));
@@ -561,7 +635,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR commandLine, int)
             cZipStorage *mesh = OpenArchive("mesh.crf");
             cZipStorage *motions = OpenArchive("motions.crf");
 
-            if (StandInLoadMission(mission, zip, obj, mesh, motions))
+            if (StandInLoadMission(mission, difficulty, zip, obj, mesh, motions))
                 StandInGameMode(directDraw);
             if (motions)
                 motions->Release();

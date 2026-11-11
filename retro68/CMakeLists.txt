@@ -151,6 +151,7 @@ set(THIEF_GAME_SOURCES
     Dark/objmodel.cpp
     Dark/objquery.cpp
     Dark/objremap.cpp
+    Dark/objloop.cpp
     Dark/objsys.cpp
     Dark/phcontct.cpp
     Dark/phcore.cpp
@@ -207,7 +208,7 @@ set(THIEF_GAME_SOURCES
     Dark/UnportedCreatures.cpp
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
-    Dark/UnportedObjects.cpp
+    Dark/UnportedObjProps.cpp
     Dark/UnportedProps.cpp
     Dark/UnportedSim.cpp
     Dark/wrbsp.cpp

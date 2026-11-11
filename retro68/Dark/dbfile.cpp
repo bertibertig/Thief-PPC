@@ -296,13 +296,17 @@ edbFiletype dbLoad(const char *name, edbFiletype filetype)
     edbFiletype loaded;
 
     if (gpFactory == NULL) {
-        if (!FindFile(path, name))
+        if (!FindFile(path, name)) {
+            ThiefLogAlways("db: %s not found", name);
             return 0;
+        }
         name = path;
     }
     file = dbOpenFile(name, kTagOpenRead);
-    if (file == NULL)
+    if (file == NULL) {
+        ThiefLogAlways("db: cannot open %s", name);
         return 0;
+    }
     loaded = dbLoadTagFile(file, filetype);
     strncpy(gCurrentFile, FileNamePart(name), sizeof(gCurrentFile) - 1);
     file->Release();

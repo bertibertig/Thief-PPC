@@ -282,6 +282,7 @@ something to look at:
 | m3.7 | Renderer colours as 1.37 shows them (8-bit game mode through DARKPAL, light table, inverse palette) — done 2026-11-10 on the PowerBook (seven test positions against the game's own screen dumps; within one level on 84–99 % of the pixels in six views; 16-bit screen kept) |
 | m3.8 | Water in the software renderer (transparent surface texture, haze clut chain through medium boundaries) — done 2026-11-10 on the PowerBook (the pool from above and from inside against the game's dumps; 47 ms per frame in the pool; the flowing texture open) |
 | m3.9 | Flowing water: the water texture moves as 1.37's cell motion does (`CELL_MOTION`, `MedMoUpdateCellMotion`, `portal_position_portal_texture`) — done 2026-11-11 on the PowerBook (the pool's slide and the turning patch against 1.37's frames at a known sim time; 34 ms per frame over the pool) |
+| m3.10 | The game on its reconstructed object database (critical path step 1: object system, properties, links, traits, `dbfile`, difficulty) — done 2026-11-11 on the PowerBook (m3.3 positions unchanged against the old reader, same frame times; database load 6.1 s, polish) |
 | m4.x | Training mission on RAVE (PowerBook), frame times against software |
 | m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |
 

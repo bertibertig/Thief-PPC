@@ -1,4 +1,4 @@
-# m3.3: the training mission's objects (UnportedObjects.cpp, objmodel.cpp,
+# m3.3: the training mission's objects (UnportedObjProps.cpp, objmodel.cpp,
 # rendobj.cpp, wrcast.cpp) in the software portal renderer, at the test
 # positions of m3.2 and three more with objects (trees, the weapons
 # table, the chandelier) and the dummy in the archery yard (there the

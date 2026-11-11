@@ -10,9 +10,8 @@
 //   - every value that loaded equals the file's bytes (int, bool, float,
 //     label, vector, string, block);
 //   - every link whose ends loaded is there, with its data.
-// Then the objects of the stand-in reader (UnportedObjects.cpp) get the
-// same position, model, scale, render type, self-illumination and extra
-// light through the properties and their donors.
+// Then the renderer's object list (UnportedObjProps.cpp) is built from
+// the properties.
 //
 //   tools/host_run.sh --build-only
 //   O=.host-out/obj
@@ -30,7 +29,7 @@
 //       $O/Dark_donorq.cpp.o $O/Dark_dbfile.cpp.o $O/Dark_filevar.cpp.o $O/Dark_quest.cpp.o \
 //       $O/Dark_questprp.cpp.o $O/Dark_quesloop.cpp.o $O/Dark_drkdiff.cpp.o \
 //       $O/Dark_dispatch.cpp.o $O/Dark_cfgtool.c.o $O/Dark_UnportedProps.cpp.o \
-//       $O/Dark_UnportedObjects.cpp.o $O/Tech_timer_tmwin32.c.o $O/Tech_darkloop_*.o \
+//       $O/Dark_UnportedObjProps.cpp.o $O/Tech_timer_tmwin32.c.o $O/Tech_darkloop_*.o \
 //       $O/Tech_comtools_*.o $O/Tech_cpptools_*.o $O/Tech_lg_appagg.cpp.o \
 //       $O/Tech_lg_hashfns.cpp.o $O/Tech_lg_lglog.cpp.o $O/Tech_lg_datapath.cpp.o \
 //       $O/Tech_appcore_appcore.cpp.o $O/Tech_config_*.o $O/Tech_tagfile_*.o \
@@ -73,7 +72,7 @@
 #include "thief_platform.h"
 #include "traitman.h"
 #include "trcache.h"
-#include "UnportedObjects.h"
+#include "UnportedObjProps.h"
 #include "UnportedProps.h"
 #include "UnportedSim.h"
 
@@ -251,7 +250,6 @@ static void CollectTags(sTags *tags)
 static int s_nValues, s_nValuesMissing, s_nValuesDiffer, s_nSizeWrong, s_nLinks, s_nLinksMissing, s_nData,
     s_nDataDiffer;
 static std::map<std::string, int> s_Problems;
-static int s_nStandInInherited;
 
 static void Problem(const std::string &what)
 {
@@ -499,65 +497,27 @@ static void CheckLinks(ITagFile *files[2], const sTags &tags, IObjectSystem *obj
     }
 }
 
-// The stand-in reader's objects against the properties and their donors.
-static void CheckStandIn(ITagFile *gam, ITagFile *mis, const sTags &tags)
+// The renderer's objects (UnportedObjProps.cpp, from the properties):
+// as many as the stand-in tag file reader of steps m3.3-1.8 found in each
+// mission (that reader is gone; it differed only in the ExtraLight it
+// inherited, which changes no count), and each with a model, a position
+// and a drawn render type.
+static void CheckRenderObjects(ITagFile *mis, int expected)
 {
-    IUnportedBlockProperty *position = NULL, *model = NULL, *scale = NULL, *extra = NULL;
-    IIntProperty *renderType = NULL;
-    IFloatProperty *selfIllum = NULL;
-    int i, n, differ = 0;
+    int i, n, bad = 0;
 
-    StandInLoadObjects(gam, mis);
+    StandInBuildObjects(mis);
     n = StandInObjectCount();
-    tags.props.find("P$Position")->second->QueryInterface(&IID_IUnportedBlockProperty, (void **)&position);
-    tags.props.find("P$ModelName")->second->QueryInterface(&IID_IUnportedBlockProperty, (void **)&model);
-    tags.props.find("P$Scale")->second->QueryInterface(&IID_IUnportedBlockProperty, (void **)&scale);
-    tags.props.find("P$ExtraLigh")->second->QueryInterface(&IID_IUnportedBlockProperty, (void **)&extra);
-    tags.props.find("P$RenderTyp")->second->QueryInterface(&IID_IIntProperty, (void **)&renderType);
-    tags.props.find("P$SelfIllum")->second->QueryInterface(&IID_IFloatProperty, (void **)&selfIllum);
-    CHECK(position && model && scale && extra && renderType && selfIllum);
-    for (i = 0; i < n && position && model && scale && extra && renderType && selfIllum; ++i) {
+    for (i = 0; i < n; ++i) {
         const sStandInObject *o = StandInObject(i);
-        uchar *pos = NULL, *name = NULL, *sc = NULL, *ex = NULL;
-        int type = kRenderNormally, ok;
-        float illum = 1.0f, sx = 1, sy = 1, sz = 1;
 
-        position->Get(o->obj, (void **)&pos);
-        model->Get(o->obj, (void **)&name);
-        renderType->Get(o->obj, &type);
-        selfIllum->Get(o->obj, &illum);
-        if (scale->Get(o->obj, (void **)&sc)) {
-            sx = LEFloat(sc);
-            sy = LEFloat(sc + 4);
-            sz = LEFloat(sc + 8);
-        }
-        ok = pos != NULL && LEFloat(pos) == o->pos.x && LEFloat(pos + 4) == o->pos.y && LEFloat(pos + 8) == o->pos.z
-             && (pos[16] | pos[17] << 8) == o->bank && (pos[18] | pos[19] << 8) == o->pitch
-             && (pos[20] | pos[21] << 8) == o->heading;
-        ok = ok && name != NULL && strncmp((const char *)name, o->model, 15) == 0;
-        ok = ok && type == o->renderType && illum == o->selfIllum;
-        ok = ok && sx == o->scale.x && sy == o->scale.y && sz == o->scale.z;
-        // ExtraLight is not inherited (desc 0x006A1648 flags 0x11); the
-        // stand-in takes it from the archetypes too (the fire crystals).
-        if (extra->Get(o->obj, (void **)&ex))
-            ok = ok && o->hasExtraLight && LEFloat(ex) == o->extraLight && (LE32(ex + 4) != 0) == o->extraAdditive;
-        else if (o->hasExtraLight)
-            ++s_nStandInInherited;
-        else
-            ok = ok && !o->hasExtraLight;
-        if (!ok && ++differ <= 3)
-            printf("  stand-in object %ld differs: model %.16s/%.16s type %d/%d illum %g/%g scale %g/%g extra %d/%d\n",
-                   (long)o->obj, name ? (const char *)name : "-", o->model, type, o->renderType, illum, o->selfIllum,
-                   sx, o->scale.x, ex != NULL, o->hasExtraLight);
+        if (o->model[0] == 0 || o->renderType == kRenderNotAtAll || o->renderType == kRenderEditorOnly
+            || (i > 0 && o->obj <= StandInObject(i - 1)->obj))
+            ++bad;
     }
-    printf("  %d stand-in objects, %d differ\n", n, differ);
-    CHECK(differ == 0 && n > 0);
-    SafeRelease(position);
-    SafeRelease(model);
-    SafeRelease(scale);
-    SafeRelease(extra);
-    SafeRelease(renderType);
-    SafeRelease(selfIllum);
+    printf("  %d renderer objects (%d expected), %d animated lights, %d bad\n", n, expected, StandInAnimLightCount(),
+           bad);
+    CHECK(n == expected && bad == 0);
     StandInFreeObjects();
 }
 
@@ -567,6 +527,10 @@ int main()
                                              "miss6.mis",  "miss7.mis",  "miss9.mis",  "miss10.mis", "miss11.mis",
                                              "miss12.mis", "miss13.mis", "miss14.mis", "miss15.mis", "miss16.mis",
                                              "miss17.mis", "miss18.mis" };
+    // The stand-in reader's counts (1.8, without the difficulty
+    // preparation).
+    static const int kRenderObjects[] = { 89,  1022, 784, 1190, 907,  932,  1112, 712, 638,
+                                          732, 916,  1093, 386, 1227, 909, 1193, 789 };
     IAggregate *aggregate;
     IObjectSystem *objSys;
     sTags tags;
@@ -613,7 +577,7 @@ int main()
             printf("%-10s %6d values, %5d links, %5d link data, %d problems\n", kMissions[m], s_nValues - values,
                    s_nLinks - links, s_nData - data,
                    s_nValuesMissing + s_nValuesDiffer + s_nLinksMissing + s_nDataDiffer + s_nSizeWrong - bad);
-            CheckStandIn(files[0], files[1], tags);
+            CheckRenderObjects(files[1], kRenderObjects[m]);
         }
         SafeRelease(files[0]);
         SafeRelease(files[1]);
@@ -629,7 +593,6 @@ int main()
     DarkDifficultyTerm();
     objSys->Release();
     DispatchShutdown();
-    printf("stand-in: %d objects with an inherited ExtraLight the original does not inherit\n", s_nStandInInherited);
     printf("%s: %d failure(s), %d CriticalMsg(s)\n", s_nFailures == 0 ? "PASS" : "FAIL", s_nFailures, s_nCritical);
     AppOnExit();
     return s_nFailures != 0;

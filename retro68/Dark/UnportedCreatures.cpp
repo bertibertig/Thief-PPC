@@ -50,7 +50,7 @@
 #include <string.h>
 
 #include "motdb.h"
-#include "UnportedObjects.h"
+#include "UnportedObjProps.h"
 #include "rand.h"
 #include "tagfile.h"
 

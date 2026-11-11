@@ -1,0 +1,289 @@
+// Thief PPC: stand-in accessors of the object properties the renderer
+// reads (UnportedObjProps.h).
+//
+// The properties come from the property system (dbLoad through the
+// object system's loop client); the stand-in registration of
+// UnportedProps.cpp makes them as their modules do:
+//
+//   Position    block 22: position 3 f32, cell s16, hint s16, bank,
+//               pitch, heading u16 (own value only, flags 0x15)
+//   ModelName   16 chars        Scale       3 f32 (not inherited)
+//   RenderType  int             SelfIllum   float (1 when not set)
+//   ExtraLight  f32 value, u32 additive (not inherited, flags 0x11)
+//   AnimLight   68 bytes (not inherited)
+//   Contains    the destination is in the source's inventory, not in
+//               the world
+//
+// The values are in native order (the ops' layouts swap them on load).
+// RENDPARAMS is a mission block of its own, read here until missrend.
+// The renderer's list is built once after the load, in ascending object
+// order (the order of the mission's P$Position block).
+
+#include "UnportedObjProps.h"
+
+#include <string.h>
+
+#include "appagg.h"
+#include "iobjsys.h"
+#include "linkman.h"
+#include "lnkquery.h"
+#include "netprops.h"
+#include "playrobj.h"
+#include "propface.h"
+#include "propman.h"
+#include "relation.h"
+#include "tagfile.h"
+#include "UnportedProps.h"
+
+struct sAnimLightEntry {
+    long obj;
+    const uchar *data;
+};
+
+static sStandInObject *s_pObject;
+static int s_nObjects;
+static sAnimLightEntry *s_pAnimLight;
+static int s_nAnimLights;
+static float s_fAmbient;
+
+static IUnportedBlockProperty *BlockProperty(IPropertyManager *propMan, const char *name)
+{
+    IProperty *prop = propMan->GetPropertyNamed(name);
+    IUnportedBlockProperty *block = NULL;
+
+    if (prop != NULL) {
+        prop->QueryInterface(&IID_IUnportedBlockProperty, (void **)&block);
+        prop->Release();
+    }
+    return block;
+}
+
+static void *TypedProperty(IPropertyManager *propMan, const char *name, REFIID id)
+{
+    IProperty *prop = propMan->GetPropertyNamed(name);
+    void *typed = NULL;
+
+    if (prop != NULL) {
+        prop->QueryInterface(id, &typed);
+        prop->Release();
+    }
+    return typed;
+}
+
+static float NativeFloat(const uchar *p)
+{
+    float f;
+
+    memcpy(&f, p, 4);
+    return f;
+}
+
+static ushort Native16(const uchar *p)
+{
+    ushort u;
+
+    memcpy(&u, p, 2);
+    return u;
+}
+
+static ulong Native32(const uchar *p)
+{
+    ulong u;
+
+    memcpy(&u, p, 4);
+    return u;
+}
+
+static void ReadRendParams(ITagFile *mis)
+{
+    static const TagFileTag tag = { "RENDPARAMS" };
+    VersionNum version = { 0x7FFF, 0 };
+    char palette[16];
+
+    s_fAmbient = 0;
+    if (mis == NULL || mis->OpenBlock(&tag, &version) != 0)
+        return;
+    if (mis->TellFromEnd() >= 20 && mis->Read(palette, 16) == 16)
+        s_fAmbient = TagFileReadFloat(mis);
+    mis->CloseBlock();
+}
+
+void StandInFreeObjects(void)
+{
+    if (s_pObject)
+        f_free(s_pObject);
+    s_pObject = NULL;
+    s_nObjects = 0;
+    if (s_pAnimLight)
+        f_free(s_pAnimLight);
+    s_pAnimLight = NULL;
+    s_nAnimLights = 0;
+    s_fAmbient = 0;
+}
+
+int StandInBuildObjects(ITagFile *mis)
+{
+    IObjectSystem *objSys = AppGetObj(IObjectSystem);
+    IPropertyManager *propMan = AppGetObj(IPropertyManager);
+    ILinkManager *linkMan = AppGetObj(ILinkManager);
+    IUnportedBlockProperty *position = BlockProperty(propMan, "Position");
+    IUnportedBlockProperty *model = BlockProperty(propMan, "ModelName");
+    IUnportedBlockProperty *scale = BlockProperty(propMan, "Scale");
+    IUnportedBlockProperty *extra = BlockProperty(propMan, "ExtraLight");
+    IUnportedBlockProperty *animLight = BlockProperty(propMan, "AnimLight");
+    IIntProperty *renderType = (IIntProperty *)TypedProperty(propMan, "RenderType", &IID_IIntProperty);
+    IFloatProperty *selfIllum = (IFloatProperty *)TypedProperty(propMan, "SelfIllum", &IID_IFloatProperty);
+    IRelation *contains = linkMan->GetRelationNamed("Contains");
+    ObjID obj, max = objSys->MaxObjID();
+    int positioned = 0, unlit = 0, contained = 0, n = 0;
+
+    StandInFreeObjects();
+    ReadRendParams(mis);
+    if (position == NULL || model == NULL || scale == NULL || extra == NULL || animLight == NULL || renderType == NULL
+        || selfIllum == NULL) {
+        ThiefLogAlways("objects: renderer properties missing");
+        max = 0;
+    }
+    for (obj = 1; obj < max; ++obj)
+        n += objSys->Exists(obj) != 0;
+    s_pObject = (sStandInObject *)f_malloc(sizeof(sStandInObject) * (n > 0 ? n : 1));
+    s_pAnimLight = (sAnimLightEntry *)f_malloc(sizeof(sAnimLightEntry) * (n > 0 ? n : 1));
+    for (obj = 1; obj < max; ++obj) {
+        sStandInObject *o = &s_pObject[s_nObjects];
+        uchar *p = NULL, *name = NULL, *v = NULL;
+        int type = kRenderNormally;
+        float illum = 1.0f;
+
+        if (!objSys->Exists(obj))
+            continue;
+        if (animLight->IsSimplyRelevant(obj) && animLight->GetSimple(obj, (void **)&v) && v != NULL) {
+            s_pAnimLight[s_nAnimLights].obj = obj;
+            s_pAnimLight[s_nAnimLights++].data = v;
+        }
+        if (!position->IsSimplyRelevant(obj) || !position->GetSimple(obj, (void **)&p) || p == NULL)
+            continue;
+        ++positioned;
+        if (contains != NULL && contains->AnyLinks(LINKOBJ_WILDCARD, obj)) {
+            ++contained;
+            continue;
+        }
+        if (!model->Get(obj, (void **)&name) || name == NULL || name[0] == 0)
+            continue;
+        renderType->Get(obj, &type);
+        if (type == kRenderNotAtAll || type == kRenderEditorOnly)
+            continue;
+        memset(o, 0, sizeof(*o));
+        o->obj = obj;
+        o->pos.x = NativeFloat(p);
+        o->pos.y = NativeFloat(p + 4);
+        o->pos.z = NativeFloat(p + 8);
+        o->bank = Native16(p + 16);
+        o->pitch = Native16(p + 18);
+        o->heading = Native16(p + 20);
+        memcpy(o->model, name, 15);
+        o->renderType = type;
+        unlit += type == kRenderUnlit;
+        o->scale.x = o->scale.y = o->scale.z = 1.0f;
+        if (scale->Get(obj, (void **)&v) && v != NULL) {
+            o->scale.x = NativeFloat(v);
+            o->scale.y = NativeFloat(v + 4);
+            o->scale.z = NativeFloat(v + 8);
+        }
+        selfIllum->Get(obj, &illum);
+        o->selfIllum = illum;
+        if (extra->Get(obj, (void **)&v) && v != NULL) {
+            o->hasExtraLight = TRUE;
+            o->extraLight = NativeFloat(v);
+            o->extraAdditive = Native32(v + 4) != 0;
+        }
+        ++s_nObjects;
+    }
+    ThiefLogAlways("objects: %d of %d positioned objects have a model (%d unlit, %d contained left out), "
+                   "%d animated lights, ambient %.3f", s_nObjects, positioned, unlit, contained, s_nAnimLights,
+                   s_fAmbient);
+    SafeRelease(contains);
+    SafeRelease(position);
+    SafeRelease(model);
+    SafeRelease(scale);
+    SafeRelease(extra);
+    SafeRelease(animLight);
+    SafeRelease(renderType);
+    SafeRelease(selfIllum);
+    linkMan->Release();
+    propMan->Release();
+    objSys->Release();
+    return s_nObjects > 0;
+}
+
+int StandInObjectCount(void)
+{
+    return s_nObjects;
+}
+
+const sStandInObject *StandInObject(int i)
+{
+    return i >= 0 && i < s_nObjects ? &s_pObject[i] : NULL;
+}
+
+int StandInAnimLightCount(void)
+{
+    return s_nAnimLights;
+}
+
+const uchar *StandInAnimLight(int i, long *obj, ulong *size)
+{
+    if (i < 0 || i >= s_nAnimLights)
+        return NULL;
+    *obj = s_pAnimLight[i].obj;
+    *size = 68;
+    return s_pAnimLight[i].data;
+}
+
+float StandInMissionAmbient(void)
+{
+    return s_fAmbient;
+}
+
+int StandInPlayerStart(long *obj, mxs_vector *pos, ushort *bank, ushort *pitch, ushort *heading)
+{
+    ILinkManager *linkMan = AppGetObj(ILinkManager);
+    IPropertyManager *propMan = AppGetObj(IPropertyManager);
+    IRelation *factory = linkMan->GetRelationNamed("PlayerFactory");
+    IUnportedBlockProperty *position = BlockProperty(propMan, "Position");
+    ILinkQuery *query;
+    sLink link;
+    uchar *p = NULL;
+    int found = FALSE;
+
+    if (factory != NULL && position != NULL) {
+        query = factory->Query(LINKOBJ_WILDCARD, LINKOBJ_WILDCARD);
+        if (!query->Done()) {
+            query->Link(&link);
+            if (position->GetSimple(link.source, (void **)&p) && p != NULL) {
+                *obj = link.source;
+                pos->x = NativeFloat(p);
+                pos->y = NativeFloat(p + 4);
+                pos->z = NativeFloat(p + 8);
+                *bank = Native16(p + 16);
+                *pitch = Native16(p + 18);
+                *heading = Native16(p + 20);
+                found = TRUE;
+            }
+        }
+        query->Release();
+    }
+    SafeRelease(position);
+    SafeRelease(factory);
+    propMan->Release();
+    linkMan->Release();
+    return found;
+}
+
+// Stand-ins for what the reconstructed object system (objsys.cpp) links
+// against until playrobj.cpp and netprops.cpp come.
+int ObjNetworkCategory(ObjID)
+{
+    return kObjNetworkNone;
+}
+
+ObjID gPlayerObj;

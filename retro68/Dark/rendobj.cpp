@@ -57,7 +57,7 @@
 #include "objmodel.h"
 #include "texmem.h"
 #include "UnportedCreatures.h"
-#include "UnportedObjects.h"
+#include "UnportedObjProps.h"
 
 #define MAX_OBJ_CELLS 24
 #define MAX_LIGHTS 32

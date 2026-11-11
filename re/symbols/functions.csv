@@ -995,6 +995,8 @@ address,size,module,category,status,name
 0x00424D00,1072,objlight.obj,game,partial,setup_object_lighting
 0x00425130,560,objlight.obj,editor?,skip?,compute_object_lighting
 0x00425360,944,objlight.obj,editor?,skip?,blame_object_lighting
+0x00425720,0,objloop.obj,game,partial,_LoopFunc (static; database messages only)
+0x00425890,0,objloop.obj,game,partial,db_message (static; DatabaseNotify only, refs left out)
 0x00425960,80,objmodel.obj,game,todo,objmodelIncRef
 0x004259B0,96,objmodel.obj,game,todo,objmodelDecRef
 0x00425FC0,240,objmodel.obj,game,todo,objmodelSetupRes
