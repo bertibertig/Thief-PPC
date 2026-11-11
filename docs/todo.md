@@ -113,10 +113,21 @@ in the phase sections stay the detailed record.
               links. Still open: the object system's loop client
               (0x00425720) with the game loop (1.9/2). Nothing in the
               game calls `dbLoad` yet (1.9).
-       8. [ ] The properties and relations in `dark.gam`/`miss*.mis`
-              registered with their layouts; host test over all 17
-              missions: every `P$`/`L$`/`LD$` chunk read to its end,
-              values equal to the stand-in's.
+       8. [x] The properties and relations in `dark.gam`/`miss*.mis`
+              registered with their layouts (2026-11-11): the stand-in
+              table `UnportedProps.cpp` has 245 properties and 57
+              relations, made as their 1.37 modules make them
+              (descriptor, store, block version). Host test
+              `tests/host/props_test.cpp`, ASan clean: over all 17
+              missions, every `P$`/`L$`/`LD$` block has its owner,
+              424,042 values, 156,822 links and 150,502 link data
+              records equal the files, and the stand-in's objects match.
+              Only exception: the stand-in inherited `ExtraLight` (85
+              fire crystals), which the original does not inherit
+              (findings "Property and relation registration"). The Mac
+              debug build links. Still open: the 77 partial layouts
+              (with their modules, see below), and the 33 relation
+              descriptors built on the stack (query cases assumed).
        9. [ ] Consumers switched (`rendobj`, `litprop`, creatures, the
               player start), `UnportedObjects.cpp` removed; PowerBook
               autotests with unchanged frames, load time measured.
@@ -510,6 +521,12 @@ belongs here.
       speeds, step-up, keyboard turning; PowerBook).
 - [x] Head bob, landing, crouch, lean and jump against thiefref
       (m3.6, 2026-11-10, PowerBook).
+- [ ] Stand-in properties (`UnportedProps.cpp`, step 1.8): each module
+      reconstructed here (AI, physics, doors, tweqs, particles, frob,
+      sound, scripts) creates its own properties and relations, and the
+      row leaves the table. For the 77 rows marked `// layout:` the
+      module's ops then swap the fields. The 33 relation descriptors
+      built on the stack get their real query cases from their modules.
 - [ ] Player physics, rest of m3.5/m3.6 (moved from Phase 3):
       - objects in the physics: read `PHYS_SYSTEM` (format and the
         collision rules analysed, findings "Object physics"), sphere vs

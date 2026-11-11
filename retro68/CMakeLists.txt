@@ -208,6 +208,7 @@ set(THIEF_GAME_SOURCES
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
     Dark/UnportedObjects.cpp
+    Dark/UnportedProps.cpp
     Dark/UnportedSim.cpp
     Dark/wrbsp.cpp
     Dark/wrcast.cpp

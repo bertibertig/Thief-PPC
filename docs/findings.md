@@ -1447,6 +1447,87 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     - 233 concrete objects and the four `QUEST_DB` entries.
     - That difficulty 2 destroys object 215 and difficulty 0 keeps it.
 
+## Property and relation registration (2026-11-11, critical path step 1.8)
+
+Every property and relation whose blocks are in `dark.gam` or a
+mission is registered before the files load. The ones whose module is
+not reconstructed yet come from the stand-in table
+`retro68/Dark/UnportedProps.cpp` (245 properties, 57 relations). Each
+is made the way its module makes it in 1.37.
+
+  - Method: a scan of Dromed.exe (scratchpad scripts, not in the
+    repository) finds every `sPropertyDesc` whose name is a `P$` block
+    of the files and every call that passes it to a creator.
+    `re/scripts/PropertySites.java` (Ghidra post-script) lists the
+    referencing functions of a descriptor, for checking single rows.
+    The creator gives the kind (int, bool, float, label, vector,
+    string, structure) and the store (the `impl` argument, list,
+    hash, array or compact). For structures, the size and the field
+    layout come from the type's `sStructDesc`.
+  - `sStructDesc` in 1.37: name[32], size, flags, nfields, fields*.
+    `sFieldDesc` is 64 bytes: name[32], type, size, offset, flags, min,
+    max, datasize, data. Field types: 0 int, 1 bool, 2 short, 3 bits,
+    4 enum, 5 string, 7 pointer, 9 vector, 10 float.
+  - The block version of a property block is `(desc.version << 16) |
+    ops version`. Fixed-size ops write their size. Ops with their own
+    serializer write their own version: 1000 for PhysAttr, PhysControl,
+    PhysPPlate, TransDoor, PGLaunchInfo, BashParams; 1001 for PhysType,
+    PhysRope, RotDoor; 1005 for ParticleGroup.
+  - `ProxBuildProp` 0x004B97F0 (dumbprox) makes a bool property at
+    runtime (flags 0x10, list storage). `DrkPowerupInit` uses it for
+    "Fungus" and "Blood".
+  - Special cases from the scan:
+    - `AmbientHacked` (60 bytes, desc 0x0069F1A0) and `Puppet` (16
+      bytes, desc 0x006ADC58) have flags 0x15.
+    - `CSArrow`, `CSProjectile` and `CSProperty` are labels in hash
+      storage.
+    - `LockCnt` is an int with flags 0x80.
+    - `Scripts` is a 132-byte block: four names of 32 chars, then the
+      "don't inherit" flag (desc 0x006B12E0, version 1).
+    - `ExtraLight` (0x006A1648) and `Light` (0x006A74E0) have flags 0x11,
+      so they are **not inherited**. The old stand-in reader
+      (`UnportedObjects.cpp`) took ExtraLight from the archetypes too.
+      Across the 17 missions, 85 objects light differently: the fire
+      crystals (`firecry`) and two `expbeneg`. The real property system
+      gives no ExtraLight for them, as the original does. The switch of
+      the consumers (1.9) fixes this.
+  - Relations: `sRelationDesc` {name[32], flags, version, oldest}. The
+    data description is {type[32], size, flags, data_ops, layout (the
+    port's)}. Relation flags are 2 transient, 4 directionless, 8 no
+    edit. An `LD$` block starts with the ops version. `Receptron` (ops
+    version 2) has 88-byte records and `arSrcDesc` (version 2) has
+    108-byte records. 33 relations build their descriptor on the stack.
+    For these, the table takes name, version and data size from the
+    files, and their query cases are all four (a superset).
+  - The relation keeps its `data_ops` pointer without a reference (the
+    original's ops are static). The stand-in keeps its ops alive until
+    `UnportedPropsTerm`.
+  - Layouts: 168 structure properties have a complete layout from their
+    `sdesc`. 77 have bytes no field describes ("gaps") or no `sdesc` at
+    all. Most are AI responses, physics, tweqs, doors and particles,
+    marked `// layout:` in the table. Their bytes stay as read
+    (little-endian), so they still load and save unchanged. They get
+    swapped once their module is reconstructed. The values the renderer
+    reads are exact: Position, ModelName, Scale, RenderType, SelfIllum,
+    ExtraLight and AnimLight.
+  - Not in the table: properties the port's own modules make (SymName,
+    DonorType, Transient, Immobile, the Diff* properties), MetaProp, and
+    Firer's linked property (`CreateLinkedProperty` 0x004EEF60, with
+    linkprop).
+  - Host test `tests/host/props_test.cpp` (ASan clean, no leaks) runs
+    `dbLoad` on all 17 missions with the real database stack, then
+    compares with the files' bytes:
+    - Every `P$`, `L$` and `LD$` block has a registered owner.
+    - Every block entry has the property's size.
+    - All 424,042 values of existing objects equal the file (int,
+      bool, float, label, vector, string, block, quest variable).
+    - All 156,822 links whose ends exist are loaded.
+    - All 150,502 link data records equal the file.
+    - The stand-in reader's objects get the same position, model,
+      scale, render type and self-illumination through the properties
+      and their donors. The only differences are the 85 ExtraLight
+      objects above.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
