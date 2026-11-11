@@ -1077,15 +1077,15 @@ address,size,module,category,status,name
 0x00428890,160,objpos.obj,game,todo,"protected: __thiscall cProperty<struct IPositionProperty, &struct _GUID const IID_IPositionProperty>::cProperty<struct IPositionProperty, &struct _GUID const IID_IPositionProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
 0x00428930,16,objpos.obj,game,todo,[thunk]: public: virtual void * __thiscall cPosProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00428940,16,objpos.obj,game,todo,"[thunk]: public: virtual void * __thiscall cGenericProperty<struct IPositionProperty, &struct _GUID const IID_IPositionProperty, struct Position *>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x00428950,224,objremap.obj,game,todo,SaveObjMappingTable
-0x00428A30,832,objremap.obj,game,todo,LoadObjMappingTable
-0x00428D70,32,objremap.obj,game,todo,ClearObjMappingTable
-0x00428D90,688,objremap.obj,game,todo,AddObjMappingToTable
-0x00429040,208,objremap.obj,game,todo,ObjRemapOnLoad
-0x00429110,656,objremap.obj,game,todo,"public: short __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::Insert(int const &, int const &)"
-0x004293A0,0,objremap.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::`vector deleting dtor'(unsigned int)"
-0x004293A0,64,objremap.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::`scalar deleting dtor'(unsigned int)"
-0x004293E0,496,objremap.obj,game,todo,"protected: short __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::Grow(int)"
+0x00428950,224,objremap.obj,game,reconstructed,SaveObjMappingTable
+0x00428A30,832,objremap.obj,game,reconstructed,LoadObjMappingTable
+0x00428D70,32,objremap.obj,game,reconstructed,ClearObjMappingTable
+0x00428D90,688,objremap.obj,game,reconstructed,AddObjMappingToTable
+0x00429040,208,objremap.obj,game,reconstructed,ObjRemapOnLoad
+0x00429110,656,objremap.obj,game,partial,"public: short __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::Insert(int const &, int const &)"
+0x004293A0,0,objremap.obj,game,partial,"public: virtual void * __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::`vector deleting dtor'(unsigned int)"
+0x004293A0,64,objremap.obj,game,partial,"public: virtual void * __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::`scalar deleting dtor'(unsigned int)"
+0x004293E0,496,objremap.obj,game,partial,"protected: short __thiscall cHashTable<int, int, class cScalarHashFunctions<int>>::Grow(int)"
 0x004295D0,64,objlpars.obj,game,todo,public: virtual __thiscall cObjListParser::~cObjListParser(void)
 0x00429610,0,objlpars.obj,game,todo,public: virtual void * __thiscall cObjListParser::`vector deleting dtor'(unsigned int)
 0x00429610,32,objlpars.obj,game,todo,public: virtual void * __thiscall cObjListParser::`scalar deleting dtor'(unsigned int)
@@ -1117,70 +1117,70 @@ address,size,module,category,status,name
 0x0042BBB0,144,objshape.obj,game,todo,ObjGetObjOffsetVhot
 0x0042BC40,80,objshape.obj,game,todo,ObjGetUnscaledDims
 0x0042BC90,144,objshape.obj,game,todo,ObjGetFavoriteBBox
-0x0042BD20,32,objsys.obj,game,todo,private: virtual long __stdcall cObjectSystem::cComplexAggregateControl::Init(void)
-0x0042BD40,32,objsys.obj,game,todo,private: virtual long __stdcall cObjectSystem::cComplexAggregateControl::End(void)
-0x0042BD60,48,objsys.obj,game,todo,private: virtual unsigned long __stdcall cObjectSystem::cComplexAggregateControl::Release(void)
-0x0042BD90,208,objsys.obj,game,todo,public: __thiscall cObjectSystem::cObjectSystem(struct IUnknown *)
-0x0042BE60,0,objsys.obj,game,todo,public: virtual void * __thiscall cObjectSystem::`vector deleting dtor'(unsigned int)
-0x0042BE60,32,objsys.obj,game,todo,public: virtual void * __thiscall cObjectSystem::`scalar deleting dtor'(unsigned int)
-0x0042BE80,320,objsys.obj,game,todo,public: virtual __thiscall cObjectSystem::~cObjectSystem(void)
-0x0042BFC0,272,objsys.obj,game,todo,protected: long __thiscall cObjectSystem::Init(void)
-0x0042C0D0,128,objsys.obj,game,todo,protected: long __thiscall cObjectSystem::End(void)
-0x0042C150,32,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::Reset(void)
-0x0042C170,576,objsys.obj,game,todo,protected: void __thiscall cObjectSystem::build_obj_lists(void)
-0x0042C3B0,448,objsys.obj,game,todo,protected: int __thiscall cObjectSystem::get_next_obj(unsigned long)
-0x0042C570,224,objsys.obj,game,todo,"public: virtual int __stdcall cObjectSystem::BeginCreate(int, unsigned long)"
-0x0042C650,48,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::EndCreate(int)
-0x0042C680,48,objsys.obj,game,todo,"public: virtual int __stdcall cObjectSystem::Create(int, unsigned long)"
-0x0042C6B0,288,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::Destroy(int)
-0x0042C7D0,320,objsys.obj,game,todo,protected: void __thiscall cObjectSystem::remove_obj(int)
-0x0042C910,16,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::Lock(void)
-0x0042C920,176,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::Unlock(void)
-0x0042C9D0,272,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::CloneObject(int, int)"
-0x0042CAE0,448,objsys.obj,game,todo,"protected: void __thiscall cObjectSystem::SaveActiveArray(struct ITagFile *, unsigned long)"
-0x0042CCA0,944,objsys.obj,game,todo,"protected: long __thiscall cObjectSystem::LoadActiveArray(struct ITagFile *, unsigned long)"
-0x0042D050,1200,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::DatabaseNotify(unsigned long, void *)"
-0x0042D500,448,objsys.obj,game,todo,public: virtual struct IObjectQuery * __stdcall cObjectSystem::Iter(unsigned long)
-0x0042D6C0,32,objsys.obj,game,todo,public: virtual int __stdcall cAbstractObjQuery::Done(void)
-0x0042D6E0,112,objsys.obj,game,todo,public: virtual long __stdcall cAbstractObjQuery::Next(void)
-0x0042D750,16,objsys.obj,game,todo,public: virtual int __stdcall cConcreteObjQuery::Object(void)
-0x0042D760,48,objsys.obj,game,todo,public: virtual long __stdcall cConcreteObjQuery::Next(void)
-0x0042D790,48,objsys.obj,game,todo,public: virtual int __stdcall cAllObjQuery::Done(void)
-0x0042D7C0,144,objsys.obj,game,todo,public: virtual long __stdcall cAllObjQuery::Next(void)
-0x0042D850,0,objsys.obj,game,todo,public: virtual void * __thiscall cAllObjQuery::`vector deleting dtor'(unsigned int)
-0x0042D850,80,objsys.obj,game,todo,public: virtual void * __thiscall cAllObjQuery::`scalar deleting dtor'(unsigned int)
-0x0042D8A0,96,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::Exists(int)
-0x0042D900,16,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::MaxObjID(void)
-0x0042D910,16,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::MinObjID(void)
-0x0042D920,192,objsys.obj,game,todo,"protected: void __thiscall cObjectSystem::notify_obj(int, unsigned long)"
-0x0042D9E0,80,objsys.obj,game,todo,"protected: void __thiscall cObjectSystem::notify_obj_all(unsigned long, unsigned long)"
-0x0042DA30,160,objsys.obj,game,todo,protected: void __thiscall cObjectSystem::send_post_load(unsigned long)
-0x0042DAD0,80,objsys.obj,game,todo,ObjectSystemCreate
-0x0042DB20,64,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::SetObjTransience(int, int)"
-0x0042DB60,48,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::ObjIsTransient(int)
-0x0042DB90,64,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::SetObjImmobility(int, int)"
-0x0042DBD0,48,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::ObjIsImmobile(int)
-0x0042DC00,32,objsys.obj,game,todo,"public: virtual void __stdcall cObjectSystem::ObjRegisterProxy(int, short, int)"
-0x0042DC20,80,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::ObjHostedHere(int)
-0x0042DC70,64,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::ObjIsProxy(int)
-0x0042DCB0,32,objsys.obj,game,todo,"public: virtual int __stdcall cObjectSystem::ObjGetProxy(int, short)"
-0x0042DCD0,128,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::ObjHostPlayer(int)
-0x0042DD50,64,objsys.obj,game,todo,public: virtual short __stdcall cObjectSystem::ObjHostObjID(int)
-0x0042DD90,160,objsys.obj,game,todo,"public: virtual void __stdcall cObjectSystem::ObjHostInfo(int, int *, short *)"
-0x0042DE30,160,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::NameObject(int, char const *)"
-0x0042DED0,64,objsys.obj,game,todo,public: virtual char const * __stdcall cObjectSystem::GetName(int)
-0x0042DF10,64,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::GetObjectNamed(char const *)
-0x0042DF50,96,objsys.obj,game,todo,public: virtual struct IProperty * __stdcall cObjectSystem::GetCoreProperty(unsigned long)
-0x0042DFB0,112,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::Listen(struct sObjListenerDesc *)
-0x0042E020,192,objsys.obj,game,todo,public: virtual long __stdcall cObjectSystem::Unlisten(int)
-0x0042E0E0,160,objsys.obj,game,todo,"public: virtual int __stdcall cObjectSystem::IsObjSavePartition(int, unsigned long)"
-0x0042E180,80,objsys.obj,game,todo,"public: virtual int __stdcall cObjectSystem::IsObjLoadPartition(int, unsigned long)"
-0x0042E1D0,128,objsys.obj,game,todo,public: virtual unsigned long __stdcall cObjectSystem::ObjDefaultPartition(int)
-0x0042E250,16,objsys.obj,game,todo,public: virtual int __stdcall cObjectSystem::RemapOnLoad(int)
-0x0042E260,80,objsys.obj,game,todo,"public: virtual long __stdcall cObjectSystem::SetSubPartitionFilter(unsigned long, struct sObjPartitionFilter const *)"
-0x0042E2B0,48,objsys.obj,game,todo,BeginObjectCreate
-0x0042E2E0,48,objsys.obj,game,todo,EndObjectCreate
-0x0042E310,48,objsys.obj,game,todo,ObjectExists
+0x0042BD20,32,objsys.obj,game,reconstructed,private: virtual long __stdcall cObjectSystem::cComplexAggregateControl::Init(void)
+0x0042BD40,32,objsys.obj,game,reconstructed,private: virtual long __stdcall cObjectSystem::cComplexAggregateControl::End(void)
+0x0042BD60,48,objsys.obj,game,reconstructed,private: virtual unsigned long __stdcall cObjectSystem::cComplexAggregateControl::Release(void)
+0x0042BD90,208,objsys.obj,game,reconstructed,public: __thiscall cObjectSystem::cObjectSystem(struct IUnknown *)
+0x0042BE60,0,objsys.obj,game,reconstructed,public: virtual void * __thiscall cObjectSystem::`vector deleting dtor'(unsigned int)
+0x0042BE60,32,objsys.obj,game,reconstructed,public: virtual void * __thiscall cObjectSystem::`scalar deleting dtor'(unsigned int)
+0x0042BE80,320,objsys.obj,game,reconstructed,public: virtual __thiscall cObjectSystem::~cObjectSystem(void)
+0x0042BFC0,272,objsys.obj,game,reconstructed,protected: long __thiscall cObjectSystem::Init(void)
+0x0042C0D0,128,objsys.obj,game,reconstructed,protected: long __thiscall cObjectSystem::End(void)
+0x0042C150,32,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::Reset(void)
+0x0042C170,576,objsys.obj,game,reconstructed,protected: void __thiscall cObjectSystem::build_obj_lists(void)
+0x0042C3B0,448,objsys.obj,game,reconstructed,protected: int __thiscall cObjectSystem::get_next_obj(unsigned long)
+0x0042C570,224,objsys.obj,game,reconstructed,"public: virtual int __stdcall cObjectSystem::BeginCreate(int, unsigned long)"
+0x0042C650,48,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::EndCreate(int)
+0x0042C680,48,objsys.obj,game,reconstructed,"public: virtual int __stdcall cObjectSystem::Create(int, unsigned long)"
+0x0042C6B0,288,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::Destroy(int)
+0x0042C7D0,320,objsys.obj,game,reconstructed,protected: void __thiscall cObjectSystem::remove_obj(int)
+0x0042C910,16,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::Lock(void)
+0x0042C920,176,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::Unlock(void)
+0x0042C9D0,272,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::CloneObject(int, int)"
+0x0042CAE0,448,objsys.obj,game,reconstructed,"protected: void __thiscall cObjectSystem::SaveActiveArray(struct ITagFile *, unsigned long)"
+0x0042CCA0,944,objsys.obj,game,reconstructed,"protected: long __thiscall cObjectSystem::LoadActiveArray(struct ITagFile *, unsigned long)"
+0x0042D050,1200,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::DatabaseNotify(unsigned long, void *)"
+0x0042D500,448,objsys.obj,game,reconstructed,public: virtual struct IObjectQuery * __stdcall cObjectSystem::Iter(unsigned long)
+0x0042D6C0,32,objsys.obj,game,reconstructed,public: virtual int __stdcall cAbstractObjQuery::Done(void)
+0x0042D6E0,112,objsys.obj,game,reconstructed,public: virtual long __stdcall cAbstractObjQuery::Next(void)
+0x0042D750,16,objsys.obj,game,reconstructed,public: virtual int __stdcall cConcreteObjQuery::Object(void)
+0x0042D760,48,objsys.obj,game,reconstructed,public: virtual long __stdcall cConcreteObjQuery::Next(void)
+0x0042D790,48,objsys.obj,game,reconstructed,public: virtual int __stdcall cAllObjQuery::Done(void)
+0x0042D7C0,144,objsys.obj,game,reconstructed,public: virtual long __stdcall cAllObjQuery::Next(void)
+0x0042D850,0,objsys.obj,game,reconstructed,public: virtual void * __thiscall cAllObjQuery::`vector deleting dtor'(unsigned int)
+0x0042D850,80,objsys.obj,game,reconstructed,public: virtual void * __thiscall cAllObjQuery::`scalar deleting dtor'(unsigned int)
+0x0042D8A0,96,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::Exists(int)
+0x0042D900,16,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::MaxObjID(void)
+0x0042D910,16,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::MinObjID(void)
+0x0042D920,192,objsys.obj,game,reconstructed,"protected: void __thiscall cObjectSystem::notify_obj(int, unsigned long)"
+0x0042D9E0,80,objsys.obj,game,reconstructed,"protected: void __thiscall cObjectSystem::notify_obj_all(unsigned long, unsigned long)"
+0x0042DA30,160,objsys.obj,game,reconstructed,protected: void __thiscall cObjectSystem::send_post_load(unsigned long)
+0x0042DAD0,80,objsys.obj,game,reconstructed,ObjectSystemCreate
+0x0042DB20,64,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::SetObjTransience(int, int)"
+0x0042DB60,48,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::ObjIsTransient(int)
+0x0042DB90,64,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::SetObjImmobility(int, int)"
+0x0042DBD0,48,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::ObjIsImmobile(int)
+0x0042DC00,32,objsys.obj,game,partial,"public: virtual void __stdcall cObjectSystem::ObjRegisterProxy(int, short, int)"
+0x0042DC20,80,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::ObjHostedHere(int)
+0x0042DC70,64,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::ObjIsProxy(int)
+0x0042DCB0,32,objsys.obj,game,partial,"public: virtual int __stdcall cObjectSystem::ObjGetProxy(int, short)"
+0x0042DCD0,128,objsys.obj,game,partial,public: virtual int __stdcall cObjectSystem::ObjHostPlayer(int)
+0x0042DD50,64,objsys.obj,game,partial,public: virtual short __stdcall cObjectSystem::ObjHostObjID(int)
+0x0042DD90,160,objsys.obj,game,partial,"public: virtual void __stdcall cObjectSystem::ObjHostInfo(int, int *, short *)"
+0x0042DE30,160,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::NameObject(int, char const *)"
+0x0042DED0,64,objsys.obj,game,reconstructed,public: virtual char const * __stdcall cObjectSystem::GetName(int)
+0x0042DF10,64,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::GetObjectNamed(char const *)
+0x0042DF50,96,objsys.obj,game,reconstructed,public: virtual struct IProperty * __stdcall cObjectSystem::GetCoreProperty(unsigned long)
+0x0042DFB0,112,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::Listen(struct sObjListenerDesc *)
+0x0042E020,192,objsys.obj,game,reconstructed,public: virtual long __stdcall cObjectSystem::Unlisten(int)
+0x0042E0E0,160,objsys.obj,game,reconstructed,"public: virtual int __stdcall cObjectSystem::IsObjSavePartition(int, unsigned long)"
+0x0042E180,80,objsys.obj,game,reconstructed,"public: virtual int __stdcall cObjectSystem::IsObjLoadPartition(int, unsigned long)"
+0x0042E1D0,128,objsys.obj,game,reconstructed,public: virtual unsigned long __stdcall cObjectSystem::ObjDefaultPartition(int)
+0x0042E250,16,objsys.obj,game,reconstructed,public: virtual int __stdcall cObjectSystem::RemapOnLoad(int)
+0x0042E260,80,objsys.obj,game,reconstructed,"public: virtual long __stdcall cObjectSystem::SetSubPartitionFilter(unsigned long, struct sObjPartitionFilter const *)"
+0x0042E2B0,48,objsys.obj,game,reconstructed,BeginObjectCreate
+0x0042E2E0,48,objsys.obj,game,reconstructed,EndObjectCreate
+0x0042E310,48,objsys.obj,game,reconstructed,ObjectExists
 0x0042E340,304,objtool.obj,game,todo,ObjEditName
 0x0042E470,176,objtool.obj,game,todo,EditGetObjNamed
 0x0042E620,192,objtxtrp.obj,game,todo,ObjTxtReplaceForObj
@@ -6429,15 +6429,15 @@ address,size,module,category,status,name
 0x004F86F0,656,nameprop.obj,game,todo,"public: short __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::Insert(char const *const &, int const &)"
 0x004F8980,16,nameprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cInvStringProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x004F8990,16,nameprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x004F89A0,96,objquery.obj,game,todo,"public: virtual long __stdcall cBaseObjectQuery::QueryInterface(struct _GUID const &, void **)"
-0x004F8A00,48,objquery.obj,game,todo,public: virtual unsigned long __stdcall cBaseObjectQuery::Release(void)
-0x004F8A30,64,objquery.obj,game,todo,CreateEmptyObjectQuery
-0x004F8A70,16,objquery.obj,game,todo,public: virtual long __stdcall cNullObjectQuery::Next(void)
-0x004F8A80,64,objquery.obj,game,todo,CreateSingleObjectQuery
-0x004F8AC0,16,objquery.obj,game,todo,public: virtual int __stdcall cSingleObjectQuery::Object(void)
-0x004F8AD0,16,objquery.obj,game,todo,public: virtual long __stdcall cSingleObjectQuery::Next(void)
-0x004F8AE0,0,objquery.obj,game,todo,public: virtual void * __thiscall cSingleObjectQuery::`vector deleting dtor'(unsigned int)
-0x004F8AE0,48,objquery.obj,game,todo,public: virtual void * __thiscall cSingleObjectQuery::`scalar deleting dtor'(unsigned int)
+0x004F89A0,96,objquery.obj,game,reconstructed,"public: virtual long __stdcall cBaseObjectQuery::QueryInterface(struct _GUID const &, void **)"
+0x004F8A00,48,objquery.obj,game,reconstructed,public: virtual unsigned long __stdcall cBaseObjectQuery::Release(void)
+0x004F8A30,64,objquery.obj,game,reconstructed,CreateEmptyObjectQuery
+0x004F8A70,16,objquery.obj,game,reconstructed,public: virtual long __stdcall cNullObjectQuery::Next(void)
+0x004F8A80,64,objquery.obj,game,reconstructed,CreateSingleObjectQuery
+0x004F8AC0,16,objquery.obj,game,reconstructed,public: virtual int __stdcall cSingleObjectQuery::Object(void)
+0x004F8AD0,16,objquery.obj,game,reconstructed,public: virtual long __stdcall cSingleObjectQuery::Next(void)
+0x004F8AE0,0,objquery.obj,game,reconstructed,public: virtual void * __thiscall cSingleObjectQuery::`vector deleting dtor'(unsigned int)
+0x004F8AE0,48,objquery.obj,game,reconstructed,public: virtual void * __thiscall cSingleObjectQuery::`scalar deleting dtor'(unsigned int)
 0x004F8B10,32,traisrch.obj,game,todo,public: virtual int __stdcall cDepthFirstObjectQuery::Done(void)
 0x004F8B30,16,traisrch.obj,game,todo,public: virtual int __stdcall cDepthFirstObjectQuery::Object(void)
 0x004F8B40,64,traisrch.obj,game,todo,public: virtual long __stdcall cDepthFirstObjectQuery::Next(void)

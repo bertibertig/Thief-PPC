@@ -37,6 +37,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "netprops.h"
+#include "playrobj.h"
+#include "property.h"
 #include "tagfile.h"
 
 struct sPropEntry {
@@ -397,3 +400,19 @@ float StandInMissionAmbient(void)
 {
     return s_fAmbient;
 }
+
+// Stand-ins for what the reconstructed object system (objsys.cpp) links
+// against until critical-path steps 1.4 (propface.cpp: CreateBoolProperty)
+// and 1.9 (playrobj.cpp, netprops.cpp) bring the originals. Nothing
+// creates the object system before 1.9.
+IBoolProperty *CreateBoolProperty(const sPropertyDesc *, ePropertyImpl)
+{
+    return NULL;
+}
+
+int ObjNetworkCategory(ObjID)
+{
+    return kObjNetworkNone;
+}
+
+ObjID gPlayerObj;

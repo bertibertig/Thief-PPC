@@ -50,14 +50,23 @@ in the phase sections stay the detailed record.
               push/resume/unwind, queue, minor modes, `DispatchMsg`
               before and during `Go`), ASan-clean; both Mac builds link.
               Nothing in the game creates the loop manager yet (1.9).
-       3. [ ] Object system core: `objsys`, `objquery`, `objremap`,
-              `donorq`, `object` (tech).
+       3. [x] Object system core (2026-11-11): `objsys`, `objquery`,
+              `objremap` (82 functions, 9 partial: the network proxy/host
+              slots and the remap hash table's probe order), the
+              interfaces of the property, link and trait managers in
+              1.37's vtable order, `cHashTable`. Host test
+              `tests/host/objsys_test.cpp` with fake managers, ASan-clean,
+              plus the `ObjVec` of `dark.gam`/`miss1.mis`; the Mac debug
+              build links. `CreateBoolProperty`, `ObjNetworkCategory` and
+              `gPlayerObj` are stand-ins in `UnportedObjects.cpp` until
+              1.4/1.9. (`object.obj` is r3d, `donorq` belongs to traits.)
        4. [ ] Properties: `dataops`, `propstor`, `property`, `propman`,
               `propface`, `propmix`, `propnull`, `propsave`, `propobsv`,
               with byte swapping by struct description (`sdesc`): the
               original moves property data raw.
        5. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
-              `traitnul`, `traitprp`, `traitlnk`, `bintrait`, `lnktrait`.
+              `traitnul`, `traitprp`, `traitlnk`, `bintrait`, `lnktrait`,
+              `donorq`.
        6. [ ] Links: `relation`, `linkman`, `linkstor`, `linkset`,
               `linkdata`, `linkdb`, `lnkbyobj`, `linkboth`, `linkarry`,
               `lnkquery`, `linkqdb`, `link`, `linkprop`, `proplink`.

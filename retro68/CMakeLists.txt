@@ -120,6 +120,7 @@ set(THIEF_GAME_SOURCES
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
     Dark/init.cpp
+    Dark/linkguid.cpp
     Dark/litprop.cpp
     Dark/main.cpp
     Dark/medmotn.cpp
@@ -129,15 +130,18 @@ set(THIEF_GAME_SOURCES
     Dark/movie.cpp
     Dark/namemap.cpp
     Dark/objmodel.cpp
+    Dark/objquery.cpp
+    Dark/objremap.cpp
+    Dark/objsys.cpp
     Dark/phcontct.cpp
     Dark/phcore.cpp
     Dark/phctrl.cpp
     Dark/phmoapi.cpp
-    Dark/phmotion.cpp
     Dark/phmod.cpp
     Dark/phmodsph.cpp
-    Dark/physapi.cpp
+    Dark/phmotion.cpp
     Dark/phutils.cpp
+    Dark/physapi.cpp
     Dark/pickgame.cpp
     Dark/plyrmode.cpp
     Dark/plyrmov.cpp
@@ -145,6 +149,7 @@ set(THIEF_GAME_SOURCES
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/portwatr.cpp
+    Dark/propguid.cpp
     Dark/pt_clut.cpp
     Dark/rand.cpp
     Dark/render.cpp
@@ -154,6 +159,7 @@ set(THIEF_GAME_SOURCES
     Dark/tagdbdat.cpp
     Dark/tagdbkey.cpp
     Dark/texmem.cpp
+    Dark/traitiid.cpp
     Dark/wrbsp.cpp
     Dark/wrcast.cpp
     Dark/wrfunc.cpp

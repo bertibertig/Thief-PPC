@@ -1075,10 +1075,10 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     - `LoadActiveArray` 0x0042CCA0 (block `ObjVec`);
     - with 0x200, object −1 set active, then the lowest archetype;
     - `build_obj_lists`.
-  - Every message then goes to the three managers the object system
-    holds at +0x18, +0x14 and +0x1C (vtable +0x14, +0x14, +0x60). The
-    one at +0x1C comes first only for kind 3. Which is the property, link
-    and trait manager is still to be confirmed (1.3).
+  - Every message then goes to the link manager (+0x18, vtable +0x14),
+    the property manager (+0x14, +0x14) and the trait manager (+0x1C,
+    +0x60); the trait manager comes first only for kind 3, so the root
+    archetype exists for the others (confirmed in `Init` 0x0042BFC0, 1.3).
   - Kind 4 ends with `send_post_load`.
 - **`ObjVec` 0.2** in both files:
   - s32 minimum ID −6144, s32 maximum 2048;
@@ -1139,6 +1139,43 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     0xFFFF0C00 (Load/Save and the application's), rebuilt when the base
     mode changes. `DispatchMsgAllClients` makes a dispatcher of
     `LOOPID_AllClients` for the one message.
+
+- **Object system core** (`objsys`, `objquery`, `objremap`; 2026-11-11):
+  - `cObjectSystem` joins the aggregate as `IID_IObjectSystem`, control
+    priority 0x4000, after the property manager (and after the interface
+    at 0x0066EFF8, which `netman.obj` and `simtime.obj` use: most likely
+    `INetManager`). `Init` 0x0042BFC0 reads `obj_min`/`obj_max`
+    (defaults −128/128; `dark.cfg` sets −6144/2048), rounds them out to
+    multiples of 8, allocates the bit array without clearing it (the
+    engine's first reset does), gets the three managers and makes the
+    `Transient` (no inherit) and `Immobile` bool properties (sparse
+    hash). `SymName` is fetched on first use. The mission sub-partition
+    filter (0x1000) claims every object, abstract ones included.
+  - IDs: abstract ones from −1 down (first free bit), concrete ones from
+    the free list, else `++TopObj`. Destroying the top concrete ID
+    lowers `TopObj` instead of freeing it. `BeginCreate` 0x0042C570
+    clones an existing concrete non-donor: archetype from the trait
+    manager, then `CloneObject` (donors except priority 0, then the
+    properties without flag 0x40 that the source has itself). 1.37 goes
+    on with ID 0 when the IDs run out.
+  - Notification order (`notify_obj` 0x0042D920): property, link, trait
+    manager, then the listeners; for a deletion the listeners first.
+  - `Destroy` while locked queues the ID once (S_FALSE); the last
+    `Unlock` destroys the queue and returns S_OK, the others S_FALSE.
+  - Save hides transient objects (unless `save_transients`) and writes
+    `ObjVec` (IDs little-endian). `LoadActiveArray` returns E_FAIL
+    without closing the block when the file's ID space does not fit.
+  - `OBJ_MAP` 0.2: { s32 id, u32 size, name }; older versions 16-byte
+    names. A name not in the gamesys becomes an archetype under
+    "Missing". Only IDs that differ are mapped.
+  - The proxy/host slots (0x80–0x98) are the shared tree's network code;
+    `ObjNetworkCategory` is 0 for Thief's objects, so they take the local
+    paths. `GetCoreProperty(kSymNameProperty)` answers
+    `GetProperty(-1)` the first time (it makes the property but returns
+    the old NULL).
+  - Host test `tests/host/objsys_test.cpp` (ASan/UBSan clean); with
+    `THIEF_ROOT` it loads the `ObjVec` of `dark.gam` (5518 abstract
+    objects) and `miss1.mis` (233 concrete).
 
 ## Open questions
 
