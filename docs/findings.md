@@ -1288,6 +1288,73 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   - Left out for now: `linkprop` (property-backed relations),
     `proplink` (linked properties) and `osetlnkq`; they come with
     their first users.
+- **Trait system** (`traitman`, `traitq`, `trait`, `traisrch`, `donorq`,
+  `trcache`, `traitlnk`, `traitprp`, `traitnul`; 2026-11-11):
+  - The hierarchy is the `MetaProp` relation (flags NoEdit, data
+    `tMetaPropertyPriority`, 4 bytes, AutoCreate), made by
+    `InitTraitRelations` 0x004FA290 with a private source database over
+    `PrioritizedLinksByObj` 0x007E0D0C (each object's links in falling
+    priority) and a private destination database. The archetype link
+    has priority 0, metaproperties positive (searched before the
+    archetype) or negative. 1.37 has no `TermTraitRelations`; the link
+    manager's `End` removes the relation.
+  - `DonorType` (int, array store over the whole object range, flags
+    0xC1) marks donors: 0 archetype, 1 metaproperty; `ObjIsDonor` is
+    `IsRelevant`. `SymName` (flags 0xC1, hash store) names them.
+    Default and every post-load set up the root archetype −1 "Object"
+    and the "MetaProperty" archetype (`CreateBaseArchetype`, so a loaded
+    one is kept; it has no archetype link).
+  - Special priorities (0x80000000 set): highest = first link + 8
+    (default 1024), lowest = `(p·1016 − 1024)/1024` below the last
+    positive one; with 0x40000000 the same below the archetype (−1024
+    default). `RemoveObjMetaPropertyPrioritized` finds the link the
+    same way, or by the exact priority.
+  - Queries: `kTraitQueryDonors` is a `cPriLinkDonorQuery` over obj's
+    MetaProp links (the empty object query, without `IDonorQuery`, when
+    it has none), archetype a single-donor query, descendents the inverse
+    links (abstract-abstract links, partition 0, first). The transitive
+    types (0x80000000) search depth first over the same queries, with no
+    visited set; the archetype and descendent ones start below obj, the
+    donor one with obj itself.
+  - Traits: uninherited (predicate only), inherited (the transitive donor
+    query filtered by the predicate) or cached (the default). 1.37
+    deletes traits through `cBaseTrait`, so the subclass destructors
+    never run and their trait manager and cache references stay; the
+    port does the same.
+  - Donor cache (`IID_IDonorCache`, port GUID 0x318; its own aggregate
+    member, no constraints): 16-byte entries (LRU links, then object,
+    trait, donor and through as 16-bit values) in a hash set on (object,
+    trait), 1024 entries by default (`trait_cache_size`,
+    `trait_cache_flags`). 1.37 has no per-object index: flushing an
+    object walks the LRU list. Concrete objects are cached only with
+    flag 2; while flag 4 (loading) is set nothing is cached. The trait
+    manager's `Notify` sets it on every load and clears it only on a
+    post-load without partition bits.
+  - The cached search (`cCachedTraitQuery`) keeps a frame per open object
+    (object, intrinsic, its `kTraitQueryDonors` query, donor, through),
+    stores each finished frame in the cache and, on a hit, yields the
+    cached donor and goes on only below the direct donor it came through.
+    Port guard: when that direct donor is no longer among the object's
+    donors the frame ends (1.37 would read the object of a finished
+    query).
+  - A MetaProp link birth or death flushes the source and its heirs from
+    the cache and calls the hierarchy listeners (kind 0 added, 1
+    removed). `cCachedTrait::Touch(obj)` flushes only obj's heirs.
+  - Port: `Init`/`End` release the `SymName` reference and the
+    destination database that 1.37 keeps.
+  - Left out: the structure description of the priority
+    (`IStructDescTools`, editor), `bintrait` (inherited links; comes with
+    its first user), `lnktrait` (editor).
+  - Host test `tests/host/trait_test.cpp` (real object system, property,
+    link and trait managers and donor cache; ASan clean) covers the root
+    archetypes, archetype chains, metaproperties and special priorities,
+    every query type, inherited values through cached, uncached and
+    uninherited traits, the cache and the listener messages. With
+    `THIEF_ROOT`, `dark.gam`/`miss1.mis` load 5934 MetaProp links (5552
+    donors: 5434 archetypes, 118 metaproperties), and the `ModelName` and
+    `HitPoints` donors of every object agree with a plain depth-first
+    search in 34506 lookups (cold cache, warm cache, concrete objects
+    cached).
 
 ## Open questions
 

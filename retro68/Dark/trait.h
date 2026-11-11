@@ -1,7 +1,6 @@
 // Thief PPC: src\object\trait.h and traitbas.h: a trait, the inheritance
 // of one property (or link) over the archetype and metaproperty
-// hierarchy, made by ITraitManager::CreateTrait. The trait system is
-// critical-path step 1.5.
+// hierarchy, made by ITraitManager::CreateTrait.
 #ifndef TRAIT_H
 #define TRAIT_H
 

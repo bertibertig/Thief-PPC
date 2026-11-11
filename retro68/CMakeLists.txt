@@ -119,6 +119,7 @@ set(THIEF_GAME_SOURCES
     Dark/bspsphr.cpp
     Dark/dataops.cpp
     Dark/dispatch.cpp
+    Dark/donorq.cpp
     Dark/fcytagdb.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
@@ -187,7 +188,15 @@ set(THIEF_GAME_SOURCES
     Dark/tagdbdat.cpp
     Dark/tagdbkey.cpp
     Dark/texmem.cpp
+    Dark/traisrch.cpp
+    Dark/trait.cpp
     Dark/traitiid.cpp
+    Dark/traitlnk.cpp
+    Dark/traitman.cpp
+    Dark/traitnul.cpp
+    Dark/traitprp.cpp
+    Dark/traitq.cpp
+    Dark/trcache.cpp
     Dark/Unported.cpp
     Dark/UnportedCreatures.cpp
     Dark/UnportedMenu.cpp

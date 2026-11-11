@@ -82,17 +82,20 @@ in the phase sections stay the detailed record.
               6561 links and 6431 data records, as many as the blocks can
               give. The Mac debug build links. `linkprop`, `proplink` and
               `osetlnkq` follow with their first users (traits, 1.8).
-       6. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
-              `traitnul`, `traitprp`, `traitlnk`, `donorq` and the donor
-              cache `trcache` (`IID_IDonorCache`, its own aggregate
-              member); `bintrait` (inherited link queries) needs the link
-              query factories of 5, `lnktrait` is editor only. The
-              trait manager keeps archetypes and metaproperties in the
-              `MetaProp` relation (`ILinkManager::GetRelationNamed`,
-              `IRelation::Listen`, per-object link sets in
-              `traitlnk`'s `MetaPropTable`, priority-sorted link
-              queries), so the link core (5) comes first (analysis and
-              owner's decision 2026-11-11).
+       6. [x] Traits and inheritance (2026-11-11): `trait`,
+              `traitman`, `traitq`, `traisrch`, `traitnul`, `traitprp`,
+              `traitlnk`, `donorq` and the donor cache `trcache`
+              (`IID_IDonorCache`, its own aggregate member; 156
+              functions). One port guard in the cached donor search
+              (findings "Trait system"). Host test
+              `tests/host/trait_test.cpp`, ASan-clean: hierarchy,
+              special priorities, every query type, cached, uncached and
+              uninherited traits; with the game data 5934 MetaProp links
+              load and the `ModelName`/`HitPoints` donors of every object
+              of `dark.gam`/`miss1.mis` match a plain depth-first search.
+              The Mac debug build links. `bintrait` (inherited link
+              queries) follows with its first user; `lnktrait` is editor
+              only.
        7. [ ] `dbfile`, `filevar`, `quest`/`questprp`,
               `DarkPrepLevelForDifficulty`.
        8. [ ] The properties and relations in `dark.gam`/`miss*.mis`
@@ -430,9 +433,9 @@ The stand-in startup loads the mission directly (as thiefref does with
       - The real object system (`objsys`, property and link managers)
         instead of the stand-in reader: critical path 1. Done so far
         (2026-11-11, host-tested, not yet used by the game): the
-        object system core (1.3), the property system (1.4) and the
-        link system (1.5); traits, `dbfile` and the switch of the
-        consumers follow (1.6–1.9).
+        object system core (1.3), the property system (1.4), the
+        link system (1.5) and traits (1.6); `dbfile` and the switch of
+        the consumers follow (1.7–1.9).
 - [x] Black areas in the archery yard at `goto -117,201,6,141,-10,0`
       (2026-11-10, checked on the PowerBook, view `m3_3_dummy` in
       `tests/autotest/m3_3.txt`):
