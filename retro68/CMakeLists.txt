@@ -115,6 +115,7 @@ set(THIEF_GAME_C_SOURCES
 set(THIEF_GAME_SOURCES
     Dark/animlgt.cpp
     Dark/bspsphr.cpp
+    Dark/dataops.cpp
     Dark/dispatch.cpp
     Dark/fcytagdb.cpp
     Dark/gen_bind.cpp
@@ -129,6 +130,7 @@ set(THIEF_GAME_SOURCES
     Dark/motset.cpp
     Dark/movie.cpp
     Dark/namemap.cpp
+    Dark/nameprop.cpp
     Dark/objmodel.cpp
     Dark/objquery.cpp
     Dark/objremap.cpp
@@ -149,13 +151,21 @@ set(THIEF_GAME_SOURCES
     Dark/portdraw.cpp
     Dark/portsurf.cpp
     Dark/portwatr.cpp
+    Dark/property.cpp
+    Dark/propface.cpp
     Dark/propguid.cpp
+    Dark/propman.cpp
+    Dark/propmix.cpp
+    Dark/propnull.cpp
+    Dark/propsave.cpp
+    Dark/propstor.cpp
     Dark/pt_clut.cpp
     Dark/rand.cpp
     Dark/render.cpp
     Dark/rendobj.cpp
     Dark/simtime.cpp
     Dark/sphrcst.cpp
+    Dark/strprop.cpp
     Dark/tagdbdat.cpp
     Dark/tagdbkey.cpp
     Dark/texmem.cpp

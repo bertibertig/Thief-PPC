@@ -18,6 +18,7 @@
 #include "objremap.h"
 #include "osysbase.h"
 #include "playrobj.h"
+#include "propface.h"
 #include "propman.h"
 #include "tagfile.h"
 #include "traitman.h"

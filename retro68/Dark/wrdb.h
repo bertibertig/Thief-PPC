@@ -7,10 +7,7 @@
 #define WRDB_H
 
 #include "lg.h"
-
-struct mxs_vector {
-    float x, y, z;
-};
+#include "matrixs.h"
 
 // A cell boundary or BSP plane: normal·p + plane_constant >= 0 inside.
 struct PortalPlane {

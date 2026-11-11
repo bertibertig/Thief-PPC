@@ -5804,17 +5804,17 @@ address,size,module,category,status,name
 0x004E6590,96,bintrait.obj,game,todo,QueryInheritedLinksSingle
 0x004E65F0,144,bintrait.obj,game,todo,QueryInheritedLinksUncached
 0x004E6680,96,bintrait.obj,game,todo,QueryInheritedLinksSingleUncached
-0x004E66E0,32,dataops.obj,game,todo,"public: virtual long __stdcall cDataOpsTagFile::Read(void *, int)"
-0x004E6700,32,dataops.obj,game,todo,"public: virtual long __stdcall cDataOpsTagFile::Write(void const *, int)"
-0x004E6720,48,dataops.obj,game,todo,"public: virtual long __stdcall cDataOpsTagFile::Seek(enum eDataOpSeek, unsigned long)"
-0x004E6750,16,dataops.obj,game,todo,public: virtual unsigned long __stdcall cDataOpsTagFile::Tell(void)
-0x004E6760,64,dataops.obj,game,todo,public: virtual struct sDatum __stdcall cFixedSizeDataOps::New(void)
-0x004E67A0,48,dataops.obj,game,todo,public: virtual struct sDatum __stdcall cFixedSizeDataOps::CopyNew(struct sDatum)
-0x004E67D0,32,dataops.obj,game,todo,public: virtual long __stdcall cFixedSizeDataOps::Delete(struct sDatum)
-0x004E67F0,48,dataops.obj,game,todo,"public: virtual long __stdcall cFixedSizeDataOps::Copy(struct sDatum *, struct sDatum)"
-0x004E6820,16,dataops.obj,game,todo,public: virtual long __stdcall cFixedSizeDataOps::BlockSize(struct sDatum)
-0x004E6830,112,dataops.obj,game,todo,"public: virtual long __stdcall cFixedSizeDataOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x004E68A0,48,dataops.obj,game,todo,"public: virtual long __stdcall cFixedSizeDataOps::Write(struct sDatum, struct IDataOpsFile *)"
+0x004E66E0,32,dataops.obj,game,reconstructed,"public: virtual long __stdcall cDataOpsTagFile::Read(void *, int)"
+0x004E6700,32,dataops.obj,game,reconstructed,"public: virtual long __stdcall cDataOpsTagFile::Write(void const *, int)"
+0x004E6720,48,dataops.obj,game,reconstructed,"public: virtual long __stdcall cDataOpsTagFile::Seek(enum eDataOpSeek, unsigned long)"
+0x004E6750,16,dataops.obj,game,reconstructed,public: virtual unsigned long __stdcall cDataOpsTagFile::Tell(void)
+0x004E6760,64,dataops.obj,game,reconstructed,public: virtual struct sDatum __stdcall cFixedSizeDataOps::New(void)
+0x004E67A0,48,dataops.obj,game,reconstructed,public: virtual struct sDatum __stdcall cFixedSizeDataOps::CopyNew(struct sDatum)
+0x004E67D0,32,dataops.obj,game,reconstructed,public: virtual long __stdcall cFixedSizeDataOps::Delete(struct sDatum)
+0x004E67F0,48,dataops.obj,game,reconstructed,"public: virtual long __stdcall cFixedSizeDataOps::Copy(struct sDatum *, struct sDatum)"
+0x004E6820,16,dataops.obj,game,reconstructed,public: virtual long __stdcall cFixedSizeDataOps::BlockSize(struct sDatum)
+0x004E6830,112,dataops.obj,game,reconstructed,"public: virtual long __stdcall cFixedSizeDataOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x004E68A0,48,dataops.obj,game,reconstructed,"public: virtual long __stdcall cFixedSizeDataOps::Write(struct sDatum, struct IDataOpsFile *)"
 0x004E68D0,32,link.obj,game,todo,LinkDestroy
 0x004E68F0,32,link.obj,game,todo,LinkQuery
 0x004E6910,96,link.obj,game,todo,LinkDestroyMany
@@ -6177,212 +6177,212 @@ address,size,module,category,status,name
 0x004F0A30,48,relnull.obj,game,todo,"public: virtual struct ILinkQuery * __stdcall cNullRelation::Query(int, int) const"
 0x004F0A60,16,relnull.obj,game,todo,"public: virtual long __stdcall cNullRelation::Listen(unsigned long, void (__stdcall *)(struct sRelationListenMsg *, void *), void *)"
 0x004F0A70,176,prcniter.obj,game,todo,private: int __thiscall cConcreteIter::RawNext(int *)
-0x004F0B20,256,property.obj,game,todo,"public: long __thiscall cStoredProperty::QI(struct IUnknown *, struct _GUID const &, void **)"
-0x004F0C20,16,property.obj,game,todo,public: virtual struct sPropTimeStats * __stdcall cStoredPropertyStats::GetTimeStats(void)
-0x004F0C30,0,property.obj,game,todo,public: virtual void * __thiscall cStoredPropertyStats::`vector deleting dtor'(unsigned int)
-0x004F0C30,32,property.obj,game,todo,public: virtual void * __thiscall cStoredPropertyStats::`scalar deleting dtor'(unsigned int)
-0x004F0C50,64,property.obj,game,todo,protected: __thiscall cPropertyBase::cPropertyBase(struct sPropertyDesc const *)
-0x004F0C90,0,property.obj,game,todo,public: virtual void * __thiscall cPropertyBase::`vector deleting dtor'(unsigned int)
-0x004F0C90,32,property.obj,game,todo,public: virtual void * __thiscall cPropertyBase::`scalar deleting dtor'(unsigned int)
-0x004F0CB0,160,property.obj,game,todo,"protected: __thiscall cStoredProperty::cStoredProperty(struct sPropertyDesc const *, struct IPropertyStore *)"
-0x004F0D50,0,property.obj,game,todo,public: virtual void * __thiscall cStoredProperty::`vector deleting dtor'(unsigned int)
-0x004F0D50,32,property.obj,game,todo,public: virtual void * __thiscall cStoredProperty::`scalar deleting dtor'(unsigned int)
-0x004F0D70,208,property.obj,game,todo,public: virtual __thiscall cPropertyBase::~cPropertyBase(void)
-0x004F0E40,160,property.obj,game,todo,public: virtual __thiscall cStoredProperty::~cStoredProperty(void)
-0x004F0EE0,32,property.obj,game,todo,"public: void __thiscall cPropertyBase::Notify(unsigned long, void *)"
-0x004F0F00,432,property.obj,game,todo,"public: void __thiscall cStoredProperty::Notify(unsigned long, void *)"
-0x004F10B0,160,property.obj,game,todo,"public: struct PropListenerHandle__* __thiscall cPropertyBase::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
-0x004F1150,224,property.obj,game,todo,public: void __thiscall cPropertyBase::Unlisten(struct PropListenerHandle__*)
-0x004F1230,48,property.obj,game,todo,"public: struct PropListenerHandle__* __thiscall cStoredProperty::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
-0x004F1260,160,property.obj,game,todo,"public: void __thiscall cPropertyBase::CallListeners(unsigned long, int, struct sDatum, int)"
-0x004F1300,80,property.obj,game,todo,"protected: void __thiscall cStoredProperty::CallListeners(unsigned long, int, struct sDatum, int)"
-0x004F1350,192,property.obj,game,todo,public: long __thiscall cStoredProperty::Create(int)
-0x004F1410,192,property.obj,game,todo,"public: long __thiscall cStoredProperty::Copy(int, int)"
-0x004F14D0,96,property.obj,game,todo,"public: long __thiscall cStoredProperty::Set(int, struct sDatum)"
-0x004F1530,96,property.obj,game,todo,"public: int __thiscall cStoredProperty::Touch(int, struct sDatum *)"
-0x004F1590,128,property.obj,game,todo,public: long __thiscall cStoredProperty::Delete(int)
-0x004F1610,32,property.obj,game,todo,public: int __thiscall cStoredProperty::GetDonor(int) const
-0x004F1630,112,property.obj,game,todo,public: void __thiscall cStoredProperty::SetStore(struct IPropertyStore *)
-0x004F16A0,48,property.obj,game,todo,public: void __thiscall cPropertyBase::CreateEditor(struct IProperty *)
-0x004F16D0,32,property.obj,game,todo,"int __cdecl PropTraitPred(int, void *)"
-0x004F16F0,176,property.obj,game,todo,protected: void __thiscall cStoredProperty::InitTraits(void)
-0x004F17A0,464,property.obj,game,todo,public: void __thiscall cPropertyBase::CompileConstraints(void)
-0x004F1970,128,property.obj,game,todo,public: void __thiscall cPropertyBase::EnforceRequirements(int)
-0x004F19F0,128,property.obj,game,todo,public: void __thiscall cPropertyBase::EnforceImplications(int)
-0x004F1A70,96,property.obj,game,todo,public: void __thiscall cStoredProperty::SetRebuildConcretes(int)
-0x004F1AD0,128,property.obj,game,todo,public: void __thiscall cStoredProperty::RebuildOneConcrete(int)
-0x004F1B50,96,property.obj,game,todo,public: void __thiscall cStoredProperty::RebuildConcretes(int)
-0x004F1BB0,64,property.obj,game,todo,"public: static void __stdcall cStoredProperty::RebuildHierarchyListener(struct sHierarchyMsg const *, void *)"
-0x004F1BF0,128,property.obj,game,todo,"public: virtual void __thiscall cStoredProperty::OnListenMsg(unsigned long, int, union uPropListenerValue)"
-0x004F1C70,48,property.obj,game,todo,GetPropertyNamed
+0x004F0B20,256,property.obj,game,reconstructed,"public: long __thiscall cStoredProperty::QI(struct IUnknown *, struct _GUID const &, void **)"
+0x004F0C20,16,property.obj,game,skip?,public: virtual struct sPropTimeStats * __stdcall cStoredPropertyStats::GetTimeStats(void)
+0x004F0C30,0,property.obj,game,skip?,public: virtual void * __thiscall cStoredPropertyStats::`vector deleting dtor'(unsigned int)
+0x004F0C30,32,property.obj,game,skip?,public: virtual void * __thiscall cStoredPropertyStats::`scalar deleting dtor'(unsigned int)
+0x004F0C50,64,property.obj,game,reconstructed,protected: __thiscall cPropertyBase::cPropertyBase(struct sPropertyDesc const *)
+0x004F0C90,0,property.obj,game,reconstructed,public: virtual void * __thiscall cPropertyBase::`vector deleting dtor'(unsigned int)
+0x004F0C90,32,property.obj,game,reconstructed,public: virtual void * __thiscall cPropertyBase::`scalar deleting dtor'(unsigned int)
+0x004F0CB0,160,property.obj,game,reconstructed,"protected: __thiscall cStoredProperty::cStoredProperty(struct sPropertyDesc const *, struct IPropertyStore *)"
+0x004F0D50,0,property.obj,game,reconstructed,public: virtual void * __thiscall cStoredProperty::`vector deleting dtor'(unsigned int)
+0x004F0D50,32,property.obj,game,reconstructed,public: virtual void * __thiscall cStoredProperty::`scalar deleting dtor'(unsigned int)
+0x004F0D70,208,property.obj,game,reconstructed,public: virtual __thiscall cPropertyBase::~cPropertyBase(void)
+0x004F0E40,160,property.obj,game,reconstructed,public: virtual __thiscall cStoredProperty::~cStoredProperty(void)
+0x004F0EE0,32,property.obj,game,reconstructed,"public: void __thiscall cPropertyBase::Notify(unsigned long, void *)"
+0x004F0F00,432,property.obj,game,reconstructed,"public: void __thiscall cStoredProperty::Notify(unsigned long, void *)"
+0x004F10B0,160,property.obj,game,reconstructed,"public: struct PropListenerHandle__* __thiscall cPropertyBase::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
+0x004F1150,224,property.obj,game,reconstructed,public: void __thiscall cPropertyBase::Unlisten(struct PropListenerHandle__*)
+0x004F1230,48,property.obj,game,reconstructed,"public: struct PropListenerHandle__* __thiscall cStoredProperty::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
+0x004F1260,160,property.obj,game,reconstructed,"public: void __thiscall cPropertyBase::CallListeners(unsigned long, int, struct sDatum, int)"
+0x004F1300,80,property.obj,game,reconstructed,"protected: void __thiscall cStoredProperty::CallListeners(unsigned long, int, struct sDatum, int)"
+0x004F1350,192,property.obj,game,reconstructed,public: long __thiscall cStoredProperty::Create(int)
+0x004F1410,192,property.obj,game,reconstructed,"public: long __thiscall cStoredProperty::Copy(int, int)"
+0x004F14D0,96,property.obj,game,reconstructed,"public: long __thiscall cStoredProperty::Set(int, struct sDatum)"
+0x004F1530,96,property.obj,game,reconstructed,"public: int __thiscall cStoredProperty::Touch(int, struct sDatum *)"
+0x004F1590,128,property.obj,game,reconstructed,public: long __thiscall cStoredProperty::Delete(int)
+0x004F1610,32,property.obj,game,reconstructed,public: int __thiscall cStoredProperty::GetDonor(int) const
+0x004F1630,112,property.obj,game,reconstructed,public: void __thiscall cStoredProperty::SetStore(struct IPropertyStore *)
+0x004F16A0,48,property.obj,game,skip?,public: void __thiscall cPropertyBase::CreateEditor(struct IProperty *)
+0x004F16D0,32,property.obj,game,reconstructed,"int __cdecl PropTraitPred(int, void *)"
+0x004F16F0,176,property.obj,game,reconstructed,protected: void __thiscall cStoredProperty::InitTraits(void)
+0x004F17A0,464,property.obj,game,reconstructed,public: void __thiscall cPropertyBase::CompileConstraints(void)
+0x004F1970,128,property.obj,game,reconstructed,public: void __thiscall cPropertyBase::EnforceRequirements(int)
+0x004F19F0,128,property.obj,game,reconstructed,public: void __thiscall cPropertyBase::EnforceImplications(int)
+0x004F1A70,96,property.obj,game,reconstructed,public: void __thiscall cStoredProperty::SetRebuildConcretes(int)
+0x004F1AD0,128,property.obj,game,reconstructed,public: void __thiscall cStoredProperty::RebuildOneConcrete(int)
+0x004F1B50,96,property.obj,game,reconstructed,public: void __thiscall cStoredProperty::RebuildConcretes(int)
+0x004F1BB0,64,property.obj,game,reconstructed,"public: static void __stdcall cStoredProperty::RebuildHierarchyListener(struct sHierarchyMsg const *, void *)"
+0x004F1BF0,128,property.obj,game,reconstructed,"public: virtual void __thiscall cStoredProperty::OnListenMsg(unsigned long, int, union uPropListenerValue)"
+0x004F1C70,48,property.obj,game,reconstructed,GetPropertyNamed
 0x004F1CA0,64,property.obj,game,todo,_GetProperty
 0x004F1CE0,64,property.obj,game,todo,_GetPropertyNamed
-0x004F1D20,128,property.obj,game,todo,PropBlameName
-0x004F1DA0,208,propface.obj,game,todo,CreateBoolProperty
-0x004F1F30,208,propface.obj,game,todo,CreateIntProperty
-0x004F2000,208,propface.obj,game,todo,CreateIntPropertyFromStore
-0x004F20D0,240,propface.obj,game,todo,CreateIntegralProperty
-0x004F21C0,16,propface.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cIntegralProperty::DescribeType(void) const
-0x004F21D0,208,propface.obj,game,todo,CreateFloatProperty
-0x004F22A0,16,propface.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cGenericFloatProperty::DescribeType(void) const
-0x004F22B0,0,propface.obj,game,todo,public: virtual void * __thiscall cGenericFloatProperty::`vector deleting dtor'(unsigned int)
-0x004F22B0,240,propface.obj,game,todo,public: virtual void * __thiscall cGenericFloatProperty::`scalar deleting dtor'(unsigned int)
-0x004F2400,208,propface.obj,game,todo,CreateLabelProperty
-0x004F2530,208,propface.obj,game,todo,CreateVectorProperty
-0x004F2600,16,propface.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cGenericVectorProperty::DescribeType(void) const
-0x004F2610,176,propface.obj,game,todo,PropertyInterfacesInit
-0x004F26C0,48,propface.obj,game,todo,"public: virtual long __stdcall cGenericProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, float>::Set(int, float)"
-0x004F26F0,48,propface.obj,game,todo,"public: virtual int __stdcall cGenericProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, float>::TouchValue(int, float)"
-0x004F2720,16,propface.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::DescribeType(void) const"
-0x004F2730,128,propface.obj,game,todo,"public: virtual long __stdcall cProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::QueryInterface(struct _GUID const &, void **)"
-0x004F27B0,96,propface.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, 0>::QueryInterface(struct _GUID const &, void **)"
-0x004F2810,0,propface.obj,game,todo,"public: virtual void * __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::`vector deleting dtor'(unsigned int)"
-0x004F2810,32,propface.obj,game,todo,"public: virtual void * __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::`scalar deleting dtor'(unsigned int)"
-0x004F2830,0,propface.obj,game,todo,"public: virtual void * __thiscall cGenericProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty, struct mxs_vector *>::`vector deleting dtor'(unsigned int)"
-0x004F2830,144,propface.obj,game,todo,"public: virtual void * __thiscall cGenericProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty, struct mxs_vector *>::`scalar deleting dtor'(unsigned int)"
-0x004F28C0,16,propface.obj,game,todo,"public: __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>(void)"
-0x004F28D0,16,propface.obj,game,todo,"public: __thiscall cUnknownProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty>::cUnknownProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty>(void)"
-0x004F28E0,16,propface.obj,game,todo,[thunk]: public: virtual void * __thiscall cGenericVectorProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x004F28F0,16,propface.obj,game,todo,[thunk]: public: virtual void * __thiscall cGenericFloatProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x004F2900,432,propstor.obj,game,todo,"struct IPropertyStore * __cdecl CreateGenericPropertyStore(unsigned long, struct IDataOps *)"
-0x004F2AB0,64,propstor.obj,game,todo,public: virtual long __stdcall cGenericHashPropertyStore::SetOps(struct IDataOps *)
-0x004F2AF0,0,propstor.obj,game,todo,public: virtual void * __thiscall cGenericHashPropertyStore::`vector deleting dtor'(unsigned int)
-0x004F2AF0,112,propstor.obj,game,todo,public: virtual void * __thiscall cGenericHashPropertyStore::`scalar deleting dtor'(unsigned int)
-0x004F2B60,32,propstor.obj,game,todo,public: __thiscall cPropertyStore<class cDelegatingDataOps>::cPropertyStore<class cDelegatingDataOps>(void)
-0x004F2B80,0,propstor.obj,game,todo,public: virtual void * __thiscall cGenericListPropertyStore::`vector deleting dtor'(unsigned int)
-0x004F2B80,144,propstor.obj,game,todo,public: virtual void * __thiscall cGenericListPropertyStore::`scalar deleting dtor'(unsigned int)
-0x004F2C10,16,propstor.obj,game,todo,public: __thiscall cSimpleDataOps::cSimpleDataOps(void)
-0x004F2C20,16,propstor.obj,game,todo,public: static class cObjPropDatumHashTable & __cdecl cObjPropDatumHashTable::DefaultTable(void)
-0x004F2C30,16,propstor.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cHashPropertyStore<class cDelegatingDataOps>::Describe(void) const
-0x004F2C40,592,propstor.obj,game,todo,public: virtual struct sDatum __stdcall cHashPropertyStore<class cDelegatingDataOps>::Create(int)
-0x004F2E90,384,propstor.obj,game,todo,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Delete(int)
-0x004F3010,160,propstor.obj,game,todo,public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::Relevant(int) const
-0x004F30B0,224,propstor.obj,game,todo,"public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::Get(int, struct sDatum *) const"
-0x004F3190,608,propstor.obj,game,todo,"public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
-0x004F33F0,480,propstor.obj,game,todo,"public: virtual struct sDatum __stdcall cHashPropertyStore<class cDelegatingDataOps>::Copy(int, int)"
-0x004F35D0,368,propstor.obj,game,todo,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Reset(void)
-0x004F3740,64,propstor.obj,game,todo,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::IterStart(struct sPropertyObjIter *) const
-0x004F3780,176,propstor.obj,game,todo,"public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
-0x004F3830,16,propstor.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Describe(void) const
-0x004F3840,656,propstor.obj,game,todo,public: virtual struct sDatum __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Create(int)
-0x004F3AD0,448,propstor.obj,game,todo,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Delete(int)
-0x004F3C90,208,propstor.obj,game,todo,public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Relevant(int) const
-0x004F3D60,272,propstor.obj,game,todo,"public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Get(int, struct sDatum *) const"
-0x004F3E70,704,propstor.obj,game,todo,"public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
-0x004F4130,432,propstor.obj,game,todo,"public: virtual struct sDatum __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Copy(int, int)"
-0x004F42E0,400,propstor.obj,game,todo,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Reset(void)
-0x004F4470,64,propstor.obj,game,todo,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::IterStart(struct sPropertyObjIter *) const
-0x004F44B0,320,propstor.obj,game,todo,"public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
-0x004F45F0,16,propstor.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cListPropertyStore<class cDelegatingDataOps>::Describe(void) const
-0x004F4600,192,propstor.obj,game,todo,"public: __thiscall cArrayPropertyStore<class cDelegatingDataOps>::cArrayPropertyStore<class cDelegatingDataOps>(int, int)"
-0x004F46C0,16,propstor.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Describe(void) const
-0x004F46D0,144,propstor.obj,game,todo,public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Delete(int)
-0x004F4760,160,propstor.obj,game,todo,"public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
-0x004F4800,128,propstor.obj,game,todo,public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Reset(void)
-0x004F4880,0,propstor.obj,game,todo,public: virtual void * __thiscall cSparseHashPropertyStore<class cDelegatingDataOps>::`vector deleting dtor'(unsigned int)
-0x004F4880,80,propstor.obj,game,todo,public: virtual void * __thiscall cSparseHashPropertyStore<class cDelegatingDataOps>::`scalar deleting dtor'(unsigned int)
-0x004F48D0,0,propstor.obj,game,todo,public: virtual void * __thiscall cArrayPropertyStore<class cDelegatingDataOps>::`vector deleting dtor'(unsigned int)
-0x004F48D0,112,propstor.obj,game,todo,public: virtual void * __thiscall cArrayPropertyStore<class cDelegatingDataOps>::`scalar deleting dtor'(unsigned int)
-0x004F4940,544,propstor.obj,game,todo,"protected: short __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Grow(int)"
-0x004F4B60,192,propstor.obj,game,todo,"public: __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::cHashTable<int, struct sDatum, class cHashFunctions>(int)"
-0x004F4C20,48,propstor.obj,game,todo,"public: virtual __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::~cHashTable<int, struct sDatum, class cHashFunctions>(void)"
-0x004F4C50,704,propstor.obj,game,todo,"public: int __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Set(int const &, struct sDatum const &)"
-0x004F4F10,720,propstor.obj,game,todo,"public: short __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Insert(int const &, struct sDatum const &)"
-0x004F51E0,192,propstor.obj,game,todo,"public: void __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Clear(int)"
-0x004F52A0,208,propstor.obj,game,todo,"private: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Lookup(struct sObjPropPair const &, struct sDatum &) const"
-0x004F5370,112,propstor.obj,game,todo,"protected: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::find_index(struct sObjPropPair const &) const"
-0x004F53E0,192,propstor.obj,game,todo,"protected: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::find_elem(struct sObjPropPair const &, int *) const"
-0x004F54A0,560,propstor.obj,game,todo,"protected: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Grow(int)"
-0x004F56D0,176,propstor.obj,game,todo,"public: __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>(int)"
-0x004F5780,48,propstor.obj,game,todo,"public: virtual __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::~cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>(void)"
-0x004F57B0,672,propstor.obj,game,todo,"public: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Set(struct sObjPropPair const &, struct sDatum const &)"
-0x004F5A50,688,propstor.obj,game,todo,"public: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Insert(struct sObjPropPair const &, struct sDatum const &)"
-0x004F5D00,208,propstor.obj,game,todo,"public: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Delete(struct sObjPropPair const &)"
-0x004F5DD0,48,propstor.obj,game,todo,"public: class cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs> __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Iter(void) const"
-0x004F5E00,96,propstor.obj,game,todo,"public: struct sObjPropPair const & __thiscall cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Key(void)"
-0x004F5E60,80,propstor.obj,game,todo,"public: struct sDatum const & __thiscall cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Value(void)"
-0x004F5EB0,32,propstor.obj,game,todo,"public: int const & __thiscall cHashIter<int, struct sDatum, class cHashFunctions>::Key(void)"
-0x004F5ED0,80,propstor.obj,game,todo,"public: struct sDatum const & __thiscall cHashIter<int, struct sDatum, class cHashFunctions>::Value(void)"
-0x004F5F20,0,propstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::`vector deleting dtor'(unsigned int)"
-0x004F5F20,64,propstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::`scalar deleting dtor'(unsigned int)"
-0x004F5F60,32,propstor.obj,game,todo,"public: __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Elem::Elem(void)"
-0x004F5F80,0,propstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::`vector deleting dtor'(unsigned int)"
-0x004F5F80,64,propstor.obj,game,todo,"public: virtual void * __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::`scalar deleting dtor'(unsigned int)"
-0x004F5FC0,32,propman.obj,game,todo,private: virtual long __stdcall cPropertyManager::cComplexAggregateControl::Init(void)
-0x004F5FE0,32,propman.obj,game,todo,private: virtual long __stdcall cPropertyManager::cComplexAggregateControl::End(void)
-0x004F6000,48,propman.obj,game,todo,private: virtual unsigned long __stdcall cPropertyManager::cComplexAggregateControl::Release(void)
-0x004F6030,272,propman.obj,game,todo,public: __thiscall cPropertyManager::cPropertyManager(struct IUnknown *)
-0x004F6140,16,propman.obj,game,todo,public: virtual struct tHashSetKey__* __thiscall cPropertyManager::cPropertyTable::GetKey(struct tHashSetNode__*) const
-0x004F6150,0,propman.obj,game,todo,public: virtual void * __thiscall cPropertyManager::`vector deleting dtor'(unsigned int)
-0x004F6150,32,propman.obj,game,todo,public: virtual void * __thiscall cPropertyManager::`scalar deleting dtor'(unsigned int)
-0x004F6170,64,propman.obj,game,todo,public: virtual __thiscall cPropertyManager::~cPropertyManager(void)
-0x004F61B0,64,propman.obj,game,todo,private: long __thiscall cPropertyManager::Init(void)
-0x004F61F0,0,propman.obj,game,todo,public: virtual void * __thiscall cObjPropDatumHashTable::`vector deleting dtor'(unsigned int)
-0x004F61F0,32,propman.obj,game,todo,public: virtual void * __thiscall cObjPropDatumHashTable::`scalar deleting dtor'(unsigned int)
-0x004F6210,240,propman.obj,game,todo,private: long __thiscall cPropertyManager::End(void)
-0x004F6300,192,propman.obj,game,todo,private: int __thiscall cPropertyManager::AddPropertyBase(struct IProperty *)
-0x004F63C0,112,propman.obj,game,todo,"public: virtual int __stdcall cPropertyManager::AddProperty(struct IProperty *, int *)"
-0x004F6430,272,propman.obj,game,todo,public: virtual int __stdcall cPropertyManager::DelProperty(struct IProperty *)
-0x004F6540,112,propman.obj,game,todo,public: struct IProperty * __thiscall cPropertyManager::ByName(char const *) const
-0x004F65B0,80,propman.obj,game,todo,public: struct IProperty * __thiscall cPropertyManager::ByID(int) const
-0x004F6600,32,propman.obj,game,todo,public: virtual struct IProperty * __stdcall cPropertyManager::GetPropertyNamed(char const *) const
-0x004F6620,32,propman.obj,game,todo,public: virtual struct IProperty * __stdcall cPropertyManager::GetProperty(int) const
-0x004F6640,64,propman.obj,game,todo,public: virtual long __stdcall cPropertyManager::BeginIter(struct sPropertyIter *)
-0x004F6680,144,propman.obj,game,todo,public: virtual struct IProperty * __stdcall cPropertyManager::NextIter(struct sPropertyIter *)
-0x004F6710,96,propman.obj,game,todo,"public: virtual long __stdcall cPropertyManager::Notify(unsigned long, void *)"
-0x004F6770,240,propman.obj,game,todo,private: void __thiscall ConstrainedPropertySorter::ExpandNode(int)
-0x004F6860,256,propman.obj,game,todo,private: void __thiscall ConstrainedPropertySorter::DoSort(void)
-0x004F6960,80,propman.obj,game,todo,PropertyManagerCreate
-0x004F69B0,32,propman.obj,game,todo,"public: __thiscall cHashSet<struct IProperty *, char const *, class cCaselessStringHashFuncs>::cHashSet<struct IProperty *, char const *, class cCaselessStringHashFuncs>(unsigned int)"
-0x004F69D0,80,propmix.obj,game,todo,"public: __thiscall cMixedPropertyStore::cMixedPropertyStore(struct IPropertyStore *, struct IPropertyStore *)"
-0x004F6A20,0,propmix.obj,game,todo,public: virtual void * __thiscall cMixedPropertyStore::`vector deleting dtor'(unsigned int)
-0x004F6A20,32,propmix.obj,game,todo,public: virtual void * __thiscall cMixedPropertyStore::`scalar deleting dtor'(unsigned int)
-0x004F6A40,64,propmix.obj,game,todo,public: virtual __thiscall cMixedPropertyStore::~cMixedPropertyStore(void)
-0x004F6A80,16,propmix.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cMixedPropertyStore::Describe(void) const
-0x004F6A90,48,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::SetID(int)
-0x004F6AC0,48,propmix.obj,game,todo,public: virtual struct sDatum __stdcall cMixedPropertyStore::Create(int)
-0x004F6AF0,32,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::Delete(int)
-0x004F6B10,32,propmix.obj,game,todo,public: virtual int __stdcall cMixedPropertyStore::Relevant(int) const
-0x004F6B30,48,propmix.obj,game,todo,"public: virtual int __stdcall cMixedPropertyStore::Get(int, struct sDatum *) const"
-0x004F6B60,48,propmix.obj,game,todo,"public: virtual long __stdcall cMixedPropertyStore::Set(int, struct sDatum)"
-0x004F6B90,80,propmix.obj,game,todo,"public: virtual struct sDatum __stdcall cMixedPropertyStore::Copy(int, int)"
-0x004F6BE0,32,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::Reset(void)
-0x004F6C00,48,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::IterStart(struct sPropertyObjIter *) const
-0x004F6C30,128,propmix.obj,game,todo,"public: virtual int __stdcall cMixedPropertyStore::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
-0x004F6CB0,32,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::IterStop(struct sPropertyObjIter *) const
-0x004F6CD0,48,propmix.obj,game,todo,"public: virtual int __stdcall cMixedPropertyStore::GetCopy(int, struct sDatum *)"
-0x004F6D00,48,propmix.obj,game,todo,"public: virtual long __stdcall cMixedPropertyStore::ReleaseCopy(int, struct sDatum)"
-0x004F6D30,16,propmix.obj,game,todo,public: virtual int __stdcall cMixedPropertyStore::WriteVersion(void)
-0x004F6D40,48,propmix.obj,game,todo,"public: virtual long __stdcall cMixedPropertyStore::WriteObj(int, struct IDataOpsFile *)"
-0x004F6D70,48,propmix.obj,game,todo,"public: virtual long __stdcall cMixedPropertyStore::ReadObj(int, struct IDataOpsFile *, int)"
-0x004F6DA0,16,propmix.obj,game,todo,public: virtual struct IDataOps * __stdcall cMixedPropertyStore::GetOps(void)
-0x004F6DB0,48,propmix.obj,game,todo,public: virtual long __stdcall cMixedPropertyStore::SetOps(struct IDataOps *)
-0x004F6DE0,96,propnull.obj,game,todo,"public: virtual long __stdcall cNullProperty::QueryInterface(struct _GUID const &, void **)"
-0x004F6E40,16,propnull.obj,game,todo,public: virtual struct sPropertyDesc const * __stdcall cNullProperty::Describe(void) const
-0x004F6E50,16,propnull.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cNullProperty::DescribeType(void) const
-0x004F6E60,16,propnull.obj,game,todo,public: virtual int __stdcall cNullProperty::GetID(void) const
-0x004F6E70,16,propnull.obj,game,todo,public: virtual long __stdcall cNullProperty::Create(int)
-0x004F6E80,16,propnull.obj,game,todo,"public: virtual long __stdcall cNullProperty::Copy(int, int)"
-0x004F6E90,16,propnull.obj,game,todo,"public: virtual void __stdcall cNullProperty::Notify(unsigned long, void *)"
-0x004F6EA0,16,propnull.obj,game,todo,public: virtual int __stdcall cNullProperty::IsRelevant(int) const
-0x004F6EB0,16,propnull.obj,game,todo,"public: virtual struct PropListenerHandle__* __stdcall cNullProperty::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
-0x004F6EC0,16,propnull.obj,game,todo,public: virtual void __stdcall cNullProperty::IterStart(struct sPropertyObjIter *) const
-0x004F6ED0,16,propnull.obj,game,todo,"public: virtual int __stdcall cNullProperty::IterNext(struct sPropertyObjIter *, int *) const"
+0x004F1D20,128,property.obj,game,skip?,PropBlameName
+0x004F1DA0,208,propface.obj,game,reconstructed,CreateBoolProperty
+0x004F1F30,208,propface.obj,game,reconstructed,CreateIntProperty
+0x004F2000,208,propface.obj,game,reconstructed,CreateIntPropertyFromStore
+0x004F20D0,240,propface.obj,game,reconstructed,CreateIntegralProperty
+0x004F21C0,16,propface.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cIntegralProperty::DescribeType(void) const
+0x004F21D0,208,propface.obj,game,reconstructed,CreateFloatProperty
+0x004F22A0,16,propface.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cGenericFloatProperty::DescribeType(void) const
+0x004F22B0,0,propface.obj,game,reconstructed,public: virtual void * __thiscall cGenericFloatProperty::`vector deleting dtor'(unsigned int)
+0x004F22B0,240,propface.obj,game,reconstructed,public: virtual void * __thiscall cGenericFloatProperty::`scalar deleting dtor'(unsigned int)
+0x004F2400,208,propface.obj,game,reconstructed,CreateLabelProperty
+0x004F2530,208,propface.obj,game,reconstructed,CreateVectorProperty
+0x004F2600,16,propface.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cGenericVectorProperty::DescribeType(void) const
+0x004F2610,176,propface.obj,game,reconstructed,PropertyInterfacesInit
+0x004F26C0,48,propface.obj,game,reconstructed,"public: virtual long __stdcall cGenericProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, float>::Set(int, float)"
+0x004F26F0,48,propface.obj,game,reconstructed,"public: virtual int __stdcall cGenericProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, float>::TouchValue(int, float)"
+0x004F2720,16,propface.obj,game,reconstructed,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::DescribeType(void) const"
+0x004F2730,128,propface.obj,game,reconstructed,"public: virtual long __stdcall cProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::QueryInterface(struct _GUID const &, void **)"
+0x004F27B0,96,propface.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IFloatProperty, &struct _GUID const IID_IFloatProperty, 0>::QueryInterface(struct _GUID const &, void **)"
+0x004F2810,0,propface.obj,game,reconstructed,"public: virtual void * __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::`vector deleting dtor'(unsigned int)"
+0x004F2810,32,propface.obj,game,reconstructed,"public: virtual void * __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::`scalar deleting dtor'(unsigned int)"
+0x004F2830,0,propface.obj,game,reconstructed,"public: virtual void * __thiscall cGenericProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty, struct mxs_vector *>::`vector deleting dtor'(unsigned int)"
+0x004F2830,144,propface.obj,game,reconstructed,"public: virtual void * __thiscall cGenericProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty, struct mxs_vector *>::`scalar deleting dtor'(unsigned int)"
+0x004F28C0,16,propface.obj,game,reconstructed,"public: __thiscall cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>::cUnknownProperty<struct IFloatProperty, &struct _GUID const IID_IFloatProperty>(void)"
+0x004F28D0,16,propface.obj,game,reconstructed,"public: __thiscall cUnknownProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty>::cUnknownProperty<struct IVectorProperty, &struct _GUID const IID_IVectorProperty>(void)"
+0x004F28E0,16,propface.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cGenericVectorProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x004F28F0,16,propface.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cGenericFloatProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x004F2900,432,propstor.obj,game,reconstructed,"struct IPropertyStore * __cdecl CreateGenericPropertyStore(unsigned long, struct IDataOps *)"
+0x004F2AB0,64,propstor.obj,game,reconstructed,public: virtual long __stdcall cGenericHashPropertyStore::SetOps(struct IDataOps *)
+0x004F2AF0,0,propstor.obj,game,reconstructed,public: virtual void * __thiscall cGenericHashPropertyStore::`vector deleting dtor'(unsigned int)
+0x004F2AF0,112,propstor.obj,game,reconstructed,public: virtual void * __thiscall cGenericHashPropertyStore::`scalar deleting dtor'(unsigned int)
+0x004F2B60,32,propstor.obj,game,reconstructed,public: __thiscall cPropertyStore<class cDelegatingDataOps>::cPropertyStore<class cDelegatingDataOps>(void)
+0x004F2B80,0,propstor.obj,game,reconstructed,public: virtual void * __thiscall cGenericListPropertyStore::`vector deleting dtor'(unsigned int)
+0x004F2B80,144,propstor.obj,game,reconstructed,public: virtual void * __thiscall cGenericListPropertyStore::`scalar deleting dtor'(unsigned int)
+0x004F2C10,16,propstor.obj,game,reconstructed,public: __thiscall cSimpleDataOps::cSimpleDataOps(void)
+0x004F2C20,16,propstor.obj,game,reconstructed,public: static class cObjPropDatumHashTable & __cdecl cObjPropDatumHashTable::DefaultTable(void)
+0x004F2C30,16,propstor.obj,game,reconstructed,public: virtual struct sPropertyStoreDesc const * __stdcall cHashPropertyStore<class cDelegatingDataOps>::Describe(void) const
+0x004F2C40,592,propstor.obj,game,reconstructed,public: virtual struct sDatum __stdcall cHashPropertyStore<class cDelegatingDataOps>::Create(int)
+0x004F2E90,384,propstor.obj,game,reconstructed,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Delete(int)
+0x004F3010,160,propstor.obj,game,reconstructed,public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::Relevant(int) const
+0x004F30B0,224,propstor.obj,game,reconstructed,"public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::Get(int, struct sDatum *) const"
+0x004F3190,608,propstor.obj,game,reconstructed,"public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
+0x004F33F0,480,propstor.obj,game,reconstructed,"public: virtual struct sDatum __stdcall cHashPropertyStore<class cDelegatingDataOps>::Copy(int, int)"
+0x004F35D0,368,propstor.obj,game,reconstructed,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::Reset(void)
+0x004F3740,64,propstor.obj,game,reconstructed,public: virtual long __stdcall cHashPropertyStore<class cDelegatingDataOps>::IterStart(struct sPropertyObjIter *) const
+0x004F3780,176,propstor.obj,game,reconstructed,"public: virtual int __stdcall cHashPropertyStore<class cDelegatingDataOps>::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
+0x004F3830,16,propstor.obj,game,reconstructed,public: virtual struct sPropertyStoreDesc const * __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Describe(void) const
+0x004F3840,656,propstor.obj,game,reconstructed,public: virtual struct sDatum __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Create(int)
+0x004F3AD0,448,propstor.obj,game,reconstructed,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Delete(int)
+0x004F3C90,208,propstor.obj,game,reconstructed,public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Relevant(int) const
+0x004F3D60,272,propstor.obj,game,reconstructed,"public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Get(int, struct sDatum *) const"
+0x004F3E70,704,propstor.obj,game,reconstructed,"public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
+0x004F4130,432,propstor.obj,game,reconstructed,"public: virtual struct sDatum __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Copy(int, int)"
+0x004F42E0,400,propstor.obj,game,reconstructed,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::Reset(void)
+0x004F4470,64,propstor.obj,game,reconstructed,public: virtual long __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::IterStart(struct sPropertyObjIter *) const
+0x004F44B0,320,propstor.obj,game,reconstructed,"public: virtual int __stdcall cSparseHashPropertyStore<class cDelegatingDataOps>::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
+0x004F45F0,16,propstor.obj,game,reconstructed,public: virtual struct sPropertyStoreDesc const * __stdcall cListPropertyStore<class cDelegatingDataOps>::Describe(void) const
+0x004F4600,192,propstor.obj,game,reconstructed,"public: __thiscall cArrayPropertyStore<class cDelegatingDataOps>::cArrayPropertyStore<class cDelegatingDataOps>(int, int)"
+0x004F46C0,16,propstor.obj,game,reconstructed,public: virtual struct sPropertyStoreDesc const * __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Describe(void) const
+0x004F46D0,144,propstor.obj,game,reconstructed,public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Delete(int)
+0x004F4760,160,propstor.obj,game,reconstructed,"public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Set(int, struct sDatum)"
+0x004F4800,128,propstor.obj,game,reconstructed,public: virtual long __stdcall cArrayPropertyStore<class cDelegatingDataOps>::Reset(void)
+0x004F4880,0,propstor.obj,game,reconstructed,public: virtual void * __thiscall cSparseHashPropertyStore<class cDelegatingDataOps>::`vector deleting dtor'(unsigned int)
+0x004F4880,80,propstor.obj,game,reconstructed,public: virtual void * __thiscall cSparseHashPropertyStore<class cDelegatingDataOps>::`scalar deleting dtor'(unsigned int)
+0x004F48D0,0,propstor.obj,game,reconstructed,public: virtual void * __thiscall cArrayPropertyStore<class cDelegatingDataOps>::`vector deleting dtor'(unsigned int)
+0x004F48D0,112,propstor.obj,game,reconstructed,public: virtual void * __thiscall cArrayPropertyStore<class cDelegatingDataOps>::`scalar deleting dtor'(unsigned int)
+0x004F4940,544,propstor.obj,game,reconstructed,"protected: short __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Grow(int)"
+0x004F4B60,192,propstor.obj,game,reconstructed,"public: __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::cHashTable<int, struct sDatum, class cHashFunctions>(int)"
+0x004F4C20,48,propstor.obj,game,reconstructed,"public: virtual __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::~cHashTable<int, struct sDatum, class cHashFunctions>(void)"
+0x004F4C50,704,propstor.obj,game,reconstructed,"public: int __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Set(int const &, struct sDatum const &)"
+0x004F4F10,720,propstor.obj,game,reconstructed,"public: short __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Insert(int const &, struct sDatum const &)"
+0x004F51E0,192,propstor.obj,game,reconstructed,"public: void __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::Clear(int)"
+0x004F52A0,208,propstor.obj,game,reconstructed,"private: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Lookup(struct sObjPropPair const &, struct sDatum &) const"
+0x004F5370,112,propstor.obj,game,reconstructed,"protected: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::find_index(struct sObjPropPair const &) const"
+0x004F53E0,192,propstor.obj,game,reconstructed,"protected: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::find_elem(struct sObjPropPair const &, int *) const"
+0x004F54A0,560,propstor.obj,game,reconstructed,"protected: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Grow(int)"
+0x004F56D0,176,propstor.obj,game,reconstructed,"public: __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>(int)"
+0x004F5780,48,propstor.obj,game,reconstructed,"public: virtual __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::~cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>(void)"
+0x004F57B0,672,propstor.obj,game,reconstructed,"public: int __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Set(struct sObjPropPair const &, struct sDatum const &)"
+0x004F5A50,688,propstor.obj,game,reconstructed,"public: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Insert(struct sObjPropPair const &, struct sDatum const &)"
+0x004F5D00,208,propstor.obj,game,reconstructed,"public: short __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Delete(struct sObjPropPair const &)"
+0x004F5DD0,48,propstor.obj,game,reconstructed,"public: class cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs> __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Iter(void) const"
+0x004F5E00,96,propstor.obj,game,reconstructed,"public: struct sObjPropPair const & __thiscall cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Key(void)"
+0x004F5E60,80,propstor.obj,game,reconstructed,"public: struct sDatum const & __thiscall cHashIter<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Value(void)"
+0x004F5EB0,32,propstor.obj,game,reconstructed,"public: int const & __thiscall cHashIter<int, struct sDatum, class cHashFunctions>::Key(void)"
+0x004F5ED0,80,propstor.obj,game,reconstructed,"public: struct sDatum const & __thiscall cHashIter<int, struct sDatum, class cHashFunctions>::Value(void)"
+0x004F5F20,0,propstor.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::`vector deleting dtor'(unsigned int)"
+0x004F5F20,64,propstor.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<int, struct sDatum, class cHashFunctions>::`scalar deleting dtor'(unsigned int)"
+0x004F5F60,32,propstor.obj,game,reconstructed,"public: __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::Elem::Elem(void)"
+0x004F5F80,0,propstor.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::`vector deleting dtor'(unsigned int)"
+0x004F5F80,64,propstor.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<struct sObjPropPair, struct sDatum, struct sObjPropHashFuncs>::`scalar deleting dtor'(unsigned int)"
+0x004F5FC0,32,propman.obj,game,reconstructed,private: virtual long __stdcall cPropertyManager::cComplexAggregateControl::Init(void)
+0x004F5FE0,32,propman.obj,game,reconstructed,private: virtual long __stdcall cPropertyManager::cComplexAggregateControl::End(void)
+0x004F6000,48,propman.obj,game,reconstructed,private: virtual unsigned long __stdcall cPropertyManager::cComplexAggregateControl::Release(void)
+0x004F6030,272,propman.obj,game,reconstructed,public: __thiscall cPropertyManager::cPropertyManager(struct IUnknown *)
+0x004F6140,16,propman.obj,game,reconstructed,public: virtual struct tHashSetKey__* __thiscall cPropertyManager::cPropertyTable::GetKey(struct tHashSetNode__*) const
+0x004F6150,0,propman.obj,game,reconstructed,public: virtual void * __thiscall cPropertyManager::`vector deleting dtor'(unsigned int)
+0x004F6150,32,propman.obj,game,reconstructed,public: virtual void * __thiscall cPropertyManager::`scalar deleting dtor'(unsigned int)
+0x004F6170,64,propman.obj,game,reconstructed,public: virtual __thiscall cPropertyManager::~cPropertyManager(void)
+0x004F61B0,64,propman.obj,game,reconstructed,private: long __thiscall cPropertyManager::Init(void)
+0x004F61F0,0,propman.obj,game,reconstructed,public: virtual void * __thiscall cObjPropDatumHashTable::`vector deleting dtor'(unsigned int)
+0x004F61F0,32,propman.obj,game,reconstructed,public: virtual void * __thiscall cObjPropDatumHashTable::`scalar deleting dtor'(unsigned int)
+0x004F6210,240,propman.obj,game,reconstructed,private: long __thiscall cPropertyManager::End(void)
+0x004F6300,192,propman.obj,game,reconstructed,private: int __thiscall cPropertyManager::AddPropertyBase(struct IProperty *)
+0x004F63C0,112,propman.obj,game,reconstructed,"public: virtual int __stdcall cPropertyManager::AddProperty(struct IProperty *, int *)"
+0x004F6430,272,propman.obj,game,reconstructed,public: virtual int __stdcall cPropertyManager::DelProperty(struct IProperty *)
+0x004F6540,112,propman.obj,game,reconstructed,public: struct IProperty * __thiscall cPropertyManager::ByName(char const *) const
+0x004F65B0,80,propman.obj,game,reconstructed,public: struct IProperty * __thiscall cPropertyManager::ByID(int) const
+0x004F6600,32,propman.obj,game,reconstructed,public: virtual struct IProperty * __stdcall cPropertyManager::GetPropertyNamed(char const *) const
+0x004F6620,32,propman.obj,game,reconstructed,public: virtual struct IProperty * __stdcall cPropertyManager::GetProperty(int) const
+0x004F6640,64,propman.obj,game,reconstructed,public: virtual long __stdcall cPropertyManager::BeginIter(struct sPropertyIter *)
+0x004F6680,144,propman.obj,game,reconstructed,public: virtual struct IProperty * __stdcall cPropertyManager::NextIter(struct sPropertyIter *)
+0x004F6710,96,propman.obj,game,reconstructed,"public: virtual long __stdcall cPropertyManager::Notify(unsigned long, void *)"
+0x004F6770,240,propman.obj,game,reconstructed,private: void __thiscall ConstrainedPropertySorter::ExpandNode(int)
+0x004F6860,256,propman.obj,game,reconstructed,private: void __thiscall ConstrainedPropertySorter::DoSort(void)
+0x004F6960,80,propman.obj,game,reconstructed,PropertyManagerCreate
+0x004F69B0,32,propman.obj,game,reconstructed,"public: __thiscall cHashSet<struct IProperty *, char const *, class cCaselessStringHashFuncs>::cHashSet<struct IProperty *, char const *, class cCaselessStringHashFuncs>(unsigned int)"
+0x004F69D0,80,propmix.obj,game,reconstructed,"public: __thiscall cMixedPropertyStore::cMixedPropertyStore(struct IPropertyStore *, struct IPropertyStore *)"
+0x004F6A20,0,propmix.obj,game,reconstructed,public: virtual void * __thiscall cMixedPropertyStore::`vector deleting dtor'(unsigned int)
+0x004F6A20,32,propmix.obj,game,reconstructed,public: virtual void * __thiscall cMixedPropertyStore::`scalar deleting dtor'(unsigned int)
+0x004F6A40,64,propmix.obj,game,reconstructed,public: virtual __thiscall cMixedPropertyStore::~cMixedPropertyStore(void)
+0x004F6A80,16,propmix.obj,game,reconstructed,public: virtual struct sPropertyStoreDesc const * __stdcall cMixedPropertyStore::Describe(void) const
+0x004F6A90,48,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::SetID(int)
+0x004F6AC0,48,propmix.obj,game,reconstructed,public: virtual struct sDatum __stdcall cMixedPropertyStore::Create(int)
+0x004F6AF0,32,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::Delete(int)
+0x004F6B10,32,propmix.obj,game,reconstructed,public: virtual int __stdcall cMixedPropertyStore::Relevant(int) const
+0x004F6B30,48,propmix.obj,game,reconstructed,"public: virtual int __stdcall cMixedPropertyStore::Get(int, struct sDatum *) const"
+0x004F6B60,48,propmix.obj,game,reconstructed,"public: virtual long __stdcall cMixedPropertyStore::Set(int, struct sDatum)"
+0x004F6B90,80,propmix.obj,game,reconstructed,"public: virtual struct sDatum __stdcall cMixedPropertyStore::Copy(int, int)"
+0x004F6BE0,32,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::Reset(void)
+0x004F6C00,48,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::IterStart(struct sPropertyObjIter *) const
+0x004F6C30,128,propmix.obj,game,reconstructed,"public: virtual int __stdcall cMixedPropertyStore::IterNext(struct sPropertyObjIter *, int *, struct sDatum *) const"
+0x004F6CB0,32,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::IterStop(struct sPropertyObjIter *) const
+0x004F6CD0,48,propmix.obj,game,reconstructed,"public: virtual int __stdcall cMixedPropertyStore::GetCopy(int, struct sDatum *)"
+0x004F6D00,48,propmix.obj,game,reconstructed,"public: virtual long __stdcall cMixedPropertyStore::ReleaseCopy(int, struct sDatum)"
+0x004F6D30,16,propmix.obj,game,reconstructed,public: virtual int __stdcall cMixedPropertyStore::WriteVersion(void)
+0x004F6D40,48,propmix.obj,game,reconstructed,"public: virtual long __stdcall cMixedPropertyStore::WriteObj(int, struct IDataOpsFile *)"
+0x004F6D70,48,propmix.obj,game,reconstructed,"public: virtual long __stdcall cMixedPropertyStore::ReadObj(int, struct IDataOpsFile *, int)"
+0x004F6DA0,16,propmix.obj,game,reconstructed,public: virtual struct IDataOps * __stdcall cMixedPropertyStore::GetOps(void)
+0x004F6DB0,48,propmix.obj,game,reconstructed,public: virtual long __stdcall cMixedPropertyStore::SetOps(struct IDataOps *)
+0x004F6DE0,96,propnull.obj,game,reconstructed,"public: virtual long __stdcall cNullProperty::QueryInterface(struct _GUID const &, void **)"
+0x004F6E40,16,propnull.obj,game,reconstructed,public: virtual struct sPropertyDesc const * __stdcall cNullProperty::Describe(void) const
+0x004F6E50,16,propnull.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cNullProperty::DescribeType(void) const
+0x004F6E60,16,propnull.obj,game,reconstructed,public: virtual int __stdcall cNullProperty::GetID(void) const
+0x004F6E70,16,propnull.obj,game,reconstructed,public: virtual long __stdcall cNullProperty::Create(int)
+0x004F6E80,16,propnull.obj,game,reconstructed,"public: virtual long __stdcall cNullProperty::Copy(int, int)"
+0x004F6E90,16,propnull.obj,game,reconstructed,"public: virtual void __stdcall cNullProperty::Notify(unsigned long, void *)"
+0x004F6EA0,16,propnull.obj,game,reconstructed,public: virtual int __stdcall cNullProperty::IsRelevant(int) const
+0x004F6EB0,16,propnull.obj,game,reconstructed,"public: virtual struct PropListenerHandle__* __stdcall cNullProperty::Listen(unsigned long, void (__stdcall *)(struct sPropertyListenMsg *, struct PropListenerData__*), struct PropListenerData__*)"
+0x004F6EC0,16,propnull.obj,game,reconstructed,public: virtual void __stdcall cNullProperty::IterStart(struct sPropertyObjIter *) const
+0x004F6ED0,16,propnull.obj,game,reconstructed,"public: virtual int __stdcall cNullProperty::IterNext(struct sPropertyObjIter *, int *) const"
 0x004F6EE0,48,propobsv.obj,game,todo,"public: void __thiscall cPropertyObserver::Init(struct IProperty *, unsigned int)"
 0x004F6F10,16,propobsv.obj,game,todo,"private: static void __stdcall cPropertyObserver::PropListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
-0x004F6F40,144,propsave.obj,game,todo,"protected: void __thiscall cStoredProperty::write_obj(int, struct IDataOpsFile *, unsigned long)"
-0x004F6FD0,288,propsave.obj,game,todo,"protected: void __thiscall cStoredProperty::Save(struct ITagFile *, unsigned long)"
-0x004F71D0,208,propsave.obj,game,todo,"protected: void __thiscall cStoredProperty::read_obj(struct IDataOpsFile *, unsigned long, unsigned int)"
-0x004F72A0,144,propsave.obj,game,todo,"protected: void __thiscall cStoredProperty::Load(struct ITagFile *, unsigned long)"
-0x004F7360,16,strprop.obj,game,todo,public: virtual int __stdcall cStringDataOps::Version(void)
-0x004F73A0,160,strprop.obj,game,todo,"public: virtual long __stdcall cStringDataOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x004F7440,64,strprop.obj,game,todo,"public: virtual long __stdcall cStringDataOps::Write(struct sDatum, struct IDataOpsFile *)"
-0x004F7480,112,strprop.obj,game,todo,CreateStringProperty
-0x004F74F0,80,strprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<class cAnsiStr>::New(void)
-0x004F7540,64,strprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<class cAnsiStr>::CopyNew(struct sDatum)
-0x004F7580,48,strprop.obj,game,todo,public: virtual long __stdcall cClassDataOps<class cAnsiStr>::Delete(struct sDatum)
-0x004F75B0,32,strprop.obj,game,todo,"public: virtual long __stdcall cClassDataOps<class cAnsiStr>::Copy(struct sDatum *, struct sDatum)"
-0x004F75D0,160,strprop.obj,game,todo,"protected: __thiscall cProperty<struct IStringProperty, &struct _GUID const IID_IStringProperty>::cProperty<struct IStringProperty, &struct _GUID const IID_IStringProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
+0x004F6F40,144,propsave.obj,game,reconstructed,"protected: void __thiscall cStoredProperty::write_obj(int, struct IDataOpsFile *, unsigned long)"
+0x004F6FD0,288,propsave.obj,game,reconstructed,"protected: void __thiscall cStoredProperty::Save(struct ITagFile *, unsigned long)"
+0x004F71D0,208,propsave.obj,game,reconstructed,"protected: void __thiscall cStoredProperty::read_obj(struct IDataOpsFile *, unsigned long, unsigned int)"
+0x004F72A0,144,propsave.obj,game,reconstructed,"protected: void __thiscall cStoredProperty::Load(struct ITagFile *, unsigned long)"
+0x004F7360,16,strprop.obj,game,reconstructed,public: virtual int __stdcall cStringDataOps::Version(void)
+0x004F73A0,160,strprop.obj,game,reconstructed,"public: virtual long __stdcall cStringDataOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x004F7440,64,strprop.obj,game,reconstructed,"public: virtual long __stdcall cStringDataOps::Write(struct sDatum, struct IDataOpsFile *)"
+0x004F7480,112,strprop.obj,game,reconstructed,CreateStringProperty
+0x004F74F0,80,strprop.obj,game,reconstructed,public: virtual struct sDatum __stdcall cClassDataOps<class cAnsiStr>::New(void)
+0x004F7540,64,strprop.obj,game,reconstructed,public: virtual struct sDatum __stdcall cClassDataOps<class cAnsiStr>::CopyNew(struct sDatum)
+0x004F7580,48,strprop.obj,game,reconstructed,public: virtual long __stdcall cClassDataOps<class cAnsiStr>::Delete(struct sDatum)
+0x004F75B0,32,strprop.obj,game,reconstructed,"public: virtual long __stdcall cClassDataOps<class cAnsiStr>::Copy(struct sDatum *, struct sDatum)"
+0x004F75D0,160,strprop.obj,game,reconstructed,"protected: __thiscall cProperty<struct IStringProperty, &struct _GUID const IID_IStringProperty>::cProperty<struct IStringProperty, &struct _GUID const IID_IStringProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
 0x004F7670,128,donorq.obj,game,todo,"public: virtual long __stdcall cBaseDonorQuery::QueryInterface(struct _GUID const &, void **)"
 0x004F76F0,96,donorq.obj,game,todo,public: __thiscall cPriLinkDonorQuery::cPriLinkDonorQuery(struct ILinkQuery *)
 0x004F7750,0,donorq.obj,game,todo,public: virtual void * __thiscall cBaseDonorQuery::`vector deleting dtor'(unsigned int)
@@ -6402,33 +6402,33 @@ address,size,module,category,status,name
 0x004F78B0,16,donorq.obj,game,todo,public: virtual long __stdcall cPriLinkDonorQuery::Next(void)
 0x004F78C0,48,donorq.obj,game,todo,public: virtual int __stdcall cPriLinkDonorQuery::Object(void)
 0x004F78F0,32,donorq.obj,game,todo,public: virtual long __stdcall cPriLinkDonorQuery::Priority(void)
-0x004F7910,288,nameprop.obj,game,todo,CreateInvStringProperty
-0x004F7A30,160,nameprop.obj,game,todo,"protected: virtual long __stdcall cInvStringProp::QueryInterface(struct _GUID const &, void **)"
-0x004F7AD0,240,nameprop.obj,game,todo,"protected: virtual int __stdcall cInvStringProp::GetObj(char const *, int *) const"
-0x004F7BC0,304,nameprop.obj,game,todo,"protected: virtual long __stdcall cInvStringProp::Set(int, char const *)"
-0x004F7CF0,576,nameprop.obj,game,todo,"protected: virtual void __stdcall cInvStringProp::Notify(unsigned long, void *)"
-0x004F7F30,560,nameprop.obj,game,todo,"protected: virtual void __thiscall cInvStringProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
-0x004F8160,0,nameprop.obj,game,todo,public: virtual void * __thiscall cInvStringProp::`vector deleting dtor'(unsigned int)
-0x004F8160,208,nameprop.obj,game,todo,public: virtual void * __thiscall cInvStringProp::`scalar deleting dtor'(unsigned int)
-0x004F8230,112,nameprop.obj,game,todo,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::Get(int, char const **) const"
-0x004F82A0,64,nameprop.obj,game,todo,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::GetSimple(int, char const **) const"
-0x004F82E0,80,nameprop.obj,game,todo,"public: virtual long __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::Set(int, char const *)"
-0x004F8330,80,nameprop.obj,game,todo,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::TouchValue(int, char const *)"
-0x004F8380,16,nameprop.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::DescribeType(void) const"
-0x004F8390,128,nameprop.obj,game,todo,"public: virtual long __stdcall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::QueryInterface(struct _GUID const &, void **)"
-0x004F8410,96,nameprop.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::QueryInterface(struct _GUID const &, void **)"
-0x004F8470,48,nameprop.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::Release(void)"
-0x004F84A0,0,nameprop.obj,game,todo,"protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`vector deleting dtor'(unsigned int)"
-0x004F84A0,144,nameprop.obj,game,todo,"protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`scalar deleting dtor'(unsigned int)"
-0x004F8530,0,nameprop.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::`vector deleting dtor'(unsigned int)"
-0x004F8530,32,nameprop.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::`scalar deleting dtor'(unsigned int)"
-0x004F8550,160,nameprop.obj,game,todo,"protected: __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
-0x004F85F0,0,nameprop.obj,game,todo,"public: virtual void * __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::`vector deleting dtor'(unsigned int)"
-0x004F85F0,64,nameprop.obj,game,todo,"public: virtual void * __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::`scalar deleting dtor'(unsigned int)"
-0x004F8630,192,nameprop.obj,game,todo,"protected: int __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::find_elem(char const *const &, int *) const"
-0x004F86F0,656,nameprop.obj,game,todo,"public: short __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::Insert(char const *const &, int const &)"
-0x004F8980,16,nameprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cInvStringProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x004F8990,16,nameprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
+0x004F7910,288,nameprop.obj,game,reconstructed,CreateInvStringProperty
+0x004F7A30,160,nameprop.obj,game,reconstructed,"protected: virtual long __stdcall cInvStringProp::QueryInterface(struct _GUID const &, void **)"
+0x004F7AD0,240,nameprop.obj,game,reconstructed,"protected: virtual int __stdcall cInvStringProp::GetObj(char const *, int *) const"
+0x004F7BC0,304,nameprop.obj,game,reconstructed,"protected: virtual long __stdcall cInvStringProp::Set(int, char const *)"
+0x004F7CF0,576,nameprop.obj,game,reconstructed,"protected: virtual void __stdcall cInvStringProp::Notify(unsigned long, void *)"
+0x004F7F30,560,nameprop.obj,game,reconstructed,"protected: virtual void __thiscall cInvStringProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
+0x004F8160,0,nameprop.obj,game,reconstructed,public: virtual void * __thiscall cInvStringProp::`vector deleting dtor'(unsigned int)
+0x004F8160,208,nameprop.obj,game,reconstructed,public: virtual void * __thiscall cInvStringProp::`scalar deleting dtor'(unsigned int)
+0x004F8230,112,nameprop.obj,game,reconstructed,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::Get(int, char const **) const"
+0x004F82A0,64,nameprop.obj,game,reconstructed,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::GetSimple(int, char const **) const"
+0x004F82E0,80,nameprop.obj,game,reconstructed,"public: virtual long __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::Set(int, char const *)"
+0x004F8330,80,nameprop.obj,game,reconstructed,"public: virtual int __stdcall cStringPropertyExtensions<class cGenericProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, class cAnsiStr *>>::TouchValue(int, char const *)"
+0x004F8380,16,nameprop.obj,game,reconstructed,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::DescribeType(void) const"
+0x004F8390,128,nameprop.obj,game,reconstructed,"public: virtual long __stdcall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::QueryInterface(struct _GUID const &, void **)"
+0x004F8410,96,nameprop.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::QueryInterface(struct _GUID const &, void **)"
+0x004F8470,48,nameprop.obj,game,reconstructed,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::Release(void)"
+0x004F84A0,0,nameprop.obj,game,reconstructed,"protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`vector deleting dtor'(unsigned int)"
+0x004F84A0,144,nameprop.obj,game,reconstructed,"protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`scalar deleting dtor'(unsigned int)"
+0x004F8530,0,nameprop.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::`vector deleting dtor'(unsigned int)"
+0x004F8530,32,nameprop.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty, 0>::`scalar deleting dtor'(unsigned int)"
+0x004F8550,160,nameprop.obj,game,reconstructed,"protected: __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
+0x004F85F0,0,nameprop.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::`vector deleting dtor'(unsigned int)"
+0x004F85F0,64,nameprop.obj,game,reconstructed,"public: virtual void * __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::`scalar deleting dtor'(unsigned int)"
+0x004F8630,192,nameprop.obj,game,reconstructed,"protected: int __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::find_elem(char const *const &, int *) const"
+0x004F86F0,656,nameprop.obj,game,reconstructed,"public: short __thiscall cHashTable<char const *, int, class cCaselessStringHashFuncs>::Insert(char const *const &, int const &)"
+0x004F8980,16,nameprop.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cInvStringProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x004F8990,16,nameprop.obj,game,reconstructed,"[thunk]: protected: virtual void * __thiscall cProperty<struct IInvStringProperty, &struct _GUID const IID_IInvStringProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x004F89A0,96,objquery.obj,game,reconstructed,"public: virtual long __stdcall cBaseObjectQuery::QueryInterface(struct _GUID const &, void **)"
 0x004F8A00,48,objquery.obj,game,reconstructed,public: virtual unsigned long __stdcall cBaseObjectQuery::Release(void)
 0x004F8A30,64,objquery.obj,game,reconstructed,CreateEmptyObjectQuery

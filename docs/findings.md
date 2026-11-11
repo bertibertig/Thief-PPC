@@ -1177,6 +1177,60 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     `THIEF_ROOT` it loads the `ObjVec` of `dark.gam` (5518 abstract
     objects) and `miss1.mis` (233 concrete).
 
+- **Property system** (`dataops`, `propstor`, `property`, `propman`,
+  `propface`, `propmix`, `propnull`, `propsave`, `strprop`, `nameprop`;
+  2026-11-11):
+  - A property object is the typed interface (+0), a reference count
+    (+4), `cStoredProperty` (+8: description +0x0C, ID +0x3C, store
+    +0x50, donor trait +0x54, exemplar trait +0x58, flags +0x5C), a
+    `cDelegatingPropertyStore` over the store (+0xAC, handed out by
+    `QueryInterface(IID_IPropertyStore)` where a class answers it) and the
+    editor-created flag (+0xB8). The constructor registers with the
+    property manager (`AddProperty`, ID = array index) and gives the store
+    the ID; the `Create*Property` functions then `SetOps` the store with
+    a static ops object (bool 0x007E0CB0, int 0x007E0CB8, label
+    0x007E0CA0, string 0x007E0CE8).
+  - The typed slots pass the caller's 4-byte `TYPE` storage to the store
+    as the `sDatum` itself. The bit-vector store (`kPropertyImplBoolean`)
+    writes the value in `Get` but returns FALSE, and `Delete` returns
+    S_FALSE without deleting (and `cStoredProperty::Delete`, which asks
+    `Get` first, never reaches it). Kept.
+  - Type descriptions: int "int"/4, bool "BOOL"/4, float "float"/4,
+    label "Label"/16, vector "Vector"/12, others "Unknown"/0; the null
+    property is "NULL", type "None", ID −1, `Create`/`Copy`/`Delete`
+    E_FAIL.
+  - Property manager (`IID_IPropertyManager`, priority 0x4000, after the
+    property editor's interface 0x0068DA40, not in the port): null
+    property at index 0 and in deleted slots; a caseless name set of 101
+    buckets; a duplicate name is a `CriticalMsg` ("Duplicate Property
+    %s") and leaves the property with ID −1 (its destructor would then
+    unregister the first one by name). `Notify`/`BeginIter` walk a
+    depth-first order: properties in ID order, each after the ones its
+    `kPropertyRequires` constraints name. `Init` creates the shared
+    sparse-hash table (`cObjPropDatumHashTable`, size 10); `End` deletes
+    every property whatever holds it.
+  - `P$` blocks: tag "P$" + the first 9 characters of the name, version
+    2.(property version << 16 | ops version): simple ops 4, labels 16,
+    vectors 12, strings 0x11 (u32 length with terminator, text; older
+    blocks the text alone in `version` bytes). Each value: s32 object, u32
+    size, data; the reader seeks to the end of each value whatever the
+    store read, and skips objects outside the load partition or not
+    existing after remapping.
+  - Strings are `cAnsiStr` values (the slots give the text). `nameprop`
+    (`SymName`, flags 0xC1) keeps a caseless table text → object that
+    points to the stored texts; a name another object has becomes
+    "Object#<id>"; Reset and PostLoad rebuild it. `QueryInterface`
+    answers `IStringProperty`, `IInvStringProperty` and `IPropertyStore`.
+  - Left out: the editor (`CreateEditor`, struct descriptions in
+    `PropertyInterfacesInit`), time statistics, crash-report blame names,
+    `tm_init_win32` in the manager's `Init`.
+  - Host test `tests/host/property_test.cpp` (real object system and
+    property manager, fake link/trait managers; ASan clean apart from the
+    deliberately leaked duplicate): with `THIEF_ROOT` the `SymName`,
+    `HitPoints`, `ModelName` and `Scale` blocks of `dark.gam` and
+    `miss1.mis` load 5631/64/945/74 values, as many as the blocks hold,
+    and every name finds its object.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

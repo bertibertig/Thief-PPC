@@ -402,14 +402,8 @@ float StandInMissionAmbient(void)
 }
 
 // Stand-ins for what the reconstructed object system (objsys.cpp) links
-// against until critical-path steps 1.4 (propface.cpp: CreateBoolProperty)
-// and 1.9 (playrobj.cpp, netprops.cpp) bring the originals. Nothing
-// creates the object system before 1.9.
-IBoolProperty *CreateBoolProperty(const sPropertyDesc *, ePropertyImpl)
-{
-    return NULL;
-}
-
+// against until critical-path step 1.9 (playrobj.cpp, netprops.cpp) brings
+// the originals. Nothing creates the object system before 1.9.
 int ObjNetworkCategory(ObjID)
 {
     return kObjNetworkNone;

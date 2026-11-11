@@ -57,13 +57,20 @@ in the phase sections stay the detailed record.
               1.37's vtable order, `cHashTable`. Host test
               `tests/host/objsys_test.cpp` with fake managers, ASan-clean,
               plus the `ObjVec` of `dark.gam`/`miss1.mis`; the Mac debug
-              build links. `CreateBoolProperty`, `ObjNetworkCategory` and
-              `gPlayerObj` are stand-ins in `UnportedObjects.cpp` until
-              1.4/1.9. (`object.obj` is r3d, `donorq` belongs to traits.)
-       4. [ ] Properties: `dataops`, `propstor`, `property`, `propman`,
-              `propface`, `propmix`, `propnull`, `propsave`, `propobsv`,
-              with byte swapping by struct description (`sdesc`): the
-              original moves property data raw.
+              build links. `ObjNetworkCategory` and `gPlayerObj` are
+              stand-ins in `UnportedObjects.cpp` until 1.9. (`object.obj`
+              is r3d, `donorq` belongs to traits.)
+       4. [x] Property system (2026-11-11): `dataops`, `propstor`,
+              `property`, `propman`, `propface`, `propmix`, `propnull`,
+              `propsave`, `strprop`, `nameprop` (235 functions; editor,
+              statistics and blame left out). Values on disk are swapped
+              field by field through the ops' layouts (`DataOpsSwapLE`);
+              struct-described layouts (`sdesc`) come with the
+              properties that need them (1.8). Host test
+              `tests/host/property_test.cpp` (ASan-clean) loads
+              `SymName`/`HitPoints`/`ModelName`/`Scale` from
+              `dark.gam`/`miss1.mis`; the Mac debug build links.
+              `propobsv` follows with its first user.
        5. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
               `traitnul`, `traitprp`, `traitlnk`, `bintrait`, `lnktrait`,
               `donorq`.

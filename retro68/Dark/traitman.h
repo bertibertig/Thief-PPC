@@ -6,7 +6,7 @@
 #ifndef TRAITMAN_H
 #define TRAITMAN_H
 
-#include "objquery.h"
+#include "trait.h"
 
 DECLARE_LG_GUID(IID_ITraitManager);
 DECLARE_LG_GUID(IID_IDonorQuery);
@@ -22,11 +22,7 @@ enum {
     kTraitQueryTransitive = 0x80000000
 };
 
-struct ITrait;
-struct sTraitDesc;
-struct sTraitPredicate;
 typedef void *HierarchyListenerData;
-struct sHierarchyMsg;
 typedef void (*HierarchyListenFunc)(const sHierarchyMsg *msg, HierarchyListenerData data);
 
 // Vtable slots 0x0C..0x60.
