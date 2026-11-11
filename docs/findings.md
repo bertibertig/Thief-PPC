@@ -1016,6 +1016,28 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
     fills the table with the LCG step alone, and test runs
     (`ppc_mission`, or `ppc_rand_seed N`) use a fixed seed.
 
+## Retail CDs: Thief Gold English (2026-11-10)
+
+- Two CDs (Eidos 1999, English; the installer also offers German as
+  setup language only). InstallShield 5 (`setup.exe`, `SETUP.INS`); the
+  game is **not packed**: CD1 `THIEF/` (exe, `*.crf`, `dark.gam`,
+  `DEATH/SUCCESS.AVI`) and CD2 `THIEF/` (all `*.mis`, mission OSMs,
+  `fam.crf`, the briefing and cut-scene AVIs) are plain files.
+  `data1.cab` is a 469-byte placeholder; `_sys1/_user1.cab` hold only
+  the installer.
+- `SETUP.INS` refuses any NT-family Windows ("Windows NT Install
+  detected"), which is why it fails under Wine/Bottles' default Windows
+  version. It only copies files and writes `install.cfg`
+  (`cd_path`, `install_path`, `language english`, `resname_base`,
+  `load_path`, `script_module_path`, `movie_path`).
+- Installed by copying both `THIEF/` trees into
+  `$THIEF_CD_INSTALL_DIR` (`game_files/thiefgold-cd-en/`, ignored) plus
+  an `install.cfg` with `.\` paths. `THIEF.EXE` (2,240,000 bytes,
+  ProductVersion 1.37) boots there to the main menu under GE-Proton
+  11-11 (software renderer, private Xvfb); no CD check.
+- Resources carry only `english/` subdirectories (e.g. `strings.crf`,
+  `intrface.crf`): this is the English data Phase 8 needs.
+
 ## Open questions
 
-- Retail OldDark `THIEF.EXE` 1.37: CD ordered by the owner (2026-11-07), DromEd 1.37 until then. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).
+- Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

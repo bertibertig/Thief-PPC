@@ -2,10 +2,11 @@
 
 ## Phase 0 — start here
 
-- [ ] Retail Thief Gold 1.37 `THIEF.EXE`: owner has ordered the CD
-      (2026-11-07); until it arrives, work from DromEd 1.37. When it
-      arrives: diff its function set against DromEd's game modules and
-      make it the thiefref executable.
+- [ ] Retail Thief Gold 1.37 `THIEF.EXE`: CDs arrived and installed by
+      copying (2026-11-10, English, `$THIEF_CD_INSTALL_DIR`, boots to the
+      main menu under Proton; findings "Retail CDs"). Open: diff its
+      function set against DromEd's game modules and make it the
+      thiefref executable.
 - [x] `tools/cv4_symbols.py`: CodeView NB11 of DromEd 1.37 →
       `re/symbols/{functions,modules,sources}.csv` (m0.1).
 - [x] Ghidra project `re/ghidra/` for DromEd 1.37 with the CodeView names
