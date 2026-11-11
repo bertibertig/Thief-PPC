@@ -180,12 +180,6 @@ struct IDirectDrawSurface2;
 struct IDirectDrawPalette;
 struct IDirectDrawClipper;
 
-struct IUnknown {
-    virtual HRESULT QueryInterface(REFIID iid, void **object) = 0;
-    virtual ULONG AddRef() = 0;
-    virtual ULONG Release() = 0;
-};
-
 /* IDirectDraw / IDirectDraw2 (the game only calls the methods of the
    first, which share the vtable layout). */
 struct IDirectDraw2 : public IUnknown {

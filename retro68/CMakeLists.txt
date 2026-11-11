@@ -31,6 +31,7 @@ set(THIEF_PLATFORM_SOURCES
     Platform/thief_mem.c
     Platform/sdl2_gl_stub.c
     Platform/avi.c
+    Platform/msvc_qsort.c
 )
 set(THIEF_PLATFORM_CXX_SOURCES
     Platform/ddraw.cpp
@@ -70,7 +71,14 @@ set(THIEF_TECH_C_SOURCES
     Tech/tagfile/vernum.c
 )
 set(THIEF_TECH_CXX_SOURCES
+    Tech/appcore/appcore.cpp
+    Tech/comtools/genagg.cpp
+    Tech/comtools/interset.cpp
+    Tech/comtools/pguidset.cpp
+    Tech/cpptools/dynarray.cpp
     Tech/cpptools/hashset.cpp
+    Tech/cpptools/pdynarr.cpp
+    Tech/lg/appagg.cpp
     Tech/lg/datapath.cpp
     Tech/lg/hashfns.cpp
     Tech/lg/lgassert.cpp
@@ -157,6 +165,8 @@ set(THIEF_GAME_SOURCES
 set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/appcore"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/comtools"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/config"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/cpptools"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dstruct"

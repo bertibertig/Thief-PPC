@@ -1,5 +1,118 @@
 # Todo
 
+## Critical path: the training mission playable start to finish
+
+Owner's focus (2026-11-11): only what is needed to play `miss1.mis`
+through to its end on the PowerBook comes first; everything else in the
+phases below waits. Derived from the mission's own data:
+- `miss1.mis` uses the script classes from `miss01.osm`. The stations are
+  `TrainingTest` subclasses: Intro, VisualStealth, WorldFrob,
+  HearingStealth, BasicInventory, TargetPractice, DummySword,
+  PartnerSword, InventoryUse, ToolFrob, Rope, Jumping, Mantelling.
+  Also used: `SparringPartner`, `PracticeDummy`, `ResetableAI`,
+  `DoorLocker`, the `*Reporter`s, `VOManager`, `MapPopUp`.
+  `RoomToEndMission` ends the mission (`OnSchemaDone`).
+- Archetypes in `dark.gam` add the `gen.osm` classes (`StdDoor`, `Lock`,
+  `StdKey`, `StdScroll`, `arrow`, `sword`, `BlackJack`, `LockSounds`, …).
+- The mission has one goal (`QUEST_DB`: `goal_state_0`).
+- It also contains `ROOM_DB`, `AIPATH` (287 KB), `PHYS_SYSTEM`,
+  `SCRIPTSTATE`, stim/receptron links, `P$Locked`/`P$KeySrc`/`P$KeyDst`,
+  and joint/lock tweqs.
+
+In order; each step ends in a PowerBook test against thiefref. The items
+in the phase sections stay the detailed record.
+
+1. [ ] Object system and database load. Reconstruct `objsys` and the
+       property/link managers, and `dbfile`/`filevar` with the load
+       clients for `dark.gam` + `miss1.mis` (metaprop inheritance,
+       `DarkPrepLevelForDifficulty`). This replaces
+       `UnportedObjects.cpp`/`UnportedMission.cpp`, and every later step
+       needs it.
+       The load path (findings "Database load"): `dbLoad` 0x0040B010
+       sends database messages (`0x80000 | kind | partition`) through
+       `DispatchMsg` 0x0040C2A0, which goes to the loop dispatcher.
+       `cObjectSystem::DatabaseNotify` 0x0042D050 hands each message on
+       to the trait, link and property managers. That is about 930
+       functions plus comtools and darkloop. Sub-steps:
+       1. [x] comtools aggregate (2026-11-11): `genagg`, `interset`,
+              `pguidset`, `appagg`, `AppAggregateCreate`/`AppOnExit`,
+              `cDynArray`, the CRT's `qsort` (`Platform/msvc_qsort.c`,
+              for MSVC's order of equal priorities), `HashGUID`/`HashPtr`/
+              `HashThing`. Host test `tests/host/comtools_test.cpp`; the
+              Mac build links. `comconn` (connection sets) follows with
+              its first user.
+       2. [ ] darkloop (`loopman`, `loopdisp`, `loopmode`, `loopfact`,
+              `loopque`; 97) and `dispatch.cpp`; host test with dummy
+              clients. The core of step 2 starts here.
+       3. [ ] Object system core: `objsys`, `objquery`, `objremap`,
+              `donorq`, `object` (tech).
+       4. [ ] Properties: `dataops`, `propstor`, `property`, `propman`,
+              `propface`, `propmix`, `propnull`, `propsave`, `propobsv`,
+              with byte swapping by struct description (`sdesc`): the
+              original moves property data raw.
+       5. [ ] Traits and inheritance: `trait`, `traitman`, `traitq`,
+              `traitnul`, `traitprp`, `traitlnk`, `bintrait`, `lnktrait`.
+       6. [ ] Links: `relation`, `linkman`, `linkstor`, `linkset`,
+              `linkdata`, `linkdb`, `lnkbyobj`, `linkboth`, `linkarry`,
+              `lnkquery`, `linkqdb`, `link`, `linkprop`, `proplink`.
+       7. [ ] `dbfile`, `filevar`, `quest`/`questprp`,
+              `DarkPrepLevelForDifficulty`.
+       8. [ ] The properties and relations in `dark.gam`/`miss*.mis`
+              registered with their layouts; host test over all 17
+              missions: every `P$`/`L$`/`LD$` chunk read to its end,
+              values equal to the stand-in's.
+       9. [ ] Consumers switched (`rendobj`, `litprop`, creatures, the
+              player start), `UnportedObjects.cpp` removed; PowerBook
+              autotests with unchanged frames, load time measured.
+2. [ ] Game loop and input. Reconstruct the real startup chain as far as
+       game mode needs: `appcore`, `gameshell`, the loop modes, the sim
+       manager (`SIM_MAN`/`SIM_TIME`), the command system with
+       `*.bnd` key bindings. `TrainingTest::DisplayKeymapping` reads the
+       bindings.
+3. [ ] Script system. Build the script manager:
+       - messages, timers, `SCRIPTSTATE`, `P$Scripts` resolution;
+       - the script services the OSMs call;
+       - the `gen.osm` and `miss01.osm` classes above, reconstructed as
+         C++ linked into the game (no DLL loading).
+       Rooms come with it: `ROOM_DB`, and player room enter/exit for
+       `RoomReporter`/`RoomToEndMission`.
+4. [ ] Object physics. Read `PHYS_SYSTEM`; object collisions and
+       contacts; doors (`doorphys`, `StdDoor`); projectiles (arrows);
+       ropes and climbing; mantling; swimming, or at least getting out of
+       the pool. These cover the Jumping, Mantelling and Rope stations.
+5. [ ] Frob, inventory, weapons, locks. Covers WorldFrob,
+       BasicInventory, InventoryUse, ToolFrob, TargetPractice and
+       DummySword.
+       - Frob: `P$FrobInfo`, world/inventory/tool frob.
+       - Inventory: pick-up, `L$Contains`, cycling.
+       - Weapons: sword, blackjack, bow with the arrows, the player's
+         arm models and weapon motions.
+       - Locks: keys, lockpicks with their tweqs.
+       - Damage: stims/receptrons, `P$HitPoints`, `DamageRebound`.
+6. [ ] AI. Covers VisualStealth, HearingStealth, PartnerSword and the
+       training's guards.
+       - Motor and motions: walk, turn, search, combat with
+         attack/block/parry.
+       - Senses: vision through the light gem's visibility, hearing
+         through sound propagation.
+       - Pathfinding on `AIPATH`.
+       - `ResetableAI`, the sparring partner's combat.
+7. [ ] Sound in the game. Schemas (`SndScript`; the end of the mission
+       waits for `OnSchemaDone`), the voice-overs (`VOManager`),
+       footsteps by texture, ambient sound, propagation to the AI (shared
+       with 6).
+8. [ ] HUD. Light gem, health, the selected weapon and item, on-screen
+       messages (the stations' key hints), `MapPopUp`/automap only as far
+       as the station needs it.
+9. [ ] Mission end and death. The goal state, success to the next
+       mission (or back to the stand-in menu), death and restart. The
+       SUCCESS/DEATH movies already play through the platform player.
+
+Off the path for now: tag file write side and saves, renderer fidelity
+(water properties, shadows, mips, star sky), renderer speed beyond the
+present 34–53 ms, particles (unless a station needs them), the
+reconstructed front end, the movie frame rate.
+
 ## Phase 0 — start here
 
 - [ ] Retail Thief Gold 1.37 `THIEF.EXE`: CDs arrived and installed by

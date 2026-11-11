@@ -85,7 +85,7 @@ typedef struct {
     DWORD dwHighDateTime;
 } FILETIME;
 
-typedef struct {
+typedef struct _GUID {
     unsigned int Data1;
     unsigned short Data2;
     unsigned short Data3;
@@ -94,6 +94,16 @@ typedef struct {
 typedef const GUID *REFGUID;
 typedef const IID *REFIID;
 typedef const CLSID *REFCLSID;
+
+#ifdef __cplusplus
+/* objbase.h: the base of every COM interface (DirectX and the engine's
+   own, Tech/comtools). */
+struct IUnknown {
+    virtual HRESULT QueryInterface(REFIID iid, void **object) = 0;
+    virtual ULONG AddRef() = 0;
+    virtual ULONG Release() = 0;
+};
+#endif
 
 #define CALLBACK
 #define PASCAL
@@ -121,6 +131,7 @@ typedef const CLSID *REFCLSID;
 #define S_OK ((HRESULT)0)
 #define S_FALSE ((HRESULT)1)
 #define E_FAIL ((HRESULT)0x80004005L)
+#define E_NOTIMPL ((HRESULT)0x80004001L)
 #define E_NOINTERFACE ((HRESULT)0x80004002L)
 #define REGDB_E_CLASSNOTREG ((HRESULT)0x80040154L)
 

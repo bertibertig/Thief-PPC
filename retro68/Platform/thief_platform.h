@@ -28,6 +28,10 @@ void *ThiefSysRealloc(void *block, unsigned long size);
 void ThiefSysFree(void *block);
 unsigned long ThiefSysSize(void *block);
 
+/* The MSVC CRT's qsort (msvc_qsort.c): the same order of equal elements
+   as the original, for sorts where that order matters. */
+void MsvcQSort(void *base, size_t num, size_t width, int (*compare)(const void *, const void *));
+
 /* Little-endian fields of the game's data files and save games. */
 static inline unsigned short ThiefReadLE16(const void *source)
 {

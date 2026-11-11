@@ -1038,6 +1038,69 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
 - Resources carry only `english/` subdirectories (e.g. `strings.crf`,
   `intrface.crf`): this is the English data Phase 8 needs.
 
+## Database load (2026-11-11, critical path step 1)
+
+- **Messages.** `dbfile` loads through database messages that
+  `DispatchMsg` 0x0040C2A0 hands to the loop dispatcher (`ILoop`; before
+  a mode runs, a private dispatcher, `DispatchInit` 0x0040C1B0).
+  - The loop message is 0x80000.
+  - The data is { ulong msg; ITagFile *file }. The low byte of `msg` is
+    the kind: 0 reset, 1 load, 2 save, 4 after the load. The bits above
+    are the partitions being loaded.
+- **`dbLoadTagFile` 0x0040B170**:
+  1. Sends a reset.
+  2. Calls `dbMergeLoadTagFile`.
+  3. For partitions that no file supplied (the complement within
+     0x71F00), sends kind 4 with those bits.
+  4. Sends kind 4 with no partition.
+  5. Calls `ISimManager` (vtable +0x1C).
+- **`dbMergeLoadTagFile` 0x0040B210**:
+  - Takes the file's partitions from its `FILE_TYPE` block (u32). Without
+    one, it falls back to the mission header (0x31900) or to everything
+    (0x71F00).
+  - Then it walks a two-entry table of partition masks at 0x006A04F0,
+    with names at 0x006A04F8 ("gamesys", …). An entry whose bits the file
+    lacks is loaded from the file named in a 256-byte name block
+    (`GAM_FILE` for the game system).
+  - Each loaded part gets kind 1 with its file, then kind 4.
+- **Partitions in the data.** `miss1.mis` `FILE_TYPE` = 0x31900,
+  `dark.gam` = 0x40200. `load_file` 0x0040BAA0 uses 0x71F00,
+  `load_gamesys` 0x0040BEA0 uses 0x40200.
+- **`cObjectSystem::DatabaseNotify` 0x0042D050** switches on
+  `msg & 0x800000FF`.
+  - Reset: clears the object lists, the remap table and the active bit
+    array.
+  - Load:
+    - with bit 0x100, the remap table;
+    - `LoadActiveArray` 0x0042CCA0 (block `ObjVec`);
+    - with 0x200, object −1 set active, then the lowest archetype;
+    - `build_obj_lists`.
+  - Every message then goes to the three managers the object system
+    holds at +0x18, +0x14 and +0x1C (vtable +0x14, +0x14, +0x60). The
+    one at +0x1C comes first only for kind 3. Which is the property, link
+    and trait manager is still to be confirmed (1.3).
+  - Kind 4 ends with `send_post_load`.
+- **`ObjVec` 0.2** in both files:
+  - s32 minimum ID −6144, s32 maximum 2048;
+  - then a bit array of (max − min) bits (1024 bytes), one bit per
+    object ID that exists. Archetypes are negative, concrete objects
+    positive.
+  - When an ID is already taken during a merge load, the object gets a
+    free ID and an entry in the remap table (`AddObjMappingToTable`).
+
+- **Application aggregate** (`genagg.cpp`, 2026-11-11):
+  - `cGenericAggregate::Init` 0x005DA330 sorts the members' controls by
+    priority, lowest first, with the CRT's `qsort` (not stable; the port
+    uses a copy of it). Then it applies the "before/after" constraints
+    (`cPriGuidSetBase::ApplyConstraints` 0x005DAB30, which swaps only
+    entries of equal priority, at most 1000 passes).
+  - Init calls Connect on every control, then PostConnect on every one,
+    then Init on every one.
+  - `End` 0x005DA570 calls End from the last control back to the first,
+    then Disconnect in the same order.
+  - A `QueryInterface` through the aggregate AddRefs the aggregate, not
+    the member.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

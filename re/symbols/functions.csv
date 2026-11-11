@@ -11037,11 +11037,11 @@ address,size,module,category,status,name
 0x005D1030,80,mprintf.obj,tech,todo,mprint
 0x005D1080,64,hashfns.obj,tech,reconstructed,HashString
 0x005D10C0,112,hashfns.obj,tech,reconstructed,HashStringCaseless
-0x005D1130,304,hashfns.obj,tech,todo,HashGUID
-0x005D1260,112,hashfns.obj,tech,todo,HashPtr
-0x005D12D0,96,hashfns.obj,tech,todo,HashThing
-0x005D1330,48,appagg.obj,tech,todo,_AppGetAggregated
-0x005D1360,48,appagg.obj,tech,todo,_AppSetAggregate
+0x005D1130,304,hashfns.obj,tech,reconstructed,HashGUID
+0x005D1260,112,hashfns.obj,tech,reconstructed,HashPtr
+0x005D12D0,96,hashfns.obj,tech,reconstructed,HashThing
+0x005D1330,48,appagg.obj,tech,reconstructed,_AppGetAggregated
+0x005D1360,48,appagg.obj,tech,reconstructed,_AppSetAggregate
 0x005D1390,32,lgassert.obj,tech,todo,CritMsgSetHandler
 0x005D13B0,512,lgassert.obj,tech,reconstructed,_CriticalMsg
 0x005D15D0,432,lglog.obj,tech,todo,public: __thiscall sLGLog::sLGLog(void)
@@ -11197,7 +11197,7 @@ address,size,module,category,status,name
 0x005D5510,176,rect.obj,tech,todo,RectSect
 0x005D55C0,48,rect.obj,tech,todo,RectTestPt
 0x005D55F0,32,rect.obj,tech,todo,RectMove
-0x005D5610,128,dynarray.obj,tech,todo,"public: static int __cdecl cDABaseSrvFns::DoResize(void **, unsigned int, unsigned int)"
+0x005D5610,128,dynarray.obj,tech,reconstructed,"public: static int __cdecl cDABaseSrvFns::DoResize(void **, unsigned int, unsigned int)"
 0x005D5690,80,str.obj,tech,todo,public: __thiscall cAnsiStr::cAnsiStr(class cAnsiStr const &)
 0x005D56E0,96,str.obj,tech,todo,public: __thiscall cAnsiStr::cAnsiStr(char const *)
 0x005D5740,64,str.obj,tech,todo,"public: __thiscall cAnsiStr::cAnsiStr(char const *, int)"
@@ -11298,38 +11298,38 @@ address,size,module,category,status,name
 0x005D96F0,48,fnamutil.obj,tech,todo,public: char & __thiscall cAnsiStr::operator[](int) const
 0x005D9720,880,splitpat.obj,tech,todo,private: int __thiscall cPathSplitter::DoSplitTo(enum cPathSplitter::eComponent)
 0x005D9A90,480,splitpat.obj,tech,todo,"public: int __thiscall cPathSplitter::GetSplit(class cAnsiStr *, class cAnsiStr *, class cAnsiStr *, class cAnsiStr *)"
-0x005D9C70,48,genagg.obj,tech,todo,CreateGenericAggregate
-0x005D9CA0,112,genagg.obj,tech,todo,_AddToAggregate
-0x005D9D10,32,genagg.obj,tech,todo,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Connect(void)
-0x005D9D30,32,genagg.obj,tech,todo,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::PostConnect(void)
-0x005D9D50,32,genagg.obj,tech,todo,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Init(void)
-0x005D9D70,32,genagg.obj,tech,todo,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::End(void)
-0x005D9D90,32,genagg.obj,tech,todo,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Disconnect(void)
-0x005D9DB0,96,genagg.obj,tech,todo,"private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::QueryInterface(struct _GUID const &, void **)"
-0x005D9E10,16,genagg.obj,tech,todo,private: virtual unsigned long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::AddRef(void)
-0x005D9E20,64,genagg.obj,tech,todo,private: virtual unsigned long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Release(void)
-0x005D9E60,96,genagg.obj,tech,todo,_CreateComplexAggregateControl
-0x005D9EC0,112,genagg.obj,tech,todo,"public: __thiscall cGenericAggregate::cGenericAggregate(char const *, int)"
-0x005D9F30,0,genagg.obj,tech,todo,public: virtual void * __thiscall cGenericAggregate::`vector deleting dtor'(unsigned int)
-0x005D9F30,32,genagg.obj,tech,todo,public: virtual void * __thiscall cGenericAggregate::`scalar deleting dtor'(unsigned int)
-0x005D9F50,128,genagg.obj,tech,todo,public: virtual __thiscall cGenericAggregate::~cGenericAggregate(void)
-0x005D9FD0,256,genagg.obj,tech,todo,"public: virtual long __stdcall cGenericAggregate::QueryInterface(struct _GUID const &, void **)"
-0x005DA0D0,64,genagg.obj,tech,todo,public: virtual unsigned long __stdcall cGenericAggregate::AddRef(void)
-0x005DA110,416,genagg.obj,tech,todo,public: virtual unsigned long __stdcall cGenericAggregate::Release(void)
-0x005DA2B0,128,genagg.obj,tech,todo,"public: virtual long __stdcall cGenericAggregate::Add(struct sAggAddInfo const *, unsigned int)"
-0x005DA330,576,genagg.obj,tech,todo,public: virtual long __stdcall cGenericAggregate::Init(void)
-0x005DA570,304,genagg.obj,tech,todo,public: virtual long __stdcall cGenericAggregate::End(void)
-0x005DA6A0,32,genagg.obj,tech,todo,public: virtual int __stdcall cGenericAggregate::ReleaseAll(void)
-0x005DA6C0,16,genagg.obj,tech,todo,public: virtual void __stdcall cGenericAggregate::BeginSelfReference(void)
-0x005DA6D0,48,genagg.obj,tech,todo,public: virtual void __stdcall cGenericAggregate::EndSelfReference(void)
-0x005DA700,256,genagg.obj,tech,todo,private: int __thiscall cGenericAggregate::AddToAggregate(struct sAggAddInfo const &)
-0x005DA800,288,genagg.obj,tech,todo,private: int __thiscall cGenericAggregate::AddToControlList(struct sAggAddInfo const &)
-0x005DA920,32,interset.obj,tech,todo,public: __thiscall cInterfaceTable::cInterfaceTable(void)
-0x005DA940,320,interset.obj,tech,todo,public: long __thiscall cInterfaceTable::ReleaseAll(int)
-0x005DAA80,16,interset.obj,tech,todo,protected: virtual struct tHashSetKey__* __thiscall cInterfaceTable::GetKey(struct tHashSetNode__*) const
-0x005DAA90,144,interset.obj,tech,todo,"public: virtual void __thiscall cHashSet<class cInterfaceInfo *, struct _GUID const *, class cHashFunctions>::DestroyAll(void)"
-0x005DAB20,16,pguidset.obj,directx,library,int __stdcall GetEntryPtrPriority(void const *)
-0x005DAB30,624,pguidset.obj,directx,library,"private: void __thiscall cPriGuidSetBase::ApplyConstraints(struct sAbsoluteConstraint const *, unsigned int)"
+0x005D9C70,48,genagg.obj,tech,reconstructed,CreateGenericAggregate
+0x005D9CA0,112,genagg.obj,tech,reconstructed,_AddToAggregate
+0x005D9D10,32,genagg.obj,tech,reconstructed,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Connect(void)
+0x005D9D30,32,genagg.obj,tech,reconstructed,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::PostConnect(void)
+0x005D9D50,32,genagg.obj,tech,reconstructed,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Init(void)
+0x005D9D70,32,genagg.obj,tech,reconstructed,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::End(void)
+0x005D9D90,32,genagg.obj,tech,reconstructed,private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Disconnect(void)
+0x005D9DB0,96,genagg.obj,tech,reconstructed,"private: virtual long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::QueryInterface(struct _GUID const &, void **)"
+0x005D9E10,16,genagg.obj,tech,reconstructed,private: virtual unsigned long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::AddRef(void)
+0x005D9E20,64,genagg.obj,tech,reconstructed,private: virtual unsigned long __stdcall cComplexAggregateControlWrapper::cComplexAggregateControl::Release(void)
+0x005D9E60,96,genagg.obj,tech,reconstructed,_CreateComplexAggregateControl
+0x005D9EC0,112,genagg.obj,tech,reconstructed,"public: __thiscall cGenericAggregate::cGenericAggregate(char const *, int)"
+0x005D9F30,0,genagg.obj,tech,reconstructed,public: virtual void * __thiscall cGenericAggregate::`vector deleting dtor'(unsigned int)
+0x005D9F30,32,genagg.obj,tech,reconstructed,public: virtual void * __thiscall cGenericAggregate::`scalar deleting dtor'(unsigned int)
+0x005D9F50,128,genagg.obj,tech,reconstructed,public: virtual __thiscall cGenericAggregate::~cGenericAggregate(void)
+0x005D9FD0,256,genagg.obj,tech,reconstructed,"public: virtual long __stdcall cGenericAggregate::QueryInterface(struct _GUID const &, void **)"
+0x005DA0D0,64,genagg.obj,tech,reconstructed,public: virtual unsigned long __stdcall cGenericAggregate::AddRef(void)
+0x005DA110,416,genagg.obj,tech,reconstructed,public: virtual unsigned long __stdcall cGenericAggregate::Release(void)
+0x005DA2B0,128,genagg.obj,tech,reconstructed,"public: virtual long __stdcall cGenericAggregate::Add(struct sAggAddInfo const *, unsigned int)"
+0x005DA330,576,genagg.obj,tech,reconstructed,public: virtual long __stdcall cGenericAggregate::Init(void)
+0x005DA570,304,genagg.obj,tech,reconstructed,public: virtual long __stdcall cGenericAggregate::End(void)
+0x005DA6A0,32,genagg.obj,tech,reconstructed,public: virtual int __stdcall cGenericAggregate::ReleaseAll(void)
+0x005DA6C0,16,genagg.obj,tech,reconstructed,public: virtual void __stdcall cGenericAggregate::BeginSelfReference(void)
+0x005DA6D0,48,genagg.obj,tech,reconstructed,public: virtual void __stdcall cGenericAggregate::EndSelfReference(void)
+0x005DA700,256,genagg.obj,tech,reconstructed,private: int __thiscall cGenericAggregate::AddToAggregate(struct sAggAddInfo const &)
+0x005DA800,288,genagg.obj,tech,reconstructed,private: int __thiscall cGenericAggregate::AddToControlList(struct sAggAddInfo const &)
+0x005DA920,32,interset.obj,tech,reconstructed,public: __thiscall cInterfaceTable::cInterfaceTable(void)
+0x005DA940,320,interset.obj,tech,reconstructed,public: long __thiscall cInterfaceTable::ReleaseAll(int)
+0x005DAA80,16,interset.obj,tech,reconstructed,protected: virtual struct tHashSetKey__* __thiscall cInterfaceTable::GetKey(struct tHashSetNode__*) const
+0x005DAA90,144,interset.obj,tech,reconstructed,"public: virtual void __thiscall cHashSet<class cInterfaceInfo *, struct _GUID const *, class cHashFunctions>::DestroyAll(void)"
+0x005DAB20,16,pguidset.obj,directx,reconstructed,int __stdcall GetEntryPtrPriority(void const *)
+0x005DAB30,624,pguidset.obj,directx,reconstructed,"private: void __thiscall cPriGuidSetBase::ApplyConstraints(struct sAbsoluteConstraint const *, unsigned int)"
 0x005DADA0,80,wappcore.obj,tech,todo,_GenericApplicationCreate
 0x005DADF0,96,wappcore.obj,tech,todo,private: virtual unsigned long __stdcall cWindowsApplication::cSimpleAggregateControl::Release(void)
 0x005DAE50,32,wappcore.obj,tech,todo,public: __thiscall cDynArray<struct sCOMConnection>::~cDynArray<struct sCOMConnection>(void)
@@ -11362,8 +11362,8 @@ address,size,module,category,status,name
 0x005DB4C0,32,wappcore.obj,tech,todo,"public: virtual int __stdcall cWindowsApplication::cApplicationOperations::MessageBoxA(char const *, char const *, int)"
 0x005DB4E0,32,wappcore.obj,tech,todo,"public: virtual int __stdcall cWindowsApplication::cApplicationOperations::CriticalMessageBox(char const *, char const *, int)"
 0x005DB500,80,wappcore.obj,tech,todo,public: virtual void __stdcall cWindowsApplication::cApplicationOperations::AppCommand(unsigned int)
-0x005DB550,80,appcore.obj,tech,todo,long __cdecl _AppAggregateCreate(struct _GUID const &)
-0x005DB5A0,64,appcore.obj,tech,todo,void __cdecl AppOnExit(void)
+0x005DB550,80,appcore.obj,tech,reconstructed,long __cdecl _AppAggregateCreate(struct _GUID const &)
+0x005DB5A0,64,appcore.obj,tech,partial,void __cdecl AppOnExit(void)
 0x005DB5E0,176,appcore.obj,tech,todo,_AppMain
 0x005DB690,16,grmalloc.obj,tech,todo,gr_set_malloc
 0x005DB6A0,16,grmalloc.obj,tech,todo,gr_set_free
@@ -14359,7 +14359,7 @@ address,size,module,category,status,name
 0x006544D0,64,ieee87.obj,crt,library,_control87
 0x00654510,32,ieee87.obj,crt,library,_controlfp
 0x00654660,304,strncat.obj,crt,library,strncat
-0x00654790,576,qsort.obj,crt,library,qsort
+0x00654790,576,qsort.obj,crt,reconstructed,qsort
 0x006549D0,0,chkstk.obj,crt,library,_alloca_probe
 0x006549D0,48,chkstk.obj,crt,library,_chkstk
 0x00654A00,144,toupper.obj,crt,library,toupper
@@ -14711,7 +14711,7 @@ address,size,module,category,status,name
 0x00665010,112,array.obj,tech,todo,array_newelem
 0x00665080,48,array.obj,tech,todo,array_dropelem
 0x006650B0,64,array.obj,tech,todo,array_destroy
-0x006650F0,32,pdynarr.obj,tech,todo,"protected: static int __cdecl cPriDynArrayCompareHolder::Compare(void const *, void const *)"
+0x006650F0,32,pdynarr.obj,tech,reconstructed,"protected: static int __cdecl cPriDynArrayCompareHolder::Compare(void const *, void const *)"
 0x00665110,32,relocptr.obj,tech,todo,private: int __thiscall cRelocationSetBase::Find(void **)
 0x00665130,128,relocptr.obj,tech,todo,protected: void __thiscall cRelocationSetBase::Insert(void **)
 0x006651B0,48,relocptr.obj,tech,todo,protected: void __thiscall cRelocationSetBase::Remove(void **)
