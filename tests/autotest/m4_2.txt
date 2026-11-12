@@ -1,0 +1,27 @@
+# m4.2: water in the RAVE renderer (Dark/ptdrawhw.cpp): the "waterhw"
+# surface textures blended through their alpha palette, seen from above
+# and from below, the tint over the picture with the camera in water, and
+# the turning patch. The same views in the reference:
+#   THIEFREF_HW=1 tools/thiefref.sh goto pool_above (pool_under, pool_turn)
+# Run on the PowerBook with
+#   tools/machw.py autotest tests/autotest/m4_2.txt --mission 1 --hardware
+timeout 200
+fly 1
+wait 3000
+goto -7.00,204.00,3.00,270.0,0.0,0.0
+wait 1500
+shot m4_2_pool_above
+goto -7.00,195.00,-5.00,270.0,-20.0,0.0
+wait 1500
+shot m4_2_pool_under
+goto -22.50,165.50,4.00,0.0,89.0,0.0
+wait 1500
+shot m4_2_pool_turn
+goto -7.00,204.00,3.00,270.0,0.0,0.0
+bench 36
+wait 12000
+goto -7.00,195.00,-5.00,270.0,-20.0,0.0
+bench 36
+wait 12000
+mark m4_2 done
+quit

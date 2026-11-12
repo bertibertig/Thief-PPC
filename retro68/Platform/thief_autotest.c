@@ -265,6 +265,11 @@ static void TakeShot(const char *name)
     AutotestLog("shot %s", path);
 }
 
+int ThiefAutotestShotPending(void)
+{
+    return gActive && gPendingShot[0];
+}
+
 int ThiefAutotestWantsPointer(void)
 {
     return gActive && gPendingShot[0] && gPendingPointer;

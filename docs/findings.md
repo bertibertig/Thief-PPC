@@ -1585,6 +1585,145 @@ is made the way its module makes it in 1.37.
     much as two runs of the same build differ (animated creatures and
     lights).
 
+## lgd3d on RAVE (2026-11-12, m4.1)
+
+- 1.37's hardware frame (`portal_render_scene` 0x0054B470): the cells in
+  view preload their lightmaps (`portal_preload_lightmaps`,
+  `porthw_end_frame` 0x00554E80 uploads the changed atlases), then the
+  cells are drawn back to front. Three orders: `draw_region` with
+  `draw_surface_lgd3d` (0x0054ED90, texture and lightmap per polygon)
+  unless `portal_true_two_pass`; else `draw_region_lgd3d` (0x0054DD40):
+  `draw_surface_texture_only` (0x005508D0) for the cell's polygons and,
+  without a z-buffer, `draw_surface_lightmap_only` (0x00551200) right
+  after them; with a z-buffer (`g_zbuffer`) all cells' lightmaps after
+  all textures (`draw_region_lightmap_only` 0x0054E100) with
+  `lgd3d_set_zcompare(1)`, `set_zwrite(0)`. The terrain is drawn with the
+  z compare off and z writes on. `g_multitexture` (device flag 0x10)
+  takes `draw_surface_multitexture` instead.
+- Lightmap blend: `lgd3d_blend_multiply(portal_hack_blend)`,
+  `portal_hack_blend` (0x006EC358) = 3. `cD6States::SetAlphaModulateHack`
+  (0x006204B0): source factor = table[mode & 3], destination factor =
+  table[mode >> 2 & 3], table 0x007A2478 = D3DBLEND ZERO, ONE, SRCCOLOR,
+  DESTCOLOR. So destination x source colour, a plain multiply; an 8-bit
+  lightmap value 255 is full brightness. The default factors
+  (`ResetDefaultAlphaModulate` 0x006205B0) are SRCALPHA, INVSRCALPHA.
+- Texture coordinates (0x005508D0): from the polygon's mapping, u =
+  (delta·U / U² ) · 2^(6 - wlog) + u_base / 4096 · 2^(6 - wlog) for
+  orthogonal axes, the general solution otherwise; the mip level is
+  `compute_mip`'s, one more while the texture is wider than 128. The
+  lightmap (0x00551200): scale 2^(2 - wlog) of the 64x64 atlas, offset
+  (lm_u0 - base_u) / 4 (constant 0x0068D078 = -0.25), lm_u0 = the
+  element's column + 0.5 (`porthw_get_cached_lightmap` 0x00555780).
+- `porthw_init` (0x00554F70): 2048 elements (16 bytes), 384 strips (12
+  bytes), 32 textures (20 bytes), growing by a quarter.
+- `lgd3d` vertices (`cD6Primitives::Trifan` 0x00626FF0): sx, sy (16.16)
+  + 0x8000, clamped to the canvas clip, / 65536 + offset; z = z1 - w·z2
+  clamped to 0..1, z1 = far / (far - near) - zbias, z2 = near · far /
+  (far - near) (`lgd3d_set_znearfar` 0x0061D350); rhw = w. `SetZNearFar`
+  (render.cpp) defaults: near 0.25, far 256 (0x006ADEC0).
+- `ScrnInit3d` (scrnman.c 0x0044A320): device flags bit 0 z-buffer
+  (`g_zbuffer_toggle`), bit 1 `lgd3d_spew`, bit 4 multi-texturing (from
+  capability bit 0x200000), bit 7 must survive `lgd3d_init`;
+  `lgd3d_set_chromakey(255, 0, 255)` after it; `fail_lgd3d_init` forces
+  software.
+- The port (RAVE in place of `IDirect3DDevice3`): one `kQATag_ZFunction`
+  for compare and write (the ATI engine has no z-buffer mask, alpha test
+  or chroma key: optional 0x3F07F2BE, optional2 0x1FD8); opaque 8-bit
+  textures as CL8 bound to one colour table per palette slot,
+  transparent ones (`BMF_TRANS`) as ARGB 1:5:5:5 with
+  `kQABlend_Interpolate`; the multiply as `kQABlend_OpenGL` DST_COLOR,
+  ZERO; the lightmap pass per cell with the z compare on. Polygons are
+  clipped to the view volume in camera space (RAVE does not clip) and
+  only rejected against the cell's region.
+- **ATI engine, blend changes:** the engine queues triangles; a changed
+  `kQATag_Blend` (or GL factor) reaches the ones still queued. Objects
+  sent after a cell's lightmap pass were drawn multiplied onto the wall
+  behind them, and single wall triangles came out dark. `QAFlush` before
+  each change fixes it and is cheaper than `QASync` (34 against 38 ms
+  per frame in the archery yard). `kQATag_ZSortedHint` 0 and the z
+  compare alone did not. Not the cause, tested on the way: light above
+  1, CL8 against 16-bit textures, mip levels, the z compare.
+- PowerBook, 640x480, debug build, one camera turn: 33 / 34 / 32 ms per
+  frame (start room, archery yard, chandelier hall) against 42 / 48 /
+  42 ms in software (m3.3). 800x600: 48 ms RAVE, 64 ms software;
+  1024x768: 75 ms RAVE, 98 ms software (start room). The 1024x768 draw
+  context with z-buffer is created (4.7 MB of buffers).
+- Against thiefref in Direct3D mode (archery yard, east hall, trees):
+  the average colours are within 2 levels; the sky differs (the
+  reference's Direct3D sky is not its software sky).
+
+## Water in hardware (2026-11-12, m4.2)
+
+- `fam.crf` has two water families: `water` (transparent textures, index
+  0 texels; the software modes) and `waterhw` (opaque, `BLIN`/`BLOUT`
+  with frames `_1`…`_13`, `L4OUT`). The mission's TXLIST names
+  `waterhw`; the software modes swap in `water` (m3.8). miss1 uses two
+  water textures.
+- `WaterColorSetupTextures` (h2ocolor.cpp) collects every water texture
+  (`family_texture_is_water`, the ids up to `texmem_cur_max` and 247,
+  248) with the colour and alpha of its texture object's WaterColor
+  property, default 40, 50, 10 and 0.35, and calls
+  `portal_setup_water_hack` (0x0054E910). It sets
+  `pt_default_water_texture_flags` to transparent only when the screen
+  mode is not hardware (mode flag 4).
+- `portal_setup_water_hack`: per texture a 256-entry ARGB 4:4:4:4
+  palette (0x0054EB60) from the texture's 8:8:8 palette; alpha =
+  (int)(15 · alpha) << 12. A `BMF_TRANS` texture: texels opaque
+  (0xF000), entry 0 the water colour at the water's alpha. An opaque
+  texture: every entry at the water's alpha. The texture's `align` (all
+  mip levels) becomes the entry's index, the old value is kept for the
+  cleanup.
+- A polygon with flag 0x10 (`draw_surface_texture_only` 0x005508D0): no
+  lightmap; without a z-buffer drawn at once (0x0054FC20: fill type
+  blend, `lgd3d_set_blend(1)`, `lgd3d_set_alpha_pal`, the fan), with one
+  queued (0x0054FAE0: 256 polygons, 1024 points, callback
+  `portal_queue_water_poly`) and drawn by `portal_render_water_polys`
+  (0x0054EC00). u and v lose the floor of the first vertex' values;
+  `hw_water_tex_scale` (0x006EC3E4) is 1.
+- `cam_render_scene` (rendloop.c 0x0043FA00), hardware only: when the
+  camera's cell has medium 2, the water bank's colour and alpha
+  (`GetWaterBankForFlow` of the cell's flow group, sWaterRGBA: 3 bytes
+  and a float) are mixed with the flash bomb's and the player fade's and
+  drawn as one blended polygon over the picture (0x0043FC30). This is
+  the hardware mode's underwater haze.
+- Port: the palette entry is found by the bitmap (`align` stays the
+  palette slot); a cell's surfaces are drawn after its objects with the
+  z compare on. ARGB 4:4:4:4 textures with `kQABlend_Interpolate` work on
+  the Rage LT Pro as in m0.3.
+- PowerBook against thiefref (Direct3D): `pool_above`, `pool_under`,
+  `pool_turn` within 4 levels of average colour. 28 ms per frame above
+  the pool, 41 ms inside it.
+
+## Input binder and head control (2026-11-12, critical path step 2.1, m3.11)
+
+- The bindings come from the `.bnd` files only (`default.bnd` with its
+  "game"/"all" lines, `dark.bnd` if present, `user.bnd`). Without them in
+  the game root the binder loads nothing and every key is dead, with no
+  error; the PowerBook's game root had none until 2026-11-12. The GOG
+  tree's `Default.bnd` is NewDark's (it has "Newdark only" lines), which
+  1.37 reads without harm: unknown commands go to the command system and
+  fail there.
+- `IInputBinder::ProcessCmd` lowers the command in place
+  (`cIBVariableManager::Cmd` 0x006378C0 calls `_strlwr`): it needs a
+  writable buffer, a string literal crashes.
+- `lookcenter` (0x00417FD0) only zeroes the rotational velocity and
+  calls `headmoveReset(cam, FALSE)` (0x0041A950), which starts the relax
+  timer. `headmoveCheck` (0x0041AB00) then moves the camera's angle
+  offset to level over `relax_len` (400 ms) through `headmoveRelax`
+  (0x0041A850): each frame `ms / (relax_len - relax_time)` of the rest
+  of the way, per angle the shorter way round (0x0041A8D0, 0x0041A910),
+  the whole rest in the last frame. `headmoveReset(cam, TRUE)` levels at
+  once. The pitch lives in that offset (playerHeadControl moves only the
+  heading onto the body), so the port relaxes the head pitch.
+- The host build's frames take 2–3 ms but `SimTimeAdvance` makes every
+  sim frame at least 10 ms (as 1.37): on the host the player walks and
+  looks about 3–4 times faster than real time. Rates are measured on the
+  PowerBook only.
+- thiefref's `hold KEY SECONDS` under Proton is too unsteady for rates
+  (a 0.5 s hold of Right turned 196°, the next 1 s hold 2°);
+  positions and end states (crouched eye height, lookcenter) compare
+  well.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

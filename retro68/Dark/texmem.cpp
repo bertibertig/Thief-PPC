@@ -14,8 +14,9 @@
 // through the game palette's inverse); the original's mipmap.c builds
 // them while loading as well.
 //
-// Water surfaces: the software modes take the textures of the family
-// "waterhw" from "water" (fam_name_examine_dir 0x004100E0 through
+// Water surfaces: the mission names the family "waterhw", which the
+// Direct3D mode draws (opaque textures, blended with the water's alpha);
+// the software modes take the same names from "water" (fam_name_examine_dir 0x004100E0 through
 // family_reload_water 0x004108C0: same names, mostly index 0 there). An
 // 8-bit image with an index 0 anywhere is transparent
 // (cImageResource::LoadData 0x00642C70 sets BMF_TRANS) and keeps only
@@ -44,6 +45,9 @@ static cTexMem s_Mem;
 #define MAX_TEXTURES 256
 
 static grs_bitmap *s_apTexture[MAX_TEXTURES];
+// The hardware renderer's version of a water texture (family waterhw).
+static grs_bitmap *s_apTextureHw[MAX_TEXTURES];
+static uchar s_abWater[MAX_TEXTURES];
 static grs_bitmap *s_apSky[SKY_FACES];
 static uchar s_aPalette[768];
 static int s_bPalette;
@@ -285,11 +289,17 @@ void TexmemFree(void)
 {
     int i;
 
-    for (i = 0; i < MAX_TEXTURES; ++i)
+    for (i = 0; i < MAX_TEXTURES; ++i) {
         if (s_apTexture[i]) {
             f_free(s_apTexture[i]);
             s_apTexture[i] = NULL;
         }
+        if (s_apTextureHw[i]) {
+            f_free(s_apTextureHw[i]);
+            s_apTextureHw[i] = NULL;
+        }
+        s_abWater[i] = FALSE;
+    }
     for (i = 0; i < SKY_FACES; ++i)
         if (s_apSky[i]) {
             f_free(s_apSky[i]);
@@ -300,6 +310,19 @@ void TexmemFree(void)
 grs_bitmap *TexmemGet(int id)
 {
     return id >= 0 && id < MAX_TEXTURES ? s_apTexture[id] : NULL;
+}
+
+grs_bitmap *TexmemGetHw(int id)
+{
+    if (id < 0 || id >= MAX_TEXTURES)
+        return NULL;
+    return s_apTextureHw[id] ? s_apTextureHw[id] : s_apTexture[id];
+}
+
+// family_texture_is_water
+int TexmemIsWater(int id)
+{
+    return id >= 0 && id < MAX_TEXTURES && s_abWater[id];
 }
 
 grs_bitmap *TexmemSky(int face)
@@ -386,9 +409,18 @@ int TexmemLoadMission(ITagFile *file, cZipStorage *fam)
         }
         if (!family[0])
             continue;
-        // The software renderer's water (the port has no other yet).
-        if (_stricmp(family, "waterhw") == 0)
+        // Water: the hardware renderer draws the family "waterhw" as it
+        // is, the software renderer the same names of "water".
+        s_abWater[i] = FALSE;
+        if (_stricmp(family, "waterhw") == 0) {
+            int hwSlot = LoadSlot(fam, family, "full.pcx");
+
+            if (hwSlot < 0)
+                hwSlot = FindSlot(s_aPalette);
+            s_apTextureHw[i] = LoadPcx(fam, family, name, hwSlot);
+            s_abWater[i] = TRUE;
             strcpy(family, "water");
+        }
         // texmemSetPalette(family, "full"): the family's palette.
         if (strcmp(family, lastFamily) != 0) {
             strcpy(lastFamily, family);

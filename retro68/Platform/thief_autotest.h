@@ -18,6 +18,8 @@ void ThiefAutotestInit(const char *script);
 void ThiefAutotestStep(void);
 /* After every picture shown (counts frames, takes pending shots). */
 void ThiefAutotestPresented(void);
+/* A shot waits for the next picture shown. */
+int ThiefAutotestShotPending(void);
 /* The pending shot wants the mouse pointer in it ("shot <name> pointer"). */
 int ThiefAutotestWantsPointer(void);
 void ThiefAutotestShutdown(void);

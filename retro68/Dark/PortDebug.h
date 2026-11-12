@@ -64,5 +64,8 @@ int PortDebugBenchFrames(int *total);
 void PortDebugBenchFrame(void);
 // "x,y,z[,h,p,b]": TRUE when at least the position was there.
 int PortDebugParseLocation(const char *text, sPortDebugCamera *camera);
+// Unported.cpp: the renderer switch (toggle, software, hardware) for the
+// next frame of the game mode.
+int UnportedRendererCommand(const char *arg);
 
 #endif

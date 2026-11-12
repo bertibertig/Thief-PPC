@@ -29,10 +29,11 @@
 
 #include <math.h>
 
+#include "porthw.h"
 #include "portwatr.h"
 #include "texmem.h"
 
-#define NEAR_Z 0.1f
+#define NEAR_Z PORTAL_NEAR_Z
 #define SPAN 16
 
 static float s_fPremul, s_fPremul2, s_fDotClamp2;
@@ -76,6 +77,11 @@ static int ComputeMip(const PortalPolyRender *render, const PortalPlane *plane)
     if (sz >= 0.25)
         return 2;
     return sz >= 0.125 ? 3 : 4;
+}
+
+int portal_compute_mip(const PortalPolyRender *render, const PortalPlane *plane)
+{
+    return ComputeMip(render, plane);
 }
 
 static void Project(sPortalPoint *p)
@@ -459,6 +465,10 @@ void portal_draw_model_poly(int n, const sPortalModelVertex *v, grs_bitmap *text
     float sx[PORTAL_MAX_VERTS + 8], sy[PORTAL_MAX_VERTS + 8], best = 0, didx = 0, didy = 0, i0, x0, y0;
     int k, c, y, ymin, ymax, slot = TexmemGameSlot();
 
+    if (g_lgd3d) {
+        portal_draw_model_poly_lgd3d(n, v, texture, colour, clip);
+        return;
+    }
     if (slot < 0)
         return;
     if (texture) {
@@ -593,6 +603,32 @@ static const sCubeFace s_aCubeFace[6] = {
     { SKY_WEST, { 3, 2, 6, 7 }, { -1, 0, 0 }, { 0, 0, -1 }, 0 },
     { SKY_SOUTH, { 0, 3, 7, 4 }, { 0, -1, 0 }, { 0, 0, -1 }, 0 },
 };
+
+int portal_sky_face(int f, grs_bitmap **texture, mxs_vector corners[4], mxs_vector *origin, mxs_vector *u,
+                    mxs_vector *v)
+{
+    const sCubeFace *face = &s_aCubeFace[f];
+    int k;
+
+    *texture = TexmemSky(face->face);
+    if (*texture == NULL)
+        return FALSE;
+    for (k = 0; k < 4; ++k) {
+        corners[k].x = s_aCubeVertex[face->vertex[k]][0];
+        corners[k].y = s_aCubeVertex[face->vertex[k]][1];
+        corners[k].z = s_aCubeVertex[face->vertex[k]][2];
+    }
+    u->x = 2.0f * face->u[0];
+    u->y = 2.0f * face->u[1];
+    u->z = 2.0f * face->u[2];
+    v->x = 2.0f * face->v[0];
+    v->y = 2.0f * face->v[1];
+    v->z = 2.0f * face->v[2];
+    origin->x = corners[0].x - (u->x + v->x) * face->base;
+    origin->y = corners[0].y - (u->y + v->y) * face->base;
+    origin->z = corners[0].z - (u->z + v->z) * face->base;
+    return TRUE;
+}
 
 static void DrawSky(const sScreenPoly *poly)
 {

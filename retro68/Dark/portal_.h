@@ -32,6 +32,7 @@ extern float portal_cx, portal_cy, portal_focal;
 extern int portal_width, portal_height;
 extern ushort *portal_screen;
 extern int portal_screen_row;      // in pixels
+extern int portal_rgb555;          // the screen is 5:5:5 (else 5:6:5)
 extern sPortalStats portal_stats;
 extern ulong portal_frame;
 
@@ -100,5 +101,25 @@ void portal_surface_frame(void);
 extern const ushort *portal_cur_anim_light_index_list;
 // Frees the polygon's surface, rebuilt when next drawn.
 void uncache_surface(PortalPolyRender *render);
+void portsurf_update_bits(uchar *bits, int row, PortalLightMap *lt);
+
+// portdraw.cpp
+#define PORTAL_NEAR_Z 0.1f
+int portal_compute_mip(const PortalPolyRender *render, const PortalPlane *plane);
+// The sky box (portbg.c background_cube): face f's texture and its
+// mapping, the corner where u = v = 0 and the edges u and v run along
+// (directions from the camera, world axes); FALSE without the face.
+int portal_sky_face(int f, grs_bitmap **texture, mxs_vector corners[4], mxs_vector *origin, mxs_vector *u,
+                    mxs_vector *v);
+
+// ptdrawhw.cpp: the hardware renderer's cell and model polygon.
+void portal_preload_lightmaps(int cell);
+// The water surfaces draw_region_lgd3d queued.
+void portal_render_water_polys(void);
+// The tint over the picture when the camera's cell is water.
+void portal_render_water_overlay(int cell);
+void draw_region_lgd3d(int cell, const sPortalPoint *points, const sPortalClip *clip);
+void portal_draw_model_poly_lgd3d(int n, const sPortalModelVertex *v, grs_bitmap *texture, int colour,
+                                  const sPortalClip *clip);
 
 #endif

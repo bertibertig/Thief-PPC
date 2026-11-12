@@ -22,6 +22,10 @@ extern "C" {
 /* Fills device for a width x height draw context; 0 when there is no
    RAVE. */
 int ThiefRaveDevice(TQADevice *device, int width, int height);
+/* The draw context's rectangle on that device: where the shell shows a
+   width x height picture unscaled (the whole screen when its mode is the
+   game's, display_mode=switch; else its centre). */
+void ThiefRaveRect(TQARect *rect, int width, int height);
 
 #ifdef __cplusplus
 }

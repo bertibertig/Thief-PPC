@@ -92,6 +92,12 @@ int ThiefCloseMapping(void *handle);
 /* Shell (sdl.c / host.c). */
 int ThiefPlatformInitialize(void);
 void ThiefPlatformShutdown(void);
+/* The hardware renderer (lgd3d on RAVE) shows its frames itself, past the
+   primary surface. ThiefShellWantsPicture: the shell needs the next
+   picture in the primary surface as well (a screenshot waits);
+   ThiefShellHardwareFrame: a frame was shown without it. */
+int ThiefShellWantsPicture(void);
+void ThiefShellHardwareFrame(void);
 /* Game picture coordinates to window coordinates (the autotest's mouse). */
 void ThiefShellGameToWindow(int *x, int *y);
 

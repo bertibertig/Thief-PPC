@@ -233,19 +233,19 @@ address,size,module,category,status,name
 0x00408E90,272,cfgtool.obj,game,reconstructed,process_config_includes
 0x00408FA0,144,cfgtool.obj,game,todo,process_config_scripts
 0x00409030,160,cfgtool.obj,game,reconstructed,find_file_in_config_path
-0x004090D0,128,command.obj,game,todo,CommandRegister
-0x00409150,160,command.obj,game,todo,CommandFind
-0x004091F0,32,command.obj,game,todo,CommandFindString
-0x00409210,176,command.obj,game,todo,CommandParse
-0x004092C0,80,command.obj,game,todo,CommandExecute
-0x00409310,48,command.obj,game,todo,CommandExecuteParam
-0x00409340,64,command.obj,game,todo,atobool
-0x00409380,1344,command.obj,game,todo,CommandExecuteParsed
+0x004090D0,128,command.obj,game,reconstructed,CommandRegister
+0x00409150,160,command.obj,game,reconstructed,CommandFind
+0x004091F0,32,command.obj,game,reconstructed,CommandFindString
+0x00409210,176,command.obj,game,reconstructed,CommandParse
+0x004092C0,80,command.obj,game,reconstructed,CommandExecute
+0x00409310,48,command.obj,game,reconstructed,CommandExecuteParam
+0x00409340,64,command.obj,game,reconstructed,atobool
+0x00409380,1344,command.obj,game,reconstructed,CommandExecuteParsed
 0x004098C0,240,command.obj,game,todo,command_find
 0x004099B0,112,command.obj,game,todo,cur_command_help_str
-0x00409A20,288,command.obj,game,todo,CommandParseStringArgs
-0x00409B40,128,command.obj,game,todo,CommandRunScript
-0x00409BC0,32,command.obj,game,todo,CommandInit
+0x00409A20,288,command.obj,game,reconstructed,CommandParseStringArgs
+0x00409B40,128,command.obj,game,reconstructed,CommandRunScript
+0x00409BC0,32,command.obj,game,reconstructed,CommandInit
 0x00409C70,16,ctag.obj,game,reconstructed,protected: virtual struct tHashSetNode__* __thiscall cHashSetBase::CopyNode(struct tHashSetNode__*) const
 0x00409C80,0,ctag.obj,game,todo,public: virtual void * __thiscall cTagRecordHash::`vector deleting dtor'(unsigned int)
 0x00409C80,576,ctag.obj,game,todo,public: virtual void * __thiscall cTagRecordHash::`scalar deleting dtor'(unsigned int)
@@ -624,18 +624,18 @@ address,size,module,category,status,name
 0x004178F0,0,gametool.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct IGameTools>::`vector deleting dtor'(unsigned int)
 0x004178F0,32,gametool.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct IGameTools>::`scalar deleting dtor'(unsigned int)
 0x00417910,16,gametool.obj,game,todo,[thunk]: public: virtual void * __thiscall cGameTools::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x00417920,112,gen_bind.obj,game,todo,InstallIBHandler
-0x00417990,32,gen_bind.obj,game,todo,RemoveIBHandler
-0x004179B0,3184,gen_bind.obj,game,todo,SetGameIBVarsFunc
+0x00417920,112,gen_bind.obj,game,reconstructed,InstallIBHandler
+0x00417990,32,gen_bind.obj,game,reconstructed,RemoveIBHandler
+0x004179B0,3184,gen_bind.obj,game,reconstructed,SetGameIBVarsFunc
 0x00418120,176,gen_bind.obj,game,reconstructed,LeanLeftProc (static; IB var leanleft)
 0x004181D0,80,gen_bind.obj,game,reconstructed,GetStates (static)
 0x00418220,176,gen_bind.obj,game,reconstructed,LeanRightProc (static; IB var leanright)
 0x004182D0,176,gen_bind.obj,game,reconstructed,LeanForwardProc (static; IB var leanforward)
 0x00418380,160,gen_bind.obj,game,reconstructed,JumpProc (static; IB var jump)
 0x00418420,96,gen_bind.obj,game,reconstructed,CrouchProc (static; IB var crouch)
-0x00418480,,gen_bind.obj,game,todo,CrouchHoldProc (static; IB var crouchhold)
-0x00418620,16,gen_bind.obj,game,todo,"char * __cdecl GenericBind(char *, char *, int)"
-0x00418630,608,gen_bind.obj,game,todo,InitIBVars
+0x00418480,,gen_bind.obj,game,reconstructed,CrouchHoldProc (static; IB var crouchhold)
+0x00418620,16,gen_bind.obj,game,reconstructed,"char * __cdecl GenericBind(char *, char *, int)"
+0x00418630,608,gen_bind.obj,game,reconstructed,InitIBVars
 0x00418910,176,h2ocolor.obj,game,todo,public: virtual void __thiscall cWaterBanks::Reset(void)
 0x004189C0,32,h2ocolor.obj,game,partial,GetWaterColorForBank
 0x004189E0,272,h2ocolor.obj,game,todo,WaterColorPropInit
@@ -714,16 +714,16 @@ address,size,module,category,status,name
 0x0041A5E0,16,headmove.obj,game,reconstructed,headmoveSetKeyboardInput
 0x0041A5F0,32,headmove.obj,game,reconstructed,headmoveKeyboardReset
 0x0041A610,240,headmove.obj,game,reconstructed,headmoveComputeKeyboardTurn
-0x0041A700,336,headmove.obj,game,todo,headmoveLookAround
-0x0041A850,256,headmove.obj,game,todo,headmoveRelax
-0x0041A950,48,headmove.obj,game,todo,headmoveReset
-0x0041A980,32,headmove.obj,game,todo,headmoveSetup
-0x0041A9A0,256,headmove.obj,game,todo,headmoveInit
-0x0041AAA0,16,headmove.obj,game,todo,headmoveSetRelPosX
-0x0041AAB0,16,headmove.obj,game,todo,headmoveSetRelPosY
-0x0041AAC0,48,headmove.obj,game,todo,headmoveSetMouseParams
-0x0041AAF0,16,headmove.obj,game,todo,headmoveTouch
-0x0041AB00,352,headmove.obj,game,todo,headmoveCheck
+0x0041A700,336,headmove.obj,game,reconstructed,headmoveLookAround
+0x0041A850,256,headmove.obj,game,reconstructed,headmoveRelax
+0x0041A950,48,headmove.obj,game,reconstructed,headmoveReset
+0x0041A980,32,headmove.obj,game,reconstructed,headmoveSetup
+0x0041A9A0,256,headmove.obj,game,reconstructed,headmoveInit
+0x0041AAA0,16,headmove.obj,game,reconstructed,headmoveSetRelPosX
+0x0041AAB0,16,headmove.obj,game,reconstructed,headmoveSetRelPosY
+0x0041AAC0,48,headmove.obj,game,reconstructed,headmoveSetMouseParams
+0x0041AAF0,16,headmove.obj,game,reconstructed,headmoveTouch
+0x0041AB00,352,headmove.obj,game,reconstructed,headmoveCheck
 0x0041AC60,528,headmove.obj,game,todo,playerHeadControl
 0x0041AE70,80,hpprop.obj,game,todo,HitPointsPropInit
 0x0041AEC0,80,hpprop.obj,game,todo,ObjGetHitPoints
@@ -7912,7 +7912,7 @@ address,size,module,category,status,name
 0x00547390,160,portsurf.obj,game,reconstructed,add_to_temp_lightmap
 0x00547430,112,portsurf.obj,game,reconstructed,compute_lightmap
 0x005474A0,48,portsurf.obj,game,reconstructed,uncache_surface
-0x005474D0,128,portsurf.obj,game,todo,portsurf_update_bits
+0x005474D0,128,portsurf.obj,game,reconstructed,portsurf_update_bits
 0x00547550,1968,portsurf.obj,game,partial,get_cached_surface
 0x00547D00,96,surfaces.obj,game,todo,matrix_norm
 0x00547E20,928,surfaces.obj,game,todo,wr_alloc_light_map
@@ -8021,7 +8021,7 @@ address,size,module,category,status,name
 0x0054D260,16,portdraw.obj,game,reconstructed,compute_water_clut
 0x0054D270,240,portdraw.obj,game,todo,portal_preload_lightmaps
 0x0054D360,2528,portdraw.obj,game,partial,draw_region
-0x0054DD40,960,portdraw.obj,game,todo,draw_region_lgd3d
+0x0054DD40,960,portdraw.obj,game,partial,draw_region_lgd3d
 0x0054E100,304,portdraw.obj,game,todo,draw_region_lightmap_only
 0x0054E230,16,portdraw.obj,game,todo,portal_object_pos_default
 0x0054E240,688,portdraw.obj,game,todo,topological_sort
@@ -8034,13 +8034,13 @@ address,size,module,category,status,name
 0x0054E8A0,64,portdraw.obj,game,todo,compute_portal_z
 0x0054E8E0,16,ptdrawhw.obj,game,todo,portal_setup_star_hack
 0x0054E8F0,32,ptdrawhw.obj,game,todo,portal_set_znearfar
-0x0054E910,720,ptdrawhw.obj,game,todo,portal_setup_water_hack
-0x0054EBE0,32,ptdrawhw.obj,game,todo,portal_cleanup_water_hack
-0x0054EC00,400,ptdrawhw.obj,game,todo,portal_render_water_polys
+0x0054E910,720,ptdrawhw.obj,game,reconstructed,portal_setup_water_hack
+0x0054EBE0,32,ptdrawhw.obj,game,reconstructed,portal_cleanup_water_hack
+0x0054EC00,400,ptdrawhw.obj,game,partial,portal_render_water_polys
 0x0054ED90,4048,ptdrawhw.obj,game,todo,draw_surface_lgd3d
 0x0054FD60,2928,ptdrawhw.obj,game,todo,draw_surface_multitexture
-0x005508D0,2352,ptdrawhw.obj,game,todo,draw_surface_texture_only
-0x00551200,1152,ptdrawhw.obj,game,todo,draw_surface_lightmap_only
+0x005508D0,2352,ptdrawhw.obj,game,partial,draw_surface_texture_only
+0x00551200,1152,ptdrawhw.obj,game,partial,draw_surface_lightmap_only
 0x00551680,176,ptdrawhw.obj,game,todo,do_poly_linear
 0x00551730,64,portlit.obj,game,todo,reset_dynamic_lm
 0x00551770,16,portlit.obj,game,todo,reset_dynamic_lights
@@ -8088,13 +8088,13 @@ address,size,module,category,status,name
 0x00554D90,,portwatr.obj,game,reconstructed,project_vector_x_onto_yz (static)
 0x00554DD0,,portwatr.obj,game,reconstructed,project_vector_y_onto_zx (static)
 0x00554E10,,portwatr.obj,game,reconstructed,project_vector_z_onto_xy (static)
-0x00554E50,48,porthw.obj,game,todo,porthw_start_frame
-0x00554E80,240,porthw.obj,game,todo,porthw_end_frame
-0x00554F70,192,porthw.obj,game,todo,porthw_init
-0x00555030,256,porthw.obj,game,todo,porthw_shutdown
-0x00555130,48,porthw.obj,game,todo,porthw_uncache_lightmap
-0x00555160,1568,porthw.obj,game,todo,porthw_preload_lightmap
-0x00555780,128,porthw.obj,game,todo,porthw_get_cached_lightmap
+0x00554E50,48,porthw.obj,game,reconstructed,porthw_start_frame
+0x00554E80,240,porthw.obj,game,reconstructed,porthw_end_frame
+0x00554F70,192,porthw.obj,game,reconstructed,porthw_init
+0x00555030,256,porthw.obj,game,reconstructed,porthw_shutdown
+0x00555130,48,porthw.obj,game,reconstructed,porthw_uncache_lightmap
+0x00555160,1568,porthw.obj,game,reconstructed,porthw_preload_lightmap
+0x00555780,128,porthw.obj,game,reconstructed,porthw_get_cached_lightmap
 0x00555800,448,portsky.obj,game,todo,ptsky_calc_spans
 0x005559C0,48,portsky.obj,game,todo,ptsky_set_render_func
 0x005559F0,16,portsky.obj,game,todo,ptsky_set_type
@@ -9102,7 +9102,7 @@ address,size,module,category,status,name
 0x00586960,0,bowscrpt.obj,game,todo,public: virtual void * __thiscall cBowSrv::`vector deleting dtor'(unsigned int)
 0x00586960,32,bowscrpt.obj,game,todo,public: virtual void * __thiscall cBowSrv::`scalar deleting dtor'(unsigned int)
 0x005869F0,96,bowscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IBowScriptService, &struct _GUID const IID_IBowScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x00586DB0,32,drk_bind.obj,game,todo,void __cdecl InitDarkIBVars(void)
+0x00586DB0,32,drk_bind.obj,game,reconstructed,void __cdecl InitDarkIBVars(void)
 0x00586DD0,224,drkamap.obj,game,todo,AutomapPropInit
 0x00586EB0,16,drkamap.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cAutomapProperty::DescribeType(void) const
 0x00586EC0,0,drkamap.obj,game,todo,public: virtual void * __thiscall cAutomapProperty::`vector deleting dtor'(unsigned int)
@@ -12065,7 +12065,7 @@ address,size,module,category,status,name
 0x005F5B60,64,lzw.obj,tech,todo,"unsigned char * __cdecl LzwDecodeString(unsigned char *, unsigned int)"
 0x005F5BA0,80,resbuild.obj,tech,todo,ResSetComment
 0x005F5BF0,128,rescback.obj,tech,todo,ResDoTypeCallbacks
-0x005F5C70,384,kbcntry.obj,tech,todo,kb_set_country
+0x005F5C70,384,kbcntry.obj,tech,reconstructed,kb_set_country
 0x005F5E60,16,mousesys.obj,tech,todo,mouse_wait_for_queue_mutex
 0x005F5E70,16,mousesys.obj,tech,todo,mouse_release_queue_mutex
 0x005F5E80,16,mousesys.obj,tech,todo,mouse_get_queue_available_signal
@@ -13121,10 +13121,10 @@ address,size,module,category,status,name
 0x0061C4A0,32,lgd3d_g.obj,tech,todo,"void __cdecl SetLGD3DErrorCode(unsigned long, long)"
 0x0061C4C0,224,lgd3d_g.obj,tech,todo,char * __cdecl GetLgd3dErrorCode(unsigned long)
 0x0061C5A0,2576,lgd3d_g.obj,tech,todo,char * __cdecl GetDDErrorMsg(long)
-0x0061CFB0,144,d6Intfc.obj,tech,todo,lgd3d_init
-0x0061D040,64,d6Intfc.obj,tech,todo,lgd3d_shutdown
-0x0061D080,32,d6Intfc.obj,tech,todo,lgd3d_start_frame
-0x0061D0A0,32,d6Intfc.obj,tech,todo,lgd3d_end_frame
+0x0061CFB0,144,d6Intfc.obj,tech,partial,lgd3d_init
+0x0061D040,64,d6Intfc.obj,tech,partial,lgd3d_shutdown
+0x0061D080,32,d6Intfc.obj,tech,partial,lgd3d_start_frame
+0x0061D0A0,32,d6Intfc.obj,tech,partial,lgd3d_end_frame
 0x0061D0C0,16,d6Intfc.obj,tech,todo,lgd3d_release_indexed_primitives
 0x0061D0D0,32,d6Intfc.obj,tech,todo,"int __cdecl lgd3d_rgblit_indexed_trifan(int, struct _r3s_point **, struct r3ixs_info *)"
 0x0061D0F0,32,d6Intfc.obj,tech,todo,"int __cdecl lgd3d_rgb_indexed_poly(int, struct _r3s_point **, struct r3ixs_info *)"
@@ -13139,37 +13139,37 @@ address,size,module,category,status,name
 0x0061D270,48,d6Intfc.obj,tech,todo,lgd3d_spoly_setup
 0x0061D2A0,80,d6Intfc.obj,tech,todo,lgd3d_rgb_poly_setup
 0x0061D2F0,32,d6Intfc.obj,tech,todo,lgd3d_draw_point
-0x0061D310,32,d6Intfc.obj,tech,todo,lgd3d_set_zwrite
-0x0061D330,32,d6Intfc.obj,tech,todo,lgd3d_set_zcompare
-0x0061D350,96,d6Intfc.obj,tech,todo,lgd3d_set_znearfar
-0x0061D3B0,32,d6Intfc.obj,tech,todo,lgd3d_set_pal_slot
+0x0061D310,32,d6Intfc.obj,tech,partial,lgd3d_set_zwrite
+0x0061D330,32,d6Intfc.obj,tech,partial,lgd3d_set_zcompare
+0x0061D350,96,d6Intfc.obj,tech,partial,lgd3d_set_znearfar
+0x0061D3B0,32,d6Intfc.obj,tech,partial,lgd3d_set_pal_slot
 0x0061D3D0,64,d6Intfc.obj,tech,todo,lgd3d_set_pal_slot_flags
 0x0061D410,80,d6Intfc.obj,tech,todo,lgd3d_get_trans_texture_bitmask
 0x0061D460,80,d6Intfc.obj,tech,todo,lgd3d_get_opaque_texture_bitmask
-0x0061D4B0,32,d6Intfc.obj,tech,todo,lgd3d_set_alpha
-0x0061D4D0,32,d6Intfc.obj,tech,todo,lgd3d_set_blend
-0x0061D4F0,32,d6Intfc.obj,tech,todo,lgd3d_blend_multiply
+0x0061D4B0,32,d6Intfc.obj,tech,partial,lgd3d_set_alpha
+0x0061D4D0,32,d6Intfc.obj,tech,partial,lgd3d_set_blend
+0x0061D4F0,32,d6Intfc.obj,tech,partial,lgd3d_blend_multiply
 0x0061D510,48,d6Intfc.obj,tech,todo,lgd3d_clear_z_rect
-0x0061D540,32,d6Intfc.obj,tech,todo,lgd3d_blend_normal
+0x0061D540,32,d6Intfc.obj,tech,partial,lgd3d_blend_normal
 0x0061D560,32,d6Intfc.obj,tech,todo,lgd3d_set_offsets
-0x0061D580,160,d6Intfc.obj,tech,todo,lgd3d_set_z
-0x0061D620,32,d6Intfc.obj,tech,todo,lgd3d_disable_palette
-0x0061D640,32,d6Intfc.obj,tech,todo,lgd3d_enable_palette
+0x0061D580,160,d6Intfc.obj,tech,partial,lgd3d_set_z
+0x0061D620,32,d6Intfc.obj,tech,partial,lgd3d_disable_palette
+0x0061D640,32,d6Intfc.obj,tech,partial,lgd3d_enable_palette
 0x0061D660,48,d6Intfc.obj,tech,todo,lgd3d_hack_light_extra
 0x0061D690,32,d6Intfc.obj,tech,todo,lgd3d_draw_line
-0x0061D6B0,32,d6Intfc.obj,tech,todo,lgd3d_trifan
-0x0061D6D0,32,d6Intfc.obj,tech,todo,lgd3d_lit_trifan
-0x0061D6F0,32,d6Intfc.obj,tech,todo,lgd3d_poly
-0x0061D710,32,d6Intfc.obj,tech,todo,lgd3d_spoly
+0x0061D6B0,32,d6Intfc.obj,tech,partial,lgd3d_trifan
+0x0061D6D0,32,d6Intfc.obj,tech,partial,lgd3d_lit_trifan
+0x0061D6F0,32,d6Intfc.obj,tech,partial,lgd3d_poly
+0x0061D710,32,d6Intfc.obj,tech,partial,lgd3d_spoly
 0x0061D730,32,d6Intfc.obj,tech,todo,lgd3d_g2poly
 0x0061D750,32,d6Intfc.obj,tech,todo,lgd3d_g2trifan
 0x0061D770,32,d6Intfc.obj,tech,todo,lgd3d_set_light_map_method
 0x0061D790,32,d6Intfc.obj,tech,todo,lgd3d_TrifanMTD
 0x0061D7B0,32,d6Intfc.obj,tech,todo,lgd3d_set_texture_level
 0x0061D7D0,48,d6Intfc.obj,tech,todo,lgd3d_set_zbias
-0x0061D800,48,d6Intfc.obj,tech,todo,lgd3d_set_chromakey
-0x0061D830,32,d6Intfc.obj,tech,todo,lgd3d_set_alpha_pal
-0x0061D850,32,d6Intfc.obj,tech,todo,lgd3d_clear
+0x0061D800,48,d6Intfc.obj,tech,partial,lgd3d_set_chromakey
+0x0061D830,32,d6Intfc.obj,tech,partial,lgd3d_set_alpha_pal
+0x0061D850,32,d6Intfc.obj,tech,partial,lgd3d_clear
 0x0061D870,32,d6Sts_s.obj,tech,todo,protected: __thiscall cD6States::cD6States(void)
 0x0061D890,240,d6Sts_s.obj,tech,todo,public: virtual int __thiscall cD6States::Initalize(unsigned long)
 0x0061D980,832,d6Sts_s.obj,tech,todo,protected: virtual void __thiscall cD6States::EnumerateTextureFormats(void)
@@ -13611,122 +13611,122 @@ address,size,module,category,status,name
 0x00636A20,48,arqstrrd.obj,tech,todo,public: virtual unsigned long __stdcall cAsyncStreamReader::Release(void)
 0x00636A50,144,arqstrrd.obj,tech,todo,"public: virtual long __stdcall cAsyncStreamReader::DoFulfill(struct sARQRequest const *, struct sARQResult *)"
 0x00636AE0,32,arqstrrd.obj,tech,todo,"public: virtual long __stdcall cAsyncStreamReader::DoKill(struct sARQRequest const *, int)"
-0x00636B00,128,ibvarman.obj,tech,todo,IBMaxActiveAgg
-0x00636B80,112,ibvarman.obj,tech,todo,IBAddActiveAgg
-0x00636BF0,80,ibvarman.obj,tech,todo,public: __thiscall cIBVariableManager::cIBVariableManager(void)
-0x00636C40,48,ibvarman.obj,tech,todo,public: void __thiscall cIBVariableManager::Init(void)
-0x00636C70,256,ibvarman.obj,tech,todo,public: __thiscall cIBVariableManager::~cIBVariableManager(void)
-0x00636D70,1184,ibvarman.obj,tech,todo,"public: int __thiscall cIBVariableManager::VarSet(struct _IB_var *, int)"
-0x00637210,128,ibvarman.obj,tech,todo,"public: int __thiscall cIBVariableManager::VarSet(struct _IB_var *, long, int)"
-0x00637290,1040,ibvarman.obj,tech,todo,"public: char * __thiscall cIBVariableManager::VarUnset(char **, int)"
-0x006376A0,208,ibvarman.obj,tech,todo,"public: char * __thiscall cIBVariableManager::VarUnset(char **, long, int)"
-0x00637770,336,ibvarman.obj,tech,todo,public: char * __thiscall cIBVariableManager::VarUnsetAll(void)
-0x006378C0,2560,ibvarman.obj,tech,todo,"public: char * __thiscall cIBVariableManager::Cmd(char *, int)"
-0x006382C0,16,ibvarman.obj,tech,todo,"public: void __thiscall cIBVariableManager::SetMasterAggregation(int (__cdecl *)(struct _intrnl_var_channel **, long, char *))"
-0x006382D0,16,ibvarman.obj,tech,todo,"public: void __thiscall cIBVariableManager::SetMasterProcessCallback(char * (__cdecl *)(char *, char *, int))"
-0x006382E0,96,ibvarman.obj,tech,todo,public: void __thiscall cIBVariableManager::SetBndSearchPath(char *)
-0x00638340,1648,ibvarman.obj,tech,todo,"private: char * __thiscall cIBVariableManager::ProcessCommand(char **, long, int)"
-0x006389B0,240,ibvarman.obj,tech,todo,"private: char * __thiscall cIBVariableManager::GetVarVal(char *, char *)"
-0x00638AA0,1056,ibvarman.obj,tech,todo,private: char * __thiscall cIBVariableManager::AddChannel(char **)
-0x00638EC0,896,ibvarman.obj,tech,todo,"private: char * __thiscall cIBVariableManager::SubtractChannel(char *, char *)"
-0x00639240,592,ibvarman.obj,tech,todo,"private: struct _intrnl_var_channel * __thiscall cIBVariableManager::FindContextChannel(struct intrnl_var *, char *)"
-0x00639490,288,ibvarman.obj,tech,todo,"private: char * __thiscall cIBVariableManager::LoadBnd(char *, char *)"
-0x006395B0,1168,ibvarman.obj,tech,todo,"private: char ** __thiscall cIBVariableManager::Tokenize(char *, long *, int)"
-0x00639A40,128,ibvarman.obj,tech,todo,"private: void __thiscall cIBVariableManager::GlueTokens(char *, char **, long)"
-0x00639AC0,64,ibvarman.obj,tech,todo,"private: void __thiscall cIBVariableManager::FreeTokens(char **, long)"
-0x00639B00,176,ibvarman.obj,tech,todo,"private: void __thiscall cIBVariableManager::TokensToStr(char *, long, char **, long)"
-0x00639BB0,64,ibvarman.obj,tech,todo,public: void __thiscall aatree<struct _intrnl_var_channel>::ResetVisited(struct aatree<struct _intrnl_var_channel>::aa_node *)
-0x00639BF0,80,ibvarman.obj,tech,todo,"public: void __thiscall aatree<struct _intrnl_var_channel>::VisitBefore(struct _intrnl_var_channel *, struct aatree<struct _intrnl_var_channel>::aa_node *)"
-0x00639C40,64,ibvarman.obj,tech,todo,public: void __thiscall aatree<struct intrnl_var>::ResetVisited(struct aatree<struct intrnl_var>::aa_node *)
-0x00639C80,432,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct _intrnl_var_channel>::Insert(char *, struct _intrnl_var_channel *, struct aatree<struct _intrnl_var_channel>::aa_node **, struct aatree<struct _intrnl_var_channel>::aa_node *, long)"
-0x00639E30,64,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct _intrnl_var_channel>::ResetParents(struct aatree<struct _intrnl_var_channel>::aa_node *, struct aatree<struct _intrnl_var_channel>::aa_node *)"
-0x00639E70,800,ibvarman.obj,tech,todo,"private: int __thiscall aatree<struct _intrnl_var_channel>::Remove(char *, struct aatree<struct _intrnl_var_channel>::aa_node **, int, struct _intrnl_var_channel *)"
-0x0063A190,112,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct _intrnl_var_channel>::FreeTree(struct aatree<struct _intrnl_var_channel>::aa_node **, int)"
-0x0063A200,432,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct intrnl_var>::Insert(char *, struct intrnl_var *, struct aatree<struct intrnl_var>::aa_node **, struct aatree<struct intrnl_var>::aa_node *, long)"
-0x0063A3B0,64,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct intrnl_var>::ResetParents(struct aatree<struct intrnl_var>::aa_node *, struct aatree<struct intrnl_var>::aa_node *)"
-0x0063A3F0,864,ibvarman.obj,tech,todo,"private: int __thiscall aatree<struct intrnl_var>::Remove(char *, struct aatree<struct intrnl_var>::aa_node **, int, struct intrnl_var *)"
-0x0063A750,320,ibvarman.obj,tech,todo,public: void * __thiscall intrnl_var::`vector deleting dtor'(unsigned int)
-0x0063A890,64,ibvarman.obj,tech,todo,private: void __thiscall aatree<struct intrnl_var>::Skew(struct aatree<struct intrnl_var>::aa_node **)
-0x0063A8D0,64,ibvarman.obj,tech,todo,private: void __thiscall aatree<struct intrnl_var>::Split(struct aatree<struct intrnl_var>::aa_node **)
-0x0063A910,224,ibvarman.obj,tech,todo,"private: void __thiscall aatree<struct intrnl_var>::FreeTree(struct aatree<struct intrnl_var>::aa_node **, int)"
-0x0063A9F0,48,ibvarman.obj,tech,todo,private: struct aatree<struct _intrnl_var_channel>::aa_node * __thiscall aatree<struct _intrnl_var_channel>::RotateWithLeftChild(struct aatree<struct _intrnl_var_channel>::aa_node *)
-0x0063AA20,32,inputbnd.obj,tech,todo,private: void __thiscall cInputBinder::SetGlobObjs(void)
-0x0063AA40,160,inputbnd.obj,tech,todo,_CreateInputBinder
-0x0063AAE0,144,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::Init(struct _IB_var *, char *)"
-0x0063AB70,80,inputbnd.obj,tech,todo,public: virtual char * __stdcall cInputBinder::Term(void)
-0x0063ABC0,32,inputbnd.obj,tech,todo,"public: virtual void __stdcall cInputBinder::GetHandler(unsigned char (__cdecl **)(struct _ui_event *, struct _Region *, void *))"
-0x0063ABE0,32,inputbnd.obj,tech,todo,public: virtual void __stdcall cInputBinder::SetValidEvents(unsigned long)
-0x0063AC00,32,inputbnd.obj,tech,todo,public: virtual char * __stdcall cInputBinder::ProcessCmd(char *)
-0x0063AC20,48,inputbnd.obj,tech,todo,"public: virtual void __stdcall cInputBinder::TrapBind(char *, int (__cdecl *)(char *, char *, void *), void (__cdecl *)(int), void *)"
-0x0063AC50,16,inputbnd.obj,tech,todo,public: virtual char * __stdcall cInputBinder::Update(void)
-0x0063AC60,32,inputbnd.obj,tech,todo,public: virtual void __stdcall cInputBinder::PollAllKeys(void)
-0x0063AC80,32,inputbnd.obj,tech,todo,public: virtual void __stdcall cInputBinder::RegisterJoyProcObj(void *)
-0x0063ACA0,272,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::LoadBndFile(char *, unsigned long, char *)"
-0x0063ADB0,48,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::SaveBndFile(char *, char *)"
-0x0063ADE0,32,inputbnd.obj,tech,todo,public: virtual int __stdcall cInputBinder::VarSet(struct _IB_var *)
-0x0063AE00,48,inputbnd.obj,tech,todo,"public: virtual int __stdcall cInputBinder::VarSetn(struct _IB_var *, long)"
-0x0063AE30,48,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::VarUnset(char **, int)"
-0x0063AE60,48,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::VarUnsetn(char **, long, int)"
-0x0063AE90,16,inputbnd.obj,tech,todo,public: virtual char * __stdcall cInputBinder::VarUnsetAll(void)
-0x0063AEA0,240,inputbnd.obj,tech,todo,"public: virtual int __stdcall cInputBinder::SetContext(unsigned long, int)"
-0x0063AF90,32,inputbnd.obj,tech,todo,public: virtual void __stdcall cInputBinder::GetContext(unsigned long *)
-0x0063AFB0,32,inputbnd.obj,tech,todo,"public: virtual void __stdcall cInputBinder::SetMasterAggregation(int (__cdecl *)(struct _intrnl_var_channel **, long, char *))"
-0x0063AFD0,32,inputbnd.obj,tech,todo,"public: virtual void __stdcall cInputBinder::SetMasterProcessCallback(char * (__cdecl *)(char *, char *, int))"
-0x0063AFF0,48,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::GetControlFromCmdStart(char *, char *)"
-0x0063B020,48,inputbnd.obj,tech,todo,public: virtual char * __stdcall cInputBinder::GetControlFromCmdNext(char *)
-0x0063B050,32,inputbnd.obj,tech,todo,public: virtual void __stdcall cInputBinder::SetResPath(char *)
-0x0063B070,48,inputbnd.obj,tech,todo,"public: virtual char * __stdcall cInputBinder::DecomposeControl(char *, char (*const)[32], long *)"
-0x0063B0A0,0,inputbnd.obj,tech,todo,public: virtual void * __thiscall cInputBinder::`vector deleting dtor'(unsigned int)
-0x0063B0A0,64,inputbnd.obj,tech,todo,public: virtual void * __thiscall cInputBinder::`scalar deleting dtor'(unsigned int)
-0x0063B0E0,0,inputbnd.obj,tech,todo,public: virtual void * __thiscall cCTDelegating<struct IInputBinder>::`vector deleting dtor'(unsigned int)
-0x0063B0E0,32,inputbnd.obj,tech,todo,public: virtual void * __thiscall cCTDelegating<struct IInputBinder>::`scalar deleting dtor'(unsigned int)
-0x0063B100,16,inputbnd.obj,tech,todo,[thunk]: public: virtual void * __thiscall cInputBinder::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x0063B3E0,1280,ibmapper.obj,tech,todo,public: __thiscall cIBInputMapper::cIBInputMapper(void)
-0x0063B8E0,128,ibmapper.obj,tech,todo,public: __thiscall cIBInputMapper::~cIBInputMapper(void)
-0x0063B960,1168,ibmapper.obj,tech,todo,public: char * __thiscall cIBInputMapper::Bind(char **)
-0x0063BDF0,1040,ibmapper.obj,tech,todo,"public: char * __thiscall cIBInputMapper::Unbind(char *, char **)"
-0x0063C200,272,ibmapper.obj,tech,todo,"public: char * __thiscall cIBInputMapper::PeekBind(char *, int)"
-0x0063C310,176,ibmapper.obj,tech,todo,"public: void __thiscall cIBInputMapper::TrapBind(char *, int (__cdecl *)(char *, char *, void *), void (__cdecl *)(int), void *)"
-0x0063C3C0,32,ibmapper.obj,tech,todo,"public: static unsigned char __cdecl cIBInputMapper::StaticTrapHandler(struct _ui_event *, struct _Region *, void *)"
-0x0063C3E0,1856,ibmapper.obj,tech,todo,public: unsigned char __thiscall cIBInputMapper::TrapHandler(struct _ui_event *)
-0x0063CB20,448,ibmapper.obj,tech,todo,"public: char * __thiscall cIBInputMapper::GetControlFromCmdStart(char *, char *)"
-0x0063CCE0,368,ibmapper.obj,tech,todo,public: char * __thiscall cIBInputMapper::GetControlFromCmdNext(char *)
-0x0063CE50,416,ibmapper.obj,tech,todo,"public: char * __thiscall cIBInputMapper::SaveBnd(char *, char *)"
-0x0063CFF0,48,ibmapper.obj,tech,todo,public: void __thiscall cIBInputMapper::PollAllKeys(void)
-0x0063D020,208,ibmapper.obj,tech,todo,private: void __thiscall cIBInputMapper::FlushKeys(void)
-0x0063D0F0,192,ibmapper.obj,tech,todo,"public: static unsigned char __cdecl cIBInputMapper::InputBindingHandler(struct _ui_event *, struct _Region *, void *)"
-0x0063D1B0,1200,ibmapper.obj,tech,todo,"private: int __thiscall cIBInputMapper::SendButtonCmd(char *, int, int)"
-0x0063D660,864,ibmapper.obj,tech,todo,"private: int __thiscall cIBInputMapper::ProcessRawKey(short, unsigned char, int)"
-0x0063D9C0,368,ibmapper.obj,tech,todo,"private: char * __thiscall cIBInputMapper::GetRawControl(short, int, int *)"
-0x0063DB30,1424,ibmapper.obj,tech,todo,"private: int __thiscall cIBInputMapper::AttachMods(char *, unsigned char, int)"
-0x0063E0C0,880,ibmapper.obj,tech,todo,"private: int __thiscall cIBInputMapper::ProcessRawMod(char *, unsigned char, int)"
-0x0063E430,480,ibmapper.obj,tech,todo,private: int __thiscall cIBInputMapper::ProcessCookedKey(short)
-0x0063E610,576,ibmapper.obj,tech,todo,private: int __thiscall cIBInputMapper::ProcessMouseButton(struct _ui_mouse_event *)
-0x0063E850,704,ibmapper.obj,tech,todo,private: int __thiscall cIBInputMapper::ProcessMouseMove(struct _ui_mouse_event *)
-0x0063EB10,288,ibmapper.obj,tech,todo,"private: void __thiscall cIBInputMapper::StripSendDoubleCmd(char *, double)"
-0x0063EC30,576,ibmapper.obj,tech,todo,private: int __thiscall cIBInputMapper::ProcessJoystick(struct _ui_joy_event *)
-0x0063EE70,1008,ibmapper.obj,tech,todo,"private: char * __thiscall cIBInputMapper::DecomposeControl(char *, char (*const)[32], long *)"
-0x0063F260,128,ibmapper.obj,tech,todo,"private: void __thiscall cIBInputMapper::RecomposeControl(char *, char (*const)[32], long)"
-0x0063F2E0,224,ibmapper.obj,tech,todo,"private: void __thiscall cIBInputMapper::StripControl(char *, char *)"
-0x0063F3C0,48,ibmapper.obj,tech,todo,public: __thiscall cIBJoyAxisProcess::cIBJoyAxisProcess(void)
-0x0063F3F0,48,ibmapper.obj,tech,todo,"public: virtual void __thiscall cIBJoyAxisProcess::ProcessXY(double *, double *)"
-0x0063F420,48,ibmapper.obj,tech,todo,"public: virtual void __thiscall cIBJoyAxisProcess::ProcessZR(double *, double *)"
-0x0063F450,96,ibmapper.obj,tech,todo,"private: void __thiscall cIBJoyAxisProcess::ApplyDeadzone(double *, double)"
-0x0063F4B0,64,ibmapper.obj,tech,todo,public: void __thiscall aatree<char>::ResetVisited(struct aatree<char>::aa_node *)
-0x0063F4F0,160,ibmapper.obj,tech,todo,public: char * __thiscall aatree<char>::GetNextInOrder(char *)
-0x0063F590,64,ibmapper.obj,tech,todo,public: void __thiscall aatree<unsigned char>::ResetVisited(struct aatree<unsigned char>::aa_node *)
-0x0063F5D0,432,ibmapper.obj,tech,todo,"private: void __thiscall aatree<char>::Insert(char *, char *, struct aatree<char>::aa_node **, struct aatree<char>::aa_node *, long)"
-0x0063F780,176,ibmapper.obj,tech,todo,"private: void __thiscall aatree<char>::ChangeNodeInfo(char *, char *, struct aatree<char>::aa_node *, long)"
-0x0063F830,64,ibmapper.obj,tech,todo,"private: void __thiscall aatree<char>::ResetParents(struct aatree<char>::aa_node *, struct aatree<char>::aa_node *)"
-0x0063F870,800,ibmapper.obj,tech,todo,"private: int __thiscall aatree<char>::Remove(char *, struct aatree<char>::aa_node **, int, char *)"
-0x0063FB90,176,ibmapper.obj,tech,todo,"private: char * __thiscall aatree<char>::Search(char *, struct aatree<char>::aa_node *)"
-0x0063FC40,432,ibmapper.obj,tech,todo,"private: void __thiscall aatree<short>::Insert(char *, short *, struct aatree<short>::aa_node **, struct aatree<short>::aa_node *, long)"
-0x0063FDF0,432,ibmapper.obj,tech,todo,"private: void __thiscall aatree<unsigned char>::Insert(char *, unsigned char *, struct aatree<unsigned char>::aa_node **, struct aatree<unsigned char>::aa_node *, long)"
-0x0063FFA0,64,ibmapper.obj,tech,todo,"private: void __thiscall aatree<unsigned char>::ResetParents(struct aatree<unsigned char>::aa_node *, struct aatree<unsigned char>::aa_node *)"
-0x0063FFE0,800,ibmapper.obj,tech,todo,"private: int __thiscall aatree<unsigned char>::Remove(char *, struct aatree<unsigned char>::aa_node **, int, unsigned char *)"
-0x00640300,112,ibmapper.obj,tech,todo,"private: void __thiscall aatree<char>::FreeTree(struct aatree<char>::aa_node **, int)"
-0x00640370,112,ibmapper.obj,tech,todo,"private: void __thiscall aatree<short>::FreeTree(struct aatree<short>::aa_node **, int)"
-0x006403E0,112,ibmapper.obj,tech,todo,"private: void __thiscall aatree<unsigned char>::FreeTree(struct aatree<unsigned char>::aa_node **, int)"
+0x00636B00,128,ibvarman.obj,tech,reconstructed,IBMaxActiveAgg
+0x00636B80,112,ibvarman.obj,tech,reconstructed,IBAddActiveAgg
+0x00636BF0,80,ibvarman.obj,tech,reconstructed,public: __thiscall cIBVariableManager::cIBVariableManager(void)
+0x00636C40,48,ibvarman.obj,tech,reconstructed,public: void __thiscall cIBVariableManager::Init(void)
+0x00636C70,256,ibvarman.obj,tech,reconstructed,public: __thiscall cIBVariableManager::~cIBVariableManager(void)
+0x00636D70,1184,ibvarman.obj,tech,reconstructed,"public: int __thiscall cIBVariableManager::VarSet(struct _IB_var *, int)"
+0x00637210,128,ibvarman.obj,tech,reconstructed,"public: int __thiscall cIBVariableManager::VarSet(struct _IB_var *, long, int)"
+0x00637290,1040,ibvarman.obj,tech,reconstructed,"public: char * __thiscall cIBVariableManager::VarUnset(char **, int)"
+0x006376A0,208,ibvarman.obj,tech,reconstructed,"public: char * __thiscall cIBVariableManager::VarUnset(char **, long, int)"
+0x00637770,336,ibvarman.obj,tech,reconstructed,public: char * __thiscall cIBVariableManager::VarUnsetAll(void)
+0x006378C0,2560,ibvarman.obj,tech,reconstructed,"public: char * __thiscall cIBVariableManager::Cmd(char *, int)"
+0x006382C0,16,ibvarman.obj,tech,reconstructed,"public: void __thiscall cIBVariableManager::SetMasterAggregation(int (__cdecl *)(struct _intrnl_var_channel **, long, char *))"
+0x006382D0,16,ibvarman.obj,tech,reconstructed,"public: void __thiscall cIBVariableManager::SetMasterProcessCallback(char * (__cdecl *)(char *, char *, int))"
+0x006382E0,96,ibvarman.obj,tech,reconstructed,public: void __thiscall cIBVariableManager::SetBndSearchPath(char *)
+0x00638340,1648,ibvarman.obj,tech,reconstructed,"private: char * __thiscall cIBVariableManager::ProcessCommand(char **, long, int)"
+0x006389B0,240,ibvarman.obj,tech,reconstructed,"private: char * __thiscall cIBVariableManager::GetVarVal(char *, char *)"
+0x00638AA0,1056,ibvarman.obj,tech,reconstructed,private: char * __thiscall cIBVariableManager::AddChannel(char **)
+0x00638EC0,896,ibvarman.obj,tech,reconstructed,"private: char * __thiscall cIBVariableManager::SubtractChannel(char *, char *)"
+0x00639240,592,ibvarman.obj,tech,reconstructed,"private: struct _intrnl_var_channel * __thiscall cIBVariableManager::FindContextChannel(struct intrnl_var *, char *)"
+0x00639490,288,ibvarman.obj,tech,reconstructed,"private: char * __thiscall cIBVariableManager::LoadBnd(char *, char *)"
+0x006395B0,1168,ibvarman.obj,tech,reconstructed,"private: char ** __thiscall cIBVariableManager::Tokenize(char *, long *, int)"
+0x00639A40,128,ibvarman.obj,tech,reconstructed,"private: void __thiscall cIBVariableManager::GlueTokens(char *, char **, long)"
+0x00639AC0,64,ibvarman.obj,tech,reconstructed,"private: void __thiscall cIBVariableManager::FreeTokens(char **, long)"
+0x00639B00,176,ibvarman.obj,tech,reconstructed,"private: void __thiscall cIBVariableManager::TokensToStr(char *, long, char **, long)"
+0x00639BB0,64,ibvarman.obj,tech,partial,public: void __thiscall aatree<struct _intrnl_var_channel>::ResetVisited(struct aatree<struct _intrnl_var_channel>::aa_node *)
+0x00639BF0,80,ibvarman.obj,tech,partial,"public: void __thiscall aatree<struct _intrnl_var_channel>::VisitBefore(struct _intrnl_var_channel *, struct aatree<struct _intrnl_var_channel>::aa_node *)"
+0x00639C40,64,ibvarman.obj,tech,partial,public: void __thiscall aatree<struct intrnl_var>::ResetVisited(struct aatree<struct intrnl_var>::aa_node *)
+0x00639C80,432,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct _intrnl_var_channel>::Insert(char *, struct _intrnl_var_channel *, struct aatree<struct _intrnl_var_channel>::aa_node **, struct aatree<struct _intrnl_var_channel>::aa_node *, long)"
+0x00639E30,64,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct _intrnl_var_channel>::ResetParents(struct aatree<struct _intrnl_var_channel>::aa_node *, struct aatree<struct _intrnl_var_channel>::aa_node *)"
+0x00639E70,800,ibvarman.obj,tech,partial,"private: int __thiscall aatree<struct _intrnl_var_channel>::Remove(char *, struct aatree<struct _intrnl_var_channel>::aa_node **, int, struct _intrnl_var_channel *)"
+0x0063A190,112,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct _intrnl_var_channel>::FreeTree(struct aatree<struct _intrnl_var_channel>::aa_node **, int)"
+0x0063A200,432,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct intrnl_var>::Insert(char *, struct intrnl_var *, struct aatree<struct intrnl_var>::aa_node **, struct aatree<struct intrnl_var>::aa_node *, long)"
+0x0063A3B0,64,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct intrnl_var>::ResetParents(struct aatree<struct intrnl_var>::aa_node *, struct aatree<struct intrnl_var>::aa_node *)"
+0x0063A3F0,864,ibvarman.obj,tech,partial,"private: int __thiscall aatree<struct intrnl_var>::Remove(char *, struct aatree<struct intrnl_var>::aa_node **, int, struct intrnl_var *)"
+0x0063A750,320,ibvarman.obj,tech,reconstructed,public: void * __thiscall intrnl_var::`vector deleting dtor'(unsigned int)
+0x0063A890,64,ibvarman.obj,tech,partial,private: void __thiscall aatree<struct intrnl_var>::Skew(struct aatree<struct intrnl_var>::aa_node **)
+0x0063A8D0,64,ibvarman.obj,tech,partial,private: void __thiscall aatree<struct intrnl_var>::Split(struct aatree<struct intrnl_var>::aa_node **)
+0x0063A910,224,ibvarman.obj,tech,partial,"private: void __thiscall aatree<struct intrnl_var>::FreeTree(struct aatree<struct intrnl_var>::aa_node **, int)"
+0x0063A9F0,48,ibvarman.obj,tech,partial,private: struct aatree<struct _intrnl_var_channel>::aa_node * __thiscall aatree<struct _intrnl_var_channel>::RotateWithLeftChild(struct aatree<struct _intrnl_var_channel>::aa_node *)
+0x0063AA20,32,inputbnd.obj,tech,reconstructed,private: void __thiscall cInputBinder::SetGlobObjs(void)
+0x0063AA40,160,inputbnd.obj,tech,reconstructed,_CreateInputBinder
+0x0063AAE0,144,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::Init(struct _IB_var *, char *)"
+0x0063AB70,80,inputbnd.obj,tech,reconstructed,public: virtual char * __stdcall cInputBinder::Term(void)
+0x0063ABC0,32,inputbnd.obj,tech,reconstructed,"public: virtual void __stdcall cInputBinder::GetHandler(unsigned char (__cdecl **)(struct _ui_event *, struct _Region *, void *))"
+0x0063ABE0,32,inputbnd.obj,tech,reconstructed,public: virtual void __stdcall cInputBinder::SetValidEvents(unsigned long)
+0x0063AC00,32,inputbnd.obj,tech,reconstructed,public: virtual char * __stdcall cInputBinder::ProcessCmd(char *)
+0x0063AC20,48,inputbnd.obj,tech,reconstructed,"public: virtual void __stdcall cInputBinder::TrapBind(char *, int (__cdecl *)(char *, char *, void *), void (__cdecl *)(int), void *)"
+0x0063AC50,16,inputbnd.obj,tech,reconstructed,public: virtual char * __stdcall cInputBinder::Update(void)
+0x0063AC60,32,inputbnd.obj,tech,reconstructed,public: virtual void __stdcall cInputBinder::PollAllKeys(void)
+0x0063AC80,32,inputbnd.obj,tech,reconstructed,public: virtual void __stdcall cInputBinder::RegisterJoyProcObj(void *)
+0x0063ACA0,272,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::LoadBndFile(char *, unsigned long, char *)"
+0x0063ADB0,48,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::SaveBndFile(char *, char *)"
+0x0063ADE0,32,inputbnd.obj,tech,reconstructed,public: virtual int __stdcall cInputBinder::VarSet(struct _IB_var *)
+0x0063AE00,48,inputbnd.obj,tech,reconstructed,"public: virtual int __stdcall cInputBinder::VarSetn(struct _IB_var *, long)"
+0x0063AE30,48,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::VarUnset(char **, int)"
+0x0063AE60,48,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::VarUnsetn(char **, long, int)"
+0x0063AE90,16,inputbnd.obj,tech,reconstructed,public: virtual char * __stdcall cInputBinder::VarUnsetAll(void)
+0x0063AEA0,240,inputbnd.obj,tech,reconstructed,"public: virtual int __stdcall cInputBinder::SetContext(unsigned long, int)"
+0x0063AF90,32,inputbnd.obj,tech,reconstructed,public: virtual void __stdcall cInputBinder::GetContext(unsigned long *)
+0x0063AFB0,32,inputbnd.obj,tech,reconstructed,"public: virtual void __stdcall cInputBinder::SetMasterAggregation(int (__cdecl *)(struct _intrnl_var_channel **, long, char *))"
+0x0063AFD0,32,inputbnd.obj,tech,reconstructed,"public: virtual void __stdcall cInputBinder::SetMasterProcessCallback(char * (__cdecl *)(char *, char *, int))"
+0x0063AFF0,48,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::GetControlFromCmdStart(char *, char *)"
+0x0063B020,48,inputbnd.obj,tech,reconstructed,public: virtual char * __stdcall cInputBinder::GetControlFromCmdNext(char *)
+0x0063B050,32,inputbnd.obj,tech,reconstructed,public: virtual void __stdcall cInputBinder::SetResPath(char *)
+0x0063B070,48,inputbnd.obj,tech,reconstructed,"public: virtual char * __stdcall cInputBinder::DecomposeControl(char *, char (*const)[32], long *)"
+0x0063B0A0,0,inputbnd.obj,tech,reconstructed,public: virtual void * __thiscall cInputBinder::`vector deleting dtor'(unsigned int)
+0x0063B0A0,64,inputbnd.obj,tech,reconstructed,public: virtual void * __thiscall cInputBinder::`scalar deleting dtor'(unsigned int)
+0x0063B0E0,0,inputbnd.obj,tech,reconstructed,public: virtual void * __thiscall cCTDelegating<struct IInputBinder>::`vector deleting dtor'(unsigned int)
+0x0063B0E0,32,inputbnd.obj,tech,reconstructed,public: virtual void * __thiscall cCTDelegating<struct IInputBinder>::`scalar deleting dtor'(unsigned int)
+0x0063B100,16,inputbnd.obj,tech,reconstructed,[thunk]: public: virtual void * __thiscall cInputBinder::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x0063B3E0,1280,ibmapper.obj,tech,reconstructed,public: __thiscall cIBInputMapper::cIBInputMapper(void)
+0x0063B8E0,128,ibmapper.obj,tech,reconstructed,public: __thiscall cIBInputMapper::~cIBInputMapper(void)
+0x0063B960,1168,ibmapper.obj,tech,reconstructed,public: char * __thiscall cIBInputMapper::Bind(char **)
+0x0063BDF0,1040,ibmapper.obj,tech,reconstructed,"public: char * __thiscall cIBInputMapper::Unbind(char *, char **)"
+0x0063C200,272,ibmapper.obj,tech,reconstructed,"public: char * __thiscall cIBInputMapper::PeekBind(char *, int)"
+0x0063C310,176,ibmapper.obj,tech,reconstructed,"public: void __thiscall cIBInputMapper::TrapBind(char *, int (__cdecl *)(char *, char *, void *), void (__cdecl *)(int), void *)"
+0x0063C3C0,32,ibmapper.obj,tech,reconstructed,"public: static unsigned char __cdecl cIBInputMapper::StaticTrapHandler(struct _ui_event *, struct _Region *, void *)"
+0x0063C3E0,1856,ibmapper.obj,tech,reconstructed,public: unsigned char __thiscall cIBInputMapper::TrapHandler(struct _ui_event *)
+0x0063CB20,448,ibmapper.obj,tech,reconstructed,"public: char * __thiscall cIBInputMapper::GetControlFromCmdStart(char *, char *)"
+0x0063CCE0,368,ibmapper.obj,tech,reconstructed,public: char * __thiscall cIBInputMapper::GetControlFromCmdNext(char *)
+0x0063CE50,416,ibmapper.obj,tech,reconstructed,"public: char * __thiscall cIBInputMapper::SaveBnd(char *, char *)"
+0x0063CFF0,48,ibmapper.obj,tech,reconstructed,public: void __thiscall cIBInputMapper::PollAllKeys(void)
+0x0063D020,208,ibmapper.obj,tech,reconstructed,private: void __thiscall cIBInputMapper::FlushKeys(void)
+0x0063D0F0,192,ibmapper.obj,tech,reconstructed,"public: static unsigned char __cdecl cIBInputMapper::InputBindingHandler(struct _ui_event *, struct _Region *, void *)"
+0x0063D1B0,1200,ibmapper.obj,tech,reconstructed,"private: int __thiscall cIBInputMapper::SendButtonCmd(char *, int, int)"
+0x0063D660,864,ibmapper.obj,tech,reconstructed,"private: int __thiscall cIBInputMapper::ProcessRawKey(short, unsigned char, int)"
+0x0063D9C0,368,ibmapper.obj,tech,reconstructed,"private: char * __thiscall cIBInputMapper::GetRawControl(short, int, int *)"
+0x0063DB30,1424,ibmapper.obj,tech,reconstructed,"private: int __thiscall cIBInputMapper::AttachMods(char *, unsigned char, int)"
+0x0063E0C0,880,ibmapper.obj,tech,reconstructed,"private: int __thiscall cIBInputMapper::ProcessRawMod(char *, unsigned char, int)"
+0x0063E430,480,ibmapper.obj,tech,reconstructed,private: int __thiscall cIBInputMapper::ProcessCookedKey(short)
+0x0063E610,576,ibmapper.obj,tech,reconstructed,private: int __thiscall cIBInputMapper::ProcessMouseButton(struct _ui_mouse_event *)
+0x0063E850,704,ibmapper.obj,tech,reconstructed,private: int __thiscall cIBInputMapper::ProcessMouseMove(struct _ui_mouse_event *)
+0x0063EB10,288,ibmapper.obj,tech,reconstructed,"private: void __thiscall cIBInputMapper::StripSendDoubleCmd(char *, double)"
+0x0063EC30,576,ibmapper.obj,tech,reconstructed,private: int __thiscall cIBInputMapper::ProcessJoystick(struct _ui_joy_event *)
+0x0063EE70,1008,ibmapper.obj,tech,reconstructed,"private: char * __thiscall cIBInputMapper::DecomposeControl(char *, char (*const)[32], long *)"
+0x0063F260,128,ibmapper.obj,tech,reconstructed,"private: void __thiscall cIBInputMapper::RecomposeControl(char *, char (*const)[32], long)"
+0x0063F2E0,224,ibmapper.obj,tech,reconstructed,"private: void __thiscall cIBInputMapper::StripControl(char *, char *)"
+0x0063F3C0,48,ibmapper.obj,tech,reconstructed,public: __thiscall cIBJoyAxisProcess::cIBJoyAxisProcess(void)
+0x0063F3F0,48,ibmapper.obj,tech,reconstructed,"public: virtual void __thiscall cIBJoyAxisProcess::ProcessXY(double *, double *)"
+0x0063F420,48,ibmapper.obj,tech,reconstructed,"public: virtual void __thiscall cIBJoyAxisProcess::ProcessZR(double *, double *)"
+0x0063F450,96,ibmapper.obj,tech,reconstructed,"private: void __thiscall cIBJoyAxisProcess::ApplyDeadzone(double *, double)"
+0x0063F4B0,64,ibmapper.obj,tech,partial,public: void __thiscall aatree<char>::ResetVisited(struct aatree<char>::aa_node *)
+0x0063F4F0,160,ibmapper.obj,tech,partial,public: char * __thiscall aatree<char>::GetNextInOrder(char *)
+0x0063F590,64,ibmapper.obj,tech,partial,public: void __thiscall aatree<unsigned char>::ResetVisited(struct aatree<unsigned char>::aa_node *)
+0x0063F5D0,432,ibmapper.obj,tech,partial,"private: void __thiscall aatree<char>::Insert(char *, char *, struct aatree<char>::aa_node **, struct aatree<char>::aa_node *, long)"
+0x0063F780,176,ibmapper.obj,tech,partial,"private: void __thiscall aatree<char>::ChangeNodeInfo(char *, char *, struct aatree<char>::aa_node *, long)"
+0x0063F830,64,ibmapper.obj,tech,partial,"private: void __thiscall aatree<char>::ResetParents(struct aatree<char>::aa_node *, struct aatree<char>::aa_node *)"
+0x0063F870,800,ibmapper.obj,tech,partial,"private: int __thiscall aatree<char>::Remove(char *, struct aatree<char>::aa_node **, int, char *)"
+0x0063FB90,176,ibmapper.obj,tech,partial,"private: char * __thiscall aatree<char>::Search(char *, struct aatree<char>::aa_node *)"
+0x0063FC40,432,ibmapper.obj,tech,partial,"private: void __thiscall aatree<short>::Insert(char *, short *, struct aatree<short>::aa_node **, struct aatree<short>::aa_node *, long)"
+0x0063FDF0,432,ibmapper.obj,tech,partial,"private: void __thiscall aatree<unsigned char>::Insert(char *, unsigned char *, struct aatree<unsigned char>::aa_node **, struct aatree<unsigned char>::aa_node *, long)"
+0x0063FFA0,64,ibmapper.obj,tech,partial,"private: void __thiscall aatree<unsigned char>::ResetParents(struct aatree<unsigned char>::aa_node *, struct aatree<unsigned char>::aa_node *)"
+0x0063FFE0,800,ibmapper.obj,tech,partial,"private: int __thiscall aatree<unsigned char>::Remove(char *, struct aatree<unsigned char>::aa_node **, int, unsigned char *)"
+0x00640300,112,ibmapper.obj,tech,partial,"private: void __thiscall aatree<char>::FreeTree(struct aatree<char>::aa_node **, int)"
+0x00640370,112,ibmapper.obj,tech,partial,"private: void __thiscall aatree<short>::FreeTree(struct aatree<short>::aa_node **, int)"
+0x006403E0,112,ibmapper.obj,tech,partial,"private: void __thiscall aatree<unsigned char>::FreeTree(struct aatree<unsigned char>::aa_node **, int)"
 0x00640450,432,resman.obj,tech,todo,public: __thiscall cResMan::cResMan(struct IUnknown *)
 0x00640600,0,resman.obj,tech,todo,public: virtual void * __thiscall cResMan::`vector deleting dtor'(unsigned int)
 0x00640600,32,resman.obj,tech,todo,public: virtual void * __thiscall cResMan::`scalar deleting dtor'(unsigned int)

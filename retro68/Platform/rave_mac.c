@@ -22,3 +22,20 @@ int ThiefRaveDevice(TQADevice *device, int width, int height)
     device->device.gDevice = GetMainDevice();
     return device->device.gDevice != NULL;
 }
+
+void ThiefRaveRect(TQARect *rect, int width, int height)
+{
+    GDHandle device = GetMainDevice();
+    Rect screen = (**device).gdRect;
+    int left = (screen.right - screen.left - width) / 2, top = (screen.bottom - screen.top - height) / 2;
+
+    if (left < 0)
+        left = 0;
+    if (top < 0)
+        top = 0;
+    /* Relative to the device. */
+    rect->left = left;
+    rect->top = top;
+    rect->right = left + width;
+    rect->bottom = top + height;
+}

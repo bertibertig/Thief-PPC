@@ -1,6 +1,8 @@
 // Thief PPC: test hooks of the port (see PortDebug.h). No original code.
 
 #include "PortDebug.h"
+#include "lgd3d.h"
+#include "portal.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -157,6 +159,14 @@ static int GameCommand(const char *command, const char *argument)
         }
         return TRUE;
     }
+    if (strcmp(command, "hwdebug") == 0) {
+        portal_hw_debug = atoi(argument);
+        lgd3d_sync_mode = portal_hw_debug >> 8 & 3;
+        ThiefLogAlways("debug: hardware renderer test mode %d", portal_hw_debug);
+        return TRUE;
+    }
+    if (strcmp(command, "renderer") == 0)
+        return UnportedRendererCommand(argument);
     if (strcmp(command, "fly") == 0) {
         s_bFly = atoi(argument) != 0;
         ThiefLogAlways("debug: %s", s_bFly ? "free camera" : "player");

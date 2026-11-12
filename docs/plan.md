@@ -283,7 +283,8 @@ something to look at:
 | m3.8 | Water in the software renderer (transparent surface texture, haze clut chain through medium boundaries) — done 2026-11-10 on the PowerBook (the pool from above and from inside against the game's dumps; 47 ms per frame in the pool; the flowing texture open) |
 | m3.9 | Flowing water: the water texture moves as 1.37's cell motion does (`CELL_MOTION`, `MedMoUpdateCellMotion`, `portal_position_portal_texture`) — done 2026-11-11 on the PowerBook (the pool's slide and the turning patch against 1.37's frames at a known sim time; 34 ms per frame over the pool) |
 | m3.10 | The game on its reconstructed object database (critical path step 1: object system, properties, links, traits, `dbfile`, difficulty) — done 2026-11-11 on the PowerBook (m3.3 positions unchanged against the old reader, same frame times; database load 6.1 s, polish) |
-| m4.x | Training mission on RAVE (PowerBook), frame times against software |
+| m3.11 | The player through the reconstructed input binder (critical path step 2.1: `.bnd` bindings, keyboard turning, mouse look, lookcenter, crouch, creep) — done 2026-11-12 on the PowerBook |
+| m4.x | Training mission on RAVE (PowerBook), frame times against software — m4.1 done 2026-11-12 on the PowerBook (world, lightmaps, sky, objects next to thiefref in Direct3D mode; 32–34 ms per frame against 42–48 ms in software; 640x480, 800x600, 1024x768 in both renderers); m4.2 done 2026-11-12 on the PowerBook (water surfaces and the underwater tint against thiefref in Direct3D mode; HUD in RAVE mode open); m4.3 done 2026-11-12 on the PowerBook (switching software/RAVE while playing, `ppc_renderer`, Ctrl+Option+R) |
 | m5.x | Training playable step by step (doors, keys, weapons, light gem), then missions |
 
 ## Phases

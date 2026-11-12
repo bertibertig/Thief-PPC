@@ -1,6 +1,6 @@
 /* Thief PPC host build: the part of Apple's RAVE interface (QuickDraw 3D 1.6,
  * Universal Interfaces 3.4 RAVE.h) the GfxEngine's hardware landscape
- * uses, with the same names, values and macros, so Landscape.cpp compiles
+ * uses, with the same names, values and macros, so lgd3d compiles
  * unchanged on Linux (the draw context holds only the methods used). Platform/rave_host.c is the
  * one engine behind it (a software rasterizer on a memory device). The Mac
  * build uses the real header and the system's engines. */
@@ -17,7 +17,11 @@ enum { kQANoErr = 0, kQAError = 1, kQAOutOfMemory = 2, kQANotSupported = 3, kQAP
 typedef enum TQAImagePixelType {
     kQAPixel_RGB16 = 1,      /* R 14:10, G 9:5, B 4:0 */
     kQAPixel_ARGB16 = 2,
-    kQAPixel_RGB16_565 = 7
+    kQAPixel_RGB32 = 3,
+    kQAPixel_ARGB32 = 4,
+    kQAPixel_CL8 = 6,
+    kQAPixel_RGB16_565 = 7,
+    kQAPixel_ARGB16_4444 = 10
 } TQAImagePixelType;
 
 typedef enum TQADeviceType { kQADeviceMemory = 0, kQADeviceGDevice = 1 } TQADeviceType;
@@ -47,6 +51,8 @@ typedef struct TQADevice {
 typedef struct TQAClip TQAClip;
 typedef struct TQAEngine TQAEngine;
 typedef struct TQATexture TQATexture;
+typedef struct TQAColorTable TQAColorTable;
+typedef enum TQAColorTableType { kQAColorTable_CL8_RGB32 = 0 } TQAColorTableType;
 typedef struct TQADrawPrivate TQADrawPrivate;
 
 typedef struct TQAIndexedTriangle {
@@ -67,12 +73,21 @@ typedef struct TQAVTexture {
     float ks_r, ks_g, ks_b;
 } TQAVTexture;
 
+typedef struct TQAVGouraud {
+    float x, y, z, invW;
+    float r, g, b, a;
+} TQAVGouraud;
+
 typedef enum TQATagInt {
     kQATag_ZFunction = 0,
+    kQATag_Blend = 9,
     kQATag_PerspectiveZ = 10,
     kQATag_TextureFilter = 11,
     kQATag_TextureOp = 12,
-    kQATag_DontSwap = 32
+    kQATag_ZSortedHint = 29,
+    kQATag_DontSwap = 32,
+    kQATagGL_BlendSrc = 109,
+    kQATagGL_BlendDst = 110
 } TQATagInt;
 typedef enum TQATagPtr { kQATag_Texture = 13 } TQATagPtr;
 typedef enum TQATagFloat {
@@ -82,9 +97,10 @@ typedef enum TQATagFloat {
     kQATag_ColorBG_b = 4
 } TQATagFloat;
 
-enum { kQAZFunction_None = 0 };
+enum { kQAZFunction_None = 0, kQAZFunction_LE = 3, kQAZFunction_True = 7 };
+enum { kQABlend_PreMultiply = 0, kQABlend_Interpolate = 1, kQABlend_OpenGL = 2 };
 enum { kQAPerspectiveZ_Off = 0 };
-enum { kQATextureFilter_Fast = 0 };
+enum { kQATextureFilter_Fast = 0, kQATextureFilter_Mid = 1 };
 enum { kQATextureOp_None = 0, kQATextureOp_Modulate = 1 << 0, kQATextureOp_Highlight = 1 << 1 };
 enum { kQATriFlags_None = 0 };
 enum {
@@ -109,6 +125,8 @@ typedef enum TQAGestaltSelector {
 enum {
     kQAOptional_Texture = 1 << 1,
     kQAOptional_TextureColor = 1 << 3,
+    kQAOptional_OpenGL = 1 << 9,
+    kQAOptional_CL8 = 1 << 14,
     kQAOptional_AccessDrawBuffer = 1 << 26
 };
 enum { kQAFast_Texture = 1 << 2 };
@@ -125,9 +143,12 @@ struct TQADrawContext {
     void (*setPtr)(TQADrawContext *, TQATagPtr, const void *);
     void (*drawTriTexture)(const TQADrawContext *, const TQAVTexture *, const TQAVTexture *,
                            const TQAVTexture *, unsigned long);
+    void (*drawTriGouraud)(const TQADrawContext *, const TQAVGouraud *, const TQAVGouraud *,
+                           const TQAVGouraud *, unsigned long);
     void (*renderStart)(const TQADrawContext *, const TQARect *, const TQADrawContext *);
     TQAError (*renderEnd)(const TQADrawContext *, const TQARect *);
     TQAError (*sync)(const TQADrawContext *);
+    TQAError (*flush)(const TQADrawContext *);
     void (*submitVerticesTexture)(const TQADrawContext *, unsigned long, const TQAVTexture *);
     void (*drawTriMeshTexture)(const TQADrawContext *, unsigned long, const TQAIndexedTriangle *);
     TQAError (*accessDrawBuffer)(const TQADrawContext *, TQAPixelBuffer *);
@@ -138,9 +159,11 @@ struct TQADrawContext {
 #define QASetInt(dc, tag, v) (dc)->setInt(dc, tag, v)
 #define QASetPtr(dc, tag, v) (dc)->setPtr(dc, tag, v)
 #define QADrawTriTexture(dc, v0, v1, v2, f) (dc)->drawTriTexture(dc, v0, v1, v2, f)
+#define QADrawTriGouraud(dc, v0, v1, v2, f) (dc)->drawTriGouraud(dc, v0, v1, v2, f)
 #define QARenderStart(dc, dirty, initial) (dc)->renderStart(dc, dirty, initial)
 #define QARenderEnd(dc, modified) (dc)->renderEnd(dc, modified)
 #define QASync(dc) (dc)->sync(dc)
+#define QAFlush(dc) (dc)->flush(dc)
 #define QASubmitVerticesTexture(dc, n, v) (dc)->submitVerticesTexture(dc, n, v)
 #define QADrawTriMeshTexture(dc, n, t) (dc)->drawTriMeshTexture(dc, n, t)
 #define QAAccessDrawBuffer(dc, buffer) (dc)->accessDrawBuffer(dc, buffer)
@@ -153,6 +176,10 @@ TQAError QATextureNew(const TQAEngine *engine, unsigned long flags, TQAImagePixe
                       const TQAImage images[], TQATexture **newTexture);
 TQAError QATextureDetach(const TQAEngine *engine, TQATexture *texture);
 void QATextureDelete(const TQAEngine *engine, TQATexture *texture);
+TQAError QAColorTableNew(const TQAEngine *engine, TQAColorTableType tableType, void *pixelData,
+                         long transparentIndexFlag, TQAColorTable **newTable);
+void QAColorTableDelete(const TQAEngine *engine, TQAColorTable *colorTable);
+TQAError QATextureBindColorTable(const TQAEngine *engine, TQATexture *texture, TQAColorTable *colorTable);
 TQAEngine *QADeviceGetFirstEngine(const TQADevice *device);
 TQAEngine *QADeviceGetNextEngine(const TQADevice *device, const TQAEngine *currentEngine);
 TQAError QAEngineGestalt(const TQAEngine *engine, TQAGestaltSelector selector, void *response);

@@ -116,6 +116,16 @@ static FILE *gScript;
 static int (*gGameCommand)(const char *command, const char *argument);
 
 /* The game's own script commands (thief_autotest.h; Dark/PortDebug.cpp). */
+/* The host's shots read the primary surface whenever they come. */
+int ThiefShellWantsPicture(void)
+{
+    return 1;
+}
+
+void ThiefShellHardwareFrame(void)
+{
+}
+
 void ThiefAutotestSetGameCommands(int (*handler)(const char *command, const char *argument))
 {
     gGameCommand = handler;
@@ -150,8 +160,22 @@ static UINT ScriptKey(const char *name)
          : strcmp(name, "Down") == 0 ? VK_DOWN : strcmp(name, "Backspace") == 0 ? VK_BACK
          : strcmp(name, "F12") == 0 ? VK_F12
          : strncmp(name, "Keypad ", 7) == 0 ? (UINT)(VK_NUMPAD0 + name[7] - '0')
-         : strcmp(name, "Shift") == 0 ? VK_SHIFT
+         : strcmp(name, "Shift") == 0 || strcmp(name, "Left Shift") == 0 ? VK_SHIFT
+         : strcmp(name, "Ctrl") == 0 || strcmp(name, "Left Ctrl") == 0 ? VK_CONTROL
+         : strcmp(name, "Alt") == 0 || strcmp(name, "Left Alt") == 0 ? VK_MENU
+         : strcmp(name, "PageUp") == 0 ? VK_PRIOR : strcmp(name, "PageDown") == 0 ? VK_NEXT
+         : strcmp(name, "End") == 0 ? VK_END : strcmp(name, "Home") == 0 ? VK_HOME
          : (UINT)(unsigned char)toupper((unsigned char)name[0]);
+}
+
+/* The key message's lParam as the SDL shell makes it: the scan code, the
+   extended bit for the navigation keys, the previous state for key up. */
+static LPARAM KeyLParam(UINT key, int down)
+{
+    LPARAM extended = key == VK_LEFT || key == VK_RIGHT || key == VK_UP || key == VK_DOWN || key == VK_PRIOR ||
+                      key == VK_NEXT || key == VK_HOME || key == VK_END ? 0x01000000 : 0;
+
+    return 1 | ((LPARAM)MapVirtualKeyA(key, 0) << 16) | extended | (down ? 0 : (LPARAM)0xC0000000);
 }
 
 static unsigned int gScriptTick;
@@ -163,7 +187,7 @@ static void ScriptStep(void)
 
     if (gKeyUp && GetTickCount() >= gKeyUpAt) {
         ThiefSetKeyState((int)gKeyUp, 0);
-        ThiefPostInput(WM_KEYUP, gKeyUp, 0xC0000001);
+        ThiefPostInput(WM_KEYUP, gKeyUp, KeyLParam(gKeyUp, 0));
         gKeyUp = 0;
     }
     while (gScript != NULL && GetTickCount() >= gScriptWait && g_nThiefLogicTick >= gScriptTick && ThiefMainWindow()) {
@@ -174,6 +198,7 @@ static void ScriptStep(void)
             PostMessageA(ThiefMainWindow(), WM_CLOSE, 0, 0);
             return;
         }
+        argument[0] = '\0';
         if (line[0] == '#' || sscanf(line, "%15s %127[^\n]", command, argument) < 1)
             continue;
         ThiefLog("host script: %s", strtok(line, "\n"));
@@ -216,7 +241,7 @@ static void ScriptStep(void)
             key = ScriptKey(argument);
 
             ThiefSetKeyState((int)key, 1);
-            ThiefPostInput(WM_KEYDOWN, key, 0x00000001);
+            ThiefPostInput(WM_KEYDOWN, key, KeyLParam(key, 1));
             gKeyUp = key;
             gKeyUpAt = GetTickCount() + ms;
             /* hold: the script goes on once the key is up again. */
@@ -227,7 +252,7 @@ static void ScriptStep(void)
             int down = command[3] == 'd';
 
             ThiefSetKeyState((int)key, down);
-            ThiefPostInput(down ? WM_KEYDOWN : WM_KEYUP, key, down ? 0x00000001 : 0xC0000001);
+            ThiefPostInput(down ? WM_KEYDOWN : WM_KEYUP, key, KeyLParam(key, down));
         } else if (strcmp(command, "shot") == 0) {
             char *flag = strchr(argument, ' ');
 

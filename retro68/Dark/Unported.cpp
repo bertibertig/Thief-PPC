@@ -18,6 +18,7 @@
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "ddraw.h"
@@ -32,9 +33,14 @@
 #include "movie.h"
 #include "phmod.h"
 #include "headmove.h"
+#include "command.h"
+#include "event.h"
+#include "gen_bind.h"
+#include "UnportedInput.h"
 #include "litprop.h"
 #include "medmotn.h"
 #include "simtime.h"
+#include "thief_platform.h"
 #include "portal.h"
 #include "PortDebug.h"
 #include "storezip.h"
@@ -80,6 +86,8 @@ DEFINE_LG_GUID(LOOPMODE_StandInBase, 0x321);
 // loop (critical path 2), a stand-in base mode holds the database's loop
 // clients (the object system, the file variables, the quest data) so
 // that dbLoad's messages reach them.
+static void RendererSwitchInit(void);
+
 static void StandInCreateDatabase(void)
 {
     static tLoopClientID *kBase[] = { &LOOPID_ObjSys, &LOOPID_FileVar, &LOOPID_Quest };
@@ -104,8 +112,16 @@ static void StandInCreateDatabase(void)
     ObjectSystemCreate();
     DonorCacheCreate();
     QuestDataCreate();
+    _CreateInputBinder(&IID_IInputBinder, &g_pInputBinder, aggregate);
     aggregate->Init();
     aggregate->Release();
+    // The input binder's variables and bindings (darkinit's part of the
+    // game's init: CommandInit, then InitIBVars with drk_bind's).
+    g_pInputBinder->Init(NULL, NULL);
+    CommandInit();
+    SetGameIBVarsFunc(InitDarkIBVars);
+    InitIBVars();
+    RendererSwitchInit();
     DarkDifficultyInit();
     UnportedPropsInit();
     manager = AppGetObj(ILoopManager);
@@ -153,7 +169,97 @@ static cZipStorage *OpenArchive(const char *name)
 }
 
 static IDirectDrawSurface *s_pPrimary;
+// The game mode's picture (game_screen_size); the front end's is
+// BOOT_WIDTH x BOOT_HEIGHT.
+static int s_nGameWidth = BOOT_WIDTH, s_nGameHeight = BOOT_HEIGHT;
+
+// The display in a width x height 16-bit mode with a new primary surface
+// (the display device's SetMode).
+static int SetScreenMode(IDirectDraw *directDraw, int width, int height)
+{
+    DDSURFACEDESC desc;
+
+    if (s_pPrimary != NULL)
+        s_pPrimary->Release();
+    s_pPrimary = NULL;
+    directDraw->SetDisplayMode(width, height, 16, 0, 0);
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DDSD_CAPS;
+    desc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+    return directDraw->CreateSurface(&desc, &s_pPrimary, NULL) == DD_OK;
+}
+
+// ScrnModeGetConfig (scrnmode.cpp): game_screen_size "width,height" (or
+// with a blank). The port takes 640x480, 800x600 and 1024x768, in both
+// renderers; anything else stays 640x480.
+static void GameScreenSize(int *width, int *height)
+{
+    char value[32];
+    int w = 0, h = 0;
+
+    *width = BOOT_WIDTH;
+    *height = BOOT_HEIGHT;
+    if (!config_get_raw("game_screen_size", value, sizeof(value)))
+        return;
+    if (sscanf(value, "%d , %d", &w, &h) != 2 && sscanf(value, "%d %d", &w, &h) != 2)
+        return;
+    if ((w == 640 && h == 480) || (w == 800 && h == 600) || (w == 1024 && h == 768)) {
+        *width = w;
+        *height = h;
+    } else {
+        ThiefLogAlways("boot: game_screen_size %dx%d is not supported, using %dx%d", w, h, BOOT_WIDTH, BOOT_HEIGHT);
+    }
+}
 static int s_bGameMode;        // the game mode runs: clicks do not close
+
+// Port: switching between the software and the hardware renderer while the
+// game mode runs (the original takes game_hardware when the game mode
+// starts). The command ppc_renderer [toggle|software|hardware], bound to
+// Ctrl+Alt+R and run by the autotest's "renderer" command, asks for it;
+// the game mode's loop switches between two frames.
+enum { kRendererKeep = -1, kRendererSoftware, kRendererHardware, kRendererToggle };
+static int s_nRendererRequest = kRendererKeep;
+
+static void RendererCommand(const char *arg)
+{
+    while (arg != NULL && *arg == ' ')
+        ++arg;
+    if (arg == NULL || *arg == '\0' || strncmp(arg, "toggle", 6) == 0)
+        s_nRendererRequest = kRendererToggle;
+    else if (strncmp(arg, "software", 8) == 0 || strcmp(arg, "0") == 0)
+        s_nRendererRequest = kRendererSoftware;
+    else if (strncmp(arg, "hardware", 8) == 0 || strcmp(arg, "1") == 0)
+        s_nRendererRequest = kRendererHardware;
+    else
+        ThiefLogAlways("ppc_renderer: %s? (toggle, software or hardware)", arg);
+}
+
+static Command s_portCommands[] = {
+    { "ppc_renderer", FUNC_STRING, (void *)RendererCommand,
+      "port: switch the renderer (toggle, software, hardware)", 0 },
+};
+
+// The command and its key in the game's context (after InitIBVars).
+static void RendererSwitchInit(void)
+{
+    // The binder lowers the command in place.
+    char bind[] = "bind r+alt+ctrl ppc_renderer";
+    ulong context;
+
+    COMMANDS(s_portCommands, HK_ALL);
+    g_pInputBinder->GetContext(&context);
+    g_pInputBinder->SetContext(1, FALSE);
+    g_pInputBinder->ProcessCmd(bind);
+    g_pInputBinder->SetContext(context, FALSE);
+}
+
+// The autotest's "renderer [toggle|software|hardware]".
+int UnportedRendererCommand(const char *arg)
+{
+    RendererCommand(arg);
+    return TRUE;
+}
 
 static LRESULT CALLBACK BootWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -273,13 +379,11 @@ static void PlayIntro(void)
 
 // The game mode until the loop modes exist: the software portal renderer
 // (portal.cpp) draws the world from the player's eye. The player walks
-// with the physics (phcore.cpp) on Thief's default keys (user.bnd): W/Up
-// and S/Down forward and back, A/D (Z) sideways, Shift creeps; Left/Right
-// turn, PageUp/PageDown look up and down, End levels the view, the mouse
-// turns and looks (the pointer is hidden and kept in the middle of the
-// screen). The keyboard turning of the original (headmove.c, with its
-// acceleration) is not reconstructed: a fixed 90 degrees a second here.
-// With the test hooks' fly command (or ppc_fly) the camera flies freely
+// with the physics (phcore.cpp); the keys and the mouse go through the
+// input binder (gen_bind.cpp, the bindings of default.bnd, dark.bnd and
+// user.bnd, context 1) as in the game: the mouse turns and looks
+// (headmove.c; the pointer is hidden and kept in the middle of the
+// screen). With the test hooks' fly command (or ppc_fly) the camera flies freely
 // instead, through walls: the same keys, Space/C or R/F rise and fall,
 // Shift is faster. Escape quits; the test hooks' script commands (goto,
 // where, bench, fly) run while messages are pumped. A frame is drawn
@@ -292,18 +396,15 @@ static int KeyDown(int key)
 
 #define MOUSE_DEGREES_PER_PIXEL 0.25f
 
-// Turning and looking (dt in seconds).
+// The free camera's turning and looking (dt in seconds).
 static void LookInput(float *heading, float *pitch, float dt)
 {
     POINT pointer;
 
-    if (PortDebugFly() || g_pPlayerModel == NULL) {
-        if (KeyDown(VK_LEFT))
-            *heading += 90.0f * dt;
-        if (KeyDown(VK_RIGHT))
-            *heading -= 90.0f * dt;
-    } else
-        *heading += headmoveComputeKeyboardTurn((int)(dt * 1000.0f + 0.5f)) * (360.0f / 65536.0f);
+    if (KeyDown(VK_LEFT))
+        *heading += 90.0f * dt;
+    if (KeyDown(VK_RIGHT))
+        *heading -= 90.0f * dt;
     if (KeyDown(VK_PRIOR))
         *pitch -= 60.0f * dt;
     if (KeyDown(VK_NEXT))
@@ -311,10 +412,10 @@ static void LookInput(float *heading, float *pitch, float dt)
     if (KeyDown(VK_END))
         *pitch = 0;
     // Mouse look: the pointer's way from the middle, then back there.
-    if (GetCursorPos(&pointer) && (pointer.x != BOOT_WIDTH / 2 || pointer.y != BOOT_HEIGHT / 2)) {
-        *heading -= (pointer.x - BOOT_WIDTH / 2) * MOUSE_DEGREES_PER_PIXEL;
-        *pitch += (pointer.y - BOOT_HEIGHT / 2) * MOUSE_DEGREES_PER_PIXEL;
-        SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
+    if (GetCursorPos(&pointer) && (pointer.x != s_nGameWidth / 2 || pointer.y != s_nGameHeight / 2)) {
+        *heading -= (pointer.x - s_nGameWidth / 2) * MOUSE_DEGREES_PER_PIXEL;
+        *pitch += (pointer.y - s_nGameHeight / 2) * MOUSE_DEGREES_PER_PIXEL;
+        SetCursorPos(s_nGameWidth / 2, s_nGameHeight / 2);
     }
     if (*pitch > 89.0f)
         *pitch = 89.0f;
@@ -353,61 +454,6 @@ static void MoveCamera(sPortDebugCamera *camera, float dt)
     camera->pos.z += rise;
 }
 
-// The movement keys as the bindings' commands set them (+walkfast is
-// "forward 2", +backfast "forward -2", +moveleftfast/+moverightfast
-// "sidestep -2/2", +creepon), then the player's speed (plyrmode.cpp).
-static void PlayerInput(float dt)
-{
-    static float s_forward, s_sidestep, s_turning;
-    static int s_creep;
-    float forward = 0, sidestep = 0, turning = 0;
-    int creep = KeyDown(VK_SHIFT);
-
-    if (KeyDown(VK_UP) || KeyDown('W'))
-        forward += 2;
-    if (KeyDown(VK_DOWN) || KeyDown('S'))
-        forward -= 2;
-    if (KeyDown('A') || KeyDown('Z'))
-        sidestep -= 2;
-    if (KeyDown('D'))
-        sidestep += 2;
-    if (KeyDown(VK_LEFT))
-        turning -= 2;
-    if (KeyDown(VK_RIGHT))
-        turning += 2;
-    // user.bnd: space +jump, c/f crouch, q/e/x +leanleft/+leanright/
-    // +leanforward; the commands go out when a key changes.
-    {
-        static const int kKeys[] = { VK_SPACE, 'C', 'F', 'Q', 'E', 'X' };
-        static void (*const kBinds[])(float) = { BindJump, BindCrouch, BindCrouch, BindLeanLeft, BindLeanRight,
-                                                  BindLeanForward };
-        static int s_down[6];
-        int i, down;
-
-        for (i = 0; i < 6; ++i) {
-            down = KeyDown(kKeys[i]);
-            if (down == s_down[i])
-                continue;
-            s_down[i] = down;
-            // crouch is not a "+" command: it runs when the key goes down.
-            if (down || kBinds[i] != BindCrouch)
-                kBinds[i](down ? 1.0f : 0.0f);
-        }
-    }
-    if (forward != s_forward || sidestep != s_sidestep || turning != s_turning || creep != s_creep) {
-        s_forward = forward;
-        s_sidestep = sidestep;
-        s_turning = turning;
-        s_creep = creep;
-        SetForwardState(forward);
-        SetSidestepState(sidestep);
-        SetTurningState(turning);
-        SetCreepState(creep);
-        UpdatePlayerSpeed();
-    }
-    LookInput(&g_pPlayerModel->heading, &g_pPlayerModel->headPitch, dt);
-}
-
 static void StandInGameMode(IDirectDraw *directDraw)
 {
     MSG message;
@@ -419,33 +465,87 @@ static void StandInGameMode(IDirectDraw *directDraw)
     DWORD last = GetTickCount(), now, start;
     ulong simFrameMs = 0;
     int first = TRUE, bench, benchTotal, benchCells = 0, benchPolys = 0, benchSurfaces = 0;
+    int hardware = FALSE, capture;
+    char hardwareValue[16];
 
+    GameScreenSize(&s_nGameWidth, &s_nGameHeight);
+    if ((s_nGameWidth != BOOT_WIDTH || s_nGameHeight != BOOT_HEIGHT) &&
+        !SetScreenMode(directDraw, s_nGameWidth, s_nGameHeight)) {
+        s_nGameWidth = BOOT_WIDTH;
+        s_nGameHeight = BOOT_HEIGHT;
+        SetScreenMode(directDraw, s_nGameWidth, s_nGameHeight);
+    }
+    ThiefLogAlways("boot: game screen %dx%d", s_nGameWidth, s_nGameHeight);
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = sizeof(desc);
     desc.dwFlags = DDSD_CAPS | DDSD_WIDTH | DDSD_HEIGHT;
     desc.ddsCaps.dwCaps = DDSCAPS_OFFSCREENPLAIN;
-    desc.dwWidth = BOOT_WIDTH;
-    desc.dwHeight = BOOT_HEIGHT;
+    desc.dwWidth = s_nGameWidth;
+    desc.dwHeight = s_nGameHeight;
     if (s_pPrimary == NULL || PortDebugCamera() == NULL ||
         directDraw->CreateSurface(&desc, &offscreen, NULL) != DD_OK ||
-        !portal_render_init(BOOT_WIDTH, BOOT_HEIGHT, ThiefDDrawIsRGB555())) {
+        !portal_render_init(s_nGameWidth, s_nGameHeight, ThiefDDrawIsRGB555())) {
         ThiefLogAlways("boot: no renderer (palette, camera or surface missing)");
         offscreen = NULL;
     }
-    ThiefLogAlways("boot: game mode stand-in: software renderer, %s (W/A/S/D and arrows move, mouse looks, "
-                   "Shift creeps), Escape quits", PortDebugFly() ? "free camera" : "player");
+    // ScrnModeGetConfig (scrnmode.cpp): game_hardware chooses lgd3d. Port:
+    // only when it is set and not 0, until the RAVE renderer is accepted
+    // (the original's default is hardware); without a usable engine the
+    // software renderer stays, as on a PC without Direct3D.
+    if (offscreen != NULL && config_get_raw("game_hardware", hardwareValue, sizeof(hardwareValue)) &&
+        atoi(hardwareValue) != 0)
+        hardware = portal_lgd3d_init(s_nGameWidth, s_nGameHeight, !config_get_raw("ppc_no_zbuffer", NULL, 0));
+    ThiefLogAlways("boot: game mode stand-in: %s renderer, %s (W/A/S/D and arrows move, mouse looks, "
+                   "Shift creeps), Escape quits", hardware ? "hardware (lgd3d on RAVE)" : "software",
+                   PortDebugFly() ? "free camera" : "player");
     s_bGameMode = TRUE;
     ShowCursor(FALSE);
-    SetCursorPos(BOOT_WIDTH / 2, BOOT_HEIGHT / 2);
+    SetCursorPos(s_nGameWidth / 2, s_nGameHeight / 2);
+    // The game mode's input (dark_init_game_mode): the binder's handler in
+    // context 1 for raw keys, mouse buttons and moves, joystick; the
+    // mouse polled every frame.
+    UnportedInputSetScreen((short)s_nGameWidth, (short)s_nGameHeight);
+    headmoveInit();
+    uiSetMouseMotionPolling(TRUE);
+    InstallIBHandler(1, UI_EVENT_KBD_RAW | UI_EVENT_MOUSE | UI_EVENT_MOUSE_MOVE | UI_EVENT_JOY, TRUE);
+    s_nRendererRequest = kRendererKeep;
     for (;;) {
+        // ppc_renderer: the other renderer from the next frame on; without
+        // a usable RAVE engine the software one stays.
+        if (s_nRendererRequest != kRendererKeep && offscreen != NULL) {
+            int want = s_nRendererRequest == kRendererToggle ? !hardware : s_nRendererRequest == kRendererHardware;
+
+            s_nRendererRequest = kRendererKeep;
+            if (want && !hardware) {
+                hardware = portal_lgd3d_init(s_nGameWidth, s_nGameHeight, !config_get_raw("ppc_no_zbuffer", NULL, 0));
+                ThiefLogAlways("renderer: %s", hardware ? "hardware (lgd3d on RAVE)" : "no RAVE engine, software stays");
+            } else if (!want && hardware) {
+                portal_lgd3d_term();
+                ThiefDDrawInvalidate();
+                hardware = FALSE;
+                ThiefLogAlways("renderer: software");
+            }
+        }
         while (PeekMessageA(&message, NULL, 0, 0, PM_REMOVE)) {
             if (message.message == WM_QUIT) {
+                if (hardware) {
+                    portal_lgd3d_term();
+                    ThiefDDrawInvalidate();
+                }
                 if (offscreen)
                     offscreen->Release();
+                if (s_nGameWidth != BOOT_WIDTH || s_nGameHeight != BOOT_HEIGHT) {
+                    s_nGameWidth = BOOT_WIDTH;
+                    s_nGameHeight = BOOT_HEIGHT;
+                    SetScreenMode(directDraw, BOOT_WIDTH, BOOT_HEIGHT);
+                }
+                RemoveIBHandler();
+                uiSetMouseMotionPolling(FALSE);
                 ShowCursor(TRUE);
                 s_bGameMode = FALSE;
                 return;
             }
+            UnportedInputMessage(&message);
             TranslateMessage(&message);
             DispatchMessageA(&message);
         }
@@ -473,6 +573,7 @@ static void StandInGameMode(IDirectDraw *directDraw)
                 PhysCreateDefaultPlayer(at, camera.heading);
                 g_pPlayerModel->headPitch = camera.pitch;
                 headmoveKeyboardReset();
+                PhysZeroRotationalVelocity();
                 PlayerModeReset();
                 PlayerMotionReset();
                 PlayerMovementReset();
@@ -481,9 +582,11 @@ static void StandInGameMode(IDirectDraw *directDraw)
             if (PortDebugFly() || g_pPlayerModel == NULL)
                 MoveCamera(&camera, dt);
             else {
-                // physloop.cpp's frame: the motions, then the physics;
-                // the player loop's footsteps after them.
-                PlayerInput(dt);
+                // dark_sim_update_frame: the mouse's move event, the
+                // head (headmoveCheck); physloop.cpp's frame: the motions,
+                // then the physics; the player loop's footsteps after them.
+                UnportedInputFrame(simMs);
+                headmoveCheck((int)simMs);
                 PlayerMotionUpdate((float)simMs);
                 PhysUpdate((long)simMs);
                 PlayerMovementUpdate();
@@ -503,18 +606,26 @@ static void StandInGameMode(IDirectDraw *directDraw)
         last = now;
         if (PortDebugFrameMs() > 0)
             Sleep(PortDebugFrameMs());
+        // The hardware renderer shows the frame itself; the picture comes
+        // back into the surface only for a screenshot.
+        capture = !hardware || ThiefShellWantsPicture();
         memset(&desc, 0, sizeof(desc));
         desc.dwSize = sizeof(desc);
-        if (offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
+        if (capture && offscreen->Lock(NULL, &desc, 0, NULL) != DD_OK)
             continue;
         start = GetTickCount();
         // update_terrain_animation (portal.c): the media, then the lights.
         MedMoUpdateCellMotion((long)simFrameMs);
         ObjAnimLightFrameUpdate((long)simFrameMs);
         rendobj_update(GetSimTime());
-        portal_render_scene((const sPortalCamera *)&camera, (ushort *)desc.lpSurface, (int)desc.lPitch, &stats);
-        offscreen->Unlock(NULL);
-        s_pPrimary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);
+        portal_render_scene((const sPortalCamera *)&camera, capture ? (ushort *)desc.lpSurface : NULL,
+                            (int)desc.lPitch, &stats);
+        if (capture) {
+            offscreen->Unlock(NULL);
+            s_pPrimary->BltFast(0, 0, offscreen, NULL, DDBLTFAST_WAIT);
+        } else {
+            ThiefShellHardwareFrame();
+        }
         frameTime += GetTickCount() - start;
         ++frames;
         if (bench > 0) {

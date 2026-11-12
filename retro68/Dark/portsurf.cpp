@@ -78,6 +78,7 @@ int portal_render_init(int width, int height, int rgb555)
         return FALSE;
     portal_width = width;
     portal_height = height;
+    portal_rgb555 = rgb555;
     for (i = 0; i < 256; ++i)
         portal_unlit[i] = Colour16(pal + i * 3, rgb555);
     for (i = 0; i < CLUT16_CACHE; ++i)
@@ -201,6 +202,17 @@ static const uchar *Lightmap(PortalLightMap *lt)
             }
         }
     return s_aTempLightmap;
+}
+
+// Dromed.exe 0x005474D0: the polygon's lightmap as it is now, w x h
+// bytes into bits (the hardware renderer's lightmap textures, porthw.cpp).
+void portsurf_update_bits(uchar *bits, int row, PortalLightMap *lt)
+{
+    const uchar *lightmap = Lightmap(lt);
+    int y;
+
+    for (y = 0; y < lt->h; ++y)
+        memcpy(bits + y * row, lightmap + y * lt->pitch, lt->w);
 }
 
 sPortalSurface *get_cached_surface(PortalPolyRender *render, PortalLightMap *lt, grs_bitmap *texture, int mip)

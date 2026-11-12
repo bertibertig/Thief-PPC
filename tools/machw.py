@@ -174,6 +174,10 @@ def run_autotest(args):
     switches = []
     if args.mission:
         switches.append(f"ppc_mission={args.mission}")
+    if args.hardware:
+        switches.append("game_hardware=1")
+    if args.game_size:
+        switches.append(f"game_screen_size={args.game_size}")
     if args.at:
         line = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "thiefcam.py"), "line",
                                f"miss{args.mission or 1}", args.at], capture_output=True, text=True, check=True)
@@ -275,6 +279,10 @@ def main():
                           help="extra options.cfg entries, e.g. skip_intros=1")
     autotest.add_argument("--mission", type=int, default=0,
                           help="straight into mission N (ppc_mission, Dark/PortDebug.h)")
+    autotest.add_argument("--hardware", action="store_true",
+                          help="the RAVE renderer (game_hardware=1; PowerBook only)")
+    autotest.add_argument("--game-size", metavar="W,H",
+                          help="the game mode's picture: 640,480, 800,600 or 1024,768 (game_screen_size)")
     autotest.add_argument("--at", metavar="LOC",
                           help="camera at a test position after loading (tools/thiefcam.py name or x,y,z,h,p,b)")
     autotest.add_argument("--capture", type=int, default=0, metavar="SECONDS",

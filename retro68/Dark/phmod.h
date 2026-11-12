@@ -219,6 +219,8 @@ enum ePlayerMode {
 ePlayerMode GetPlayerMode(void);
 void SetPlayerMode(ePlayerMode mode);
 float GetTransSpeedScale(void);
+float GetRotSpeedScale(void);
+void SetForceSidestepState(int slide);
 void SetForwardState(float forward);
 void SetSidestepState(float sidestep);
 void SetCreepState(int creep);
@@ -233,11 +235,11 @@ void PlayerModeActivateLandingMotion(void);
 void PlayerModeActivateRestMotion(void);
 void PlayerModeReset(void);
 
-// gen_bind.cpp: the bound commands' values (1 down, 0 up)
-void BindJump(float val);
-void BindCrouch(float val);
-void BindLeanLeft(float val);
-void BindLeanRight(float val);
-void BindLeanForward(float val);
+// Port stand-ins (UnportedInput.cpp) for the physics' rotational
+// control of the player's head submodel (phcore.cpp): rad/s about axis 0
+// (bank) or 1 (pitch); stopped, or all zeroed.
+void PhysAxisControlSubModRotationalVelocity(int submod, int axis, float speed);
+void PhysStopControlRotationalVelocity(void);
+void PhysZeroRotationalVelocity(void);
 
 #endif

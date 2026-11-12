@@ -30,6 +30,8 @@
 #include <math.h>
 #include <string.h>
 
+#include "lgd3d.h"
+#include "porthw.h"
 #include "pt_clut.h"
 #include "texmem.h"
 
@@ -38,6 +40,7 @@ float portal_cx, portal_cy, portal_focal;
 int portal_width = 640, portal_height = 480;
 ushort *portal_screen;
 int portal_screen_row;
+int portal_rgb555;
 sPortalStats portal_stats;
 ulong portal_frame;
 
@@ -437,15 +440,23 @@ void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch,
     loc.hint = -1;
     cell = ComputeCellForLocation(&loc);
     portal_stats.cell = cell;
+    if (g_lgd3d) {
+        porthw_start_frame((int)portal_frame);
+        lgd3d_start_frame((int)portal_frame);
+    }
     if (cell < 0) {
-        for (y = 0; y < portal_height; ++y)
-            memset(screen + y * portal_screen_row, 0, (size_t)portal_width * 2);
+        if (g_lgd3d)
+            lgd3d_end_frame();
+        else
+            for (y = 0; y < portal_height; ++y)
+                memset(screen + y * portal_screen_row, 0, (size_t)portal_width * 2);
         if (stats)
             *stats = portal_stats;
         return;
     }
-    for (y = 0; y < portal_height; ++y)
-        memset(screen + y * portal_screen_row, 0, (size_t)portal_width * 2);
+    if (!g_lgd3d)
+        for (y = 0; y < portal_height; ++y)
+            memset(screen + y * portal_screen_row, 0, (size_t)portal_width * 2);
     // The whole screen; pixel centres at +0.5.
     all.lo[0] = 0;
     all.hi[0] = (float)portal_width;
@@ -460,6 +471,35 @@ void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch,
     while (s_nSorted < s_nActive)
         ExplorePortals(SelectNextRegion());
     PlaceObjects();
+    if (g_lgd3d) {
+        // The lightmaps in view into their textures, then the cells back
+        // to front; the objects compare with the z the cells wrote.
+        for (i = 0; i < s_nSorted; ++i)
+            portal_preload_lightmaps(s_aActive[i]);
+        porthw_end_frame();
+        for (i = s_nSorted - 1; i >= 0; --i) {
+            sCellState *s = &s_aState[s_aActive[i]];
+            int o;
+
+            draw_region_lgd3d(s_aActive[i], s->points, &s->clip);
+            if (s_aObjHead[i] >= 0) {
+                lgd3d_set_zcompare(!(portal_hw_debug & 4));
+                for (o = s_aObjHead[i]; o >= 0; o = s_aObjNext[o])
+                    rendobj_render(o, &s_aObjClip[o]);
+                lgd3d_set_zcompare(FALSE);
+            }
+            portal_render_water_polys();
+        }
+        portal_render_water_overlay(cell);
+        // Port: the picture for a screenshot.
+        if (screen != NULL)
+            lgd3d_read_frame(screen, pitch, portal_rgb555);
+        lgd3d_end_frame();
+        portal_stats.cells = s_nSorted;
+        if (stats)
+            *stats = portal_stats;
+        return;
+    }
     // Back to front, each cell's objects after its polygons.
     for (i = s_nSorted - 1; i >= 0; --i) {
         sCellState *s = &s_aState[s_aActive[i]];

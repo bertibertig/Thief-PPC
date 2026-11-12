@@ -62,7 +62,7 @@ scripts can use `goto x,y,z,h,p,b`, `where` and `bench N` (one camera
 turn in N frames, average frame time in the log). The mission files
 (`miss1.mis`) must be in the Mac's game root, `fam.crf`, `pal.crf`,
 `obj.crf` and `mesh.crf` in `res/` (uploaded 2026-11-08, `mesh.crf`
-2026-11-10).
+2026-11-10). The key bindings need `default.bnd` and `user.bnd` in the game root (uploaded 2026-11-12); without them every key is dead.
 
 Comparison with the original: the same state in `thiefref` (software for
 the software path, `THIEFREF_HW=1` for RAVE), then
@@ -92,6 +92,12 @@ modes and name the mode in every report and screenshot file name.
 
 State what was verified on hardware and what was not. A feature counts as
 working only when the log and the pictures both confirm it.
+
+RAVE runs (since m4.1): `--hardware` adds `game_hardware=1`,
+`--game-size 800,600` sets `game_screen_size`; shots are read back from
+the engine's draw buffer. Script commands for diagnosis: `hwdebug N`
+(`Dark/portal.h`). Example: `tools/machw.py autotest
+tests/autotest/m4_1.txt --mission 1 --hardware --out .hw-out/m4_1`.
 
 ## Status (2026-11-07)
 

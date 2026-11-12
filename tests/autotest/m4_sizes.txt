@@ -1,0 +1,17 @@
+# The game mode's picture sizes (game_screen_size 640,480 / 800,600 /
+# 1024,768) in either renderer: one view with objects and sky, one turn.
+#   tools/machw.py autotest tests/autotest/m4_sizes.txt --mission 1 [--hardware] \
+#     --game-size 800,600
+timeout 200
+fly 1
+wait 3000
+goto -140.000,220.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m4_size_yard
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m4_size_start
+bench 36
+wait 25000
+mark m4_sizes done
+quit

@@ -184,6 +184,16 @@ static void EventToGame(Uint32 windowID, Sint32 eventX, Sint32 eventY)
 
 /* The inverse of Clamp, rounded up so that Clamp gives the same game
    pixel back. */
+int ThiefShellWantsPicture(void)
+{
+    return ThiefAutotestShotPending();
+}
+
+void ThiefShellHardwareFrame(void)
+{
+    ThiefAutotestPresented();
+}
+
 void ThiefShellGameToWindow(int *x, int *y)
 {
     if (gOutWidth > 0 && gOutHeight > 0 && gGameWidth > 0 && gGameHeight > 0) {

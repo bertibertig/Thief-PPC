@@ -1,0 +1,44 @@
+# m3.11: the player through the input binder (Tech/inputbnd, gen_bind.cpp,
+# headmove.c): the keys of user.bnd/dark.bnd, the mouse through
+# mturn/mlook. The same steps in the reference:
+#   tools/thiefref.sh hold w 0.5; tools/thiefref.sh where   (and so on)
+# W walks (+walkfast), Right/Left turn (+turnrightfast, keyboard
+# acceleration), PageUp looks up (+lookup, 90 degrees a second), v
+# levels (lookcenter), c crouches (user.bnd), Shift creeps, the pointer
+# moved right turns the head (mturn). Run with
+#   tools/machw.py autotest tests/autotest/m3_11.txt --mission 1
+timeout 200
+wait 4000
+where
+shot m3_11_start
+hold W 500
+where
+hold W 500
+where
+hold Right 500
+wait 500
+where
+hold PageUp 300
+where
+key v
+wait 300
+where
+move 400 240
+wait 300
+where
+move 320 300
+wait 300
+where
+key c
+wait 1500
+where
+shot m3_11_crouch
+key c
+wait 1500
+where
+keydown Left Shift
+hold W 1000
+keyup Left Shift
+where
+mark m3_11 done
+quit

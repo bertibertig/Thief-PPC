@@ -1,0 +1,54 @@
+# m4.1: the training mission through lgd3d on RAVE (Tech/lgd3d,
+# Dark/porthw.cpp, Dark/ptdrawhw.cpp): world textures, two-pass lightmaps,
+# sky box and objects at the test positions of m3.3. The pictures are
+# read back from the engine's draw buffer. The same views in the
+# reference in Direct3D mode:
+#   THIEFREF_HW=1 tools/thiefref.sh goto X,Y,Z,H,P,B; tools/thiefref.sh shot
+# Run on the PowerBook only (emulators have no RAVE engine and stay in
+# software), with
+#   tools/machw.py autotest tests/autotest/m4_1.txt --mission 1 --hardware
+# bench turns the camera once around (frame time; compare with m3_3's).
+timeout 400
+fly 1
+wait 3000
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m4_1_start_room
+goto 2.000,0.000,8.100,180.0,0.0,0.0
+wait 1500
+shot m4_1_hall_east
+goto -55.000,0.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m4_1_cross_room
+goto -120.000,75.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m4_1_big_hall
+goto -140.000,220.000,5.600,180.0,0.0,0.0
+wait 1500
+shot m4_1_archery_yard
+goto -180.000,280.000,5.600,90.0,0.0,0.0
+wait 1500
+shot m4_1_wood_room
+goto -30.000,165.000,8.000,270.0,10.0,0.0
+wait 1500
+shot m4_1_trees
+goto -116.000,197.000,14.000,180.0,30.0,0.0
+wait 1500
+shot m4_1_weapons
+goto -114.000,70.000,10.000,90.0,-25.0,0.0
+wait 1500
+shot m4_1_chandelier
+goto -117.000,201.000,6.000,141.0,-10.0,0.0
+wait 1500
+shot m4_1_dummy
+goto 28.50,6.50,5.60,208.1,0.0,0.0
+bench 72
+wait 20000
+goto -140.00,220.00,5.60,180.0,0.0,0.0
+bench 72
+wait 20000
+goto -114.00,70.00,10.00,90.0,-25.0,0.0
+bench 72
+wait 20000
+mark m4_1 done
+quit

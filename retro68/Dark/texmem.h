@@ -55,6 +55,11 @@ void TexmemFree(void);
 // The mip levels of a texture id, NULL when it has none (the renderer
 // draws the sky there, like make_texture_map's NULL).
 grs_bitmap *TexmemGet(int id);
+// The same for the hardware renderer: a water texture's "waterhw"
+// version where the mission has one.
+grs_bitmap *TexmemGetHw(int id);
+// The texture is of a water family (family_texture_is_water).
+int TexmemIsWater(int id);
 // A face of the mission's sky box, NULL when not loaded.
 grs_bitmap *TexmemSky(int face);
 

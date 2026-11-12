@@ -69,6 +69,7 @@ set(THIEF_TECH_C_SOURCES
     Tech/dev2d/ipal.c
     Tech/dstruct/hash.c
     Tech/tagfile/vernum.c
+    Tech/input/kbcntry.c
     Tech/timer/tmwin32.c
 )
 set(THIEF_TECH_CXX_SOURCES
@@ -97,6 +98,10 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/lgalloc/primallc.cpp
     Tech/lgalloc/stdalloc.cpp
     Tech/lg/lglog.cpp
+    Tech/lgd3d/d6Frame.cpp
+    Tech/lgd3d/d6Intfc.cpp
+    Tech/lgd3d/d6Prim_s.cpp
+    Tech/lgd3d/d6Sts_s.cpp
     Tech/namedres/filestrm.cpp
     Tech/namedres/gif.cpp
     Tech/namedres/pathutil.cpp
@@ -105,10 +110,15 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/namedres/zipstrm.cpp
     Tech/sndsrc/imaadpcm.cpp
     Tech/tagfile/tagfile.cpp
+    Tech/input/kbasctab.cpp
+    Tech/inputbnd/ibmapper.cpp
+    Tech/inputbnd/ibvarman.cpp
+    Tech/inputbnd/inputbnd.cpp
 )
 # The reconstructed game (src\opt modules).
 set(THIEF_GAME_C_SOURCES
     Dark/cfgtool.c
+    Dark/command.c
     Dark/headmove.c
     Dark/phmodata.c
 )
@@ -124,6 +134,7 @@ set(THIEF_GAME_SOURCES
     Dark/drkdiff.cpp
     Dark/fcytagdb.cpp
     Dark/filevar.cpp
+    Dark/drk_bind.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
     Dark/init.cpp
@@ -168,6 +179,7 @@ set(THIEF_GAME_SOURCES
     Dark/portal.cpp
     Dark/PortDebug.cpp
     Dark/portdraw.cpp
+    Dark/porthw.cpp
     Dark/portsurf.cpp
     Dark/portwatr.cpp
     Dark/property.cpp
@@ -179,6 +191,7 @@ set(THIEF_GAME_SOURCES
     Dark/propsave.cpp
     Dark/propstor.cpp
     Dark/pt_clut.cpp
+    Dark/ptdrawhw.cpp
     Dark/quesloop.cpp
     Dark/quest.cpp
     Dark/questprp.cpp
@@ -206,6 +219,7 @@ set(THIEF_GAME_SOURCES
     Dark/trcache.cpp
     Dark/Unported.cpp
     Dark/UnportedCreatures.cpp
+    Dark/UnportedInput.cpp
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
     Dark/UnportedObjProps.cpp
@@ -231,10 +245,15 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dstruct"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lg"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgalloc"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/lgd3d"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/r3d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/tagfile"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/input"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/inputbnd"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/ui"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/timer"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/zlib-1.1.3"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/third_party/indeo"

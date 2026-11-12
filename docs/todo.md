@@ -145,6 +145,23 @@ in the phase sections stay the detailed record.
        manager (`SIM_MAN`/`SIM_TIME`), the command system with
        `*.bnd` key bindings. `TrainingTest::DisplayKeymapping` reads the
        bindings.
+   1. [x] Input binder (2026-11-12, m3.11): `Tech/inputbnd`
+          (`cInputBinder`, `cIBInputMapper`, `cIBVariableManager`; the
+          AA trees as sorted arrays), `kbasctab`/`kbcntry` (German), the
+          command system `command.c`, `gen_bind`/`drk_bind` with their
+          tables (weapon and inventory procs are stand-ins), `InitIBVars`/
+          `InstallIBHandler`, headmove's mouse look and `headmoveRelax`
+          (lookcenter). `Dark/UnportedInput.cpp` stands in for the ui
+          library's region handlers, kbsys, mousesys and the physics'
+          head rotation. On the PowerBook `m3_11.txt` passes: walk, turn
+          with the keyboard's acceleration, look up and lookcenter, mouse
+          turn and look, crouch (eye 3.59, thiefref 3.58), creep. The
+          `.bnd` files must be in the Mac's game root (uploaded
+          2026-11-12). Not done: a host test of the binder, rate checks
+          against thiefref (its `hold` is too unsteady under Proton),
+          `relax_on_move`.
+   2. [ ] `appcore`, `gameshell`, the loop modes in place of the stand-in
+          game mode, the sim manager (`SIM_MAN`/`SIM_TIME`).
 3. [ ] Script system. Build the script manager:
        - messages, timers, `SCRIPTSTATE`, `P$Scripts` resolution;
        - the script services the OSMs call;
@@ -519,6 +536,69 @@ The stand-in startup loads the mission directly (as thiefref does with
       `pool.cpp` (`PoolCreate`…), `memall.c` (`CallocNorm`),
       `AllocPickAllocCap` (needs the Mac's memory size); `tmpalloc`.
 
+## Phase 4 — RAVE renderer
+
+Started 2026-11-11 at the owner's request, next to the critical path.
+Both renderers stay: `game_hardware 1` takes RAVE, software is the
+default and the fallback; `game_screen_size` 640,480 / 800,600 /
+1024,768 in either (owner, 2026-11-11).
+
+- [x] m4.1 (2026-11-12, PowerBook): `Tech/lgd3d` on a RAVE draw context
+      (z-buffer, blend modes, CL8 and ARGB 1:5:5:5 textures, texture
+      cache), `porthw` (lightmap atlases), `ptdrawhw` (texture pass,
+      lightmap pass, sky box, model polygons), the host's software RAVE
+      engine, `machw.py --hardware`/`--game-size`,
+      `tests/autotest/m4_1.txt` and `m4_sizes.txt`. Next to thiefref in
+      Direct3D mode at three positions; 32–34 ms per frame.
+- [x] m4.2 (2026-11-12, PowerBook): water in RAVE mode. The `waterhw`
+      textures (`TexmemGetHw`), `portal_setup_water_hack`'s alpha
+      palettes, `lgd3d_set_alpha_pal`, the cell's water surfaces after
+      its objects, `cam_render_scene`'s tint with the camera in water
+      (1.37's hardware "haze"). `tests/autotest/m4_2.txt` against
+      thiefref at `pool_above`, `pool_under`, `pool_turn`.
+- [x] m4.3 (2026-11-12, PowerBook): switching the renderer while the game
+      mode runs (owner's request): `ppc_renderer [toggle|software|hardware]`,
+      bound to Ctrl+Alt+R (Ctrl+Option+R on the Mac), the autotest's
+      `renderer` command; `tests/autotest/m4_3.txt`. Software 43 ms, RAVE
+      33 ms per frame at the start room. Port only: 1.37 takes
+      `game_hardware` when the game mode starts.
+- [ ] Water, rest: the animation frames of the `waterhw` textures
+      (`BLIN_1`…`_13`, texture animation; also for software), the
+      `WaterColor` property and `GetWaterBankForFlow` (0x00419120)
+      instead of bank 0's defaults, the flash bomb
+      (`compute_flashbomb_effects`) and `PlayerModeGetFadeAmount` in the
+      same overlay; `portal_queue_water_poly` with the object sorter
+      when a z-buffered order is reconstructed.
+- [ ] Sky: thiefref's Direct3D sky differs from its software sky
+      (m4.1 picture). Read `ptsky_type`, `portal_setup_star_hack`,
+      `portbg_clip_sky` in hardware mode and match it.
+- [ ] 1.37's largest lightmap for the atlas (allocator 0x00555230); the
+      port takes up to 64. `g_zbuffer_toggle`'s default and
+      `portal_true_two_pass` (which of 1.37's three orders thiefref
+      runs).
+- [ ] Object light in hardware: the original's vertex colours
+      (`LitTrifan` 0x00627160, light above 1, `lgd3d_hack_light_extra`)
+      against the port's clamp to 1; object pictures against thiefref.
+- [ ] Pixel comparison with Direct3D: the half pixel/texel the ATI
+      engine samples differently (Siedler finding), `compare_screens.py`
+      on all ten positions.
+- [ ] The HUD and other 2D through lgd3d in hardware mode (with the HUD,
+      Phase 5); screenshots without reading the draw buffer back.
+- [ ] Mission change: unload lgd3d's textures and `porthw`'s atlases
+      when the world rep and `texmem` are freed (now the game mode starts
+      once per run).
+- [ ] `game_hardware` default: hardware as in the original once RAVE
+      mode is accepted (opt-in now). Screen not in the game's mode:
+      the RAVE picture is centred unscaled, the software picture scaled.
+- [ ] Performance: `QADrawTriMeshTexture` batches instead of single
+      triangles, texture changes sorted, `thief-profile` zones for RAVE,
+      release build numbers; texture memory at 1024x768 (4.7 of 8 MB are
+      buffers).
+- [ ] Animated lights and dynamic lights in RAVE mode against thiefref
+      (atlas reload per change is written, not compared).
+- [ ] Points, lines, indexed primitives, fog, `lgd3d_set_zbias`,
+      `lgd3d_clear_z_rect`: when a caller is reconstructed.
+
 ## Phase 5 — simulation (physics, player, AI, scripts)
 
 Physics and player movement were started during Phase 3 so that the
@@ -579,6 +659,16 @@ belongs here.
 
 
 ## Polish (final phase)
+
+- The free camera (`fly 1`, Unported.cpp's `MoveCamera`) reads R/F and
+  the other keys without modifiers, so Ctrl+Alt+R (renderer switch)
+  also lifts it a little. The player is not affected (the binder tells
+  `r+alt+ctrl` from `r`).
+- Each RAVE start of `ppc_renderer` leaves 256 bytes of the Rage's
+  texture memory behind (6,731,776 → 6,731,520 free after one round
+  trip, m4.3 log).
+- `relax_on_move` (headmove relax mode 2, the body's velocity) does not
+  start relaxing; the default mode (never) and `relax_instant` do.
 
 - Database load time on the PowerBook: 6.0 s for `dark.gam` and
   `miss1.mis`, against 0.3–0.6 s with the old tag file reader

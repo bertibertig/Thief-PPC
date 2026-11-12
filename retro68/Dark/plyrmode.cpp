@@ -8,9 +8,13 @@
 #include "headmove.h"
 #include "phmodata.h"
 
-// g_ModeBaseSpeeds, the translation half: stand, crouch, swim, climb,
-// body carry, slide, jump, dead.
-static const float kModeBaseSpeeds[] = { 1.0f, 0.6f, 0.7f, 0.5f, 1.0f, 1.0f, 1.0f, 0.0f };
+// g_ModeBaseSpeeds (0x006ACE18), per mode the translation and the
+// rotation scale: stand, crouch, swim, climb, body carry, slide, jump,
+// dead.
+static const struct {
+    float trans, rot;
+} kModeBaseSpeeds[] = { { 1.0f, 1.0f }, { 0.6f, 0.6f }, { 0.7f, 0.7f }, { 0.5f, 0.7f },
+                        { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 1.0f, 1.0f }, { 0.0f, 0.0f } };
 
 // g_ModeMotions (0x006ACDB8): each mode's rest motion and its strides
 // (indexed by "left": TRUE takes the second).
@@ -25,7 +29,7 @@ static const struct {
 
 static ePlayerMode s_curMode = kPM_Stand;
 static int s_leaning, s_jumping;
-static int s_creepOn;
+static int s_creepOn, s_forceSidestep;
 static float s_forward, s_sidestep, s_turning;
 
 ePlayerMode GetPlayerMode(void)
@@ -102,7 +106,13 @@ void PlayerModeReset(void)
 // Dromed.exe 0x0043AA70 (cPlayerMode::GetTransSpeedScale)
 float GetTransSpeedScale(void)
 {
-    return kModeBaseSpeeds[s_curMode];
+    return kModeBaseSpeeds[s_curMode].trans;
+}
+
+// Dromed.exe 0x0043AAE0 (cPlayerMode::GetRotSpeedScale)
+float GetRotSpeedScale(void)
+{
+    return kModeBaseSpeeds[s_curMode].rot;
 }
 
 // Dromed.exe 0x0043ABA0: the "forward" command's value, -2..2 (+walkfast
@@ -141,13 +151,21 @@ void SetCreepState(int creep)
     s_creepOn = creep;
 }
 
+// Dromed.exe 0x0043AB90 (cPlayerMode::SetForceSidestepState): "slideon": the turn keys
+// step sideways while it is held.
+void SetForceSidestepState(int slide)
+{
+    s_forceSidestep = slide;
+}
+
 // Dromed.exe 0x0043A550 (cPlayerMode::UpdatePlayerSpeed): forward
 // 5.5 per unit (creeping 2.75), back 2.75 (1.375), sideways 3.85 (1.925),
-// to the right for positive values; times the mode's speed scale. Turning
-// is the head's, as with the mouse (KEYBOARD_TURNING_SIMULATES_MOUSELOOK).
+// to the right for positive values; times the mode's speed scale. With
+// slideon held the turn keys step sideways instead. Turning is the
+// head's, as with the mouse (KEYBOARD_TURNING_SIMULATES_MOUSELOOK).
 void UpdatePlayerSpeed(void)
 {
-    float scale = GetTransSpeedScale();
+    float scale = GetTransSpeedScale(), side;
 
     if (g_pPlayerModel == NULL)
         return;
@@ -157,9 +175,11 @@ void UpdatePlayerSpeed(void)
         PhysAxisControlVelocity(0, scale * s_forward * (s_creepOn ? 2.75f : 5.5f));
     else
         PhysAxisControlVelocity(0, scale * -s_forward * (s_creepOn ? -1.375f : -2.75f));
-    if (s_sidestep == 0.0f)
+    if (s_sidestep == 0.0f && (!s_forceSidestep || s_turning == 0.0f))
         PhysStopAxisControlVelocity(1);
-    else
-        PhysAxisControlVelocity(1, scale * -s_sidestep * (s_creepOn ? 1.925f : 3.85f));
-    headmoveSetKeyboardInput(s_turning);
+    else {
+        side = s_sidestep != 0.0f ? s_sidestep : s_turning;
+        PhysAxisControlVelocity(1, -side * scale * (s_creepOn ? 1.925f : 3.85f));
+    }
+    headmoveSetKeyboardInput(s_turning != 0.0f && !s_forceSidestep ? s_turning : 0.0f);
 }

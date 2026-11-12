@@ -1,0 +1,35 @@
+# m4.3: switching between the software and the hardware renderer while
+# the game mode runs (port: ppc_renderer, Ctrl+Alt+R; Unported.cpp). Starts
+# in software, switches to RAVE with the script command, back with the
+# command, and to RAVE again with the key (Ctrl+Option+R on the Mac);
+# each picture from the same position, a bench in each renderer. Run on
+# the PowerBook with
+#   tools/machw.py autotest tests/autotest/m4_3.txt --mission 1
+timeout 300
+fly 1
+wait 3000
+goto 28.500,6.500,5.600,208.1,0.0,0.0
+wait 1500
+shot m4_3_software
+bench 60
+wait 6000
+renderer hardware
+wait 1500
+shot m4_3_hardware
+bench 60
+wait 6000
+renderer software
+wait 1500
+shot m4_3_software_again
+keydown Left Ctrl
+keydown Left Alt
+key r
+keyup Left Alt
+keyup Left Ctrl
+wait 1500
+shot m4_3_hardware_key
+renderer toggle
+wait 1500
+shot m4_3_software_toggle
+mark m4_3 done
+quit

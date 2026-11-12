@@ -37,7 +37,17 @@ extern uchar pt_motion_haze_clut[256];
 // The light tables from the game palette (texmem.h) for the screen's
 // pixel format; FALSE without a palette.
 int portal_render_init(int width, int height, int rgb555);
-// Draw the world into a 16-bit picture (pitch in bytes).
+// Draw the world into a 16-bit picture (pitch in bytes). In hardware
+// mode (portal_lgd3d_init) the picture goes to the screen through lgd3d;
+// screen may be NULL, else the finished picture is also copied into it
+// (slow: screenshots).
+// Port: test modes of the hardware renderer (script command hwdebug N):
+// 1 objects unlit, 2 objects' full-size textures only, 4 objects without
+// the z compare, 8 log the objects' light, 16 no lightmaps; 256 QASync,
+// 512 nothing instead of QAFlush before a blend change (lgd3d_sync_mode).
+extern int portal_hw_debug;
+int portal_lgd3d_init(int width, int height, int zbuffer);
+void portal_lgd3d_term(void);
 void portal_render_scene(const sPortalCamera *camera, ushort *screen, int pitch, sPortalStats *stats);
 // Drop all cached surfaces (new mission).
 void portal_flush_surfaces(void);
