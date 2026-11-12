@@ -568,7 +568,8 @@ default and the fallback; `game_screen_size` 640,480 / 800,600 /
       so a 640x480 or 800x600 picture covers the 1024x768 LCD, which
       stretches it; before, RAVE drew it 1:1 in the middle. The desktop's
       mode comes back when RAVE ends; the pointer is put back after each
-      change (no mouse-look jump). `m4_3.txt` and `m4_sizes.txt` (800x600)
+      change (no mouse-look jump), and the window back to the screen's
+      corner after RAVE (the Display Manager had left it at −384,−288). `m4_3.txt` and `m4_sizes.txt` (800x600)
       pass; 32 ms per frame at 640x480 as before. Not checked by eye: the
       shots read the engine's buffer, there is no capture of the LCD.
 - [ ] Water, rest: the animation frames of the `waterhw` textures

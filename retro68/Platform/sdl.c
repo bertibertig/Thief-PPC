@@ -29,6 +29,7 @@
 #include <CodeFragments.h>
 #include <Displays.h>
 #include <LowMem.h>
+#include <MacWindows.h>
 #include <Menus.h>
 #include <Processes.h>
 #include <Quickdraw.h>
@@ -833,6 +834,31 @@ static void KeepPointer(LONG x, LONG y)
     SetPointerPos((int)x, (int)y);
 }
 
+/* The Display Manager moves the full screen window with a mode change (to
+   keep it centred on the smaller screen); back in the desktop's mode it
+   stays there, up and left of the screen, and the picture with it. Its
+   content goes back to the screen's top left corner. */
+static void WindowToScreenOrigin(void)
+{
+#ifdef macintosh
+    WindowPtr window = FrontWindow();
+    GDHandle device = GetMainDevice();
+    GrafPtr savedPort;
+    Point origin = { 0, 0 };
+
+    if (window == NULL || device == NULL)
+        return;
+    GetPort(&savedPort);
+    SetPortWindowPort(window);
+    LocalToGlobal(&origin);
+    SetPort(savedPort);
+    if (origin.h == (**device).gdRect.left && origin.v == (**device).gdRect.top)
+        return;
+    ThiefLog("shell: window at %d,%d after the mode change, moved to the screen's corner", origin.h, origin.v);
+    MoveWindow(window, (**device).gdRect.left, (**device).gdRect.top, false);
+#endif
+}
+
 void ThiefShellHardwareDisplay(int on)
 {
     LONG x = gMouseX, y = gMouseY;
@@ -853,6 +879,7 @@ void ThiefShellHardwareDisplay(int on)
         gHardwareDisplay = 0;
         if (!gSwitchDisplay) {
             RestoreDisplay();
+            WindowToScreenOrigin();
             Layout();
             KeepPointer(x, y);
         }

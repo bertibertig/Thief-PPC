@@ -1667,6 +1667,11 @@ is made the way its module makes it in 1.37.
 - The mode change moves the system pointer with the screen. Its motion
   events read as a mouse-look jump (the free camera pitched 36°), so the
   shell drops them and warps the pointer back to the game's position.
+- The Display Manager also moves the full screen window when the mode
+  changes. After going back from 640x480 to 1024x768 it stood at
+  −384,−288, so the software picture appeared shifted up and left, partly
+  off the screen. The shell now moves the window back to the screen's
+  corner after restoring the desktop's mode.
 
 ## Water in hardware (2026-11-12, m4.2)
 
