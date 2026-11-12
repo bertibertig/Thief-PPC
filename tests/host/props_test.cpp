@@ -84,6 +84,10 @@ extern "C" DWORD timeGetTime(void)
 }
 extern "C" void ThiefLog(const char *, ...) {}
 extern "C" void ThiefLogAlways(const char *, ...) {}
+// The host tests have no sim manager (dbfile.cpp asks the aggregate for
+// it) and no command scripts (cfgtool.c's run_config_script).
+DEFINE_LG_GUID(IID_ISimManager, 0x319);
+extern "C" void CommandRunScript(const char *) {}
 
 static int s_nFailures;
 static int s_nCritical;

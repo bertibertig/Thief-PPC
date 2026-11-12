@@ -162,6 +162,26 @@ in the phase sections stay the detailed record.
           `relax_on_move`.
    2. [ ] `appcore`, `gameshell`, the loop modes in place of the stand-in
           game mode, the sim manager (`SIM_MAN`/`SIM_TIME`).
+      1. [x] Loop modes and sim manager (2026-11-12, m3.12): the game
+             mode runs through `ILoop::Go` with 1.37's Base and Game mode
+             lists. Reconstructed: `basemode`, `gamemode` (with
+             `game_script`/`game_always_script`), `loopapp`, `simstate`,
+             `simtime`, `simman`, `simloop`, the clients of `physloop`,
+             `plyrloop`, `rendloop`, `scrnloop`, `uiloop`, `drksloop` and
+             `drkrloop`, `drkinit` ("THE DARK PROJECT" before the loop
+             app), `drkgame` (init, `headmoveCheck` per frame; the rest is
+             empty), `CoreEngineAppInit`/`Exit`. The screen, the camera,
+             `cam_render_scene` and the game shell are stand-ins in
+             `Dark/UnportedGame.cpp`. On the PowerBook, `m3_11.txt`,
+             `m3_3.txt` and `m4_3.txt` pass with the same positions,
+             pictures and frame times as before. On the host, the same
+             positions; all host tests pass (`wr_test` linked again).
+      2. [ ] `_AppMain`/`appcore` and the real game shell (`wgshell`,
+             `IGameShell` with the platform's events), the mission loop
+             mode (`drkmislp`, 0x00591683: `StartSim`, push game mode,
+             `StopSim`) in place of `StandInRunGameMode`, `scrnman` in
+             place of the screen stand-ins, `PlayerCreate` on the sim
+             start (now done by the stand-in's camera).
 3. [ ] Script system. Build the script manager:
        - messages, timers, `SCRIPTSTATE`, `P$Scripts` resolution;
        - the script services the OSMs call;

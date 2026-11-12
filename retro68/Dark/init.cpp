@@ -1,6 +1,7 @@
 // Thief PPC: r:\prj\cam\src\init.cpp (CoreEngineCreateObjects,
 // CoreEngineAppInit and the engine's config handling). Reconstructed so
-// far: the config part of the startup and its shutdown.
+// far: the config part of the startup and its shutdown, and the loop's
+// part of CoreEngineAppInit/CoreEngineAppExit.
 
 #include <ctype.h>
 #include <stdlib.h>
@@ -8,7 +9,10 @@
 
 #include "cfg.h"
 #include "cfgtool.h"
+#include "dispatch.h"
+#include "gen_bind.h"
 #include "init.h"
+#include "loopmsg.h"
 #include "pickgame.h"
 
 int g_argc;
@@ -86,5 +90,28 @@ long CoreEngineCreateObjects(int argc, const char *argv[])
     process_config_includes("include_");
     config_parse_commandline(g_argc, g_argv, NULL);
     atexit(AppShutdownConfig);
+    return 0;
+}
+
+// Dromed.exe 0x0041CBE0: kMsgAppInit to every client (forward), then the
+// input binder's variables (the game's from dark_init_game).
+// Not reconstructed yet: the game shell pointer, breakkey, heapcheck, the
+// timer's init, the default screen mode (ScrnModeGetConfig/
+// ScrnModeSetDefault) and DxWarnDlg.
+long CoreEngineAppInit(void)
+{
+    DispatchInit();
+    DispatchMsgAllClients(kMsgAppInit, NULL, kDispatchForward);
+    g_pInputBinder->Init(NULL, NULL);
+    InitIBVars();
+    return 0;
+}
+
+// Dromed.exe 0x0041CCB0: kMsgAppTerm to every client (reverse). Not
+// reconstructed yet: MovieOnExit and the binder's Term.
+long CoreEngineAppExit(void)
+{
+    DispatchMsgAllClients(kMsgAppTerm, NULL, kDispatchReverse);
+    DispatchShutdown();
     return 0;
 }

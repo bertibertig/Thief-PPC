@@ -203,6 +203,23 @@ set(THIEF_GAME_SOURCES
     Dark/render.cpp
     Dark/rendobj.cpp
     Dark/simtime.cpp
+    Dark/simstate.cpp
+    Dark/simman.cpp
+    Dark/simloop.cpp
+    Dark/basemode.cpp
+    Dark/gamemode.cpp
+    Dark/loopapp.cpp
+    Dark/loopids.cpp
+    Dark/physloop.cpp
+    Dark/plyrloop.cpp
+    Dark/rendloop.cpp
+    Dark/scrnloop.cpp
+    Dark/uiloop.cpp
+    Dark/drkinit.cpp
+    Dark/drkloop.cpp
+    Dark/drkgame.cpp
+    Dark/drksloop.cpp
+    Dark/drkrloop.cpp
     Dark/sphrcst.cpp
     Dark/strprop.cpp
     Dark/tagdbdat.cpp
@@ -219,6 +236,7 @@ set(THIEF_GAME_SOURCES
     Dark/trcache.cpp
     Dark/Unported.cpp
     Dark/UnportedCreatures.cpp
+    Dark/UnportedGame.cpp
     Dark/UnportedInput.cpp
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp

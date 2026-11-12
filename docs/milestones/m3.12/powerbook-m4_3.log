@@ -1,0 +1,133 @@
+      5 Thief PPC startup (language german)
+     66 shell: Control Strip hidden
+    182 shell: window surface format SDL_PIXELFORMAT_RGB555
+    223 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    232 autotest: start script=m4_3.txt commands=28
+    255 boot: Thief PPC m2 (stand-in WinMain)
+    305 boot: config read in 46 ms
+    309 boot: config game = "dark"
+    313 boot: config dark = ""
+    317 boot: config default_gamesys = "dark.gam"
+    321 boot: config language = "german"
+    325 boot: config resname_base = ".\res"
+    329 boot: config load_path = ".\"
+    333 boot: config include_path undefined
+    337 boot: config movie_path = ".\movies"
+    342 boot: config script_module_path = ".\"
+    346 boot: config game_screen_size undefined
+    350 boot: config game_screen_depth undefined
+    354 boot: config game_hardware undefined
+    358 boot: config sfx_channels undefined
+    362 boot: config skip_starting_checks undefined
+    485 boot: database created in 119 ms (245 stand-in properties, 57 relations)
+    490 debug: ppc_mission 1 (no intro, menus, briefing)
+    495 win32: window "Thief" 640x480 style 0x80000000
+    498 ddraw: display mode 640x480x16
+    538 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    557 ddraw: surface 640x480x16 caps 0x200
+    562 dsound: created (16 channels)
+    568 boot: strings.crf not in resname_base
+    572 boot: MISSFLAG.STR not in strings.crf
+    576 boot: difficulty 0, loading miss1.mis
+    581 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    602 boot: .\res\pal.crf directory read in 21 ms
+    608 texmem: game palette in 0 ms
+    614 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    653 boot: .\res\fam.crf directory read in 40 ms
+    659 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    821 boot: .\res\obj.crf directory read in 163 ms
+    827 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    847 boot: .\res\mesh.crf directory read in 20 ms
+    855 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+   1078 boot: .\res\motions.crf directory read in 227 ms
+   1106 mission: miss1.mis opened in 21 ms
+   2658 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+   2681 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 1571 ms
+   4221 texmem: sky nsky, 5 of 6 faces, palette slot 0
+   4226 texmem: 74 of 75 textures, 3 palettes in 1539 ms
+   4235 db: Loading gamesys
+   9198 db: Loading mission
+  10421 mission: database load 0x71b00 in 6191 ms
+  10442 objects: 89 of 233 positioned objects have a model (0 unlit, 4 contained left out), 9 animated lights, ambient 0.078
+  10447 animlight: 9 animated lights (9 lit)
+  10713 motdb: 9 actor types, 113 tags, 457 schemas
+  10731 creatures: obj 82 type 0 at -75.6 0.3 9.5, motion BH111o48
+  10735 creatures: obj 69 type 0 at -112.9 93.9 11.3, motion BH111211
+  10740 creatures: obj 62 type 10 at -41.0 178.0 18.0, motion none
+  10744 creatures: obj 119 type 0 at -124.1 267.6 3.3, motion BH111210
+  10748 creatures: obj 85 type 10 at 23.0 226.0 14.0, motion none
+  10753 creatures: obj 237 type 0 at 41.0 6.0 17.0, motion BH111o48
+  10757 creatures: 6 of 6 posed
+  10775 mission: objects read in 349 ms
+  11031 rendobj: obj 62 mesh rope, 1 cells, box -41.1 178.0 10.0 .. -41.0 178.1 18.0
+  11064 rendobj: obj 69 mesh expkeep, 1 cells, box -115.8 93.6 8.0 .. -109.9 94.9 14.0
+  11123 rendobj: obj 82 mesh expkeep, 1 cells, box -75.9 -2.7 6.2 .. -74.6 3.3 12.2
+  11138 rendobj: obj 85 mesh rope, 1 cells, box 22.9 225.9 6.0 .. 23.0 226.0 14.0
+  11282 rendobj: obj 119 mesh mguard, 1 cells, box -124.5 262.3 -0.0 .. -122.8 270.5 6.1
+  11388 objmodel: FX_particle.bin not in mesh.crf either
+  11476 rendobj: obj 237 mesh expkeep, 1 cells, box 40.6 3.0 13.7 .. 41.9 8.9 19.7
+  11558 rendobj: 77 objects drawn, 4016 polygons, 145 cell references, 366 lights reach them, 367 shadowed, set up in 778 ms
+  11563 mission: models loaded in 783 ms
+  11567 mission: player start is object 5
+  11571 camera (player start): 28.50 6.50 8.60  208.1 0.0 0.0  cell 750
+  11583 sim: Sim message (sim message 0x1) to all objects (no script manager yet)
+  11588 boot: game screen 640x480
+  11607 ddraw: surface 640x480x16 caps 0x840
+  11651 portal: colour tables in 39 ms
+  11655 boot: game mode: software renderer, player (W/A/S/D and arrows move, mouse looks, Shift creeps), Escape quits
+  11713 debug: free camera
+  11718 autotest: fly 1
+  11873 render: frame 1 in 96 ms (avg 96): cell 750, 51 cells, 221 polygons, 6 objects, 141 surfaces built, camera 28.50 6.50 8.60 208.1 0.0
+  14745 camera (goto): 28.50 6.50 5.60  208.1 0.0 0.0  cell 750
+  14750 autotest: goto 28.500,6.500,5.600,208.1,0.0,0.0
+  14807 render: frame 32 in 46 ms (avg 43): cell 750, 52 cells, 195 polygons, 5 objects, 17 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  16549 autotest: shot m4_3_software.bmp
+  16557 bench: 60 frames, one turn
+  16562 autotest: bench 60
+  18046 render: frame 64 in 35 ms (avg 42): cell 750, 44 cells, 108 polygons, 2 objects, 3 surfaces built, camera 28.50 6.50 5.60 304.1 0.0
+  21748 bench: 60 frames, average 34 ms (28.9 fps), 34 cells, 94 polygons, 2 surfaces built per frame
+  22590 autotest: renderer hardware
+  22609 lgd3d: RAVE engine "ATI 3DRage QD3D Rave Engine" vendor 1 id 4 optional 0x3F07F2BE fast 0x00003FDF texture memory 6731776
+  22614 lgd3d: RAVE engine "Apple Software" vendor 0 id 0 optional 0x3005E003 fast 0x00000000 texture memory 294544
+  22841 shell: display switched to 640x480, mode 44 depth 0x81
+  22874 shell: game 640x480 shown at 0,0 size 640x480 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+  22886 lgd3d: RAVE draw context 640x480 at 0,0, z-buffer, palettized textures
+  22895 portal: 2 water textures for lgd3d
+  22899 renderer: hardware (lgd3d on RAVE)
+  23390 render: frame 128 in 41 ms (avg 38): cell 750, 52 cells, 207 polygons, 5 objects, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  24308 autotest: shot m4_3_hardware.bmp
+  24317 bench: 60 frames, one turn
+  24321 autotest: bench 60
+  25810 render: frame 192 in 32 ms (avg 36): cell 750, 24 cells, 48 polygons, 1 objects, 0 surfaces built, camera 28.50 6.50 5.60 130.1 0.0
+  26329 bench: 60 frames, average 32 ms (30.9 fps), 34 cells, 97 polygons, 0 surfaces built per frame
+  28452 render: frame 256 in 41 ms (avg 37): cell 750, 52 cells, 207 polygons, 5 objects, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  30364 autotest: renderer software
+  30584 shell: window at -384,-288 after the mode change, moved to the screen's corner
+  30640 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+  30647 renderer: software
+  32155 autotest: shot m4_3_software_again.bmp
+  32163 autotest: keydown Left Ctrl
+  32171 autotest: keydown Left Alt
+  32179 autotest: key r 150
+  32239 lgd3d: RAVE engine "ATI 3DRage QD3D Rave Engine" vendor 1 id 4 optional 0x3F07F2BE fast 0x00003FDF texture memory 6731776
+  32244 lgd3d: RAVE engine "Apple Software" vendor 0 id 0 optional 0x3005E003 fast 0x00000000 texture memory 294496
+  32475 shell: display switched to 640x480, mode 44 depth 0x81
+  32508 shell: game 640x480 shown at 0,0 size 640x480 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+  32520 lgd3d: RAVE draw context 640x480 at 0,0, z-buffer, palettized textures
+  32526 portal: 2 water textures for lgd3d
+  32530 renderer: hardware (lgd3d on RAVE)
+  32547 autotest: keyup Left Alt
+  32555 autotest: keyup Left Ctrl
+  32747 render: frame 320 in 40 ms (avg 38): cell 750, 52 cells, 207 polygons, 5 objects, 0 surfaces built, camera 28.50 6.50 5.60 208.1 0.0
+  34289 autotest: shot m4_3_hardware_key.bmp
+  34299 autotest: renderer toggle
+  34544 shell: window at -384,-288 after the mode change, moved to the screen's corner
+  34602 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+  34608 renderer: software
+  36093 autotest: shot m4_3_software_toggle.bmp
+  36101 autotest: mark m4_3 done
+  36109 autotest: result=pass failures=0 shots=5 frames=370
+  36117 shell: test finished; closing the game
+  36171 sim: Sim message (sim message 0x2) to all objects (no script manager yet)
+  36188 boot: done
+  36193 shell: WinMain returned 0

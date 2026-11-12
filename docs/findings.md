@@ -1736,14 +1736,73 @@ is made the way its module makes it in 1.37.
   the whole rest in the last frame. `headmoveReset(cam, TRUE)` levels at
   once. The pitch lives in that offset (playerHeadControl moves only the
   heading onto the body), so the port relaxes the head pitch.
-- The host build's frames take 2–3 ms but `SimTimeAdvance` makes every
-  sim frame at least 10 ms (as 1.37): on the host the player walks and
+- The host build's frames take 2–3 ms but the sim clock makes every sim
+  frame at least 10 ms (`ClampFrameTime` 0x0044E1F0, as 1.37): on the host the player walks and
   looks about 3–4 times faster than real time. Rates are measured on the
   PowerBook only.
 - thiefref's `hold KEY SECONDS` under Proton is too unsteady for rates
   (a 0.5 s hold of Right turned 196°, the next 1 s hold 2°);
   positions and end states (crouched eye height, lookcenter) compare
   well.
+
+## Loop modes and the sim manager (2026-11-12, critical path step 2.2a, m3.12)
+
+- A loop mode is a list of client IDs. When the dispatcher is built, an
+  ID with a client factory becomes that client. An ID without one may
+  name another mode, and that mode's clients take its place. An ID with
+  neither is skipped without an error. Every dispatcher also gets the
+  base mode's clients. So the 1.37 lists can name clients that are not
+  reconstructed yet (AI, Sound, Schema, Room, …): they simply do not run.
+- `cLoopMode` copies the client ID list when the mode is added. The
+  first slot of the Base Mode (0x0069F948) and Game Mode (0x006A2DE8)
+  lists is the game's own client mode, set by
+  `BaseModeSetGameSpecClient`/`GameModeSetGameSpecClient`. Dark sets
+  them in the init of its aggregate member "THE DARK PROJECT"
+  (`CreateDarkStuff` 0x00592480). It is constrained **before**
+  `IID_LoopApp`: if the loop app added the modes first, Dark's clients
+  (Dark Sim, Dark Render, engfeat) would be missing from both modes, and
+  `dark_init_game` would never run (no difficulty table, a crash on
+  exit).
+- 1.37's Base Mode: [Dark Base mode clients], Test, Base, ObjSys, AI,
+  Player, PhysicsBase, WR, Schema, SimTime, Sound, ActReact, Room,
+  Biped, RenderBase, Quest, AnimTxt, FileVar (DromEd's EditGeom and
+  BrushList left out). Game Mode: [Dark Game mode clients], ScrnMan, UI,
+  Game, Biped, AI, Player, Physics, SimLoop, Sound, Render, Schema. Dark
+  Game mode clients = {Dark Sim, Dark Render}; Dark Base mode clients =
+  {Dark Sim, engfeat's mode}.
+- The frame order comes from the priorities and the constraints:
+  Sim Time (priority 0x2000) first, then the screen manager, UI,
+  Physics, Player, Dark Sim (`headmoveCheck`), Sim Loop, Render, Dark
+  Render. The mouse look is applied after the physics, so it acts one
+  frame later than in the old stand-in, as in 1.37.
+- `CoreEngineAppInit` (0x0041CBE0): the loop manager's `DispatchInit`,
+  then `kMsgAppInit` (0x200000) to all clients in forward order, then the
+  binder's init and `InitIBVars`. `kMsgAppTerm` (0x400000) goes in
+  reverse order.
+- Sim manager (`IID_ISimManager`, aggregate member, priority 0x4000):
+  messages Init 1, Term 2, Suspend 4, Resume 8. `StartSim` sends Init
+  after nothing or a Term, Resume after a Suspend, and otherwise fails.
+  `SuspendSim` sends only after Init or Resume. `StopSim` sends Term
+  unless the last message was Term or none. The scripts hear Init and
+  Resume before the listeners and Term and Suspend after them. A new
+  listener goes to the front of the list. The `SIM_MAN` block (1.0)
+  holds the last message; `SIM_TIME` (0.1) holds the sim time and the
+  frame time (both 0 in `miss1.mis`). A database reset stops the sim and
+  sets the clock to 0. The mission loop (0x00591683) calls `StartSim`
+  before it pushes the game mode and `StopSim` after it.
+- Sim time: each Begin Frame, the Sim Time client adds the frame's real
+  time, clamped to 10–125 ms (`sim_min_frame`/`sim_max_frame`) and
+  scaled. On the host (2–3 ms frames) the game runs faster than real
+  time. On the PowerBook (about 100 ms per frame) the clamp rarely
+  matters.
+- Sim state flags: physics 0x1, time passes 0x8, game-specific 0x40,
+  render 0x8000. The game mode sets all bits (0xFFFFFFFF) on entering
+  and restores the old state on leaving.
+- Port: the free camera (`ppc_fly`) moves without the player, so the
+  physics, Dark Sim and UI clients skip their frame work while it flies
+  (the UI's poll would move the pointer the camera reads). With Ctrl or
+  Alt held, it ignores the letter keys (Ctrl+Alt+R is the renderer
+  switch, R raises the camera).
 
 ## Open questions
 

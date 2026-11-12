@@ -14,8 +14,8 @@
 //       .host-out/obj/Dark_wrloop.cpp.o .host-out/obj/Dark_wrbsp.cpp.o \
 //       .host-out/obj/Dark_wrfunc.cpp.o .host-out/obj/Platform_win32_file.c.o \
 //       .host-out/obj/Platform_win32_mapping.c.o .host-out/obj/Platform_thief_trace.c.o \
-//       .host-out/obj/Platform_win32_ini.c.o \
-//       -o .host-out/wr_test
+//       .host-out/obj/Platform_win32_ini.c.o .host-out/obj/Dark_animlgt.cpp.o \
+//       .host-out/obj/Dark_medmotn.cpp.o -o .host-out/wr_test
 //   cd $THIEF_INSTALL_DIR && THIEF_ROOT=. .host-out/wr_test miss*.mis > a.txt
 //   python3 tests/host/wr_test_ref.py $THIEF_INSTALL_DIR/miss*.mis > b.txt; diff a.txt b.txt
 
@@ -26,6 +26,15 @@
 
 #include "tagfile.h"
 #include "wrdb.h"
+#include "rand.h"
+
+// The renderer's cell motion (portdraw.cpp) and the random numbers
+// (rand.cpp) the cell motion and animated lights reset with.
+PortalCellMotion portal_cell_motion[MAX_CELL_MOTION];
+int Rand(void)
+{
+    return 0;
+}
 
 static char s_LastLog[512];
 

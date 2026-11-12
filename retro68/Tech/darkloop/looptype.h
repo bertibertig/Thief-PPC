@@ -51,6 +51,8 @@ enum eLoopMessageEnum {
 };
 
 #define kNumLoopMessages 32
+#define kMsgsFrame (kMsgBeginFrame | kMsgNormalFrame | kMsgPauseFrame | kMsgEndFrame) // 0x3C0
+#define kMsgsMode (kMsgEnterMode | kMsgSuspendMode | kMsgResumeMode | kMsgExitMode)    // 0xF000
 #define kMsgsAll 0xFFFFFFFFUL
 
 // ILoopClient::ReceiveMessage results: Halt stops the dispatch.

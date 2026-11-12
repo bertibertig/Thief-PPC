@@ -15,6 +15,9 @@ void StandInSendDifficultyMsg(ObjID obj, int difficulty);
 void StandInObjSetSelfLocked(ObjID obj, int locked);
 // doorphys.cpp DoorSlamClosed / DoorSlamOpen.
 void StandInDoorSlam(ObjID obj, int closed);
+// simman.cpp's "Sim" message (sSimMsg) to every object's scripts on the
+// sim's start (kSimInit, kSimResume) or stop (kSimTerm, kSimSuspend).
+void StandInSimScriptMsg(unsigned long kind);
 // Destroys what obj contains (IContainSys::IterStart, the contained
 // objects destroyed one by one).
 void StandInDestroyContents(IObjectSystem *objSys, ObjID obj);

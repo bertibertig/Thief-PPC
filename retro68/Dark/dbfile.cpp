@@ -24,9 +24,6 @@
 #include "simman.h"
 #include "thief_platform.h"
 
-// The sim manager's ID (simman.cpp follows with critical-path step 2).
-DEFINE_LG_GUID(IID_ISimManager, 0x319);
-
 static char gCurrentFile[256];     // 0x007B2530
 static char gGameSysName[256];     // 0x007B2630
 static char gMapName[256];         // 0x007B2730
@@ -345,8 +342,7 @@ edbFiletype dbLoadTagFile(ITagFile *file, edbFiletype filetype)
     if (missing != 0)
         DispatchDatabase(missing | kDatabasePostLoad, NULL);
     DispatchDatabase(kDatabasePostLoad, NULL);
-    // Port: the sim manager is not in the aggregate before step 2 of the
-    // critical path.
+    // Only when there is a sim manager (host tests have none).
     sim = (ISimManager *)AppGetAggregated(&IID_ISimManager);
     if (sim != NULL) {
         sim->SuspendSim();

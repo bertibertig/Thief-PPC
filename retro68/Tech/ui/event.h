@@ -9,7 +9,7 @@
 
 #include "lg.h"
 
-typedef struct {
+typedef struct Point {
     short x, y;
 } Point;
 

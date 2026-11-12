@@ -159,7 +159,7 @@ address,size,module,category,status,name
 0x004063B0,16,backup.obj,game,todo,BackupSaving
 0x004063C0,16,backup.obj,game,todo,InitBackup
 0x004063D0,16,backup.obj,game,todo,TermBackup
-0x004063E0,96,basemode.obj,game,todo,BaseModeSetGameSpecClient
+0x004063E0,96,basemode.obj,game,reconstructed,BaseModeSetGameSpecClient
 0x00406700,384,bugterm.obj,game,todo,FindFreeFile
 0x00406880,256,bugterm.obj,game,todo,WriteBugInfo
 0x00406980,432,bugterm.obj,game,todo,bugterm_textbox_cb
@@ -231,7 +231,7 @@ address,size,module,category,status,name
 0x00408D70,160,cfgtool.obj,game,todo,ifndef_config_cmd
 0x00408E10,128,cfgtool.obj,game,todo,undef_config_cmd
 0x00408E90,272,cfgtool.obj,game,reconstructed,process_config_includes
-0x00408FA0,144,cfgtool.obj,game,todo,process_config_scripts
+0x00408FA0,144,cfgtool.obj,game,reconstructed,process_config_scripts
 0x00409030,160,cfgtool.obj,game,reconstructed,find_file_in_config_path
 0x004090D0,128,command.obj,game,reconstructed,CommandRegister
 0x00409150,160,command.obj,game,reconstructed,CommandFind
@@ -590,8 +590,8 @@ address,size,module,category,status,name
 0x00415090,208,gameapp.obj,game,todo,do_game_switch
 0x00415160,224,gameapp.obj,game,todo,quit_game
 0x00415240,320,gameapp.obj,game,todo,GameSysCreate
-0x00415620,64,gamemode.obj,game,todo,DescribeGameMode
-0x00415660,1584,gamemode.obj,game,todo,GameModeSetGameSpecClient
+0x00415620,64,gamemode.obj,game,reconstructed,DescribeGameMode
+0x00415660,1584,gamemode.obj,game,reconstructed,GameModeSetGameSpecClient
 0x00415C90,16,gamescrn.obj,game,todo,GetGameScreenMode
 0x00415CA0,64,gamescrn.obj,game,todo,SetGameScreenMode
 0x00415CE0,16,gamescrn.obj,game,todo,ConstrainGameScreenMode
@@ -753,8 +753,8 @@ address,size,module,category,status,name
 0x0041C320,512,inctab.obj,game,todo,"protected: short __thiscall cHashTable<char const *, int, class cHashFunctions>::Grow(int)"
 0x0041C570,48,init.obj,game,todo,_purecall
 0x0041C5A0,1600,init.obj,game,todo,CoreEngineCreateObjects
-0x0041CBE0,208,init.obj,game,todo,CoreEngineAppInit
-0x0041CCB0,80,init.obj,game,todo,CoreEngineAppExit
+0x0041CBE0,208,init.obj,game,partial,CoreEngineAppInit
+0x0041CCB0,80,init.obj,game,partial,CoreEngineAppExit
 0x0041CD00,128,init.obj,game,reconstructed,void __cdecl AppShutdownConfig(void)
 0x0041CD80,224,imgsrc.obj,game,todo,CreateBitmapImageSource
 0x0041CE60,16,imgsrc.obj,game,todo,public: virtual void * __stdcall cBitmapImageSource::Lock(void)
@@ -859,9 +859,9 @@ address,size,module,category,status,name
 0x0041F440,256,lresdisk.obj,game,todo,ResDetokenize
 0x0041F540,304,lresdisk.obj,game,todo,BuildResBlock
 0x0041F670,432,lresdisk.obj,game,todo,ParseResBlock
-0x0041F820,448,loopapp.obj,game,todo,LoopAppInitFunc
-0x0041F9E0,48,loopapp.obj,game,todo,LoopAppShutdownFunc
-0x0041FA10,176,loopapp.obj,game,todo,LoopAppCreate
+0x0041F820,448,loopapp.obj,game,reconstructed,LoopAppInitFunc
+0x0041F9E0,48,loopapp.obj,game,reconstructed,LoopAppShutdownFunc
+0x0041FA10,176,loopapp.obj,game,reconstructed,LoopAppCreate
 0x0041FAC0,352,medmotn.obj,game,reconstructed,MedMoUpdateCellMotion
 0x0041FC20,224,metasnd.obj,game,todo,void __cdecl metaSndLoadGUINames(char *)
 0x0041FD00,16,metasnd.obj,game,todo,void __cdecl metaSndDoFrame(void)
@@ -995,8 +995,8 @@ address,size,module,category,status,name
 0x00424D00,1072,objlight.obj,game,partial,setup_object_lighting
 0x00425130,560,objlight.obj,editor?,skip?,compute_object_lighting
 0x00425360,944,objlight.obj,editor?,skip?,blame_object_lighting
-0x00425720,0,objloop.obj,game,partial,_LoopFunc (static; database messages only)
-0x00425890,0,objloop.obj,game,partial,db_message (static; DatabaseNotify only, refs left out)
+0x00425720,0,objloop.obj,game,reconstructed,_LoopFunc (static; database messages only)
+0x00425890,0,objloop.obj,game,reconstructed,db_message (static; DatabaseNotify only, refs left out)
 0x00425960,80,objmodel.obj,game,todo,objmodelIncRef
 0x004259B0,96,objmodel.obj,game,todo,objmodelDecRef
 0x00425FC0,240,objmodel.obj,game,todo,objmodelSetupRes
@@ -1935,8 +1935,8 @@ address,size,module,category,status,name
 0x00449760,656,schsamps.obj,game,todo,"public: short __thiscall cHashTable<int, class cSchemaSamples *, class cHashTableFunctions<int>>::Insert(int const &, class cSchemaSamples *const &)"
 0x004499F0,112,schsamps.obj,game,todo,"protected: int __thiscall cHashTable<int, class cSchemaSamples *, class cHashTableFunctions<int>>::find_index(int const &) const"
 0x00449A60,512,schsamps.obj,game,todo,"protected: short __thiscall cHashTable<int, class cSchemaSamples *, class cHashTableFunctions<int>>::Grow(int)"
-0x00449C60,560,scrnloop.obj,game,todo,ScrnManLoopFunc
-0x00449E90,32,scrnloop.obj,game,todo,CreateScrnManClient
+0x00449C60,560,scrnloop.obj,game,partial,ScrnManLoopFunc
+0x00449E90,32,scrnloop.obj,game,reconstructed,CreateScrnManClient
 0x00449EB0,48,scrnman.obj,game,todo,ScrnFindModeFlags
 0x00449EE0,288,scrnman.obj,game,todo,ScrnSetDisplay
 0x0044A000,64,scrnman.obj,game,todo,ScrnLockDrawCanvas
@@ -2019,17 +2019,17 @@ address,size,module,category,status,name
 0x0044D350,16,scrptprp.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IScriptProperty, &struct _GUID const IID_IScriptProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x0044D3B0,112,scrptst.obj,game,todo,void __cdecl ScriptStateSave(struct ITagFile *)
 0x0044D420,128,scrptst.obj,game,todo,void __cdecl ScriptStateLoad(struct ITagFile *)
-0x0044D570,128,simman.obj,game,todo,"public: virtual long __stdcall cSimMan::DatabaseMsg(unsigned long, struct ITagFile *)"
-0x0044D5F0,176,simman.obj,game,todo,SimManagerCreate
-0x0044D6A0,592,simman.obj,game,todo,public: virtual long __stdcall cSimMan::SendMsg(struct sDispatchMsg const *)
+0x0044D570,128,simman.obj,game,reconstructed,"public: virtual long __stdcall cSimMan::DatabaseMsg(unsigned long, struct ITagFile *)"
+0x0044D5F0,176,simman.obj,game,reconstructed,SimManagerCreate
+0x0044D6A0,592,simman.obj,game,partial,public: virtual long __stdcall cSimMan::SendMsg(struct sDispatchMsg const *)
 0x0044D8F0,112,simman.obj,game,todo,public: virtual __thiscall sScrMsg::~sScrMsg(void)
 0x0044D960,96,simman.obj,game,todo,"public: __thiscall sSimMsg::sSimMsg(int, struct true_bool)"
-0x0044D9C0,80,simman.obj,game,todo,public: virtual long __stdcall cSimMan::StartSim(void)
-0x0044DA10,64,simman.obj,game,todo,public: virtual long __stdcall cSimMan::SuspendSim(void)
-0x0044DA50,64,simman.obj,game,todo,public: virtual long __stdcall cSimMan::StopSim(void)
-0x0044DA90,16,simman.obj,game,todo,public: virtual unsigned long __stdcall cSimMan::LastMsg(void)
-0x0044DAA0,0,simman.obj,game,todo,public: virtual void * __thiscall cSimMan::`vector deleting dtor'(unsigned int)
-0x0044DAA0,144,simman.obj,game,todo,public: virtual void * __thiscall cSimMan::`scalar deleting dtor'(unsigned int)
+0x0044D9C0,80,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::StartSim(void)
+0x0044DA10,64,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::SuspendSim(void)
+0x0044DA50,64,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::StopSim(void)
+0x0044DA90,16,simman.obj,game,reconstructed,public: virtual unsigned long __stdcall cSimMan::LastMsg(void)
+0x0044DAA0,0,simman.obj,game,reconstructed,public: virtual void * __thiscall cSimMan::`vector deleting dtor'(unsigned int)
+0x0044DAA0,144,simman.obj,game,reconstructed,public: virtual void * __thiscall cSimMan::`scalar deleting dtor'(unsigned int)
 0x0044DB30,0,simman.obj,game,todo,public: virtual void * __thiscall cBaseSimMan::`vector deleting dtor'(unsigned int)
 0x0044DB30,64,simman.obj,game,todo,public: virtual void * __thiscall cBaseSimMan::`scalar deleting dtor'(unsigned int)
 0x0044DB70,16,simman.obj,game,todo,public: __thiscall cCTAggregateMemberControl<0>::cCTAggregateMemberControl<0>(void)
@@ -2037,21 +2037,21 @@ address,size,module,category,status,name
 0x0044DBF0,16,simman.obj,game,todo,public: virtual char const * __thiscall sSimMsg::GetName(void)
 0x0044DC00,96,simman.obj,game,todo,public: virtual int __thiscall sSimMsg::Persistence(void)
 0x0044DC60,16,simman.obj,game,todo,public: __thiscall cCTDelegating<struct ISimManager>::cCTDelegating<struct ISimManager>(void)
-0x0044DC70,256,simman.obj,game,todo,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Listen(struct sDispatchListenerDesc const *)
-0x0044DD70,240,simman.obj,game,todo,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Unlisten(struct _GUID const *)
+0x0044DC70,256,simman.obj,game,reconstructed,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Listen(struct sDispatchListenerDesc const *)
+0x0044DD70,240,simman.obj,game,reconstructed,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Unlisten(struct _GUID const *)
 0x0044DE60,0,simman.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct ISimManager>::`vector deleting dtor'(unsigned int)
 0x0044DE60,32,simman.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct ISimManager>::`scalar deleting dtor'(unsigned int)
 0x0044DE80,16,simman.obj,game,todo,[thunk]: public: virtual void * __thiscall cBaseSimMan::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0044DE90,16,simman.obj,game,todo,[thunk]: public: virtual void * __thiscall cSimMan::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0044DEA0,16,simtime.obj,game,reconstructed,GetSimTime
 0x0044DEB0,16,simtime.obj,game,reconstructed,GetSimFrameTime
-0x0044DEC0,16,simtime.obj,game,todo,GetSimFileTime
-0x0044DED0,32,simtime.obj,game,todo,SetSimTime
-0x0044DEF0,16,simtime.obj,game,todo,SetSimTimePassing
-0x0044DF00,32,simtime.obj,game,todo,IsSimTimePassing
-0x0044DF20,32,simtime.obj,game,todo,SetSimTimingParams
-0x0044DF40,16,simtime.obj,game,todo,GetSimTimingParams
-0x0044DF50,16,simtime.obj,game,todo,SetSimTimeScale
+0x0044DEC0,16,simtime.obj,game,reconstructed,GetSimFileTime
+0x0044DED0,32,simtime.obj,game,reconstructed,SetSimTime
+0x0044DEF0,16,simtime.obj,game,reconstructed,SetSimTimePassing
+0x0044DF00,32,simtime.obj,game,reconstructed,IsSimTimePassing
+0x0044DF20,32,simtime.obj,game,reconstructed,SetSimTimingParams
+0x0044DF40,16,simtime.obj,game,reconstructed,GetSimTimingParams
+0x0044DF50,16,simtime.obj,game,reconstructed,SetSimTimeScale
 0x0044DF60,48,simtime.obj,game,todo,void __cdecl SetPlayerSpeedScale(float)
 0x0044DF90,880,simtime.obj,game,todo,show_sim_time
 0x0044E400,64,simpdmg.obj,game,todo,public: __thiscall cSimpleDamageModel::cSimpleDamageModel(struct IUnknown *)
@@ -2081,12 +2081,12 @@ address,size,module,category,status,name
 0x0044EE60,32,simpdmg.obj,game,todo,GetRealCulprit
 0x0044EE80,64,simpdmg.obj,game,todo,AddCulpabilityRelation
 0x0044EEC0,16,simpdmg.obj,game,todo,[thunk]: public: virtual void * __thiscall cSimpleDamageModel::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x0044EED0,32,simstate.obj,game,todo,SimStateSet
-0x0044EEF0,16,simstate.obj,game,todo,SimStateGet
-0x0044EF00,16,simstate.obj,game,todo,SimStateCheckFlags
-0x0044EF10,48,simstate.obj,game,todo,SimStateSetFlags
-0x0044EF40,64,simstate.obj,game,todo,SimStatePause
-0x0044EF80,48,simstate.obj,game,todo,SimStateUnpause
+0x0044EED0,32,simstate.obj,game,reconstructed,SimStateSet
+0x0044EEF0,16,simstate.obj,game,reconstructed,SimStateGet
+0x0044EF00,16,simstate.obj,game,reconstructed,SimStateCheckFlags
+0x0044EF10,48,simstate.obj,game,reconstructed,SimStateSetFlags
+0x0044EF40,64,simstate.obj,game,reconstructed,SimStatePause
+0x0044EF80,48,simstate.obj,game,reconstructed,SimStateUnpause
 0x0044EFB0,32,slitprop.obj,game,todo,SelfLitPropInit
 0x0044EFD0,48,slitprop.obj,game,todo,ObjSetSelfLit
 0x0044F000,192,slitprop.obj,game,todo,SelfLitUpdateAll
@@ -9228,12 +9228,12 @@ address,size,module,category,status,name
 0x0058CFD0,144,drkdiff.obj,game,reconstructed,DarkDifficultyInit
 0x0058D060,112,drkdiff.obj,game,reconstructed,DarkDifficultyTerm
 0x0058D0D0,928,drkdiff.obj,game,reconstructed,DarkPrepLevelForDifficulty
-0x0058D7C0,80,drkgame.obj,game,todo,dark_sim_update_frame
-0x0058D810,80,drkgame.obj,game,todo,dark_rend_update_frame
-0x0058D860,432,drkgame.obj,game,todo,dark_start_gamemode
-0x0058DA10,528,drkgame.obj,game,todo,dark_end_gamemode
-0x0058DC20,912,drkgame.obj,game,todo,dark_init_game
-0x0058DFB0,144,drkgame.obj,game,todo,dark_term_game
+0x0058D7C0,80,drkgame.obj,game,reconstructed,dark_sim_update_frame
+0x0058D810,80,drkgame.obj,game,partial,dark_rend_update_frame
+0x0058D860,432,drkgame.obj,game,partial,dark_start_gamemode
+0x0058DA10,528,drkgame.obj,game,partial,dark_end_gamemode
+0x0058DC20,912,drkgame.obj,game,partial,dark_init_game
+0x0058DFB0,144,drkgame.obj,game,partial,dark_term_game
 0x0058E040,192,drkgoalr.obj,game,todo,class cAnsiStr __cdecl GoalStringTable(void)
 0x0058E100,96,drkgoalr.obj,game,todo,class cAnsiStr __cdecl GoalDescription(int)
 0x0058E160,96,drkgoalr.obj,game,todo,class cAnsiStr __cdecl GoalFiction(int)
@@ -9315,8 +9315,8 @@ address,size,module,category,status,name
 0x00592170,128,drkmsg.obj,game,todo,DarkMessageParams
 0x005921F0,32,drkmsg.obj,game,todo,DarkMessage
 0x00592210,400,drkmsg.obj,game,todo,DarkMessageUpdateFrame
-0x005923A0,32,drkinit.obj,game,todo,CreateDark
-0x005923C0,368,drkinit.obj,game,todo,CreateDarkStuff
+0x005923A0,32,drkinit.obj,game,reconstructed,CreateDark
+0x005923C0,368,drkinit.obj,game,reconstructed,CreateDarkStuff
 0x00592530,592,drkinv.obj,game,todo,drkCheckHeadFocus
 0x00592780,112,drkinv.obj,game,todo,drkInvCapControl
 0x005927F0,400,drkinv.obj,game,todo,drkInvInit

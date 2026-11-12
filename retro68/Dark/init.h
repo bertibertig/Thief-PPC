@@ -7,5 +7,7 @@ extern const char **g_argv;
 
 long CoreEngineCreateObjects(int argc, const char *argv[]);
 void AppShutdownConfig(void);
+long CoreEngineAppInit(void);
+long CoreEngineAppExit(void);
 
 #endif

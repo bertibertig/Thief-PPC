@@ -15,6 +15,8 @@
 #include "dbasemsg.h"
 #include "iobjsys.h"
 #include "loopapi.h"
+#include "loopids.h"
+#include "loopmsg.h"
 
 DEFINE_LG_GUID(LOOPID_ObjSys, 0x320);
 
@@ -54,7 +56,13 @@ const sLoopClientDesc ObjSysLoopClientDesc = {
     &LOOPID_ObjSys,
     "Object system client",
     0x4000,
-    0x68F3C2,
+    kMsgEnd | kMsgsFrame | kMsgsMode | kMsgDatabase | kMsgAppInit | kMsgAppTerm,
     kLCF_Callback,
-    { ObjSysClientFactory }
+    { ObjSysClientFactory },
+    { 0, 0, 0, 0 },
+    {
+        { { kConstrainBefore, &LOOPID_SimLoop }, kMsgsFrame },
+        { { kConstrainAfter, &LOOPID_Physics }, kMsgsFrame },
+        { { kConstrainAfter, &LOOPID_WR }, kMsgDatabase },
+    }
 };

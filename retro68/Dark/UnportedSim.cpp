@@ -16,6 +16,11 @@ void StandInSendDifficultyMsg(ObjID obj, int difficulty)
     ThiefLog("sim: Difficulty %d to %d (no script manager yet)", difficulty, obj);
 }
 
+void StandInSimScriptMsg(unsigned long kind)
+{
+    ThiefLog("sim: Sim message (sim message 0x%lx) to all objects (no script manager yet)", kind);
+}
+
 void StandInObjSetSelfLocked(ObjID obj, int locked)
 {
     ThiefLog("sim: lock %d of %d (no lock system yet)", locked != 0, obj);
