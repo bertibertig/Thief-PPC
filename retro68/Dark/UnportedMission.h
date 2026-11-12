@@ -2,12 +2,13 @@
 #ifndef UNPORTEDMISSION_H
 #define UNPORTEDMISSION_H
 
-class cZipStorage;
-
-// miss<n>.mis at difficulty 0..2: the world rep, its textures (fam.crf),
-// the database (dbLoad: dark.gam and the mission), the objects with their
-// models (obj.crf) and the player start; TRUE when loaded.
-int StandInLoadMission(int mission, int difficulty, cZipStorage *fam, cZipStorage *obj, cZipStorage *mesh,
-                       cZipStorage *motions);
+// The loading screen's work: miss<n>.mis's world rep, its textures
+// (fam.crf) and the database (dark.gam and the mission); TRUE when
+// loaded.
+int StandInLoadMission(int mission);
+// The mission loop's player creation: the renderer's objects and the
+// creatures from the object system, their models (obj.crf, mesh.crf) and
+// the camera at the player start (or ppc_location).
+void StandInPlayerCreate(void);
 
 #endif

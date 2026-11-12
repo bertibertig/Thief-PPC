@@ -53,6 +53,7 @@
 #include "traitlnk.h"
 #include "traitman.h"
 #include "trcache.h"
+#include "app_stubs.h"
 
 HRESULT PropertyManagerCreate();
 

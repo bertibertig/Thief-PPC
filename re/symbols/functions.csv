@@ -589,7 +589,7 @@ address,size,module,category,status,name
 0x00414ED0,448,fxspan.obj,game,todo,FXSpanDrawSetFromCanvas
 0x00415090,208,gameapp.obj,game,todo,do_game_switch
 0x00415160,224,gameapp.obj,game,todo,quit_game
-0x00415240,320,gameapp.obj,game,todo,GameSysCreate
+0x00415240,320,gameapp.obj,game,reconstructed,GameSysCreate
 0x00415620,64,gamemode.obj,game,reconstructed,DescribeGameMode
 0x00415660,1584,gamemode.obj,game,reconstructed,GameModeSetGameSpecClient
 0x00415C90,16,gamescrn.obj,game,todo,GetGameScreenMode
@@ -1458,7 +1458,7 @@ address,size,module,category,status,name
 0x00438CC0,16,plyrloop.obj,game,todo,PlayerObjName
 0x00438CD0,32,plyrloop.obj,game,todo,HookPlayerFactory
 0x00438CF0,112,plyrloop.obj,game,todo,PlayerDestroy
-0x00438D60,352,plyrloop.obj,game,todo,PlayerCreate
+0x00438D60,352,plyrloop.obj,game,partial,PlayerCreate
 0x00438EC0,48,plyrloop.obj,game,todo,struct Position * __cdecl PlayerPosition(void)
 0x00438EF0,176,plyrloop.obj,game,todo,ContainsPlayerTag
 0x004390A0,1056,plyrloop.obj,game,todo,void __cdecl create_factory_rel(void)
@@ -7815,10 +7815,10 @@ address,size,module,category,status,name
 0x00542F30,112,crjoint.obj,game,todo,GetCreatureJointPos
 0x00542FA0,144,crjoint.obj,game,todo,GetCreatureJointOrient
 0x00543030,48,crjoint.obj,game,todo,GetCreatureJointPosC
-0x00543060,48,initedit.obj,editor?,skip?,AppCreateObjects
+0x00543060,48,initedit.obj,editor?,reconstructed,AppCreateObjects
 0x00543090,48,initedit.obj,editor?,skip?,public: __thiscall __cDynFunc__DarkDlgsSetAggregate::__cDynFunc__DarkDlgsSetAggregate(void)
-0x00543120,320,initedit.obj,editor?,skip?,AppInit
-0x00543260,64,initedit.obj,editor?,skip?,AppExit
+0x00543120,320,initedit.obj,editor?,partial,AppInit
+0x00543260,64,initedit.obj,editor?,partial,AppExit
 0x005432A0,48,netman.obj,game,todo,"public: static struct ILoopClient * __stdcall cNetManager::_CreateClient(struct sLoopClientDesc *, struct tLoopClientData__*)"
 0x005432D0,1248,netman.obj,game,todo,"protected: static int __stdcall cNetManager::_LoopFunc(void *, int, struct tLoopMessageData__*)"
 0x005437B0,16,netman.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cNetPlayerProp::DescribeType(void) const
@@ -9287,24 +9287,24 @@ address,size,module,category,status,name
 0x00590EF0,336,drkmenu.obj,game,todo,protected: virtual void __thiscall cNewGame::RedrawDisplay(void)
 0x00591040,432,drkmenu.obj,game,todo,"protected: virtual void __thiscall cNewGame::OnButtonList(unsigned short, int)"
 0x005911F0,272,drkmenu.obj,game,todo,DarkMenusTerm
-0x00591330,16,drkmislp.obj,game,todo,public: virtual struct sLoopClientDesc const * __stdcall cMissionLoopClient::GetDescription(void)
-0x00591340,160,drkmislp.obj,game,todo,"public: virtual int __stdcall cMissionLoopClient::ReceiveMessage(int, struct tLoopMessageData__*)"
-0x005913E0,48,drkmislp.obj,game,todo,private: virtual void __thiscall cMissLoopState::Reset(void)
-0x00591410,48,drkmislp.obj,game,todo,private: virtual void __thiscall cMissLoopState::Update(void)
-0x00591440,1360,drkmislp.obj,game,todo,protected: void __thiscall cMissionLoopClient::OnFrame(void)
-0x00591990,176,drkmislp.obj,game,todo,public: unsigned long __thiscall cMissionLoopClient::LoadFlags(int)
-0x00591A40,160,drkmislp.obj,game,todo,public: unsigned long __thiscall cMissionLoopClient::LoadNextMission(int)
-0x00591AE0,272,drkmislp.obj,game,todo,MissionLoopInit
-0x00591BF0,64,drkmislp.obj,game,todo,MissionLoopTerm
-0x00591C30,16,drkmislp.obj,game,todo,GetNextMission
-0x00591C40,16,drkmislp.obj,game,todo,SetNextMission
-0x00591C50,16,drkmislp.obj,game,todo,DescribeMissionLoopMode
-0x00591C60,48,drkmislp.obj,game,todo,UnwindToMissionLoop
-0x00591C90,80,drkmislp.obj,game,todo,MissionLoopReset
-0x00591CE0,48,drkmislp.obj,game,todo,PushBriefingMovieMode
-0x00591D10,192,drkmislp.obj,game,todo,PushMovieOrBookMode
-0x00591DD0,48,drkmislp.obj,game,todo,void __cdecl PushCutsceneMovieMode(int)
-0x00591E00,64,drkmislp.obj,game,todo,CanChangeDifficultyNow
+0x00591330,16,drkmislp.obj,game,reconstructed,public: virtual struct sLoopClientDesc const * __stdcall cMissionLoopClient::GetDescription(void)
+0x00591340,160,drkmislp.obj,game,reconstructed,"public: virtual int __stdcall cMissionLoopClient::ReceiveMessage(int, struct tLoopMessageData__*)"
+0x005913E0,48,drkmislp.obj,game,reconstructed,private: virtual void __thiscall cMissLoopState::Reset(void)
+0x00591410,48,drkmislp.obj,game,reconstructed,private: virtual void __thiscall cMissLoopState::Update(void)
+0x00591440,1360,drkmislp.obj,game,reconstructed,protected: void __thiscall cMissionLoopClient::OnFrame(void)
+0x00591990,176,drkmislp.obj,game,partial,public: unsigned long __thiscall cMissionLoopClient::LoadFlags(int)
+0x00591A40,160,drkmislp.obj,game,partial,public: unsigned long __thiscall cMissionLoopClient::LoadNextMission(int)
+0x00591AE0,272,drkmislp.obj,game,reconstructed,MissionLoopInit
+0x00591BF0,64,drkmislp.obj,game,reconstructed,MissionLoopTerm
+0x00591C30,16,drkmislp.obj,game,reconstructed,GetNextMission
+0x00591C40,16,drkmislp.obj,game,reconstructed,SetNextMission
+0x00591C50,16,drkmislp.obj,game,reconstructed,DescribeMissionLoopMode
+0x00591C60,48,drkmislp.obj,game,reconstructed,UnwindToMissionLoop
+0x00591C90,80,drkmislp.obj,game,reconstructed,MissionLoopReset
+0x00591CE0,48,drkmislp.obj,game,reconstructed,PushBriefingMovieMode
+0x00591D10,192,drkmislp.obj,game,reconstructed,PushMovieOrBookMode
+0x00591DD0,48,drkmislp.obj,game,reconstructed,void __cdecl PushCutsceneMovieMode(int)
+0x00591E00,64,drkmislp.obj,game,reconstructed,CanChangeDifficultyNow
 0x00591EB0,16,drkmiss.obj,game,todo,GetMissionData
 0x00591EC0,32,drkmiss.obj,game,todo,LoadMissionData
 0x00591EE0,32,drkmiss.obj,game,todo,SaveMissionData
@@ -11365,8 +11365,8 @@ address,size,module,category,status,name
 0x005DB4E0,32,wappcore.obj,tech,todo,"public: virtual int __stdcall cWindowsApplication::cApplicationOperations::CriticalMessageBox(char const *, char const *, int)"
 0x005DB500,80,wappcore.obj,tech,todo,public: virtual void __stdcall cWindowsApplication::cApplicationOperations::AppCommand(unsigned int)
 0x005DB550,80,appcore.obj,tech,reconstructed,long __cdecl _AppAggregateCreate(struct _GUID const &)
-0x005DB5A0,64,appcore.obj,tech,partial,void __cdecl AppOnExit(void)
-0x005DB5E0,176,appcore.obj,tech,todo,_AppMain
+0x005DB5A0,64,appcore.obj,tech,reconstructed,void __cdecl AppOnExit(void)
+0x005DB5E0,176,appcore.obj,tech,reconstructed,_AppMain
 0x005DB690,16,grmalloc.obj,tech,todo,gr_set_malloc
 0x005DB6A0,16,grmalloc.obj,tech,todo,gr_set_free
 0x005DB6B0,80,bitmap.obj,tech,todo,gr_bm_type_to_flat
@@ -14300,7 +14300,7 @@ address,size,module,category,status,name
 0x006529B0,96,memtfile.obj,tech,todo,"public: virtual long __stdcall cCTUnaggregated<struct ITagFileIter, &struct _GUID const IID_ITagFileIter, 0>::QueryInterface(struct _GUID const &, void **)"
 0x00652A10,48,vernum.obj,tech,reconstructed,VersionNum2String
 0x00652A40,32,vernum.obj,tech,reconstructed,VersionNumsCompare
-0x00652A60,112,entrywin.obj,tech,todo,WinMain
+0x00652A60,112,entrywin.obj,tech,reconstructed,WinMain
 0x00652AD0,6,comdlg32.dll,import,library,GetOpenFileNameA
 0x00652AD6,10,comdlg32.dll,import,library,GetSaveFileNameA
 0x00652AE0,16,delop.obj,crt,library,void __cdecl operator delete(void *)
@@ -14910,7 +14910,7 @@ address,size,module,category,status,name
 0x0066A110,32,main.obj,game,todo,free_db
 0x0066A130,32,main.obj,game,todo,realloc_db
 0x0066A150,16,main.obj,game,reconstructed,_heap_init
-0x0066A160,48,main.obj,game,todo,AppMain
+0x0066A160,48,main.obj,game,reconstructed,AppMain
 0x0066A190,48,memall.obj,tech,todo,CallocNorm
 0x0066A1C0,688,memcore.obj,tech,todo,void __cdecl AllocMutexTerm(void)
 0x0066A470,576,memcore.obj,tech,reconstructed,HeapInit

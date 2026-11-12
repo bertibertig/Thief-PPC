@@ -1,0 +1,107 @@
+      8 Thief PPC startup (language german)
+     69 shell: Control Strip hidden
+    186 shell: window surface format SDL_PIXELFORMAT_RGB555
+    228 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    236 autotest: start script=m3_12.txt commands=23
+    268 boot: config read in 18 ms
+    274 boot: config game = "dark"
+    278 boot: config dark = ""
+    282 boot: config default_gamesys = "dark.gam"
+    285 boot: config language = "german"
+    290 boot: config resname_base = ".\res"
+    294 boot: config load_path = ".\"
+    298 boot: config include_path undefined
+    302 boot: config movie_path = ".\movies"
+    306 boot: config script_module_path = ".\"
+    310 boot: config game_screen_size undefined
+    314 boot: config game_screen_depth undefined
+    318 boot: config game_hardware undefined
+    322 boot: config sfx_channels undefined
+    326 boot: config skip_starting_checks undefined
+    330 win32: window "Thief" 640x480 style 0x80000000
+    334 ddraw: display mode 640x480x16
+    375 shell: game 640x480 shown at 0,0 size 1024x768 in a 1024x768 window (SDL_PIXELFORMAT_RGB555)
+    394 ddraw: surface 640x480x16 caps 0x200
+    399 dsound: created (16 channels)
+    403 boot: objects created in 73 ms
+    580 panel: main menu
+    587 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+    604 boot: .\res\intrface.crf directory read in 18 ms
+    814 ddraw: surface 640x480x16 caps 0x840
+   4593 autotest: key Space 150
+   9613 autotest: shot m3_12_main.bmp
+   9622 autotest: click 300,237
+   9672 menu: main menu new_game
+  11643 autotest: click 300,236
+  11661 menu: new game start_training, difficulty 0
+  11667 panel: new game, mission 1, difficulty 0
+  11721 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  11726 boot: .\res\strings.crf directory read in 7 ms
+  11732 mission loop: miss_1 flags 0x4, next 2
+  11737 panel: B01.avi
+  11746 avi: .\movies\B01.avi 320x240 IV50, 1457 frames at 66666 us, audio 22050 Hz 2 ch 8 bit (98 chunks)
+  16930 autotest: shot m3_12_briefing.bmp
+  16938 autotest: key Space 150
+  17086 movie: .\movies\B01.avi 73 of 1457 frames, 69 shown, 4 dropped, 5217 ms (skipped)
+  17138 panel: loading
+  17143 panel: loading miss1.mis
+  17149 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  17175 boot: .\res\pal.crf directory read in 28 ms
+  17181 texmem: game palette in 0 ms
+  17188 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  17232 boot: .\res\fam.crf directory read in 45 ms
+  17237 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  17445 boot: .\res\obj.crf directory read in 208 ms
+  17451 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  17483 boot: .\res\mesh.crf directory read in 34 ms
+  17489 Assertion Failure: Creating zip storage without parent (/home/brk/Coding/Thief-PPC/retro68/Tech/namedres/storezip.cpp, line 311)
+  17696 boot: .\res\motions.crf directory read in 208 ms
+  17955 motdb: 9 actor types, 113 tags, 457 schemas
+  17979 mission: miss1.mis opened in 19 ms
+  19505 wr: 1104 cells, 3512 BSP nodes, 139 + 0 lights, 426 light/cell pairs; read 1395304 of 1594196 bytes (the rest is the editor's CSG database)
+  19522 mission: world rep 1104 cells, 11759 polygons (6067 rendered, 5700 portals), 3512 BSP nodes in 1540 ms
+  21309 texmem: sky nsky, 5 of 6 faces, palette slot 0
+  21314 texmem: 74 of 75 textures, 3 palettes in 1787 ms
+  21321 db: Loading gamesys
+  26567 db: Loading mission
+  27792 mission: database load 0x71b00 in 6473 ms
+  27844 objects: 89 of 233 positioned objects have a model (0 unlit, 4 contained left out), 9 animated lights, ambient 0.078
+  27852 animlight: 9 animated lights (9 lit)
+  27871 creatures: obj 82 type 0 at -75.6 0.3 9.5, motion BH111210
+  27876 creatures: obj 69 type 0 at -112.9 93.9 11.3, motion BH111o48
+  27880 creatures: obj 62 type 10 at -41.0 178.0 18.0, motion none
+  27884 creatures: obj 119 type 0 at -124.1 267.6 3.3, motion BH111211
+  27889 creatures: obj 85 type 10 at 23.0 226.0 14.0, motion none
+  27893 creatures: obj 237 type 0 at 41.0 6.0 17.0, motion BH111o48
+  27897 creatures: 6 of 6 posed
+  27963 mission: objects read in 136 ms
+  28272 rendobj: obj 62 mesh rope, 1 cells, box -41.1 178.0 10.0 .. -41.0 178.1 18.0
+  28306 rendobj: obj 69 mesh expkeep, 1 cells, box -115.8 93.6 8.0 .. -109.9 94.9 14.0
+  28351 rendobj: obj 82 mesh expkeep, 1 cells, box -75.9 -2.7 6.2 .. -74.6 3.3 12.2
+  28386 rendobj: obj 85 mesh rope, 1 cells, box 22.9 225.9 6.0 .. 23.0 226.0 14.0
+  28501 rendobj: obj 119 mesh mguard, 1 cells, box -124.5 262.3 -0.0 .. -122.8 270.5 6.1
+  28584 objmodel: FX_particle.bin not in mesh.crf either
+  28672 rendobj: obj 237 mesh expkeep, 1 cells, box 40.6 3.0 13.7 .. 41.9 8.9 19.7
+  28765 rendobj: 77 objects drawn, 4016 polygons, 145 cell references, 366 lights reach them, 367 shadowed, set up in 798 ms
+  28770 mission: models loaded in 802 ms
+  28774 mission: player start is object 5
+  28778 camera (player start): 28.50 6.50 8.60  208.1 0.0 0.0  cell 750
+  28792 sim: Sim message (sim message 0x1) to all objects (no script manager yet)
+  28797 boot: game screen 640x480
+  28816 ddraw: surface 640x480x16 caps 0x840
+  28859 portal: colour tables in 39 ms
+  28867 boot: game mode: software renderer, player (W/A/S/D and arrows move, mouse looks, Shift creeps), Escape quits
+  28986 render: frame 1 in 98 ms (avg 98): cell 750, 52 cells, 224 polygons, 6 objects, 143 surfaces built, camera 28.50 6.50 8.65 208.1 -0.0
+  31897 camera (where): 28.50 6.50 5.69  208.1 -0.0 0.0  cell 750
+  31902 player: 28.50 6.50 3.09  velocity 0.00 0.00 0.00  on the ground, foot contacts 1
+  31906 autotest: where 
+  32164 autotest: shot m3_12_game.bmp
+  32172 autotest: hold W 500
+  32715 camera (where): 22.49 3.24 5.41  208.1 0.1 -0.1  cell 768
+  32720 player: 22.50 3.30 3.09  velocity -9.70 -5.19 0.00  on the ground, foot contacts 1
+  32724 autotest: where 
+  32732 autotest: mark m3_12 done
+  32792 autotest: result=pass failures=0 shots=3 frames=236
+  32801 shell: test finished; closing the game
+  32864 shell: WinMain returned 0
+  32874 sim: Sim message (sim message 0x2) to all objects (no script manager yet)

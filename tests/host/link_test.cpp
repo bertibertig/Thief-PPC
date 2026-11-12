@@ -55,6 +55,7 @@
 #include "tagfile.h"
 #include "thief_platform.h"
 #include "traitman.h"
+#include "app_stubs.h"
 
 HRESULT PropertyManagerCreate();
 

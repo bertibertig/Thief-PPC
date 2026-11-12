@@ -2,8 +2,9 @@
 // player object's loop client: each frame the player's camera follows its
 // object, then the player's mode and movement (footsteps, landing).
 //
-// Not reconstructed yet: PlayerCreate/PlayerDestroy (the player object
-// from the start marker and the Garrett archetype), the player factory
+// Not reconstructed yet: PlayerCreate's own work and PlayerDestroy (the
+// player object from the start marker and the Garrett archetype), the
+// player factory
 // relation, the player commands, PlayerModeUpdate, the camera (camera.c;
 // UnportedGame.cpp stands in for CameraUpdate and places the player at the
 // start position and at each goto), the moving terrain, and the database
@@ -11,6 +12,7 @@
 // player object's ID, OldPlayer).
 
 #include "loopids.h"
+#include "plyrloop.h"
 
 #include "appagg.h"
 #include "dbasemsg.h"
@@ -22,8 +24,20 @@
 #include "simman.h"
 #include "simtime.h"
 #include "UnportedGame.h"
+#include "UnportedMission.h"
 
 DEFINE_LG_GUID(LOOPID_Player, 0x32A);
+
+// Dromed.exe 0x00438D60: the player object from the mission's player
+// factory (the start marker). Port: the stand-in builds the renderer's
+// objects, the creatures and the models from the object system (after
+// the difficulty's preparation removed objects), and puts the camera at
+// the start marker; CameraUpdate's stand-in creates the player's physics
+// there.
+void PlayerCreate(void)
+{
+    StandInPlayerCreate();
+}
 
 // Dromed.exe 0x00438FA0: on the sim's start (and resume) the player is
 // created if there is none, and put where the editor's camera is unless

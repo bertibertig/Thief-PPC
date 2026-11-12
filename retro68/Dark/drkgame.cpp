@@ -4,8 +4,8 @@
 // mouse).
 //
 // Not reconstructed yet: in dark_init_game the overlay and fixup_player
-// commands, the screen mode constraint, the colors, the metagame, the
-// mission loop, Dark's reactions, links and properties, inventory,
+// commands, the screen mode constraint, the colors, the metagame, Dark's
+// reactions, links and properties, inventory,
 // creatures, lock picking, bow, body carrying, power-ups, the inventory
 // ui, sound, breath, combat, loot, debriefing, mission data, automap,
 // loadout, messages, AI, books, voice-overs, menus, saves, reports and
@@ -14,18 +14,24 @@
 // frame, breathing and the player's arm; dark_rend_update_frame's
 // greek letters and messages; dark_start_gamemode's and
 // dark_end_gamemode's region handler, terminals, pick focus and
-// inventory ui; dark_term_game.
+// inventory ui; dark_term_game's other systems.
 
 #include "drkgame.h"
 
 #include "drkdiff.h"
+#include "drkmislp.h"
 #include "gen_bind.h"
 #include "headmove.h"
+#include "init.h"
 #include "simtime.h"
 
 // Dromed.exe 0x0058DC20
 void dark_init_game(void)
 {
+    MissionLoopInit();
+    // DromEd starts in the mission loop with start_metagame or play; the
+    // game always does.
+    gPrimordialMode = DescribeMissionLoopMode();
     DarkDifficultyInit();
     SetGameIBVarsFunc(InitDarkIBVars);
 }
@@ -33,6 +39,7 @@ void dark_init_game(void)
 // Dromed.exe 0x0058DFB0
 void dark_term_game(void)
 {
+    MissionLoopTerm();
 }
 
 // Dromed.exe 0x0058D860

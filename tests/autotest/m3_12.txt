@@ -1,0 +1,30 @@
+# m3.12: the game through the mission loop (drkmislp.cpp) from the main
+# menu, without ppc_mission: intro (skipped with Space if it plays), the
+# main menu stand-in, "Neues Spiel", "Training Anfangen" (difficulty
+# Normal), the briefing B01 (skipped with Space after 5 s), the loading
+# screen's database load, the mission's preparation, then the game mode
+# at the player start. Escape ends the game.
+#   tools/machw.py autotest tests/autotest/m3_12.txt
+timeout 200
+wait 4000
+key Space
+wait 3000
+move 300 280
+wait 1500
+shot m3_12_main
+click 300 237
+wait 1500
+move 300 236
+wait 500
+click 300 236
+wait 5000
+shot m3_12_briefing
+key Space
+tick 1
+wait 3000
+where
+shot m3_12_game
+hold W 500
+where
+mark m3_12 done
+quit

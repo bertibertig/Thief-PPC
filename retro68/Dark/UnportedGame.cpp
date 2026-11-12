@@ -27,6 +27,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "dsound.h"
 #include "win32.h"
 
 #include "aggmemb.h"
@@ -51,7 +52,9 @@
 #define BOOT_HEIGHT 480
 
 static IDirectDraw *s_pDirectDraw;
-static IDirectDrawSurface **s_ppPrimary;
+static IDirectDrawSurface *s_pPrimary;
+static IDirectDrawSurface **s_ppPrimary = &s_pPrimary;
+static IDirectSound *s_pDirectSound;
 static IDirectDrawSurface *s_pOffscreen;
 static int s_nGameWidth = BOOT_WIDTH, s_nGameHeight = BOOT_HEIGHT;
 static int s_bGameMode, s_bHardware;
@@ -65,10 +68,10 @@ static int s_bLogFrame = TRUE;
 static ulong s_nFrames, s_nFrameTime, s_nBenchTime;
 static int s_nBenchCells, s_nBenchPolys, s_nBenchSurfaces;
 
-void UnportedGameSetDisplay(IDirectDraw *directDraw, IDirectDrawSurface **primary)
+void UnportedGameDisplay(IDirectDraw **directDraw, IDirectDrawSurface **primary)
 {
-    s_pDirectDraw = directDraw;
-    s_ppPrimary = primary;
+    *directDraw = s_pDirectDraw;
+    *primary = s_pPrimary;
 }
 
 int UnportedGameModeRuns(void)
@@ -77,6 +80,64 @@ int UnportedGameModeRuns(void)
 }
 
 // ---------------------------------------------------------------- shell
+
+// The game's window: Escape (and the stand-in screens' click) quits.
+static LRESULT CALLBACK GameWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message) {
+    case WM_KEYDOWN:
+        if (wParam == VK_ESCAPE)
+            PostMessageA(window, WM_CLOSE, 0, 0);
+        return 0;
+    case WM_LBUTTONDOWN:
+        // A click closes the stand-in screens, not the game mode.
+        if (!UnportedGameModeRuns())
+            PostMessageA(window, WM_CLOSE, 0, 0);
+        return 0;
+    case WM_CLOSE:
+        PostQuitMessage(0);
+        return 0;
+    }
+    return DefWindowProcA(window, message, wParam, lParam);
+}
+
+// The window and the display (wgshell.cpp's window, the display device's
+// 16-bit 640x480 screen and its primary surface, DirectSound): the front
+// end's panels draw 16-bit (UnportedMenu.cpp); the game mode sets its own
+// size.
+static void CreateDisplay(void)
+{
+    WNDCLASSA windowClass;
+    HWND window;
+    DDSURFACEDESC desc;
+
+    memset(&windowClass, 0, sizeof(windowClass));
+    windowClass.lpfnWndProc = GameWindowProc;
+    windowClass.lpszClassName = "Thief";
+    RegisterClassA(&windowClass);
+    window = CreateWindowExA(0, "Thief", "Thief", WS_POPUP, 0, 0, BOOT_WIDTH, BOOT_HEIGHT, NULL, NULL, NULL, NULL);
+    if (DirectDrawCreate(NULL, &s_pDirectDraw, NULL) != DD_OK) {
+        ThiefLogAlways("boot: no DirectDraw");
+        return;
+    }
+    s_pDirectDraw->SetCooperativeLevel(window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN);
+    s_pDirectDraw->SetDisplayMode(BOOT_WIDTH, BOOT_HEIGHT, 16, 0, 0);
+    memset(&desc, 0, sizeof(desc));
+    desc.dwSize = sizeof(desc);
+    desc.dwFlags = DDSD_CAPS;
+    desc.ddsCaps.dwCaps = DDSCAPS_PRIMARYSURFACE;
+    if (s_pDirectDraw->CreateSurface(&desc, &s_pPrimary, NULL) != DD_OK)
+        ThiefLogAlways("boot: no primary surface");
+    if (DirectSoundCreate(NULL, &s_pDirectSound, NULL) == DS_OK)
+        s_pDirectSound->SetCooperativeLevel(window, DSSCL_PRIORITY);
+}
+
+static void DestroyDisplay(void)
+{
+    SafeRelease(s_pDirectSound);
+    SafeRelease(s_pPrimary);
+    SafeRelease(s_pDirectDraw);
+}
 
 // cWinGameShell (wgshell.cpp) in the part the loop uses: PumpEvents hands
 // the window messages to the ui's stand-in and the window, and ends the
@@ -130,6 +191,7 @@ public:
 
     static HRESULT ControlRelease(void *shell)
     {
+        DestroyDisplay();
         delete (cStandInGameShell *)shell;
         return S_OK;
     }
@@ -143,6 +205,8 @@ void UnportedGameShellCreate(void)
     IUnknown *outer = (IUnknown *)AppGetAggregated(&IID_IUnknown);
     cStandInGameShell *shell = new cStandInGameShell(outer);
     sAggAddInfo info;
+
+    CreateDisplay();
 
     info.pID = &IID_IGameShell;
     info.pszName = "IID_IGameShell";
@@ -452,8 +516,13 @@ static void MoveCamera(sPortDebugCamera *camera, float dt)
 
 void CameraUpdate(void)
 {
-    sPortDebugCamera camera = *PortDebugCamera();
+    sPortDebugCamera camera;
     ulong serial = PortDebugCameraSerial();
+
+    // The player's client runs in every mode: no camera before a mission.
+    if (PortDebugCamera() == NULL)
+        return;
+    camera = *PortDebugCamera();
 
     // A goto or the start puts the player there: its eye at the camera.
     if (serial != s_nSerial) {

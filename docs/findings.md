@@ -1804,6 +1804,72 @@ is made the way its module makes it in 1.37.
   Alt held, it ignores the letter keys (Ctrl+Alt+R is the renderer
   switch, R raises the camera).
 
+## Startup chain and mission loop (2026-11-12, critical path step 2.2b, m3.13)
+
+- `WinMain` (0x00652A60) splits the command line and calls `_AppMain`
+  (0x005DB5E0): the application aggregate, `AppCreateObjects`
+  (`CoreEngineCreateObjects`, then in DromEd the editor systems, then
+  `GameSysCreate`), `atexit(AppOnExit)`, the aggregate's `Init`,
+  `AppInit` (`CoreEngineAppInit`; DromEd chooses the edit or game mode
+  unless a primordial mode is set already, then makes a new world), then
+  `AppMain` (0x0066A160): `ILoop::Go(gPrimordialMode)`. `AppOnExit` calls
+  `AppExit` (`dbReset`, the models freed, `CoreEngineAppExit`) and ends
+  the aggregate.
+- `dark_init_game` sets `gPrimordialMode` to the mission loop's mode.
+  DromEd does this only with `start_metagame` or `play` in the config;
+  the game always does it.
+- "Game system init" (`GameSysCreate` 0x00415240, priority 0x4000,
+  after the ui system's member "UI") runs `CommandInit` and the game's
+  commands in its init. The command system therefore starts in the
+  aggregate's init, not in `AppInit`.
+- The mission loop's state is the campaign file variable `MISSLOOP`
+  ("Mission Loop State", 1.0, game "dark"): mission, flags, current
+  state, next state, next mission. `Reset` sets mission 1 and state 0.
+  `Update`, after a load, runs the current state again. Each frame of the
+  "Mission Loop Mode" (one client, priority 0x4000) runs one state. The
+  next state is the one after it in the table at 0x0077F5B8: 0–13, then
+  19, 14, 15, 16, 17. States:
+  - 1: the intro (once, then `skip_intro` unless `always_play_intro`).
+  - 2: the main menu.
+  - 3: `StopSim`, `dbReset`, checkpoint.
+  - 4: the metagame with `select_missions`.
+  - 5: `miss_<n>` flags and `miss_<n>_next` from `missflag`; a skipped
+    mission repeats 5 with the next mission.
+  - 6: the briefing `B<nn>` unless `no_briefing`.
+  - 7: the loading screen.
+  - 8: `MISSION_COMPLETE` deleted, `DarkPrepLevelForDifficulty`,
+    `PlayerCreate`, `DarkLootPrepMission`.
+  - 9: the loadout unless `no_loadout`.
+  - 10: `StartSim`, push the game mode.
+  - 11: `StopSim`.
+  - 12: `success.avi` or `death.avi` by `MISSION_COMPLETE`.
+  - 13: the debriefing.
+  - 19: a failed mission goes to 18 (restore the checkpoint, keeping the
+    difficulty, then 3).
+  - 14: the cutscene `CS<nn>` with `cutscene`.
+  - 15: with `end`, mission 1 and the main menu; otherwise the next
+    mission and sim time 0.
+  - 16 → 17 → 3.
+- `MissionLoopReset` (0x00591C90) stops the sim and sets the next state
+  to the main menu (2), the sim reset (3) or the restore (18). The panels
+  return with `UnwindToMissionLoop` (0x00591C60, also the `mission_loop`
+  command). The New Game screen calls `SetNextMission`,
+  `MissionLoopReset(1)` and `UnwindToMissionLoop`. The loading screen
+  unwinds after its load, or resets to the main menu first.
+  `cDarkGameSrv::EndMission` unwinds too.
+- `SwitchTo…Mode(1)` pushes a panel's mode; 0 switches to it.
+  `MoviePanel` (0x004BE9F0) pushes a movie mode and returns TRUE when the
+  file is in `movie_path` (FALSE with `no_movies`).
+  `PushMovieOrBookMode` falls back to the book mode with the config's
+  `<name>_text_bg` or `default_text_bg`.
+- Port: on the Mac, `ThiefPlatformShutdown` ran when `WinMain` returned,
+  before the atexit handlers. Now it is an atexit handler registered
+  before `WinMain`, so `AppOnExit` (registered later) runs first.
+- Port: the panels now pump the window's messages between the mission
+  loop's states. A test script's opening `wait` can end before the game
+  mode starts. The game-mode scripts wait with `tick 1` for the first
+  frame in which sim time passes.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

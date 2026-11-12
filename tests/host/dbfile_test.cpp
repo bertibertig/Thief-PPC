@@ -64,6 +64,7 @@
 #include "traitman.h"
 #include "trcache.h"
 #include "UnportedSim.h"
+#include "app_stubs.h"
 
 HRESULT PropertyManagerCreate();
 

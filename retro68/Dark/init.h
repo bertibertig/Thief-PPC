@@ -10,4 +10,8 @@ void AppShutdownConfig(void);
 long CoreEngineAppInit(void);
 long CoreEngineAppExit(void);
 
+// main.cpp: the mode the application's loop starts in.
+struct sLoopInstantiator;
+extern sLoopInstantiator *gPrimordialMode;
+
 #endif

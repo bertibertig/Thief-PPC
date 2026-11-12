@@ -7,6 +7,8 @@
 timeout 120
 # Free camera (m3.5 puts a walking player at the camera).
 fly 1
+# The first frame of the game mode (the mission loop loads first).
+tick 1
 wait 3000
 where
 goto 2.00,0.00,8.10,180,0,0

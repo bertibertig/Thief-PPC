@@ -7,14 +7,14 @@
 
 #include "ddraw.h"
 
-// The display WinMain made and its primary surface (replaced when the
-// game mode changes the screen's size).
-void UnportedGameSetDisplay(IDirectDraw *directDraw, IDirectDrawSurface **primary);
+// The display the game shell made and its primary surface (replaced when
+// the game mode changes the screen's size).
+void UnportedGameDisplay(IDirectDraw **directDraw, IDirectDrawSurface **primary);
 // TRUE while the game mode's screen is set.
 int UnportedGameModeRuns(void);
-// The game shell (IID_IGameShell): BeginFrame, EndFrame, PumpEvents (the
-// window messages, WM_QUIT ends the loop's modes). Before the aggregate's
-// init.
+// The game shell (IID_IGameShell) with the window and the display:
+// BeginFrame, EndFrame, PumpEvents (the window messages, WM_QUIT ends the
+// loop's modes). Before the aggregate's init.
 void UnportedGameShellCreate(void);
 // The port's commands (ppc_renderer and its key), after InitIBVars.
 void UnportedGameCommandsInit(void);

@@ -1,5 +1,7 @@
 // Thief PPC: stand-in for loading a mission (Phase 3, m3.1; critical path
-// step 1.9).
+// step 1.9): the loading screen's part (StandInLoadMission) and the
+// player's creation (StandInPlayerCreate, after the mission loop's
+// difficulty preparation).
 //
 // The original loads a mission through the database (dbfile.cpp
 // dbLoad/dbLoadTagFile 0x0040B170: the tag file opened by name through
@@ -28,7 +30,9 @@
 #include "PortDebug.h"
 #include "portal.h"
 #include "tagfile.h"
+#include "storezip.h"
 #include "texmem.h"
+#include "UnportedPanels.h"
 #include "litprop.h"
 #include "UnportedObjProps.h"
 #include "UnportedCreatures.h"
@@ -57,17 +61,42 @@ static int PlayerStart(sPortDebugCamera *camera)
     return TRUE;
 }
 
-int StandInLoadMission(int mission, int difficulty, cZipStorage *fam, cZipStorage *obj, cZipStorage *mesh,
-                       cZipStorage *motions)
+// The archives the mission's data comes from, opened with the first
+// mission and kept: the palette (pal.crf), the texture families
+// (fam.crf), the object models and their textures (obj.crf), the AI and
+// creature meshes (mesh.crf), the motions' capture data (motions.crf).
+static cZipStorage *s_pFam, *s_pObj, *s_pMesh, *s_pMotions;
+// The mission's tag file between its load and the player's creation.
+static ITagFile *s_pMissionFile;
+
+static void OpenArchives(void)
 {
-    IQuestData *quest;
+    cZipStorage *pal;
+
+    if (s_pFam != NULL)
+        return;
+    if ((pal = StandInOpenArchive("pal.crf")) != NULL) {
+        TexmemLoadPalette(pal);
+        pal->Release();
+    }
+    s_pFam = StandInOpenArchive("fam.crf");
+    s_pObj = StandInOpenArchive("obj.crf");
+    s_pMesh = StandInOpenArchive("mesh.crf");
+    s_pMotions = StandInOpenArchive("motions.crf");
+    // MotionManagerLoad runs at startup in the original (motiondb.bin is
+    // not part of the mission); the stand-in loads it with the archives.
+    MotionManagerLoad(s_pMotions);
+}
+
+int StandInLoadMission(int mission)
+{
     edbFiletype loaded;
     char name[16], path[256];
     ITagFile *file;
     DWORD start;
-    sPortDebugCamera camera;
     int i, polys = 0, render = 0, portals = 0;
 
+    OpenArchives();
     sprintf(name, "miss%d.mis", mission);
     // dbLoad finds the file through the datapath of load_path.
     if (!find_file_in_config_path(path, name, "load_path"))
@@ -94,44 +123,43 @@ int StandInLoadMission(int mission, int difficulty, cZipStorage *fam, cZipStorag
                    wr_num_cells, polys, render, portals, g_wrBspTreeSize, (unsigned long)(GetTickCount() - start));
     // texture_Load (texsave.cpp 0x00459640), another database client.
     portal_flush_surfaces();
-    TexmemLoadMission(file, fam);
-    // The New Game screen's difficulty (drkmenu.cpp: a campaign quest
-    // variable), then the database load: the game system (GAM_FILE,
-    // dark.gam) and the mission through the object system, the property
-    // and link managers, the file variables and the quest data. Then the
-    // mission loop's kPrepMission state (drkmislp.cpp 0x00591440):
-    // MISSION_COMPLETE goes, the level is prepared for the difficulty.
+    TexmemLoadMission(file, s_pFam);
+    // The database load: the game system (GAM_FILE, dark.gam) and the
+    // mission through the object system, the property and link managers,
+    // the file variables and the quest data. The mission is open already
+    // (world rep, textures), and Mac OS does not open it a second time:
+    // dbLoadTagFile with that file, as dbLoad does after opening it.
     start = GetTickCount();
-    quest = AppGetObj(IQuestData);
-    quest->Create("Difficulty", difficulty, kQuestDataCampaign);
-    // The mission is open already (world rep, textures), and Mac OS does
-    // not open it a second time: dbLoadTagFile with that file, as dbLoad
-    // does after opening it.
     loaded = dbLoadTagFile(file, kFiletypeAll);
     ThiefLogAlways("mission: database load 0x%lx in %lu ms", (unsigned long)loaded,
                    (unsigned long)(GetTickCount() - start));
-    quest->Delete("MISSION_COMPLETE");
-    quest->Release();
-    DarkPrepLevelForDifficulty();
+    SafeRelease(s_pMissionFile);
+    s_pMissionFile = file;
+    return TRUE;
+}
+
+void StandInPlayerCreate(void)
+{
+    sPortDebugCamera camera;
+    DWORD start;
+
+    if (s_pMissionFile == NULL)
+        return;
     start = GetTickCount();
-    StandInBuildObjects(file);
+    StandInBuildObjects(s_pMissionFile);
     AnimLightLoadMission();
-    // MotionManagerLoad runs at startup in the original (motiondb.bin is
-    // not part of the mission); the stand-in loads it with the mission.
-    MotionManagerLoad(motions);
-    StandInLoadCreatures(file);
+    StandInLoadCreatures(s_pMissionFile);
     StandInAnimateCreatures(0);
     ThiefLogAlways("mission: objects read in %lu ms", (unsigned long)(GetTickCount() - start));
     start = GetTickCount();
-    if (ObjModelInit(obj, mesh))
+    if (ObjModelInit(s_pObj, s_pMesh))
         rendobj_init_mission();
     ThiefLogAlways("mission: models loaded in %lu ms", (unsigned long)(GetTickCount() - start));
     if (PlayerStart(&camera))
         PortDebugSetCamera(&camera, "player start");
     else
         ThiefLogAlways("mission: no player start");
-    file->Release();
+    SafeRelease(s_pMissionFile);
     if (PortDebugStartLocation(&camera))
         PortDebugSetCamera(&camera, "ppc_location");
-    return TRUE;
 }

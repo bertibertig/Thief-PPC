@@ -176,12 +176,35 @@ in the phase sections stay the detailed record.
              `m3_3.txt` and `m4_3.txt` pass with the same positions,
              pictures and frame times as before. On the host, the same
              positions; all host tests pass (`wr_test` linked again).
-      2. [ ] `_AppMain`/`appcore` and the real game shell (`wgshell`,
-             `IGameShell` with the platform's events), the mission loop
-             mode (`drkmislp`, 0x00591683: `StartSim`, push game mode,
-             `StopSim`) in place of `StandInRunGameMode`, `scrnman` in
-             place of the screen stand-ins, `PlayerCreate` on the sim
-             start (now done by the stand-in's camera).
+      2. [x] Startup chain and mission loop (2026-11-12, m3.13):
+             `WinMain` (entrywin) → `_AppMain` (appcore) →
+             `AppCreateObjects`/`AppInit`/`AppExit` (initedit, without the
+             editor) → `AppMain` (main.cpp: `ILoop::Go` on the primordial
+             mode). The mission loop (`drkmislp`, all 18 functions, its
+             `MISSLOOP` campaign file variable) walks intro, main menu,
+             flags, briefing, loading, preparation (`PlayerCreate`),
+             loadout, the game mode and back. "Game system init"
+             (`gameapp`) starts the command system. The panels (main menu,
+             New Game, loading, movie, book, loadout, debriefing,
+             metagame) are one stand-in panel mode
+             (`Dark/UnportedPanels.cpp`); `PlayerCreate` builds the
+             stand-in objects (`StandInPlayerCreate`). The platform's
+             shutdown is an atexit handler, after `AppOnExit`. On the
+             PowerBook `m3_12.txt` goes from the main menu through the
+             briefing into the game; `m3_11`, `m3_3`, `m4_3` pass with the
+             same positions, pictures and frame times. The game-mode
+             scripts wait for the first sim frame (`tick 1`, the sim time
+             client counts `g_nThiefLogicTick`). `strings.crf` is on the
+             Mac now (uploaded 2026-11-12). Not compared with thiefref
+             (the order of the states is 1.37's by construction).
+      3. [ ] The real game shell (`wgshell`, `IGameShell` with the
+             platform's events and the window), `scrnman`/`scrnmode` in
+             place of the screen stand-ins, `PlayerCreate` itself (the
+             player object from the start marker), the campaign
+             (`ICampaign`, its file variables and the quest data's
+             campaign part), the checkpoint (`DarkSaveCheckpoint`/
+             `DarkRestoreCheckpoint`), the sim menu on Escape (now Escape
+             quits).
 3. [ ] Script system. Build the script manager:
        - messages, timers, `SCRIPTSTATE`, `P$Scripts` resolution;
        - the script services the OSMs call;

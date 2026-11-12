@@ -75,6 +75,7 @@
 #include "UnportedObjProps.h"
 #include "UnportedProps.h"
 #include "UnportedSim.h"
+#include "app_stubs.h"
 
 HRESULT PropertyManagerCreate();
 

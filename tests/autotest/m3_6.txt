@@ -6,6 +6,8 @@
 # Run with
 #   tools/machw.py autotest tests/autotest/m3_6.txt --mission 1
 timeout 200
+# The first frame of the game mode (the mission loop loads first).
+tick 1
 wait 4000
 goto 13.45,-5.81,5.60,208.1,0,0
 wait 1500

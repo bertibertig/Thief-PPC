@@ -49,6 +49,7 @@
 #include "propman.h"
 #include "tagfile.h"
 #include "traitman.h"
+#include "app_stubs.h"
 
 extern "C" void ThiefLog(const char *, ...) {}
 extern "C" void ThiefLogAlways(const char *, ...) {}

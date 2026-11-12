@@ -7,6 +7,8 @@
 #   tools/machw.py autotest tests/autotest/m4_3.txt --mission 1
 timeout 300
 fly 1
+# The first frame of the game mode (the mission loop loads first).
+tick 1
 wait 3000
 goto 28.500,6.500,5.600,208.1,0.0,0.0
 wait 1500

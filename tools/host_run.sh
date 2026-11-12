@@ -6,8 +6,9 @@ set -euo pipefail
 # runs it against a host bundle: the game root (THIEF_INSTALL_DIR) as real
 # directories with symlinked files. A debugging aid (gdb, fast turnaround);
 # the PowerBook stays the reference. See Platform/host.c for the THIEF_*
-# variables. Dark/main.cpp (lgalloc as the C library's malloc) is left out:
-# the host keeps glibc's allocator (lgalloc has tests/host/lgalloc_test.cpp).
+# variables. Dark/main.cpp is built with THIEF_HOST, which leaves out its
+# lgalloc part (lgalloc as the C library's malloc): the host keeps glibc's
+# allocator (lgalloc has tests/host/lgalloc_test.cpp).
 #
 #   tools/host_run.sh [--gdb] [--build-only]
 
@@ -71,7 +72,7 @@ for f in "${TECH[@]}"; do
 done
 for f in "${GAME[@]}"; do
     case "$f" in
-        Dark/main.cpp) ;;
+        Dark/main.cpp) compile g++ "$f" "${CXXFLAGS[@]}" -DTHIEF_HOST ;;
         *.c) compile gcc "$f" "${CFLAGS[@]}" -finput-charset=ISO-8859-1 ;;
         *) compile g++ "$f" "${CXXFLAGS[@]}" ;;
     esac

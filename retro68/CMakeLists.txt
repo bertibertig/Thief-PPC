@@ -74,6 +74,7 @@ set(THIEF_TECH_C_SOURCES
 )
 set(THIEF_TECH_CXX_SOURCES
     Tech/appcore/appcore.cpp
+    Tech/entrywin/entrywin.cpp
     Tech/comtools/genagg.cpp
     Tech/comtools/interset.cpp
     Tech/comtools/pguidset.cpp
@@ -220,6 +221,9 @@ set(THIEF_GAME_SOURCES
     Dark/drkgame.cpp
     Dark/drksloop.cpp
     Dark/drkrloop.cpp
+    Dark/drkmislp.cpp
+    Dark/gameapp.cpp
+    Dark/initedit.cpp
     Dark/sphrcst.cpp
     Dark/strprop.cpp
     Dark/tagdbdat.cpp
@@ -240,6 +244,7 @@ set(THIEF_GAME_SOURCES
     Dark/UnportedInput.cpp
     Dark/UnportedMenu.cpp
     Dark/UnportedMission.cpp
+    Dark/UnportedPanels.cpp
     Dark/UnportedObjProps.cpp
     Dark/UnportedProps.cpp
     Dark/UnportedSim.cpp
@@ -255,6 +260,7 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/appcore"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/entrywin"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/comtools"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/compapis"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/config"

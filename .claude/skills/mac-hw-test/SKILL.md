@@ -62,7 +62,7 @@ scripts can use `goto x,y,z,h,p,b`, `where` and `bench N` (one camera
 turn in N frames, average frame time in the log). The mission files
 (`miss1.mis`) must be in the Mac's game root, `fam.crf`, `pal.crf`,
 `obj.crf` and `mesh.crf` in `res/` (uploaded 2026-11-08, `mesh.crf`
-2026-11-10). The key bindings need `default.bnd` and `user.bnd` in the game root (uploaded 2026-11-12); without them every key is dead.
+2026-11-10). The key bindings need `default.bnd` and `user.bnd` in the game root (uploaded 2026-11-12); without them every key is dead. The mission loop reads the mission flags from `res/strings.crf` (uploaded 2026-11-12). Since m3.13 the panels run between the loop's states, so the game-mode scripts start with `tick 1` (wait for the first frame of sim time) before their first `wait`.
 
 Comparison with the original: the same state in `thiefref` (software for
 the software path, `THIEFREF_HW=1` for RAVE), then

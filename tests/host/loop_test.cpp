@@ -26,6 +26,7 @@
 #include "appcore.h"
 #include "dispatch.h"
 #include "loopapi.h"
+#include "app_stubs.h"
 
 extern "C" void ThiefLog(const char *, ...) {}
 extern "C" DWORD timeGetTime(void)

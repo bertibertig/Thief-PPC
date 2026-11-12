@@ -339,8 +339,11 @@ int main(void)
         return 1;
     if (getenv("THIEF_HOST_ARGS"))
         ThiefSetCommandLine(getenv("THIEF_HOST_ARGS"));
+    /* The game ends its application (appcore's AppOnExit) in an atexit
+       handler it registers later, which runs first: the platform goes
+       after it. */
+    atexit(ThiefPlatformShutdown);
     result = WinMain((HINSTANCE)1, NULL, GetCommandLineA(), SW_SHOWNORMAL);
     ThiefLog("host: WinMain returned %d", result);
-    ThiefPlatformShutdown();
     return result;
 }

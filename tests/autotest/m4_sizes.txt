@@ -4,6 +4,8 @@
 #     --game-size 800,600
 timeout 200
 fly 1
+# The first frame of the game mode (the mission loop loads first).
+tick 1
 wait 3000
 goto -140.000,220.000,5.600,180.0,0.0,0.0
 wait 1500

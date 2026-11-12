@@ -8,6 +8,8 @@
 # moved right turns the head (mturn). Run with
 #   tools/machw.py autotest tests/autotest/m3_11.txt --mission 1
 timeout 200
+# The first frame of the game mode (the mission loop loads first).
+tick 1
 wait 4000
 where
 shot m3_11_start

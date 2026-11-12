@@ -1,13 +1,34 @@
 // Thief PPC: src\main.cpp. So far only what x:\prj\tech\h\allocovr.h puts
 // into it: the C library's allocator replaced by lgalloc (g_pMalloc), so
 // every malloc and operator new of the game, the C++ runtime and SDL goes
-// through the pools. AppMain (Dromed.exe 0x0066A160) follows with the
-// startup chain.
+// through the pools; and AppMain, which runs the loop in the game's
+// primordial mode.
 //
 // Retro68's own malloc (libretrocrt malloc.c, one NewPtr per block) is
 // kept out by defining every symbol of that object here, including the
 // newlib reentrant entry points and the referenceMyMalloc hook its
 // startup code pulls the object in with.
+
+#include "appcore.h"
+#include "appagg.h"
+#include "init.h"
+#include "loopapi.h"
+
+// The mode the loop starts in (the mission loop's, dark_init_game).
+sLoopInstantiator *gPrimordialMode;
+
+// Dromed.exe 0x0066A160
+long AppMain(int, const char *[])
+{
+    ILoop *loop = AppGetObj(ILoop);
+
+    loop->Go(gPrimordialMode);
+    SafeRelease(loop);
+    return 0;
+}
+
+// The host build keeps glibc's allocator (tools/host_run.sh).
+#ifndef THIEF_HOST
 
 #include <errno.h>
 #include <reent.h>
@@ -118,3 +139,5 @@ void referenceMyMalloc()
 }
 
 }
+
+#endif // THIEF_HOST

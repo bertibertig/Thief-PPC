@@ -8,6 +8,7 @@
 // the client looks up on entering a mode, and the SIM_TIME block's save.
 
 #include "simtime.h"
+#include "thief_trace.h"
 
 #include <string.h>
 
@@ -184,6 +185,10 @@ static eLoopMessageResult SimTimeReceiveMessage(void *context, eLoopMessage mess
     case kMsgBeginFrame:
         s_dTicks = IsSimTimePassing() ? ClampFrameTime(((const sLoopFrameInfo *)data)->dTicks) : 0;
         s_nTicks += s_dTicks;
+        // Port: the autotest's "tick N" (thief_trace.h) waits for the Nth
+        // frame in which sim time passes (the game mode's).
+        if (IsSimTimePassing())
+            ++g_nThiefLogicTick;
         break;
     case kMsgEnd:
         delete client;

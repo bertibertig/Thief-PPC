@@ -23,6 +23,7 @@
 #include "aggmemb.h"
 #include "appagg.h"
 #include "appcore.h"
+#include "app_stubs.h"
 
 extern "C" void ThiefLog(const char *, ...) {}
 
