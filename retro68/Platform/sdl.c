@@ -814,6 +814,51 @@ static void Layout(void)
     UpdateDirectScreen();
 }
 
+/* The hardware renderer (thief_rave.h): as 1.37's Direct3D, which runs in
+   a full screen mode of the game's size, the display takes the game's
+   mode while RAVE draws, so the draw context covers the whole screen and
+   the LCD stretches the picture without cost (rendering 1024x768 instead
+   doubles the frame time, m4_sizes). Back to the desktop's mode when it
+   ends, unless display_mode=switch keeps the game's. Without such a mode
+   the picture stays in the middle of the screen, unscaled. */
+static int gHardwareDisplay;
+
+/* After a mode change: the system pointer back where the game's is. The
+   Display Manager moves it with the screen, and the motion events of the
+   change would read as a jump (mouse look turns the head). */
+static void KeepPointer(LONG x, LONG y)
+{
+    SDL_PumpEvents();
+    SDL_FlushEvent(SDL_MOUSEMOTION);
+    SetPointerPos((int)x, (int)y);
+}
+
+void ThiefShellHardwareDisplay(int on)
+{
+    LONG x = gMouseX, y = gMouseY;
+
+    if (on) {
+        if (DisplayIsGameSize())
+            return;
+        SwitchDisplay((unsigned long)gGameWidth, (unsigned long)gGameHeight);
+        if (!DisplayIsGameSize()) {
+            ThiefLogAlways("shell: no %dx%d display mode for the hardware renderer; picture in the middle",
+                           gGameWidth, gGameHeight);
+            return;
+        }
+        gHardwareDisplay = 1;
+        Layout();
+        KeepPointer(x, y);
+    } else if (gHardwareDisplay) {
+        gHardwareDisplay = 0;
+        if (!gSwitchDisplay) {
+            RestoreDisplay();
+            Layout();
+            KeepPointer(x, y);
+        }
+    }
+}
+
 static void SetMode(unsigned int width, unsigned int height)
 {
     gGameWidth = (int)width;

@@ -72,6 +72,9 @@ int D6FrameCreate(lgd3ds_device_info *info)
         ThiefLogAlways("lgd3d: no RAVE engine with hardware texture mapping");
         return FALSE;
     }
+    // Port: the screen in the game's mode, as Direct3D's full screen
+    // device (the context then covers it).
+    ThiefShellHardwareDisplay(TRUE);
     ThiefRaveRect(&rect, info->width, info->height);
     if (!(info->flags & LGD3DF_ZBUFFER))
         flags |= kQAContext_NoZBuffer;
@@ -86,6 +89,7 @@ int D6FrameCreate(lgd3ds_device_info *info)
         ThiefLogAlways("lgd3d: RAVE draw context %dx%d failed (error %ld)", info->width, info->height, (long)error);
         g_pD6Context = NULL;
         g_pD6Engine = NULL;
+        ThiefShellHardwareDisplay(FALSE);
         return FALSE;
     }
     g_nD6Width = info->width;
@@ -101,8 +105,10 @@ int D6FrameCreate(lgd3ds_device_info *info)
 
 void D6FrameDestroy(void)
 {
-    if (g_pD6Context != NULL)
+    if (g_pD6Context != NULL) {
         QADrawContextDelete(g_pD6Context);
+        ThiefShellHardwareDisplay(FALSE);
+    }
     g_pD6Context = NULL;
     g_pD6Engine = NULL;
 }

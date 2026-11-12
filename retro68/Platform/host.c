@@ -122,6 +122,12 @@ int ThiefShellWantsPicture(void)
     return 1;
 }
 
+/* The host's RAVE device is a memory buffer of the game's size. */
+void ThiefShellHardwareDisplay(int on)
+{
+    (void)on;
+}
+
 void ThiefShellHardwareFrame(void)
 {
 }

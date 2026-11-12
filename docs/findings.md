@@ -1652,6 +1652,22 @@ is made the way its module makes it in 1.37.
   the average colours are within 2 levels; the sky differs (the
   reference's Direct3D sky is not its software sky).
 
+## RAVE and the screen size (2026-11-12)
+
+- The software path scales the game's picture to the screen in the shell
+  (`display_scale=fill`). RAVE draws into the screen's GDevice
+  directly, so a 640x480 draw context sat 1:1 in the middle of the
+  1024x768 LCD (at 192,144).
+- Drawing RAVE at 1024x768 instead costs 75 ms per frame against 32–33 ms
+  at 640x480 (m4_sizes), so the port does what 1.37's Direct3D does: a full
+  screen display mode of the game's size. The Display Manager has 640x480
+  (mode 44) and 800x600 (mode 45) in thousands of colours on the Lombard,
+  and the LCD stretches them. The draw context is made after the switch, at
+  0,0.
+- The mode change moves the system pointer with the screen. Its motion
+  events read as a mouse-look jump (the free camera pitched 36°), so the
+  shell drops them and warps the pointer back to the game's position.
+
 ## Water in hardware (2026-11-12, m4.2)
 
 - `fam.crf` has two water families: `water` (transparent textures, index

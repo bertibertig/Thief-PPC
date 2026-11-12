@@ -562,6 +562,15 @@ default and the fallback; `game_screen_size` 640,480 / 800,600 /
       `renderer` command; `tests/autotest/m4_3.txt`. Software 43 ms, RAVE
       33 ms per frame at the start room. Port only: 1.37 takes
       `game_hardware` when the game mode starts.
+- [x] RAVE fills the screen (2026-11-12, PowerBook, owner's report): the
+      display takes the game's mode while lgd3d draws
+      (`ThiefShellHardwareDisplay`, as 1.37's Direct3D full screen mode),
+      so a 640x480 or 800x600 picture covers the 1024x768 LCD, which
+      stretches it; before, RAVE drew it 1:1 in the middle. The desktop's
+      mode comes back when RAVE ends; the pointer is put back after each
+      change (no mouse-look jump). `m4_3.txt` and `m4_sizes.txt` (800x600)
+      pass; 32 ms per frame at 640x480 as before. Not checked by eye: the
+      shots read the engine's buffer, there is no capture of the LCD.
 - [ ] Water, rest: the animation frames of the `waterhw` textures
       (`BLIN_1`…`_13`, texture animation; also for software), the
       `WaterColor` property and `GetWaterBankForFlow` (0x00419120)

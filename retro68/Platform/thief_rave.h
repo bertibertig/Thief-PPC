@@ -24,8 +24,14 @@ extern "C" {
 int ThiefRaveDevice(TQADevice *device, int width, int height);
 /* The draw context's rectangle on that device: where the shell shows a
    width x height picture unscaled (the whole screen when its mode is the
-   game's, display_mode=switch; else its centre). */
+   game's, ThiefShellHardwareDisplay; else its centre). */
 void ThiefRaveRect(TQARect *rect, int width, int height);
+
+/* The shell (sdl.c): 1 before the draw context is made, the display
+   switched to the game's mode if it has one (the LCD stretches it, as the
+   original's Direct3D full screen mode); 0 after it is gone, the
+   desktop's mode back. */
+void ThiefShellHardwareDisplay(int on);
 
 #ifdef __cplusplus
 }
