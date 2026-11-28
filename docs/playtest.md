@@ -88,7 +88,7 @@ none of the items below has been ticked by hand yet.
       the Rope station a jump at the rope grabs it; looking up and
       walking forward climbs it, looking down climbs down; jump lets go
       (holding jump at the course wall pulls him up). Walking in the
-      rest of the training feels as before (noch nicht committet).
+      rest of the training feels as before (9eb2e74).
 
 ## Renderers
 
