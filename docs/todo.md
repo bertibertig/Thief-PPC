@@ -270,11 +270,27 @@ in the phase sections stay the detailed record.
               `quesscpt`, `engscrpt`, `propscpt`). Not ported (log once,
               neutral result): Object.Teleport/*ToMany/RenderedThisFrame,
               Link broadcast with data/CreateMany/DestroyMany/
-              GetAllInherited*, LinkTools.LinkGetData/SetData and
-              Property.Get/Set (sdesc), Data.GetString/GetObjString
-              (IGameStrings). Missing services: Sound, DarkUI, Locked,
+              GetAllInherited*. Missing services: Sound, DarkUI, Locked,
               Light, AnimLight, PGroup, Damage, Door, Physics, AI,
               ActReact, Container.
+              Added 2026-11-28 (PowerBook: m3_rooms, m3_12 and m4_3
+              unchanged, benches 35/32 ms, m4_3 shots pixel-identical):
+              the structure descriptions (`Tech/sdesc/`:
+              sdesc.c field conversions, IStructDescTools with the type
+              registry; `Dark/sdesparm` field <-> cMultiParm) and with
+              them Property.Get/Set/SetSimple with fields and
+              LinkTools.LinkGetData/SetData; the descriptors BOOL, int,
+              float, Label, Vector (PropertyInterfacesInit) and sKeyInfo
+              (KeyDst/KeySrc), ScriptParams typed Label. The game strings
+              (`Dark/gamestr`, IGameStrings; `Tech/namedres/resstr` the
+              .str parser; `StandInBindStringRes` in UnportedPanels in
+              place of the resource manager): Data.GetString and
+              GetObjString (GameName "objnames", GameDesc "objdescs").
+              Not ported: IStructDescTools ParseSimple/UnparseSimple/
+              ParseFull/UnparseFull/Dump, IGameStrings' editor tools
+              (DumpProp/LoadProp/StripProp/ModernizeProp). Host test
+              `tests/host/sdesc_test.cpp`. Findings: "Structure
+              descriptions (sdesc)", "Game strings".
        4. [ ] `gen.osm` classes, then `miss01.osm`; rooms. Done
               2026-11-28 (PowerBook: JAccuse gets BeginScript and Sim;
               m3_11 and m4_3 unchanged, benches 34/32 ms): the OSM
@@ -282,31 +298,33 @@ in the phase sections stay the detailed record.
               cScriptModule, EngineRootScript, RootScript) and the
               modules "miss01" and "gen" registered, so the training's
               AddModule("miss01") loads; JAccuse (x4) reconstructed.
-              Findings: "OSM framework and modules". Still missing,
-              with what blocks them:
+              Findings: "OSM framework and modules". 2026-11-28
+              (host and PowerBook m3_rooms): DoorLocker, Reporter and RoomReporter
+              reconstructed (`Osm/miss01.cpp`); on the host RoomReporter
+              and DoorLocker get PlayerRoomEnter/Exit in room 65, the
+              coordinator link data reads "Coordinator" (objects 68, 73,
+              53), DoorLocker sets door 110's Locked and posts TurnOff
+              (StdDoor, the receiver, is missing; door 110 has no
+              KeyDst). The coordinators' classes (TrainingTest family)
+              are still missing, so the reports go unheard. Still
+              missing, with what blocks them:
               - TrainingTest family (IntroTest, VisualStealthTest,
                 WorldFrobTest, HearingStealthTest, BasicInventoryTest,
                 TargetPracticeTest, DummySwordTest, PartnerSwordTest,
                 InventoryUseTest, ToolFrobTest, RopeTest, JumpingTest,
                 MantellingTest): DarkUI (text messages, key bindings;
-                step 8), Locked.IsLocked, Data.GetString.
+                step 8), Locked.IsLocked.
               - VOManager, LockSounds, LootSounds: Sound (step 7).
               - RoomToEndMission (Sound.PlaySchemaAmbient, SchemaDone,
                 DarkGame.EndMission; step 7 and VictoryChecker),
-                VictoryChecker (DarkGame service, DarkUI, Data.GetString,
-                Property.Get with fields, Sound), RoomReporter
-                (LinkTools.LinkGetData for its "Coordinator"
-                ScriptParams link; its receivers are the TrainingTests),
-                MapPopUp (DarkUI, Data.GetString), DoorLocker
-                (Property.Set sdesc "Locked"/KeyDst, doors, locks):
-                the room messages they wait for come now (5. below).
+                VictoryChecker (DarkGame service, DarkUI, Sound),
+                MapPopUp (DarkUI): the room messages they wait for
+                come now (5. below).
               - AIReporter, ResetableAI, SparringPartner, Detector,
                 CorpseFrobHack: AI (step 6).
               - PhysReporter, CollisionStick, Corpsed: physics (step 4).
-              - Reporter: LinkTools.LinkGetData (ScriptParams data,
-                sdesc) and the frob messages.
               - AnimLight, Extinguishable: Light/AnimLight services,
-                Property.Get/Set (sdesc), act/react.
+                act/react.
               - StdParticleGroup: PGroup. DamageRebound, TrapDestroy:
                 damage (step 5).
               - StdDoor, DoorReporter, PracticeDummy: doors, Sound,
@@ -316,6 +334,8 @@ in the phase sections stay the detailed record.
               - arrow, sword: weapons and physics (step 5).
               - PartnerPortTrigger: in no 1.37 module (missing in the
                 original too).
+              - Reporter's frob messages (FrobWorldEnd, WorldSelect)
+                wait for frob (step 5); its BeginScript/Sim come.
        5. [x] Rooms (2026-11-28; PowerBook: m3_rooms finds the same
               rooms as the host, m3_11/m4_3 unchanged, benches 34/32 ms): `ROOM_DB` 0.4
               loaded and saved (`retro68/Dark/room`, `rportal`, `rooms`,

@@ -2231,6 +2231,100 @@ darkengine tree only for names. Format: `re/formats/roomdb.md`.
   without an enter message; whether 1.37's listener order is the same
   is open (docs/todo.md).
 
+## Structure descriptions (sdesc) (2026-11-28, critical path step 3.3)
+
+- `sdesc.obj` (tech `libsrc\sdesc`, C) and `sdestool.obj` (C++).
+  `sFieldDesc` is 0x40 bytes: name[32], type +0x20, size +0x24, offset
+  +0x28, flags +0x2C (0x20 unsigned, 0x40 hex), min +0x30, max +0x34,
+  datasize +0x38, data +0x3C (names for enum/bits). `sStructDesc` 0x30:
+  name[32], size +0x20, flags +0x24, nfields +0x28, fields +0x2C.
+- 1.37 has 13 field types: Int 0, Bool 1, Short 2, Bits 3, Enum 4,
+  String 5, StringPtr 6, VoidPtr 7, Point 8, Vector 9, Float 10, Fix 11,
+  FixVec 12 (later engines have more). The handler tables: to text
+  0x007A80F8, from text 0x007A80C0, one pair per type.
+  StructDescFindField 0x00634B10 (caseless), sd_cast_to_long 0x00634B60
+  (sizes 1/2/4, signed unless flag 0x20), sd_stuff_from_long 0x00634BD0,
+  StructFieldToString 0x00635540, StructStringToField 0x00635590,
+  StructDescIsSimple 0x00635680 (one field). Bool text TRUE/FALSE, parse
+  by prefix t/y/true/yes/on; bits joined by ", " ("[None]"); floats
+  "%0.2f".
+- IStructDescTools (IID 0xBD) slots: GetFieldNamed 0x0C, ParseField 0x10,
+  UnparseField 0x14, IsSimple 0x18, ParseSimple 0x1C, UnparseSimple 0x20,
+  ParseFull 0x24, UnparseFull 0x28, Dump 0x2C, SetIntegral 0x30,
+  GetIntegral 0x34, Lookup 0x38, Register 0x3C, ClearRegistry 0x40. The
+  registry is a hash by type name. SdescToolsCreate 0x00634610 is called
+  in AppCreateObjects 0x00543060.
+- Registered descriptors: PropertyInterfacesInit 0x004F2610 (called from
+  objloop's AppInit, 0x00425808, before ObjPosInit) registers BOOL, int,
+  float, Label and Vector. lockprop's KeyInfoInit 0x004BD260 registers
+  sKeyInfo (0x006CA2E0): 4 bytes packed, MasterBit Bool size 1 off 0,
+  RegionMask Bits size 2 off 1 (unsigned), LockID Int size 1 off 3
+  (unsigned) - the "bwb" layout. drklinks' ScriptParams relation
+  (table 0x0077EC18, entry 0x0077ED2C) has data type "Label", 16 bytes.
+- sdesparm 0x004CC970 GetParmFromField: Int/Short/Bits/Enum/Fix give an
+  int (GetIntegral), Bool 0/1, Vector and Float are copied, every other
+  type is the field's text (UnparseField into max(size, 64) bytes).
+  SetFieldFromParm 0x004CCBA0 the reverse; FillStructFromParams
+  0x004CCDA0. The tools accessor 0x004CCB80.
+- propscpt: Get 0x004CB770, Set with field 0x004CBD40, SetSimple
+  0x004CBD10 (Set with field NULL). The property's DescribeType()->type
+  names the sdesc; without one a string property goes through
+  IStringProperty. A NULL field needs a one-field description (else
+  CriticalMsg). The value comes from the store (GetOps, GetCopy/
+  ReleaseCopy) of the object or its donor (IsSimplyRelevant, the trait's
+  donor); Set writes the store's copy back and Touches the property.
+  1.37's cProperty::QueryInterface (e.g. 0x00419550) hands out a
+  delegating store at +0xAC for IPropertyStore; the port hands out the
+  store itself.
+- linkscpt: link::GetData 0x004C9A20, link::SetData 0x004C9BB0 through
+  the relation's DescribeData()->type; LinkTools LinkGetData 0x004CA850
+  and LinkSetData 0x004CA880 call them (link manager 0x004C9A00, tools
+  0x004C9B90).
+- Port: property and link data are kept in the x86 field layout with
+  fields in host order (DataOpsSwapLE swaps them on load/save), so the
+  descriptors' offsets apply as they are; the handlers copy with memcpy.
+  Not ported (log once): ParseSimple, UnparseSimple, ParseFull,
+  UnparseFull, Dump.
+- Host check: ScriptParams data reads "Coordinator" on the training's
+  RoomReporter rooms (65 -> 68, 30 -> 73, 35 -> 53), DoorLocker's
+  Property.SetSimple(door 110, "Locked", 1) reads back 1.
+
+## Game strings (2026-11-28, critical path step 3.3)
+
+- `gamestr.obj` (`src\framewrk`; IID_IGameStrings 0x194), slots
+  FetchString 0x0C, RegisterProp 0x10, FetchObjString 0x14, then the
+  editor tools DumpProp, LoadProp, StripProp, ModernizeProp.
+  GameStringsCreate 0x00415E00 (a caseless hash of tables, 0x65) is
+  called in CoreEngineCreateObjects after QuestDataCreate.
+- FetchString 0x00415F20 (table, name, default, relpath = "strings"):
+  the default when name is NULL or empty or the table or the string is
+  missing; else the resource manager binds table/"String" in relpath
+  and StringLock gives the text.
+- RegisterProp 0x00416040: a table named after a string property;
+  namedesc's creators register GameName as "objnames" and GameDesc as
+  "objdescs". FetchObjString 0x00416150: the object's value (inherited)
+  is parsed by ParsePropString 0x00416820 as `name: "text"` (no colon:
+  all of it is the name; text between the first two quotes after the
+  colon). Without a value the name is the object's name, else its
+  archetype's ("" when neither has one), made a string name by
+  SafetyPupSays 0x00415D40 ('#' -> 'p', '-' -> 'n', ' ' -> '_'). The
+  table's string of that name wins over the value's text.
+- Data.GetString 0x004C8B50 and GetObjString 0x004C8BD0 call them.
+- The .str parser (resstr.obj): re/formats/str.md.
+- Data: strings.crf in `res` holds MISSFLAG.STR, PLAYCMD.STR and
+  `german\` OBJDESCS, PLAYHINT, PLAYACT, PLAYINPT, SCRCONV, TITLES,
+  OBJNAMES; the config's `language german` picks the substorage first.
+- Port: no resource manager yet; StandInBindStringRes (UnportedPanels)
+  opens "<relpath>.crf" through resname_base, tries the language's
+  substorage, then the root, parses the .STR once and keeps it. 1.37
+  binds a registered table with no path; the port looks in "strings".
+  Strings come back as cScrStr (1.37 cAnsiStr). Host check: PLAYHINT's
+  NewGoal comes back, a missing name gives the default; objects 14, 40,
+  48 and 49 get their German names (and 14, 40 their descriptions)
+  through GameName/GameDesc; OBJNAMES gives 124 strings (125 entries,
+  one name twice), OBJDESCS 30, PLAYHINT 5, PLAYACT 10, PLAYCMD 10,
+  MISSFLAG 24.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

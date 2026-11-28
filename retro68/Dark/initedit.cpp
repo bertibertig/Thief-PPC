@@ -16,6 +16,7 @@
 #include "init.h"
 #include "objmodel.h"
 #include "PortDebug.h"
+#include "sdestool.h"
 #include "thief_platform.h"
 #include "UnportedGame.h"
 #include "UnportedPanels.h"
@@ -24,7 +25,9 @@
 void StandInCreateObjects(void);
 void StandInLogConfig(void);
 
-// Dromed.exe 0x00543060
+// Dromed.exe 0x00543060 (DromEd's editor systems, edit tools and object
+// editors left out; the structure description tools stay, the scripts
+// use them)
 long AppCreateObjects(int argc, const char *argv[])
 {
     DWORD start = GetTickCount();
@@ -34,6 +37,7 @@ long AppCreateObjects(int argc, const char *argv[])
     StandInLogConfig();
     StandInCreateObjects();
     GameSysCreate();
+    SdescToolsCreate();
     return 0;
 }
 

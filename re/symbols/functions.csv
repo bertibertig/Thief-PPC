@@ -595,17 +595,17 @@ address,size,module,category,status,name
 0x00415C90,16,gamescrn.obj,game,todo,GetGameScreenMode
 0x00415CA0,64,gamescrn.obj,game,todo,SetGameScreenMode
 0x00415CE0,16,gamescrn.obj,game,todo,ConstrainGameScreenMode
-0x00415D40,192,gamestr.obj,game,todo,void __cdecl SafetyPupSays(class cAnsiStr *)
-0x00415E00,192,gamestr.obj,game,todo,GameStringsCreate
+0x00415D40,192,gamestr.obj,game,reconstructed,void __cdecl SafetyPupSays(class cAnsiStr *)
+0x00415E00,192,gamestr.obj,game,reconstructed,GameStringsCreate
 0x00415EC0,16,gamestr.obj,game,todo,private: virtual struct tHashSetKey__* __thiscall cStrPropTable::GetKey(struct tHashSetNode__*) const
 0x00415ED0,32,gamestr.obj,game,todo,protected: virtual long __stdcall cGameStrings::Init(void)
 0x00415EF0,48,gamestr.obj,game,todo,protected: virtual long __stdcall cGameStrings::End(void)
-0x00415F20,288,gamestr.obj,game,todo,"public: virtual class cAnsiStr __stdcall cGameStrings::FetchString(char const *, char const *, char const *, char const *)"
-0x00416040,272,gamestr.obj,game,todo,"public: virtual long __stdcall cGameStrings::RegisterProp(char const *, struct IStringProperty *)"
-0x00416150,800,gamestr.obj,game,todo,"public: virtual class cAnsiStr __stdcall cGameStrings::FetchObjString(int, char const *)"
+0x00415F20,288,gamestr.obj,game,reconstructed,"public: virtual class cAnsiStr __stdcall cGameStrings::FetchString(char const *, char const *, char const *, char const *)"
+0x00416040,272,gamestr.obj,game,reconstructed,"public: virtual long __stdcall cGameStrings::RegisterProp(char const *, struct IStringProperty *)"
+0x00416150,800,gamestr.obj,game,reconstructed,"public: virtual class cAnsiStr __stdcall cGameStrings::FetchObjString(int, char const *)"
 0x00416470,928,gamestr.obj,game,todo,public: virtual long __stdcall cGameStrings::DumpProp(char const *)
 0x00416810,16,gamestr.obj,game,todo,public: __thiscall cAnsiStr::~cAnsiStr(void)
-0x00416820,336,gamestr.obj,game,todo,"protected: void __thiscall cGameStrings::ParsePropString(char const *, class cAnsiStr *, class cAnsiStr *)"
+0x00416820,336,gamestr.obj,game,reconstructed,"protected: void __thiscall cGameStrings::ParsePropString(char const *, class cAnsiStr *, class cAnsiStr *)"
 0x00416970,944,gamestr.obj,game,todo,public: virtual long __stdcall cGameStrings::LoadProp(char const *)
 0x00416D20,1056,gamestr.obj,game,todo,public: virtual long __stdcall cGameStrings::StripProp(char const *)
 0x00417140,704,gamestr.obj,game,todo,public: virtual long __stdcall cGameStrings::ModernizeProp(char const *)
@@ -4732,7 +4732,7 @@ address,size,module,category,status,name
 0x004BD120,16,keysys.obj,game,todo,[thunk]: public: virtual void * __thiscall cKeySys::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x004BD180,64,lockprop.obj,game,todo,KeyWorksOnLock
 0x004BD1C0,160,lockprop.obj,game,todo,FindUsefulKey
-0x004BD260,256,lockprop.obj,game,todo,int __cdecl KeyInfoInit(void)
+0x004BD260,256,lockprop.obj,game,partial,int __cdecl KeyInfoInit(void)
 0x004BD360,16,lockprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cKeyInfoProperty::DescribeType(void) const
 0x004BD370,0,lockprop.obj,game,todo,public: virtual void * __thiscall cKeyInfoProperty::`vector deleting dtor'(unsigned int)
 0x004BD370,160,lockprop.obj,game,todo,public: virtual void * __thiscall cKeyInfoProperty::`scalar deleting dtor'(unsigned int)
@@ -5074,8 +5074,8 @@ address,size,module,category,status,name
 0x004C89A0,128,bodscrpt.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysBodyMsg(void)
 0x004C8A60,16,bodscrpt.obj,game,todo,public: virtual char const * __thiscall sBodyMsg::GetName(void)
 0x004C8A70,96,bodscrpt.obj,game,todo,public: virtual int __thiscall sBodyMsg::Persistence(void)
-0x004C8B50,128,datascrs.obj,game,todo,"private: virtual class cScrStr __stdcall cDataSrv::GetString(char const *, char const *, char const *, char const *)"
-0x004C8BD0,112,datascrs.obj,game,todo,"private: virtual class cScrStr __stdcall cDataSrv::GetObjString(int, char const *)"
+0x004C8B50,128,datascrs.obj,game,reconstructed,"private: virtual class cScrStr __stdcall cDataSrv::GetString(char const *, char const *, char const *, char const *)"
+0x004C8BD0,112,datascrs.obj,game,reconstructed,"private: virtual class cScrStr __stdcall cDataSrv::GetObjString(int, char const *)"
 0x004C8C40,48,datascrs.obj,game,reconstructed,"private: virtual int __stdcall cDataSrv::RandInt(int, int)"
 0x004C8C70,16,datascrs.obj,game,reconstructed,private: virtual int __stdcall cDataSrv::DirectRand(void)
 0x004C8C80,32,datascrs.obj,game,reconstructed,private: virtual float __stdcall cDataSrv::RandFlt0to1(void)
@@ -5113,8 +5113,8 @@ address,size,module,category,status,name
 0x004C9860,32,engscrpt.obj,game,todo,public: virtual void * __thiscall cDebugScrSrv::`scalar deleting dtor'(unsigned int)
 0x004C98F0,96,engscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDebugScriptService, &struct _GUID const IID_IDebugScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004C99A0,128,linkscpt.obj,game,reconstructed,public: __thiscall linkkind::linkkind(char const *)
-0x004C9A20,400,linkscpt.obj,game,todo,public: class cMultiParm __thiscall link::GetData(char const *) const
-0x004C9BB0,512,linkscpt.obj,game,todo,"public: void __thiscall link::SetData(char const *, class cMultiParm const &)"
+0x004C9A20,400,linkscpt.obj,game,reconstructed,public: class cMultiParm __thiscall link::GetData(char const *) const
+0x004C9BB0,512,linkscpt.obj,game,reconstructed,"public: void __thiscall link::SetData(char const *, class cMultiParm const &)"
 0x004C9DB0,48,linkscpt.obj,game,reconstructed,"private: virtual class link __stdcall cLinkSrv::Create(class linkkind, class object, class object)"
 0x004C9DE0,32,linkscpt.obj,game,reconstructed,private: virtual long __stdcall cLinkSrv::Destroy(class link)
 0x004C9E00,80,linkscpt.obj,game,reconstructed,"private: virtual struct true_bool __stdcall cLinkSrv::AnyExist(class linkkind, class object, class object)"
@@ -5131,8 +5131,8 @@ address,size,module,category,status,name
 0x004CA7A0,32,linkscpt.obj,game,reconstructed,private: virtual long __stdcall cLinkToolsSrv::LinkKindNamed(char const *)
 0x004CA7C0,112,linkscpt.obj,game,reconstructed,private: virtual class cScrStr __stdcall cLinkToolsSrv::LinkKindName(long)
 0x004CA830,32,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkToolsSrv::LinkGet(long, struct sLink &)"
-0x004CA850,48,linkscpt.obj,game,todo,"private: virtual class cMultiParm __stdcall cLinkToolsSrv::LinkGetData(long, char const *)"
-0x004CA880,64,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkToolsSrv::LinkSetData(long, char const *, class cMultiParm const &)"
+0x004CA850,48,linkscpt.obj,game,reconstructed,"private: virtual class cMultiParm __stdcall cLinkToolsSrv::LinkGetData(long, char const *)"
+0x004CA880,64,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkToolsSrv::LinkSetData(long, char const *, class cMultiParm const &)"
 0x004CA8C0,0,linkscpt.obj,game,todo,public: virtual void * __thiscall cLinkToolsSrv::`vector deleting dtor'(unsigned int)
 0x004CA8C0,32,linkscpt.obj,game,todo,public: virtual void * __thiscall cLinkToolsSrv::`scalar deleting dtor'(unsigned int)
 0x004CA950,96,linkscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct ILinkScriptService, &struct _GUID const IID_ILinkScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
@@ -5172,13 +5172,13 @@ address,size,module,category,status,name
 0x004CB5F0,0,objscrpt.obj,game,todo,public: virtual void * __thiscall cObjectSrv::`vector deleting dtor'(unsigned int)
 0x004CB5F0,32,objscrpt.obj,game,todo,public: virtual void * __thiscall cObjectSrv::`scalar deleting dtor'(unsigned int)
 0x004CB680,96,objscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IObjectScriptService, &struct _GUID const IID_IObjectScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x004CB770,1088,propscpt.obj,game,todo,"public: virtual class cMultiParm __stdcall cPropertySrv::Get(class object, char const *, char const *)"
+0x004CB770,1088,propscpt.obj,game,reconstructed,"public: virtual class cMultiParm __stdcall cPropertySrv::Get(class object, char const *, char const *)"
 0x004CBBB0,32,propscpt.obj,game,todo,public: __thiscall cMultiParm::cMultiParm(int)
 0x004CBBD0,80,propscpt.obj,game,todo,public: __thiscall cMultiParm::cMultiParm(char const *)
 0x004CBC20,160,propscpt.obj,game,todo,public: class cMultiParm const & __thiscall cMultiParm::operator=(class cMultiParm const &)
 0x004CBCC0,80,propscpt.obj,game,todo,"public: int __thiscall cPropertySrv::get_prop_donor(struct IProperty *, int)"
-0x004CBD10,48,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, class cMultiParm const &)"
-0x004CBD40,976,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, char const *, class cMultiParm const &)"
+0x004CBD10,48,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, class cMultiParm const &)"
+0x004CBD40,976,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, char const *, class cMultiParm const &)"
 0x004CC110,96,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Add(class object, char const *)"
 0x004CC170,96,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Remove(class object, char const *)"
 0x004CC1D0,96,propscpt.obj,game,reconstructed,"public: virtual int __stdcall cPropertySrv::Possessed(class object, char const *)"
@@ -5201,9 +5201,9 @@ address,size,module,category,status,name
 0x004CC810,96,quesscpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysQuestMsg(void)
 0x004CC8B0,16,quesscpt.obj,game,reconstructed,public: virtual char const * __thiscall sQuestMsg::GetName(void)
 0x004CC8C0,96,quesscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IQuestScriptService, &struct _GUID const IID_IQuestScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x004CC970,560,sdesparm.obj,game,todo,"class cMultiParm __cdecl GetParmFromField(struct sFieldDesc const *, void *)"
-0x004CCBA0,512,sdesparm.obj,game,todo,"void __cdecl SetFieldFromParm(struct sFieldDesc const *, void *, class cMultiParm const &)"
-0x004CCDA0,80,sdesparm.obj,game,todo,"void __cdecl FillStructFromParams(struct sStructDesc const *, void *, class cMultiParm **, int)"
+0x004CC970,560,sdesparm.obj,game,reconstructed,"class cMultiParm __cdecl GetParmFromField(struct sFieldDesc const *, void *)"
+0x004CCBA0,512,sdesparm.obj,game,reconstructed,"void __cdecl SetFieldFromParm(struct sFieldDesc const *, void *, class cMultiParm const &)"
+0x004CCDA0,80,sdesparm.obj,game,reconstructed,"void __cdecl FillStructFromParams(struct sStructDesc const *, void *, class cMultiParm **, int)"
 0x004CCED0,32,sndscrpt.obj,game,todo,ScriptSoundInit
 0x004CCEF0,192,sndscrpt.obj,game,todo,ScriptSoundSave
 0x004CCFB0,848,sndscrpt.obj,game,todo,int __cdecl SndScriptRestartSavedSounds(class cSoundRecord *)
@@ -13537,35 +13537,35 @@ address,size,module,category,status,name
 0x00633CD0,144,refsys.obj,game,todo,ObjDelRefsOfSystem
 0x00633D60,64,refsys.obj,game,todo,ObjDelRefs
 0x00633DA0,192,refsys.obj,game,todo,ObjUpdateLocs
-0x00633E60,32,sdestool.obj,tech,todo,private: virtual long __stdcall cSdescTools::cComplexAggregateControl::End(void)
-0x00633E80,96,sdestool.obj,tech,todo,private: virtual unsigned long __stdcall cSdescTools::cComplexAggregateControl::Release(void)
-0x00633EE0,256,sdestool.obj,tech,todo,public: __thiscall cSdescTools::cSdescTools(struct IUnknown *)
-0x00633FE0,32,sdestool.obj,tech,todo,"public: virtual struct sFieldDesc const * __stdcall cSdescTools::GetFieldNamed(struct sStructDesc const *, char const *)"
-0x00634000,48,sdestool.obj,tech,todo,"public: virtual long __stdcall cSdescTools::ParseField(struct sFieldDesc const *, char const *, void *)"
-0x00634030,112,sdestool.obj,tech,todo,"public: virtual long __stdcall cSdescTools::UnparseField(struct sFieldDesc const *, void const *, char *, int)"
-0x006340A0,48,sdestool.obj,tech,todo,"public: virtual long __stdcall cSdescTools::SetIntegral(struct sFieldDesc const *, long, void *)"
-0x006340D0,64,sdestool.obj,tech,todo,"public: virtual long __stdcall cSdescTools::GetIntegral(struct sFieldDesc const *, void const *, long *)"
-0x00634110,16,sdestool.obj,tech,todo,public: virtual int __stdcall cSdescTools::IsSimple(struct sStructDesc const *)
+0x00633E60,32,sdestool.obj,tech,reconstructed,private: virtual long __stdcall cSdescTools::cComplexAggregateControl::End(void)
+0x00633E80,96,sdestool.obj,tech,reconstructed,private: virtual unsigned long __stdcall cSdescTools::cComplexAggregateControl::Release(void)
+0x00633EE0,256,sdestool.obj,tech,reconstructed,public: __thiscall cSdescTools::cSdescTools(struct IUnknown *)
+0x00633FE0,32,sdestool.obj,tech,reconstructed,"public: virtual struct sFieldDesc const * __stdcall cSdescTools::GetFieldNamed(struct sStructDesc const *, char const *)"
+0x00634000,48,sdestool.obj,tech,reconstructed,"public: virtual long __stdcall cSdescTools::ParseField(struct sFieldDesc const *, char const *, void *)"
+0x00634030,112,sdestool.obj,tech,reconstructed,"public: virtual long __stdcall cSdescTools::UnparseField(struct sFieldDesc const *, void const *, char *, int)"
+0x006340A0,48,sdestool.obj,tech,reconstructed,"public: virtual long __stdcall cSdescTools::SetIntegral(struct sFieldDesc const *, long, void *)"
+0x006340D0,64,sdestool.obj,tech,reconstructed,"public: virtual long __stdcall cSdescTools::GetIntegral(struct sFieldDesc const *, void const *, long *)"
+0x00634110,16,sdestool.obj,tech,reconstructed,public: virtual int __stdcall cSdescTools::IsSimple(struct sStructDesc const *)
 0x00634120,32,sdestool.obj,tech,todo,"public: virtual int __stdcall cSdescTools::ParseSimple(struct sStructDesc const *, char const *, void *)"
 0x00634140,96,sdestool.obj,tech,todo,"public: virtual int __stdcall cSdescTools::UnparseSimple(struct sStructDesc const *, void const *, char *, int)"
 0x006341A0,32,sdestool.obj,tech,todo,"public: virtual long __stdcall cSdescTools::Dump(struct sStructDesc const *, void const *)"
 0x006341C0,32,sdestool.obj,tech,todo,"public: virtual int __stdcall cSdescTools::ParseFull(struct sStructDesc const *, char const *, void *)"
 0x006341E0,32,sdestool.obj,tech,todo,"public: virtual int __stdcall cSdescTools::UnparseFull(struct sStructDesc const *, void const *, char *, int)"
-0x00634200,240,sdestool.obj,tech,todo,public: virtual struct sStructDesc const * __stdcall cSdescTools::Lookup(char const *)
-0x006342F0,640,sdestool.obj,tech,todo,public: virtual long __stdcall cSdescTools::Register(struct sStructDesc const *)
-0x00634570,160,sdestool.obj,tech,todo,public: virtual long __stdcall cSdescTools::ClearRegistry(void)
-0x00634610,48,sdestool.obj,tech,todo,SdescToolsCreate
+0x00634200,240,sdestool.obj,tech,reconstructed,public: virtual struct sStructDesc const * __stdcall cSdescTools::Lookup(char const *)
+0x006342F0,640,sdestool.obj,tech,reconstructed,public: virtual long __stdcall cSdescTools::Register(struct sStructDesc const *)
+0x00634570,160,sdestool.obj,tech,reconstructed,public: virtual long __stdcall cSdescTools::ClearRegistry(void)
+0x00634610,48,sdestool.obj,tech,reconstructed,SdescToolsCreate
 0x00634640,0,sdestool.obj,tech,todo,"public: virtual void * __thiscall cHashTable<char const *, struct sStructDesc const *, class cHashFunctions>::`vector deleting dtor'(unsigned int)"
 0x00634640,64,sdestool.obj,tech,todo,"public: virtual void * __thiscall cHashTable<char const *, struct sStructDesc const *, class cHashFunctions>::`scalar deleting dtor'(unsigned int)"
 0x00634680,656,sdestool.obj,tech,todo,"public: short __thiscall cHashTable<char const *, struct sStructDesc const *, class cHashFunctions>::Insert(char const *const &, struct sStructDesc const *const &)"
 0x00634910,512,sdestool.obj,tech,todo,"protected: short __thiscall cHashTable<char const *, struct sStructDesc const *, class cHashFunctions>::Grow(int)"
-0x00634B10,80,sdesc.obj,tech,todo,StructDescFindField
-0x00634B60,112,sdesc.obj,tech,todo,sd_cast_to_long
-0x00634BD0,2416,sdesc.obj,tech,todo,sd_stuff_from_long
-0x00635540,80,sdesc.obj,tech,todo,StructFieldToString
-0x00635590,80,sdesc.obj,tech,todo,StructStringToField
+0x00634B10,80,sdesc.obj,tech,reconstructed,StructDescFindField
+0x00634B60,112,sdesc.obj,tech,reconstructed,sd_cast_to_long
+0x00634BD0,2416,sdesc.obj,tech,reconstructed,sd_stuff_from_long
+0x00635540,80,sdesc.obj,tech,reconstructed,StructFieldToString
+0x00635590,80,sdesc.obj,tech,reconstructed,StructStringToField
 0x006355E0,160,sdesc.obj,tech,todo,StructDumpStruct
-0x00635680,16,sdesc.obj,tech,todo,StructDescIsSimple
+0x00635680,16,sdesc.obj,tech,reconstructed,StructDescIsSimple
 0x00635690,96,sdesc.obj,tech,todo,StructToSimpleString
 0x006356F0,64,sdesc.obj,tech,todo,StructFromSimpleString
 0x00635730,592,sdesc.obj,tech,todo,StructToFullString
@@ -14015,18 +14015,18 @@ address,size,module,category,status,name
 0x00647E90,0,resstr.obj,tech,todo,public: virtual void * __thiscall cStringResIndexHash::`vector deleting dtor'(unsigned int)
 0x00647E90,32,resstr.obj,tech,todo,public: virtual void * __thiscall cStringResIndexHash::`scalar deleting dtor'(unsigned int)
 0x00647EB0,32,resstr.obj,tech,todo,public: virtual __thiscall cStringResIndexHash::~cStringResIndexHash(void)
-0x00647ED0,80,resstr.obj,tech,todo,private: int __thiscall cStringResource::SkipLine(struct IStoreStream *)
-0x00647F20,208,resstr.obj,tech,todo,private: int __thiscall cStringResource::SkipWhitespace(struct IStoreStream *)
-0x00647FF0,240,resstr.obj,tech,todo,"private: int __thiscall cStringResource::GetStrName(struct IStoreStream *, char *)"
+0x00647ED0,80,resstr.obj,tech,reconstructed,private: int __thiscall cStringResource::SkipLine(struct IStoreStream *)
+0x00647F20,208,resstr.obj,tech,reconstructed,private: int __thiscall cStringResource::SkipWhitespace(struct IStoreStream *)
+0x00647FF0,240,resstr.obj,tech,reconstructed,"private: int __thiscall cStringResource::GetStrName(struct IStoreStream *, char *)"
 0x006480E0,528,resstr.obj,tech,todo,"public: __thiscall cStringResource::cStringResource(struct IStore *, char const *, struct IResType *)"
 0x006482F0,0,resstr.obj,tech,todo,public: virtual void * __thiscall cStringResource::`vector deleting dtor'(unsigned int)
 0x006482F0,176,resstr.obj,tech,todo,public: virtual void * __thiscall cStringResource::`scalar deleting dtor'(unsigned int)
-0x006483A0,1200,resstr.obj,tech,todo,"public: virtual void * __stdcall cStringResource::LoadData(unsigned long *, unsigned long *, struct IResMemOverride *)"
+0x006483A0,1200,resstr.obj,tech,reconstructed,"public: virtual void * __stdcall cStringResource::LoadData(unsigned long *, unsigned long *, struct IResMemOverride *)"
 0x00648850,64,resstr.obj,tech,todo,"public: virtual int __stdcall cStringResource::FreeData(void *, unsigned long, struct IResMemOverride *)"
 0x00648890,16,resstr.obj,tech,todo,public: virtual void __stdcall cStringResource::StringPreload(char const *)
-0x006488A0,160,resstr.obj,tech,todo,public: virtual char * __stdcall cStringResource::StringLock(char const *)
-0x00648940,16,resstr.obj,tech,todo,public: virtual void __stdcall cStringResource::StringUnlock(char const *)
-0x00648950,80,resstr.obj,tech,todo,"public: virtual int __stdcall cStringResource::StringExtract(char const *, char *, int)"
+0x006488A0,160,resstr.obj,tech,reconstructed,public: virtual char * __stdcall cStringResource::StringLock(char const *)
+0x00648940,16,resstr.obj,tech,reconstructed,public: virtual void __stdcall cStringResource::StringUnlock(char const *)
+0x00648950,80,resstr.obj,tech,reconstructed,"public: virtual int __stdcall cStringResource::StringExtract(char const *, char *, int)"
 0x006489A0,16,resstr.obj,tech,todo,"public: virtual unsigned long __stdcall cResourceBase<struct IStringRes, &struct _GUID const IID_IStringRes>::AddRef(void)"
 0x006489B0,240,resstr.obj,tech,todo,"public: virtual long __stdcall cResourceBase<struct IStringRes, &struct _GUID const IID_IStringRes>::QueryInterface(struct _GUID const &, void **)"
 0x00648AA0,32,resstr.obj,tech,todo,"public: virtual char const * __stdcall cResourceBase<struct IStringRes, &struct _GUID const IID_IStringRes>::GetName(void)"

@@ -34,6 +34,7 @@
 #include "movie.h"
 #include "PortDebug.h"
 #include "questapi.h"
+#include "resstr.h"
 #include "storezip.h"
 #include "thief_platform.h"
 #include "UnportedGame.h"
@@ -206,6 +207,91 @@ int StandInStringFetch(const char *table, const char *key, char *value, int size
         return TRUE;
     }
     return FALSE;
+}
+
+// The string resources bound so far ("relpath/TABLE"), and the archives
+// they come from, open for the next binds.
+struct sStandInStringRes {
+    char key[48];
+    cStringResource *res;
+};
+
+struct sStandInArchive {
+    char name[32];
+    cZipStorage *zip;
+};
+
+static IStoreStream *OpenLanguageStream(cZipStorage *zip, const char *name)
+{
+    char lang[32];
+    IStore *sub;
+    IStoreStream *stream = NULL;
+    int n;
+
+    if (config_get_raw("language", lang, sizeof(lang))) {
+        lang[sizeof(lang) - 1] = '\0';
+        for (n = (int)strlen(lang); n > 0 && isspace((uchar)lang[n - 1]); --n)
+            lang[n - 1] = '\0';
+        if (lang[0] != '\0' && (sub = zip->GetSubstorage(lang, FALSE)) != NULL) {
+            stream = sub->OpenStream(name, 0);
+            sub->Release();
+        }
+    }
+    if (stream == NULL)
+        stream = zip->OpenStream(name, 0);
+    return stream;
+}
+
+cStringResource *StandInBindStringRes(const char *table, const char *relpath)
+{
+    static sStandInStringRes s_Res[24];
+    static sStandInArchive s_Archives[4];
+    static int s_nRes, s_nArchives;
+    char key[48], name[24], crf[32];
+    cZipStorage *zip = NULL;
+    IStoreStream *stream;
+    cStringResource *res = NULL;
+    unsigned i;
+    int n;
+
+    if (table == NULL || relpath == NULL)
+        return NULL;
+    for (i = 0; table[i] != '\0' && i < sizeof(name) - 5; ++i)
+        name[i] = (char)toupper((uchar)table[i]);
+    strcpy(name + i, ".STR");
+    snprintf(key, sizeof(key), "%s/%s", relpath, name);
+    for (n = 0; n < s_nRes; ++n)
+        if (strcasecmp(s_Res[n].key, key) == 0)
+            return s_Res[n].res;
+    snprintf(crf, sizeof(crf), "%s.crf", relpath);
+    for (n = 0; n < s_nArchives; ++n)
+        if (strcasecmp(s_Archives[n].name, crf) == 0)
+            break;
+    if (n < s_nArchives) {
+        zip = s_Archives[n].zip;
+    } else if (s_nArchives < (int)(sizeof(s_Archives) / sizeof(s_Archives[0]))) {
+        zip = StandInOpenArchive(crf);
+        strcpy(s_Archives[s_nArchives].name, crf);
+        s_Archives[s_nArchives++].zip = zip;
+    }
+    if (zip != NULL && (stream = OpenLanguageStream(zip, name)) != NULL) {
+        res = new cStringResource;
+        if (!res->Load(stream)) {
+            delete res;
+            res = NULL;
+        }
+        stream->Close();
+        stream->Release();
+    }
+    if (res != NULL)
+        ThiefLog("strings: %s, %d strings", key, res->Count());
+    else
+        ThiefLogAlways("strings: %s not found", key);
+    if (s_nRes < (int)(sizeof(s_Res) / sizeof(s_Res[0]))) {
+        strcpy(s_Res[s_nRes].key, key);
+        s_Res[s_nRes++].res = res;
+    }
+    return res;
 }
 
 // ---------------------------------------------------------------- new game

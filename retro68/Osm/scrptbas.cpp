@@ -25,6 +25,21 @@ IQuestScriptService *g_pQuestSrv;
 IDebugScriptService *g_pDebugSrv;
 IPropertyScriptService *g_pPropertySrv;
 
+// miss01.osm 0x100475E0 (link::To)
+object ScrLinkTo(const linkref &l)
+{
+    sLink link;
+
+    g_pLinkToolsSrv->LinkGet(l, link);
+    return object(link.dest);
+}
+
+// miss01.osm 0x10049B20 (link::GetData)
+cMultiParm ScrLinkGetData(const linkref &l, const char *pszField)
+{
+    return g_pLinkToolsSrv->LinkGetData(l, pszField);
+}
+
 // ---------------------------------------------------------------------
 // The message map (cScript::gm_MsgMap) and the classes that have theirs
 // (cScript::gm_Mapped).

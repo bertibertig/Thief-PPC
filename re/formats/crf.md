@@ -19,4 +19,4 @@ resource sets).
 Mixed: small or incompressible members are stored, the rest Deflate.
 
 `snd.crf` is stored so the engine can stream from it; the port reads it
-in place (no unpacking on the Mac). Open: `.bin` models, `.mc`/`.mi` motions, `.str` strings, `.fon` fonts.
+in place (no unpacking on the Mac). Open: `.bin` models, `.mc`/`.mi` motions, `.fon` fonts. `.str` strings: `str.md`.

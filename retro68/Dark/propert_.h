@@ -16,6 +16,7 @@
 
 #include "propimp.h"
 #include "propman.h"
+#include "propstor.h"
 #include "appagg.h"
 
 // Dromed.exe 0x007E0CE0: the property manager the constructors register
@@ -35,12 +36,19 @@ public:
     // e.g. Dromed.exe 0x004F84A0
     virtual ~cProperty() { PropertyManager()->DelProperty(this); }
 
-    // e.g. Dromed.exe 0x00419550
+    // e.g. Dromed.exe 0x00419550: also the store (1.37 hands out a
+    // delegating store at +0xAC whose references are the property's; the
+    // port hands out the store itself, as cInvStringProp does).
     virtual HRESULT QueryInterface(REFIID id, void **ppObject)
     {
         if (IsEqualGUID(id, IID)) {
             *ppObject = (IFACE *)this;
             AddRef();
+            return S_OK;
+        }
+        if (IsEqualGUID(id, &IID_IPropertyStore) && m_pStore != NULL) {
+            *ppObject = m_pStore;
+            m_pStore->AddRef();
             return S_OK;
         }
         return cStoredProperty::QI((IFACE *)this, id, ppObject);

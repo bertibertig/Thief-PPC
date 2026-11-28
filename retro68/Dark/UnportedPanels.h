@@ -8,6 +8,7 @@
 #ifndef UNPORTED_PANELS_H
 #define UNPORTED_PANELS_H
 
+class cStringResource;
 class cZipStorage;
 
 // The panels: pushed over the current mode (push TRUE) or in its place.
@@ -33,5 +34,11 @@ cZipStorage *StandInOpenArchive(const char *name);
 // The string resource system (strings.crf "<table>.str"): the quoted
 // value of "<key>:"; FALSE when there is none.
 int StandInStringFetch(const char *table, const char *key, char *value, int size);
+// The resource manager's Bind(table, "String", relpath) for the game
+// strings (gamestr.cpp): "<relpath>.crf" through resname_base, the
+// language's substorage first ("language" in the config), then the
+// archive's root; the table's .STR parsed once and kept. NULL when there
+// is none (also kept).
+cStringResource *StandInBindStringRes(const char *table, const char *relpath);
 
 #endif

@@ -1,13 +1,15 @@
 // Thief PPC: src\object\propface.cpp: the generic bool, int, float, label
 // and vector properties.
 //
-// Left out: PropertyInterfacesInit's struct descriptions (IStructDescTools
-// 0x0069A5C8, for the editor's property dialogs).
+// PropertyInterfacesInit registers the five types' structure
+// descriptions (one unnamed field each) with IStructDescTools; the
+// property script service finds them by the properties' type names.
 
 #include "propface.h"
 
 #include "dataops_.h"
 #include "propert_.h"
+#include "sdestool.h"
 
 // Dromed.exe 0x007E0CE0
 static IPropertyManager *pPropMan;
@@ -186,6 +188,25 @@ IVectorProperty *CreateVectorProperty(const sPropertyDesc *desc, ePropertyImpl i
 }
 
 // Dromed.exe 0x004F2610
+// Dromed.exe 0x006D41E8.. 0x006D43E8: the descriptions of BOOL, int,
+// float, Label and Vector.
+static sFieldDesc gBoolField = { "", kFieldTypeBool, sizeof(int), 0, kFieldFlagNone, 0, 0, 0, NULL };
+static sStructDesc gBoolDesc = { "BOOL", sizeof(int), kStructFlagNone, 1, &gBoolField };
+static sFieldDesc gIntField = { "", kFieldTypeInt, sizeof(int), 0, kFieldFlagNone, 0, 0, 0, NULL };
+static sStructDesc gIntDesc = { "int", sizeof(int), kStructFlagNone, 1, &gIntField };
+static sFieldDesc gFloatField = { "", kFieldTypeFloat, sizeof(float), 0, kFieldFlagNone, 0, 0, 0, NULL };
+static sStructDesc gFloatDesc = { "float", sizeof(float), kStructFlagNone, 1, &gFloatField };
+static sFieldDesc gLabelField = { "", kFieldTypeString, sizeof(Label), 0, kFieldFlagNone, 0, 0, 0, NULL };
+static sStructDesc gLabelDesc = { "Label", sizeof(Label), kStructFlagNone, 1, &gLabelField };
+static sFieldDesc gVectorField = { "", kFieldTypeVector, sizeof(mxs_vector), 0, kFieldFlagNone, 0, 0, 0, NULL };
+static sStructDesc gVectorDesc = { "Vector", sizeof(mxs_vector), kStructFlagNone, 1, &gVectorField };
+
+// Dromed.exe 0x004F2610 (objloop's application init)
 void PropertyInterfacesInit()
 {
+    StructDescRegister(&gBoolDesc);
+    StructDescRegister(&gIntDesc);
+    StructDescRegister(&gFloatDesc);
+    StructDescRegister(&gLabelDesc);
+    StructDescRegister(&gVectorDesc);
 }

@@ -2,13 +2,13 @@
 // the data script service (datascrs.h), a static service registered with
 // the script manager.
 //
-// Reconstructed: the random numbers (the game's Rand, 0..0x7FFF).
-// Not ported yet (logged no-ops returning "", no reconstructed script
-// calls them): GetString and GetObjString, which go through the game
-// strings (IGameStrings::FetchString / FetchObjString, gamestr.obj).
+// Reconstructed: the random numbers (the game's Rand, 0..0x7FFF) and the
+// game strings (GetString, GetObjString: IGameStrings, gamestr.cpp).
 
 #include "datascrs.h"
 
+#include "appagg.h"
+#include "gamestr.h"
 #include "rand.h"
 
 // LG's interface ID (0x00684F58 in 1.37).
@@ -16,18 +16,24 @@ DEFINE_LG_GUID(IID_IDataScriptService, 0x1A0);
 
 class cDataSrv : public cScriptServiceImplBase<IDataScriptService, &IID_IDataScriptService> {
 private:
-    // Dromed.exe 0x004C8B50 (not ported: IGameStrings)
-    virtual cScrStr GetString(const char *, const char *, const char *, const char *)
+    // Dromed.exe 0x004C8B50
+    virtual cScrStr GetString(const char *table, const char *name, const char *def, const char *relpath)
     {
-        SCRSRV_NOT_PORTED("Data.GetString");
-        return cScrStr();
+        IGameStrings *strings = AppGetObj(IGameStrings);
+        cScrStr result(strings->FetchString(table, name, def, relpath));
+
+        SafeRelease(strings);
+        return result;
     }
 
-    // Dromed.exe 0x004C8BD0 (not ported: IGameStrings)
-    virtual cScrStr GetObjString(ObjID, const char *)
+    // Dromed.exe 0x004C8BD0
+    virtual cScrStr GetObjString(ObjID obj, const char *table)
     {
-        SCRSRV_NOT_PORTED("Data.GetObjString");
-        return cScrStr();
+        IGameStrings *strings = AppGetObj(IGameStrings);
+        cScrStr result(strings->FetchObjString(obj, table));
+
+        SafeRelease(strings);
+        return result;
     }
 
     // Dromed.exe 0x004C8C70

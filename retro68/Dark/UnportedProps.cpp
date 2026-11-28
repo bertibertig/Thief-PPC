@@ -18,6 +18,12 @@
 // Transient, Immobile, the Diff* properties, Position, Scripts; the relation
 // PlayerFactory), the MetaProp relation, and
 // Firer's linked property (linkprop, with its first user).
+//
+// Types: the structure description a property or relation's data has
+// (kTypes; ScriptParams Label, KeyDst/KeySrc sKeyInfo, registered here as
+// lockprop's KeyInfoInit does) for the scripts' field access (sdesc).
+// GameName and GameDesc are registered with the game strings as
+// "objnames" and "objdescs" (namedesc's creators do this in 1.37).
 
 #include "UnportedProps.h"
 
@@ -29,7 +35,9 @@
 #include "propert_.h"
 #include "propman.h"
 #include "propstor.h"
+#include "gamestr.h"
 #include "relation.h"
+#include "sdestool.h"
 
 DEFINE_LG_GUID(IID_IUnportedBlockProperty, 0x31F);
 
@@ -411,7 +419,7 @@ static const sUnportedRelation kRelations[] = {
     { 0, { "SoundDescription", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
     { 0, { "ControlDevice", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
     { 0, { "Route", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
-    { 0, { "ScriptParams", 0x0, 0, 0 }, 16, 0x0, 0, NULL, 0xF }, // type unknown, layout raw, qcases assumed, desc not located
+    { 0x0077ED2C, { "ScriptParams", 0x0, 0, 0 }, 16, 0x0, 0, NULL, 0xF }, // drklinks' table (qcases 0x6 in 1.37)
     { 0, { "Owns", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
     { 0, { "Population", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
     { 0, { "Transmute", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed, desc not located
@@ -448,6 +456,43 @@ static const sUnportedRelation kRelations[] = {
     { 0x006AB418, { "ParticleAttachement", 0x0, 0, 0 }, 16, 0x2, 0, "4l", 0x6 },
 };
 
+// The type names (the structure descriptions' names) of the data the
+// scripts read and write by field (Property.Get/Set, LinkTools.LinkGetData/
+// LinkSetData); the other blocks are "Unported" (no description). From
+// 1.37: lockprop's KeyInfoInit (0x004BD260) makes KeySrc and KeyDst
+// cKeyInfoProperty (STANDARD_DESCRIBE_TYPE sKeyInfo); drklinks' table
+// (0x0077EC18) gives ScriptParams the data type "Label" (16 bytes).
+struct sUnportedType {
+    const char *name;
+    const char *type;
+};
+
+static const sUnportedType kTypes[] = {
+    { "KeyDst", "sKeyInfo" },
+    { "KeySrc", "sKeyInfo" },
+    { "ScriptParams", "Label" },
+};
+
+static const char *UnportedTypeName(const char *name)
+{
+    unsigned i;
+
+    for (i = 0; i < sizeof(kTypes) / sizeof(kTypes[0]); ++i) {
+        if (strcmp(kTypes[i].name, name) == 0)
+            return kTypes[i].type;
+    }
+    return NULL;
+}
+
+// Dromed.exe 0x006CA220 / 0x006CA2E0: sKeyInfo (4 bytes, packed in 1.37:
+// MasterBit +0, RegionMask +1, LockID +3), registered by KeyInfoInit.
+static sFieldDesc gKeyInfoFields[] = {
+    { "MasterBit", kFieldTypeBool, 1, 0, kFieldFlagNone, 0, 0, 0, NULL },
+    { "RegionMask", kFieldTypeBits, 2, 1, kFieldFlagUnsigned, 0, 0, 0, NULL },
+    { "LockID", kFieldTypeInt, 1, 3, kFieldFlagUnsigned, 0, 0, 0, NULL },
+};
+static sStructDesc gKeyInfoDesc = { "sKeyInfo", 4, kStructFlagNone, 3, gKeyInfoFields };
+
 enum {
     kNumProps = sizeof(kProps) / sizeof(kProps[0]),
     kNumRelations = sizeof(kRelations) / sizeof(kRelations[0])
@@ -483,10 +528,11 @@ typedef cGenericProperty<IUnportedBlockProperty, &IID_IUnportedBlockProperty, vo
 // sStructDesc-typed properties describe themselves).
 class cBlockProperty : public cBlockPropertyBase {
 public:
-    cBlockProperty(const sPropertyDesc *desc, IPropertyStore *store, ulong size) : cBlockPropertyBase(desc, store)
+    cBlockProperty(const sPropertyDesc *desc, IPropertyStore *store, ulong size, const char *type)
+        : cBlockPropertyBase(desc, store)
     {
         memset(&m_Type, 0, sizeof(m_Type));
-        strcpy(m_Type.type, "Unported");
+        strcpy(m_Type.type, type != NULL ? type : "Unported");
         m_Type.size = size;
     }
     virtual const sPropertyTypeDesc *DescribeType() { return &m_Type; }
@@ -503,7 +549,7 @@ static IProperty *MakeBlockProperty(const sUnportedProp *row)
 {
     IDataOps *ops = new cUnportedBlockOps(row->size, row->version, row->layout);
     IPropertyStore *store = CreateGenericPropertyStore(row->impl, ops);
-    cBlockProperty *prop = new cBlockProperty(&row->desc, store, row->size);
+    cBlockProperty *prop = new cBlockProperty(&row->desc, store, row->size, UnportedTypeName(row->desc.name));
 
     ops->Release();
     SafeRelease(store);
@@ -530,6 +576,24 @@ static IProperty *MakeProperty(const sUnportedProp *row)
     }
 }
 
+// The string property name as the object strings of table (IGameStrings).
+static void RegisterGameStringProp(IPropertyManager *propMan, const char *name, const char *table)
+{
+    IProperty *prop = propMan->GetPropertyNamed(name);
+    IStringProperty *strProp;
+    IGameStrings *strings;
+
+    if (prop != NULL && prop->QueryInterface(&IID_IStringProperty, (void **)&strProp) >= 0) {
+        strings = AppGetObj(IGameStrings);
+        if (strings != NULL) {
+            strings->RegisterProp(table, strProp);
+            strings->Release();
+        }
+        strProp->Release();
+    }
+    SafeRelease(prop);
+}
+
 void UnportedPropsInit(void)
 {
     IPropertyManager *propMan = AppGetObj(IPropertyManager);
@@ -539,6 +603,7 @@ void UnportedPropsInit(void)
     sRelationDataDesc ddesc;
     int i;
 
+    StructDescRegister(&gKeyInfoDesc); // lockprop's KeyInfoInit
     for (i = 0; i < kNumProps; ++i) {
         if (s_apProps[i] != NULL)
             continue;
@@ -560,7 +625,10 @@ void UnportedPropsInit(void)
         }
         SafeRelease(rel);
         memset(&ddesc, 0, sizeof(ddesc));
-        strcpy(ddesc.type, kRelations[i].size != 0 ? "Unported" : "None");
+        if (UnportedTypeName(kRelations[i].desc.name) != NULL)
+            strcpy(ddesc.type, UnportedTypeName(kRelations[i].desc.name));
+        else
+            strcpy(ddesc.type, kRelations[i].size != 0 ? "Unported" : "None");
         ddesc.size = kRelations[i].size;
         ddesc.flags = kRelations[i].dataFlags;
         ddesc.layout = kRelations[i].layout;
@@ -571,6 +639,8 @@ void UnportedPropsInit(void)
         s_apRelationOps[i] = ddesc.data_ops;
         s_apRelations[i] = CreateStandardRelation(&kRelations[i].desc, &ddesc, kRelations[i].qcases);
     }
+    RegisterGameStringProp(propMan, "GameName", "objnames"); // namedesc's CreateGameNameProperty
+    RegisterGameStringProp(propMan, "GameDesc", "objdescs"); // CreateDescriptionProperty
     linkMan->Release();
     propMan->Release();
 }

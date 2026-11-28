@@ -154,6 +154,11 @@ public:
         }
     }
     operator const char *() const;
+    // The script headers' comparisons: with a string the value as text,
+    // case-sensitive (miss01.osm 0x10021E30); with an int the value as
+    // an int (port: so that parm == 0 is not the string comparison).
+    int operator==(const char *s) const { return strcmp((const char *)*this, s) == 0; }
+    int operator==(int value) const { return (int)*this == value; }
     operator const mxs_vector &() const
     {
         if (type == kMT_Vector)

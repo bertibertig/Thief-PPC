@@ -56,6 +56,10 @@ none of the items below has been ticked by hand yet.
       facing the right way, and doesn't fall through the floor (d9aa873).
 - [ ] The view follows the player smoothly while walking, crouching and
       jumping; no jitter or lag of the camera (d9aa873).
+- [ ] Walking through the training's rooms (library, sparring area,
+      stream) causes no hitch or crash at the room borders (08bda65);
+      the door the DoorLocker locks behind the player stays shut once
+      doors exist (not committed yet).
 
 ## Renderers
 

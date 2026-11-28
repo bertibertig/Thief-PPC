@@ -70,6 +70,7 @@ set(THIEF_TECH_C_SOURCES
     Tech/dstruct/hash.c
     Tech/tagfile/vernum.c
     Tech/input/kbcntry.c
+    Tech/sdesc/sdesc.c
     Tech/timer/tmwin32.c
 )
 set(THIEF_TECH_CXX_SOURCES
@@ -107,6 +108,7 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/namedres/gif.cpp
     Tech/namedres/pathutil.cpp
     Tech/namedres/pcx.cpp
+    Tech/namedres/resstr.cpp
     Tech/namedres/storezip.cpp
     Tech/namedres/zipstrm.cpp
     Tech/script/multparm.cpp
@@ -117,6 +119,7 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/script/scrptmod.cpp
     Tech/script/scrptmsg.cpp
     Tech/script/smodinfo.cpp
+    Tech/sdesc/sdestool.cpp
     Tech/sndsrc/imaadpcm.cpp
     Tech/tagfile/tagfile.cpp
     Tech/input/kbasctab.cpp
@@ -230,12 +233,14 @@ set(THIEF_GAME_SOURCES
     Dark/rportal.cpp
     Dark/scrptprp.cpp
     Dark/scrptst.cpp
+    Dark/sdesparm.cpp
     Dark/simtime.cpp
     Dark/simstate.cpp
     Dark/simman.cpp
     Dark/simloop.cpp
     Dark/basemode.cpp
     Dark/gamemode.cpp
+    Dark/gamestr.cpp
     Dark/loopapp.cpp
     Dark/loopids.cpp
     Dark/physloop.cpp
@@ -308,6 +313,7 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/script"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sdesc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/tagfile"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/input"

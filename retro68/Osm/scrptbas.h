@@ -53,6 +53,14 @@ extern IDebugScriptService *g_pDebugSrv;
 extern IPropertyScriptService *g_pPropertySrv;
 
 class cScript;
+class linkref;
+
+// The script side of 1.37's class link (rel_h's linkscpt.h): the link's
+// destination through LinkTools.LinkGet (miss01.osm 0x100475E0,
+// link::To) and a field of its data through LinkTools.LinkGetData
+// (0x10049B20, link::GetData; NULL: the data's only field).
+object ScrLinkTo(const linkref &l);
+cMultiParm ScrLinkGetData(const linkref &l, const char *pszField = NULL);
 
 // A message's router: a member of the class, called with the message and
 // the reply.

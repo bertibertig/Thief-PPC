@@ -18,6 +18,7 @@
 #include "win32.h"
 
 #include "campaign.h"
+#include "gamestr.h"
 #include "cfgtool.h"
 #include "config.h"
 #include "drkinit.h"
@@ -101,6 +102,7 @@ void StandInCreateObjects(void)
     DonorCacheCreate();
     QuestDataCreate();
     SimManagerCreate();
+    GameStringsCreate();
     CampaignCreate();
     _CreateInputBinder(&IID_IInputBinder, &g_pInputBinder, aggregate);
     UnportedGameShellCreate();

@@ -5,12 +5,13 @@
 // (FUN_004C9A00 caches it in a static).
 //
 // Reconstructed: Create, Destroy, AnyExist, GetAll, GetOne, the
-// broadcast without link data; LinkKindNamed, LinkKindName, LinkGet.
-// Not ported yet (logged no-ops, no reconstructed script calls them):
-// the broadcast filtered by link data, LinkGetData/LinkSetData (both need
-// the relations' structure descriptions, sdesc), CreateMany/DestroyMany
-// (the object set parser), GetAllInherited/GetAllInheritedSingle (the
-// donor queries over links).
+// broadcast without link data; LinkKindNamed, LinkKindName, LinkGet,
+// LinkGetData/LinkSetData (1.37's link::GetData/SetData: a field of the
+// link's data by the structure description registered under the
+// relation's data type name). Not ported yet (logged no-ops, no
+// reconstructed script calls them): the broadcast filtered by link data,
+// CreateMany/DestroyMany (the object set parser),
+// GetAllInherited/GetAllInheritedSingle (the donor queries over links).
 
 #include "linkscpt.h"
 
@@ -18,6 +19,8 @@
 #include "linkman.h"
 #include "relation.h"
 #include "scrptapi.h"
+#include "sdesparm.h"
+#include "sdestool.h"
 
 // LG's interface IDs (0x00685110, 0x00685120 in 1.37).
 DEFINE_LG_GUID(IID_ILinkScriptService, 0xEE);
@@ -33,6 +36,95 @@ static ILinkManager *LinkMan()
     if (s_pLinkMan == NULL)
         s_pLinkMan = AppGetObj(ILinkManager);
     return s_pLinkMan;
+}
+
+// Dromed.exe 0x004C9B90: the structure description tools, looked up once.
+static IStructDescTools *SdescTools()
+{
+    static IStructDescTools *s_pTools;
+
+    if (s_pTools == NULL)
+        s_pTools = AppGetObj(IStructDescTools);
+    return s_pTools;
+}
+
+// The field named pszField of the description (case-insensitive), its
+// only one for NULL (a CriticalMsg when it has more); NULL and a
+// CriticalMsg when there is none of the name.
+static const sFieldDesc *LinkDataField(IRelation *rel, const sStructDesc *sdesc, const char *pszField, int lineMulti,
+                                       const char *multiFmt, int lineNone, const char *noneFmt)
+{
+    int i;
+
+    if (pszField == NULL) {
+        if (sdesc->nfields != 1)
+            CriticalMsg(LogFmt(multiFmt, rel->Describe()->name), kFile, lineMulti);
+        return &sdesc->fields[0];
+    }
+    for (i = 0; i < sdesc->nfields; ++i) {
+        if (strcasecmp(pszField, sdesc->fields[i].name) == 0)
+            return &sdesc->fields[i];
+    }
+    CriticalMsg(LogFmt(noneFmt, rel->Describe()->name, pszField), kFile, lineNone);
+    return NULL;
+}
+
+// Dromed.exe 0x004C9A20 (link::GetData): int 0 for a link without data
+// or a relation whose data type has no description (port: also for an
+// unknown field, after the CriticalMsg).
+static cMultiParm LinkDataGet(LinkID id, const char *pszField)
+{
+    IRelation *rel = LinkMan()->GetRelation(LINKID_RELATION(id));
+    const sStructDesc *sdesc;
+    const sFieldDesc *field;
+    cMultiParm result(0);
+    void *data;
+
+    data = rel->GetData(id);
+    if (data != NULL) {
+        sdesc = SdescTools()->Lookup(rel->DescribeData()->type);
+        if (sdesc != NULL) {
+            field = LinkDataField(rel, sdesc, pszField, 0x63, "%s links have more than one data field.", 0x6F,
+                                  "%s links have no data field named %s.");
+            if (field != NULL)
+                result = GetParmFromField(field, data);
+        }
+    }
+    SafeRelease(rel);
+    return result;
+}
+
+// Dromed.exe 0x004C9BB0 (link::SetData): the field into a copy of the
+// link's data (blank when it has none; port: zeroed), set on the link.
+static void LinkDataSet(LinkID id, const char *pszField, const cMultiParm &value)
+{
+    IRelation *rel = LinkMan()->GetRelation(LINKID_RELATION(id));
+    const sRelationDataDesc *ddesc = rel->DescribeData();
+    const sStructDesc *sdesc;
+    const sFieldDesc *field;
+    char *buf;
+    void *data;
+
+    sdesc = SdescTools()->Lookup(ddesc->type);
+    if (sdesc == NULL) {
+        CriticalMsg(LogFmt("%s links have unknown data type.", rel->Describe()->name), kFile, 0x87);
+        SafeRelease(rel);
+        return;
+    }
+    field = LinkDataField(rel, sdesc, pszField, 0x8A, "Relation %s has more than one data field.", 0x96,
+                          "%s links have no field named %s.");
+    if (field != NULL) {
+        buf = new char[ddesc->size];
+        data = rel->GetData(id);
+        if (data != NULL)
+            memcpy(buf, data, ddesc->size);
+        else
+            memset(buf, 0, ddesc->size);
+        SetFieldFromParm(field, buf, value);
+        rel->SetData(id, buf);
+        delete[] buf;
+    }
+    SafeRelease(rel);
 }
 
 // Dromed.exe 0x004C99A0: the relation's ID (the null relation's 0 and a
@@ -109,7 +201,8 @@ private:
         return S_OK;
     }
 
-    // Dromed.exe 0x004C9EE0 (not ported: the link data's sdesc)
+    // Dromed.exe 0x004C9EE0 (not ported yet: no reconstructed class
+    // broadcasts with link data)
     virtual HRESULT BroadcastOnAllLinks(const object &, const char *, linkkind, const cMultiParm &)
     {
         SCRSRV_NOT_PORTED("Link.BroadcastOnAllLinks (with link data)");
@@ -168,18 +261,14 @@ private:
     // Dromed.exe 0x004CA830: the link manager's Get result as is.
     virtual HRESULT LinkGet(long id, sLink &l) { return LinkMan()->Get(id, &l); }
 
-    // Dromed.exe 0x004CA850 (not ported: the relation's sdesc)
-    virtual cMultiParm LinkGetData(long, const char *)
-    {
-        SCRSRV_NOT_PORTED("LinkTools.LinkGetData");
-        return cMultiParm();
-    }
+    // Dromed.exe 0x004CA850
+    virtual cMultiParm LinkGetData(long id, const char *pszField) { return LinkDataGet(id, pszField); }
 
-    // Dromed.exe 0x004CA880 (not ported: the relation's sdesc)
-    virtual HRESULT LinkSetData(long, const char *, const cMultiParm &)
+    // Dromed.exe 0x004CA880: S_OK.
+    virtual HRESULT LinkSetData(long id, const char *pszField, const cMultiParm &value)
     {
-        SCRSRV_NOT_PORTED("LinkTools.LinkSetData");
-        return E_FAIL;
+        LinkDataSet(id, pszField, value);
+        return S_OK;
     }
 };
 

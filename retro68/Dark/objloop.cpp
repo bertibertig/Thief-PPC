@@ -2,8 +2,8 @@
 // client. Database messages go to IObjectSystem::DatabaseNotify, which
 // hands them to the property and link managers.
 //
-// Not reconstructed yet: in the application init and term the property
-// interfaces and the other object property modules (scale, model name
+// Not reconstructed yet: in the application init and term the other
+// object property modules (scale, model name
 // and number, collision, particles, lights, EOS; only objpos is here),
 // the physics ref resize on a map load, the animated lights' reset after
 // a load, and the frame's second part (0x00425860).
@@ -17,6 +17,7 @@
 #include "loopids.h"
 #include "loopmsg.h"
 #include "objpos.h"
+#include "propface.h"
 
 DEFINE_LG_GUID(LOOPID_ObjSys, 0x320);
 
@@ -52,6 +53,7 @@ static eLoopMessageResult ObjSysReceiveMessage(void *context, eLoopMessage messa
         ObjSysDatabaseMsg((const sDatabaseMsg *)data);
         break;
     case kMsgAppInit:
+        PropertyInterfacesInit(); // 0x00425808
         ObjPosInit();
         break;
     case kMsgAppTerm:
