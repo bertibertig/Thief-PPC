@@ -29,7 +29,7 @@ mkdir -p "$OUT/obj"
 
 INC=(-iquote "$P/Platform" -iquote "$P/third_party/zlib-1.1.3" -iquote "$P/third_party/indeo" -idirafter "$P/Platform/win32-include"
      -I "$P/Platform/rave-host")
-for d in "$P"/Tech/*/ "$P"/Dark/; do INC+=(-iquote "${d%/}"); done
+for d in "$P"/Tech/*/ "$P"/Dark/ "$P"/Osm/; do INC+=(-iquote "${d%/}"); done
 DEFS=(-DTHIEF_LANGUAGE_GERMAN=1 -DTHIEF_DEBUG_BUILD=1)
 CFLAGS=(-m32 -g -O0 -std=gnu99 -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -Wall -Wextra -Wno-unused-parameter)
 CXXFLAGS=(-m32 -g -O0 -std=gnu++98 -fshort-wchar -finput-charset=ISO-8859-1 -Wall -Wno-unused-parameter)
@@ -47,7 +47,7 @@ compile() { # compiler source flags...
     local cc=$1 src=$2 obj="$OUT/obj/$(echo "$2" | tr '/' '_').o"
     shift 2
     if [ ! -f "$obj" ] || [ "$P/$src" -nt "$obj" ] ||
-       [ -n "$(find "$P/Platform" "$P/Tech" "$P/Dark" -name '*.h' -newer "$obj" -print -quit)" ]; then
+       [ -n "$(find "$P/Platform" "$P/Tech" "$P/Dark" "$P/Osm" -name '*.h' -newer "$obj" -print -quit)" ]; then
         "$cc" "$@" "${DEFS[@]}" "${INC[@]}" -c "$P/$src" -o "$obj"
     fi
     OBJS+=("$obj")

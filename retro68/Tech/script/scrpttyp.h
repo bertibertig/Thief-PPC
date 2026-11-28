@@ -49,4 +49,26 @@ private:
     char *m_pszData;
 };
 
+// cScrVec: the script services' vector, an mxs_vector (12 bytes) with
+// constructors (scrpttyp.h in 1.37's script headers).
+class cScrVec : public mxs_vector {
+public:
+    cScrVec()
+    {
+        x = y = z = 0.0f;
+    }
+    cScrVec(float fx, float fy, float fz)
+    {
+        x = fx;
+        y = fy;
+        z = fz;
+    }
+    cScrVec(const mxs_vector &v)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+    }
+};
+
 #endif

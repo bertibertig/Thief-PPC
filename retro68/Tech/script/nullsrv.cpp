@@ -4,6 +4,8 @@
 
 #include "nullsrv.h"
 
+#include "thief_platform.h"
+
 // LG's interface ID 0xF2 (the port's GUID pattern, comtools.h).
 DEFINE_LG_GUID(IID_INullScriptService, 0xF2);
 
@@ -42,4 +44,13 @@ static sScrSrvRegData g_cNullScrSrvScrSrvRegData(&g_cNullScrSrvScriptService, &I
 
 void NullScriptServiceForceLink()
 {
+}
+
+// Port (scrptsrv.h): a not reconstructed service method, logged once.
+void ScrSrvNotPorted(const char *pszMethod, int *pLogged)
+{
+    if (*pLogged)
+        return;
+    *pLogged = 1;
+    ThiefLog("script service: %s is not ported yet", pszMethod);
 }

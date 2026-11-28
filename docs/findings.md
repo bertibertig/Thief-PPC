@@ -2043,8 +2043,8 @@ tree only for names.
   version 1); drkdiff `TurnOnObjects` (0x0058D2E0) "TurnOn"/"TurnOff"
   and `TellScripts` (0x0058D470) an sDiffScrMsg "Difficulty" (+0x38).
 - Training mission (miss1.mis): ScrModules names only `miss01`; dark.gam
-  has no ScrModules block, so the gen classes come through another way
-  (probably miss01.osm itself; to check in 3.4). 100 concrete objects
+  has no ScrModules block; the gen classes are compiled into miss01.osm
+  ("OSM framework and modules"). 100 concrete objects
   carry 149 scripts of 47 classes. SCRIPTSTATE is 8259 bytes with 25
   posted `sSchemaDoneMsg` (schema messages, step 7).
 - Port deviations: SaveLoad stops (E_FAIL) at a posted or timed message
@@ -2052,6 +2052,88 @@ tree only for names.
   every type registered); for miss1.mis the load now ends after 36
   bytes. ScriptStateLoad closes a block of another version (1.37 leaves
   it open). LoadModules NUL-terminates each 128-byte name.
+
+## OSM framework and modules (2026-11-28, critical path step 3.3/3.4)
+
+Confirmed in DromEd 1.37 and miss01.osm/gen.osm (decompiled and
+disassembled); the darkengine tree only for names. Function list:
+`re/symbols/osm_functions.csv`.
+
+- How the training gets its classes: only miss01.osm. The only callers
+  of `cScriptProp::AddModule` (0x0044BFE0) are the ScrModules load and
+  the editor's `script_load` command (static 0x0044C940, call at
+  0x0044C95F, file dialog 0x0044C990). The config has
+  `script_module_path` but no module list; dark.gam has no ScrModules
+  block; miss1.mis names only `miss01`. gen.osm is not loaded for the
+  training: miss01.osm compiles gen.scr in (its first 139 classes are
+  gen.osm's 139, same order), then miss01.scr, victory.scr and
+  evidence.scr (30 more; 169 in all). The string "thief\convict.osm"
+  in DromEd is only the CD check's file (`CheckForBigFile`, drkchkcd).
+- miss01.osm exports only `_ScriptModuleInit@20` (0x1003FB3B) and imports
+  nothing from other modules. The init gets the allocator's
+  IDebugMalloc, sets the module's `g_pScriptMan`, runs the CRT init
+  (static constructors: one `cScriptClassInstaller(name, base,
+  factory)` per class, 0x100033B0 → `cScriptModule::AddClass`
+  0x100033F0, and the service globals `Object`, `Link`, `Data`, ... =
+  `GetService(IID)`, released by `cXServiceReleaser` at unload), names
+  the module after the file (`SetName` 0x10001E40, 255 characters at
+  +0x10), keeps the print function and returns the module (+ TRUE).
+- cScriptModule (scrptbas.h): `cDynArray<sScrClassDesc>` +0x08 (module
+  name pointer, class, base, factory), the name +0x10. The class
+  iterator is an index in the caller's `tScrIter` (GetFirstClass
+  0x100019C0 NULL when empty, GetNextClass 0x10001A10, EndClassIter
+  0x10001A60 empty).
+- cScript (0x10 bytes: vtable, references, `self` +0x08, `m_time`
+  +0x0C). vtable: QI, AddRef, Release, GetClassName 0x0C,
+  ReceiveMessage 0x10, dtor 0x14, OnFinalRelease 0x18, OnMessage_ 0x1C,
+  OnBeginScript_ 0x20, OnEndScript_ 0x24, OnTimer_ 0x28, DoAddMsgMaps
+  0x2C. A factory (`MakeRootScript` 0x1004049E) news the class and
+  calls `Init` (0x10002150): when the class name is not in
+  `gm_Mapped` (case sensitive) it runs `DoAddMsgMaps` and adds a
+  strdup of the name. `AddMsgMapEntry` (0x10002400) keys the shared
+  `gm_MsgMap` by {GetClassName(), message}, a new 0x0C entry {class,
+  strdup(message), router} or the router replaced; the router is a
+  member function pointer. Hash 0x1002B090 = HashStringCaseless(message)
+  ^ HashString(class); IsEqual 0x1002B030 = strcmp(class) and
+  stricmp(message). `ReceiveMessage` (0x10002220): looks the message
+  up, sets m_time = msg->time, prints "Breaking: ..." and int3 for
+  kBreak or "Script %s on object %d getting %s." for kSpew, then the
+  router or OnMessage_, and returns 0. cScript maps BeginScript,
+  EndScript, Timer (0x100023B0).
+- cScr_EngineRootScript (engscrpt.h; ctor 0x100021B0, not registered in
+  any module) maps 29 engine messages (0x10002B30) to empty virtual
+  handlers 0x30..0xA0; cScr_RootScript ("RootScript", drkscrpt.h,
+  first class of both modules, base "EngineRootScript") adds Damage,
+  Slain, ReportMessage, Difficulty (0x100034F0, handlers 0xA4..0xB0).
+- JAccuse (gen.scr, base RootScript, OnSlain_ 0x10017CC0): with the
+  player = `Object.Named("Player")`, it accuses when the player is
+  CulpableFor itself, or the culprit (+0x38 of the 0x40-byte sSlayMsg)
+  is the player, or a non-zero culprit the player is CulpableFor; then
+  posts "J'Accuse" (three empty parms) from itself to the player.
+- Services (each a static cCTUnaggregated in DromEd; Init 0x0C, End
+  0x10, then): Object (vtable 0x006852D0, IID 0xDF), Link (0x00685130,
+  0xEE), LinkTools (0x006851C0, 0xEF), Data (0x00684F70, 0x1A0), Quest
+  (0x00685490, 0x152), Debug (0x006850C0, 0xD7), Property (0x006853C0,
+  0xDA; Add/Remove/CopyFrom return S_FALSE for object 0, E_FAIL for an
+  unknown property, else S_OK whatever the property returned).
+  Slot lists in the headers (`retro68/Dark/*scrpt*.h`, `datascrs.h`).
+- Darkengine tree vs. 1.37: the tree's gen.scr matches the class list
+  but 1.37's miss01.osm has gen built in, which the tree's makefiles do
+  not show; PartnerPortTrigger (one object of the training) is in
+  neither gen.osm nor miss01.osm of 1.37, so its script is missing in
+  the original too.
+- Port: `retro68/Osm/` (scrptbas, engrootscr, drkscrpt, gen, miss01).
+  Both modules are registered (`ScriptModuleRegister` "gen" and
+  "miss01") and share the class code; their tables list only the
+  reconstructed classes in 1.37's order. The services are taken with
+  the first loaded module and released with the last (1.37: per DLL).
+  Deviations: kBreak prints but does not break; the message map is
+  never freed (the engine's shutdown sends EndScript after the
+  program's statics are gone); service methods whose systems are not
+  ported log once ("script service: ... is not ported yet") and return
+  a neutral value; no reconstructed class calls one. Host run m3_11:
+  "the mission names 1 script modules, 1 loaded", 46 classes missing
+  (JAccuse x4 now made), JAccuse gets BeginScript and Sim at the start.
 
 ## Open questions
 

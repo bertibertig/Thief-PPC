@@ -139,11 +139,13 @@ set(THIEF_GAME_SOURCES
     Dark/bspsphr.cpp
     Dark/campaign.cpp
     Dark/dataops.cpp
+    Dark/datascrs.cpp
     Dark/dbfile.cpp
     Dark/dispatch.cpp
     Dark/donorq.cpp
     Dark/drkdiff.cpp
     Dark/engfeat.cpp
+    Dark/engscrpt.cpp
     Dark/fcytagdb.cpp
     Dark/filevar.cpp
     Dark/drk_bind.cpp
@@ -158,6 +160,7 @@ set(THIEF_GAME_SOURCES
     Dark/linkguid.cpp
     Dark/linkman.cpp
     Dark/linkqdb.cpp
+    Dark/linkscpt.cpp
     Dark/linkset.cpp
     Dark/linkstor.cpp
     Dark/litprop.cpp
@@ -176,6 +179,7 @@ set(THIEF_GAME_SOURCES
     Dark/objquery.cpp
     Dark/objremap.cpp
     Dark/objloop.cpp
+    Dark/objscrpt.cpp
     Dark/objsys.cpp
     Dark/phcontct.cpp
     Dark/phcore.cpp
@@ -202,6 +206,7 @@ set(THIEF_GAME_SOURCES
     Dark/propmix.cpp
     Dark/propnull.cpp
     Dark/propsave.cpp
+    Dark/propscpt.cpp
     Dark/propstor.cpp
     Dark/pt_clut.cpp
     Dark/ptdrawhw.cpp
@@ -267,6 +272,11 @@ set(THIEF_GAME_SOURCES
     Dark/wrcast.cpp
     Dark/wrfunc.cpp
     Dark/wrloop.cpp
+    Osm/drkscrpt.cpp
+    Osm/engrootscr.cpp
+    Osm/gen.cpp
+    Osm/miss01.cpp
+    Osm/scrptbas.cpp
 )
 
 # Quoted includes only for project headers (-iquote), so Mac headers never
@@ -274,6 +284,7 @@ set(THIEF_GAME_SOURCES
 set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Platform"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Dark"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Osm"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/appcore"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/entrywin"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/comtools"

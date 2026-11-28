@@ -62,4 +62,14 @@ private:
     ULONG m_nRefs;
 };
 
+// Port: a service method that is not reconstructed yet (its system is
+// missing) logs this once per method and returns a neutral value. No
+// reconstructed script class calls one.
+void ScrSrvNotPorted(const char *pszMethod, int *pLogged);
+#define SCRSRV_NOT_PORTED(method)                 \
+    do {                                          \
+        static int s_logged;                      \
+        ScrSrvNotPorted((method), &s_logged);     \
+    } while (0)
+
 #endif

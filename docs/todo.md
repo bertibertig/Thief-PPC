@@ -256,15 +256,59 @@ in the phase sections stay the detailed record.
               other ~30 features and its render client, the script
               reactions and editor commands. SCRIPTSTATE stops at the
               first `sSchemaDoneMsg` (unregistered until step 7). The
-              training names only the module `miss01`, none linked
-              yet (3.4). On the PowerBook m3_11, m3_12, m3_3 and m4_3
+              training names only the module `miss01` (linked in
+              since 3.4). On the PowerBook m3_11, m3_12, m3_3 and m4_3
               pass unchanged (benches 34/40/35 and 34/32 ms; database
               load 6.5 s). Findings: "Script system: the
               game's side".
        3. [ ] The services the training's classes call (object, link,
               property, data, quest, sound, …), each as its first class
-              needs it.
-       4. [ ] `gen.osm` classes, then `miss01.osm`; rooms.
+              needs it. Done 2026-11-28 (PowerBook: m3_11, m4_3 unchanged):
+              Object, Link, LinkTools, Data, Quest, Debug, Property as
+              static services in 1.37's slot order
+              (`retro68/Dark/objscrpt`, `linkscpt`, `datascrs`,
+              `quesscpt`, `engscrpt`, `propscpt`). Not ported (log once,
+              neutral result): Object.Teleport/*ToMany/RenderedThisFrame,
+              Link broadcast with data/CreateMany/DestroyMany/
+              GetAllInherited*, LinkTools.LinkGetData/SetData and
+              Property.Get/Set (sdesc), Data.GetString/GetObjString
+              (IGameStrings). Missing services: Sound, DarkUI, Locked,
+              Light, AnimLight, PGroup, Damage, Door, Physics, AI,
+              ActReact, Container.
+       4. [ ] `gen.osm` classes, then `miss01.osm`; rooms. Done
+              2026-11-28 (PowerBook: JAccuse gets BeginScript and Sim;
+              m3_11 and m4_3 unchanged, benches 34/32 ms): the OSM
+              framework (`retro68/Osm/`: cScript with the message map,
+              cScriptModule, EngineRootScript, RootScript) and the
+              modules "miss01" and "gen" registered, so the training's
+              AddModule("miss01") loads; JAccuse (x4) reconstructed.
+              Findings: "OSM framework and modules". Still missing,
+              with what blocks them:
+              - TrainingTest family (IntroTest, VisualStealthTest,
+                WorldFrobTest, HearingStealthTest, BasicInventoryTest,
+                TargetPracticeTest, DummySwordTest, PartnerSwordTest,
+                InventoryUseTest, ToolFrobTest, RopeTest, JumpingTest,
+                MantellingTest): DarkUI (text messages, key bindings;
+                step 8), Locked.IsLocked, Data.GetString.
+              - VOManager, LockSounds, LootSounds: Sound (step 7).
+              - RoomToEndMission, VictoryChecker, RoomReporter, MapPopUp
+                (+ DarkUI), DoorLocker, PartnerPortController: rooms.
+              - AIReporter, ResetableAI, SparringPartner, Detector,
+                CorpseFrobHack: AI (step 6).
+              - PhysReporter, CollisionStick, Corpsed: physics (step 4).
+              - Reporter: LinkTools.LinkGetData (ScriptParams data,
+                sdesc) and the frob messages.
+              - AnimLight, Extinguishable: Light/AnimLight services,
+                Property.Get/Set (sdesc), act/react.
+              - StdParticleGroup: PGroup. DamageRebound, TrapDestroy:
+                damage (step 5).
+              - StdDoor, DoorReporter, PracticeDummy: doors, Sound,
+                Locked.
+              - StdKey, Container, EatFood, CloneContactFrob, StdScroll:
+                frob, inventory, containers, the DarkUI book (step 5/8).
+              - arrow, sword: weapons and physics (step 5).
+              - PartnerPortTrigger: in no 1.37 module (missing in the
+                original too).
        Left from 2.2.3 meanwhile: the game shell and the screen manager
        need `dispdev` (Phase 3's startup tech libraries), the sim menu
        needs the ui/menu library, and the checkpoint needs the saves.

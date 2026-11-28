@@ -5076,10 +5076,10 @@ address,size,module,category,status,name
 0x004C8A70,96,bodscrpt.obj,game,todo,public: virtual int __thiscall sBodyMsg::Persistence(void)
 0x004C8B50,128,datascrs.obj,game,todo,"private: virtual class cScrStr __stdcall cDataSrv::GetString(char const *, char const *, char const *, char const *)"
 0x004C8BD0,112,datascrs.obj,game,todo,"private: virtual class cScrStr __stdcall cDataSrv::GetObjString(int, char const *)"
-0x004C8C40,48,datascrs.obj,game,todo,"private: virtual int __stdcall cDataSrv::RandInt(int, int)"
-0x004C8C70,16,datascrs.obj,game,todo,private: virtual int __stdcall cDataSrv::DirectRand(void)
-0x004C8C80,32,datascrs.obj,game,todo,private: virtual float __stdcall cDataSrv::RandFlt0to1(void)
-0x004C8CA0,80,datascrs.obj,game,todo,private: virtual float __stdcall cDataSrv::RandFltNeg1to1(void)
+0x004C8C40,48,datascrs.obj,game,reconstructed,"private: virtual int __stdcall cDataSrv::RandInt(int, int)"
+0x004C8C70,16,datascrs.obj,game,reconstructed,private: virtual int __stdcall cDataSrv::DirectRand(void)
+0x004C8C80,32,datascrs.obj,game,reconstructed,private: virtual float __stdcall cDataSrv::RandFlt0to1(void)
+0x004C8CA0,80,datascrs.obj,game,reconstructed,private: virtual float __stdcall cDataSrv::RandFltNeg1to1(void)
 0x004C8CF0,0,datascrs.obj,game,todo,public: virtual void * __thiscall cDataSrv::`vector deleting dtor'(unsigned int)
 0x004C8CF0,32,datascrs.obj,game,todo,public: virtual void * __thiscall cDataSrv::`scalar deleting dtor'(unsigned int)
 0x004C8D80,96,datascrs.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDataScriptService, &struct _GUID const IID_IDataScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
@@ -5106,31 +5106,31 @@ address,size,module,category,status,name
 0x004C9600,96,drscrpt.obj,game,todo,public: virtual int __thiscall sDoorMsg::Persistence(void)
 0x004C9660,96,drscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDoorScriptService, &struct _GUID const IID_IDoorScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004C96C0,32,drscrpt.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IDoorScriptService, &struct _GUID const IID_IDoorScriptService, 1>::Release(void)"
-0x004C9760,80,engscrpt.obj,game,todo,"public: virtual long __stdcall cDebugScrSrv::MPrint(class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &)"
-0x004C97B0,128,engscrpt.obj,game,todo,"public: virtual long __stdcall cDebugScrSrv::Command(class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &)"
-0x004C9830,48,engscrpt.obj,game,todo,public: virtual long __stdcall cDebugScrSrv::Break(void)
+0x004C9760,80,engscrpt.obj,game,reconstructed,"public: virtual long __stdcall cDebugScrSrv::MPrint(class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &)"
+0x004C97B0,128,engscrpt.obj,game,reconstructed,"public: virtual long __stdcall cDebugScrSrv::Command(class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &)"
+0x004C9830,48,engscrpt.obj,game,reconstructed,public: virtual long __stdcall cDebugScrSrv::Break(void)
 0x004C9860,0,engscrpt.obj,game,todo,public: virtual void * __thiscall cDebugScrSrv::`vector deleting dtor'(unsigned int)
 0x004C9860,32,engscrpt.obj,game,todo,public: virtual void * __thiscall cDebugScrSrv::`scalar deleting dtor'(unsigned int)
 0x004C98F0,96,engscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDebugScriptService, &struct _GUID const IID_IDebugScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x004C99A0,128,linkscpt.obj,game,todo,public: __thiscall linkkind::linkkind(char const *)
+0x004C99A0,128,linkscpt.obj,game,reconstructed,public: __thiscall linkkind::linkkind(char const *)
 0x004C9A20,400,linkscpt.obj,game,todo,public: class cMultiParm __thiscall link::GetData(char const *) const
 0x004C9BB0,512,linkscpt.obj,game,todo,"public: void __thiscall link::SetData(char const *, class cMultiParm const &)"
-0x004C9DB0,48,linkscpt.obj,game,todo,"private: virtual class link __stdcall cLinkSrv::Create(class linkkind, class object, class object)"
-0x004C9DE0,32,linkscpt.obj,game,todo,private: virtual long __stdcall cLinkSrv::Destroy(class link)
-0x004C9E00,80,linkscpt.obj,game,todo,"private: virtual struct true_bool __stdcall cLinkSrv::AnyExist(class linkkind, class object, class object)"
-0x004C9E50,64,linkscpt.obj,game,todo,"private: virtual class linkset __stdcall cLinkSrv::GetAll(class linkkind, class object, class object)"
-0x004C9E90,80,linkscpt.obj,game,todo,"private: virtual class link __stdcall cLinkSrv::GetOne(class linkkind, class object, class object)"
+0x004C9DB0,48,linkscpt.obj,game,reconstructed,"private: virtual class link __stdcall cLinkSrv::Create(class linkkind, class object, class object)"
+0x004C9DE0,32,linkscpt.obj,game,reconstructed,private: virtual long __stdcall cLinkSrv::Destroy(class link)
+0x004C9E00,80,linkscpt.obj,game,reconstructed,"private: virtual struct true_bool __stdcall cLinkSrv::AnyExist(class linkkind, class object, class object)"
+0x004C9E50,64,linkscpt.obj,game,reconstructed,"private: virtual class linkset __stdcall cLinkSrv::GetAll(class linkkind, class object, class object)"
+0x004C9E90,80,linkscpt.obj,game,reconstructed,"private: virtual class link __stdcall cLinkSrv::GetOne(class linkkind, class object, class object)"
 0x004C9EE0,672,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind, class cMultiParm const &)"
-0x004CA180,304,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind)"
+0x004CA180,304,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind)"
 0x004CA2B0,384,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::CreateMany(class linkkind, class cScrStr const &, class cScrStr const &)"
 0x004CA430,464,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::DestroyMany(class linkkind, class cScrStr const &, class cScrStr const &)"
 0x004CA600,96,linkscpt.obj,game,todo,"private: virtual class linkset __stdcall cLinkSrv::GetAllInherited(class linkkind, class object, class object)"
 0x004CA660,128,linkscpt.obj,game,todo,"private: virtual class linkset __stdcall cLinkSrv::GetAllInheritedSingle(class linkkind, class object, class object)"
 0x004CA6E0,0,linkscpt.obj,game,todo,public: virtual void * __thiscall cLinkSrv::`vector deleting dtor'(unsigned int)
 0x004CA6E0,32,linkscpt.obj,game,todo,public: virtual void * __thiscall cLinkSrv::`scalar deleting dtor'(unsigned int)
-0x004CA7A0,32,linkscpt.obj,game,todo,private: virtual long __stdcall cLinkToolsSrv::LinkKindNamed(char const *)
-0x004CA7C0,112,linkscpt.obj,game,todo,private: virtual class cScrStr __stdcall cLinkToolsSrv::LinkKindName(long)
-0x004CA830,32,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkToolsSrv::LinkGet(long, struct sLink &)"
+0x004CA7A0,32,linkscpt.obj,game,reconstructed,private: virtual long __stdcall cLinkToolsSrv::LinkKindNamed(char const *)
+0x004CA7C0,112,linkscpt.obj,game,reconstructed,private: virtual class cScrStr __stdcall cLinkToolsSrv::LinkKindName(long)
+0x004CA830,32,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkToolsSrv::LinkGet(long, struct sLink &)"
 0x004CA850,48,linkscpt.obj,game,todo,"private: virtual class cMultiParm __stdcall cLinkToolsSrv::LinkGetData(long, char const *)"
 0x004CA880,64,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkToolsSrv::LinkSetData(long, char const *, class cMultiParm const &)"
 0x004CA8C0,0,linkscpt.obj,game,todo,public: virtual void * __thiscall cLinkToolsSrv::`vector deleting dtor'(unsigned int)
@@ -5149,23 +5149,23 @@ address,size,module,category,status,name
 0x004CAE20,32,litscrpt.obj,game,todo,public: virtual void * __thiscall cLightScrSrv::`scalar deleting dtor'(unsigned int)
 0x004CAEB0,96,litscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct ILightScriptService, &struct _GUID const IID_ILightScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004CAF10,32,litscrpt.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct ILightScriptService, &struct _GUID const IID_ILightScriptService, 1>::Release(void)"
-0x004CAFB0,96,objscrpt.obj,game,todo,public: virtual class object __stdcall cObjectSrv::BeginCreate(class object)
-0x004CB010,32,objscrpt.obj,game,todo,public: virtual long __stdcall cObjectSrv::EndCreate(class object)
-0x004CB030,64,objscrpt.obj,game,todo,public: virtual class object __stdcall cObjectSrv::Create(class object)
-0x004CB070,32,objscrpt.obj,game,todo,public: virtual long __stdcall cObjectSrv::Destroy(class object)
-0x004CB090,32,objscrpt.obj,game,todo,public: virtual struct true_bool __stdcall cObjectSrv::Exists(class object)
-0x004CB0B0,32,objscrpt.obj,game,todo,"public: virtual long __stdcall cObjectSrv::SetName(class object, char const *)"
-0x004CB0D0,48,objscrpt.obj,game,todo,public: virtual class cScrStr __stdcall cObjectSrv::GetName(class object)
-0x004CB100,32,objscrpt.obj,game,todo,public: virtual class object __stdcall cObjectSrv::Named(char const *)
-0x004CB120,32,objscrpt.obj,game,todo,"public: virtual long __stdcall cObjectSrv::SetTransience(class object, struct true_bool)"
-0x004CB140,32,objscrpt.obj,game,todo,public: virtual struct true_bool __stdcall cObjectSrv::IsTransient(class object)
-0x004CB160,64,objscrpt.obj,game,todo,"public: virtual long __stdcall cObjectSrv::AddMetaProperty(class object, class object)"
-0x004CB1A0,32,objscrpt.obj,game,todo,"public: virtual long __stdcall cObjectSrv::RemoveMetaProperty(class object, class object)"
-0x004CB1C0,48,objscrpt.obj,game,todo,"public: virtual struct true_bool __stdcall cObjectSrv::HasMetaProperty(class object, class object)"
-0x004CB1F0,48,objscrpt.obj,game,todo,"public: virtual struct true_bool __stdcall cObjectSrv::InheritsFrom(class object, class object)"
+0x004CAFB0,96,objscrpt.obj,game,reconstructed,public: virtual class object __stdcall cObjectSrv::BeginCreate(class object)
+0x004CB010,32,objscrpt.obj,game,reconstructed,public: virtual long __stdcall cObjectSrv::EndCreate(class object)
+0x004CB030,64,objscrpt.obj,game,reconstructed,public: virtual class object __stdcall cObjectSrv::Create(class object)
+0x004CB070,32,objscrpt.obj,game,reconstructed,public: virtual long __stdcall cObjectSrv::Destroy(class object)
+0x004CB090,32,objscrpt.obj,game,reconstructed,public: virtual struct true_bool __stdcall cObjectSrv::Exists(class object)
+0x004CB0B0,32,objscrpt.obj,game,reconstructed,"public: virtual long __stdcall cObjectSrv::SetName(class object, char const *)"
+0x004CB0D0,48,objscrpt.obj,game,reconstructed,public: virtual class cScrStr __stdcall cObjectSrv::GetName(class object)
+0x004CB100,32,objscrpt.obj,game,reconstructed,public: virtual class object __stdcall cObjectSrv::Named(char const *)
+0x004CB120,32,objscrpt.obj,game,reconstructed,"public: virtual long __stdcall cObjectSrv::SetTransience(class object, struct true_bool)"
+0x004CB140,32,objscrpt.obj,game,reconstructed,public: virtual struct true_bool __stdcall cObjectSrv::IsTransient(class object)
+0x004CB160,64,objscrpt.obj,game,reconstructed,"public: virtual long __stdcall cObjectSrv::AddMetaProperty(class object, class object)"
+0x004CB1A0,32,objscrpt.obj,game,reconstructed,"public: virtual long __stdcall cObjectSrv::RemoveMetaProperty(class object, class object)"
+0x004CB1C0,48,objscrpt.obj,game,reconstructed,"public: virtual struct true_bool __stdcall cObjectSrv::HasMetaProperty(class object, class object)"
+0x004CB1F0,48,objscrpt.obj,game,reconstructed,"public: virtual struct true_bool __stdcall cObjectSrv::InheritsFrom(class object, class object)"
 0x004CB220,208,objscrpt.obj,game,todo,"public: virtual long __stdcall cObjectSrv::Teleport(class object, class cScrVec const &, class cScrVec const &, class object)"
-0x004CB2F0,64,objscrpt.obj,game,todo,public: virtual class cScrVec __stdcall cObjectSrv::Position(class object)
-0x004CB330,176,objscrpt.obj,game,todo,public: virtual class cScrVec __stdcall cObjectSrv::Facing(class object)
+0x004CB2F0,64,objscrpt.obj,game,reconstructed,public: virtual class cScrVec __stdcall cObjectSrv::Position(class object)
+0x004CB330,176,objscrpt.obj,game,reconstructed,public: virtual class cScrVec __stdcall cObjectSrv::Facing(class object)
 0x004CB3E0,224,objscrpt.obj,game,todo,"public: virtual int __stdcall cObjectSrv::AddMetaPropertyToMany(class object, class cScrStr const &)"
 0x004CB4C0,224,objscrpt.obj,game,todo,"public: virtual int __stdcall cObjectSrv::RemoveMetaPropertyFromMany(class object, class cScrStr const &)"
 0x004CB5A0,80,objscrpt.obj,game,todo,public: virtual struct true_bool __stdcall cObjectSrv::RenderedThisFrame(class object)
@@ -5179,10 +5179,10 @@ address,size,module,category,status,name
 0x004CBCC0,80,propscpt.obj,game,todo,"public: int __thiscall cPropertySrv::get_prop_donor(struct IProperty *, int)"
 0x004CBD10,48,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, class cMultiParm const &)"
 0x004CBD40,976,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Set(class object, char const *, char const *, class cMultiParm const &)"
-0x004CC110,96,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Add(class object, char const *)"
-0x004CC170,96,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::Remove(class object, char const *)"
-0x004CC1D0,96,propscpt.obj,game,todo,"public: virtual int __stdcall cPropertySrv::Possessed(class object, char const *)"
-0x004CC230,112,propscpt.obj,game,todo,"public: virtual long __stdcall cPropertySrv::CopyFrom(class object, char const *, class object)"
+0x004CC110,96,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Add(class object, char const *)"
+0x004CC170,96,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::Remove(class object, char const *)"
+0x004CC1D0,96,propscpt.obj,game,reconstructed,"public: virtual int __stdcall cPropertySrv::Possessed(class object, char const *)"
+0x004CC230,112,propscpt.obj,game,reconstructed,"public: virtual long __stdcall cPropertySrv::CopyFrom(class object, char const *, class object)"
 0x004CC2A0,0,propscpt.obj,game,todo,public: virtual void * __thiscall cPropertySrv::`vector deleting dtor'(unsigned int)
 0x004CC2A0,32,propscpt.obj,game,todo,public: virtual void * __thiscall cPropertySrv::`scalar deleting dtor'(unsigned int)
 0x004CC350,96,propscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IPropertyScriptService, &struct _GUID const IID_IPropertyScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
@@ -5191,11 +5191,11 @@ address,size,module,category,status,name
 0x004CC4B0,32,pupscrpt.obj,game,todo,public: virtual void * __thiscall cPuppetSrv::`scalar deleting dtor'(unsigned int)
 0x004CC540,96,pupscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IPuppetScriptService, &struct _GUID const IID_IPuppetScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004CC5A0,32,pupscrpt.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IPuppetScriptService, &struct _GUID const IID_IPuppetScriptService, 1>::Release(void)"
-0x004CC640,64,quesscpt.obj,game,todo,"public: virtual int __stdcall cQuestSrv::SubscribeMsg(class object, char const *, int)"
-0x004CC680,48,quesscpt.obj,game,todo,"public: virtual int __stdcall cQuestSrv::UnsubscribeMsg(class object, char const *)"
-0x004CC6B0,48,quesscpt.obj,game,todo,public: virtual int __stdcall cQuestSrv::Get(char const *)
-0x004CC6E0,80,quesscpt.obj,game,todo,"public: virtual long __stdcall cQuestSrv::Set(char const *, int, int)"
-0x004CC730,80,quesscpt.obj,game,todo,public: virtual int __stdcall cQuestSrv::Exists(char const *)
+0x004CC640,64,quesscpt.obj,game,reconstructed,"public: virtual int __stdcall cQuestSrv::SubscribeMsg(class object, char const *, int)"
+0x004CC680,48,quesscpt.obj,game,reconstructed,"public: virtual int __stdcall cQuestSrv::UnsubscribeMsg(class object, char const *)"
+0x004CC6B0,48,quesscpt.obj,game,reconstructed,public: virtual int __stdcall cQuestSrv::Get(char const *)
+0x004CC6E0,80,quesscpt.obj,game,reconstructed,"public: virtual long __stdcall cQuestSrv::Set(char const *, int, int)"
+0x004CC730,80,quesscpt.obj,game,reconstructed,public: virtual int __stdcall cQuestSrv::Exists(char const *)
 0x004CC780,0,quesscpt.obj,game,todo,public: virtual void * __thiscall cQuestSrv::`vector deleting dtor'(unsigned int)
 0x004CC780,32,quesscpt.obj,game,todo,public: virtual void * __thiscall cQuestSrv::`scalar deleting dtor'(unsigned int)
 0x004CC810,96,quesscpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysQuestMsg(void)
