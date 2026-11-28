@@ -231,13 +231,20 @@ in the phase sections stay the detailed record.
        Rooms come with it: `ROOM_DB`, and player room enter/exit for
        `RoomReporter`/`RoomToEndMission`.
        Sub-steps (planned 2026-11-28):
-       1. [ ] The script library (`Tech/script`, libsrc\script):
-              `multparm`, `persist`, `scrptman` (78), `scrobj` (19),
-              `scrptmsg`, `smodinfo`, `nullsrv`; about 116 functions.
-              `IScriptMan` with classes, objects' scripts, messages
-              (send, post, timed, pump), script data and `SaveLoad`.
-              Modules are statically linked classes, not DLLs. Host test
-              with a test module.
+       1. [x] The script library (2026-11-28): `Tech/script`
+              (libsrc\script): `multparm`, `persist`, `scrptman`,
+              `scrobj`, `scrptmsg`, `smodinfo`, `nullsrv` and
+              `scrptmod`'s LoadModule/FreeModule. `IScriptMan` in 1.37's
+              slot order with classes, objects' scripts, messages (send,
+              post, timed, pump, deferred actions), script data, trace
+              points and `SaveLoad` in 1.37's SCRIPTSTATE format
+              (little-endian, explicit swaps). Modules are linked in and
+              registered by name (`ScriptModuleRegister`), not DLLs;
+              AddModule/RemoveModule are partial (no data path lookup).
+              Host test `tests/host/script_test.cpp` (a two-class test
+              module, ASan/UBSan clean). Not wired into the game yet
+              (3.2), so nothing to check on the PowerBook. Facts in
+              findings.md "Script library".
        2. [ ] The game's side: `scrptprp` (`P$Scripts`, its inheritance
               and DontInherit), `scrptst` (`SCRIPTSTATE`), `scrptmod`,
               `engscrpt`, the sim's "Sim" message in place of

@@ -1884,6 +1884,95 @@ is made the way its module makes it in 1.37.
   mode starts. The game-mode scripts wait with `tick 1` for the first
   frame in which sim time passes.
 
+## Script library (2026-11-28, critical path step 3.1)
+
+`libsrc\script` (modules scrptman, scrobj, scrptmsg, persist, multparm,
+smodinfo, nullsrv, scrptmod) in `retro68/Tech/script/`. Confirmed in
+DromEd 1.37 (decompiled and disassembled); the darkengine tree (Thief 2)
+only for names.
+
+- `IScriptMan` slot order (vtable 0x0069A0F0): GameInit 0x0C, GameEnd,
+  BeginScripts, EndScripts, SetModuleDatapath, AddModule, RemoveModule,
+  ClearModules, ExposeService, GetService 0x30, GetFirstClass,
+  GetNextClass, EndClassIter 0x3C (the same function as EndTraceIter),
+  GetClass 0x40, SetObjScripts 0x44, ForgetObj, ForgetAllObjs,
+  WantsMessage 0x50, SendMessage 0x54, KillTimedMessage 0x58,
+  PumpMessages 0x5C, PostMessage 0x60, SetTimedMessage 0x64,
+  SendMessage2 0x68, PostMessage2 0x6C (no flags argument in 1.37),
+  SetTimedMessage2 0x70, IsScriptDataSet 0x74, Get/Set/ClearScriptData,
+  AddTrace 0x84 … EndTraceIter 0xA4, SaveLoad 0xA8, PostLoad 0xAC.
+  IScript: GetClassName 0x0C, ReceiveMessage(msg, reply, action) 0x10.
+  IScriptModule: GetName 0x0C, GetFirstClass, GetNextClass,
+  EndClassIter 0x18. `sScrClassDesc` { module, class, base, factory
+  +0x0C }. IIDs are LG's (IScriptMan 0xCF at 0x0069A078, IScript 0xD0,
+  IScriptModule 0xD4, INullScriptService 0xF2).
+- `cScriptMan` (0x107 bytes, packed; aggregate priority 0x1000): the
+  sending stack +0x10, the objects +0x18, "send Begin/EndScript" +0x2C,
+  the BeginScript filter +0x30, "filter" +0x38, "in pump" +0x3C,
+  services +0x40, data +0x54, Datapath +0x68, modules +0xAF, classes
+  +0xB7, posted +0xCB, timed +0xD3, time function +0xDB, next timer ID
+  +0xDF (1), deferred actions +0xE3, print function +0xEB, trace points
+  +0xEF, trace line mask +0x103 (1). No `IScriptNet`, no proxies.
+- `cMultiParm` is 8 bytes, value +0, type +4: 0 undefined, 1 int, 2
+  float, 3 string, 4 vector (no object type); type ≥ 3 is malloc'ed.
+- `sScrMsg` 0x38: IUnknown vtable, refs, sPersistent vtable +8, from
+  +0x0C, to +0x10, message +0x14, time +0x18, flags +0x1C (1 sent, 2
+  block), data/data2/data3 +0x20/+0x28/+0x30. `sScrTimerMsg` 0x3C, name
+  (char *, never NULL) +0x38, message "Timer". `sScrTimedMsg` 0x18: msg
+  +8, next time +0x0C, period +0x10 (0 = one shot), id +0x14.
+  `sScrDatum` 0x18: object +4, class +8, name +0x0C, value +0x10.
+- Hashes: objects by `HashPtr(id)`; classes and trace points by
+  `HashStringCaseless`/`stricmp`; services by `HashGUID`; data by
+  `HashString(name) ^ HashPtr(object)`, equal when object, name and class
+  are (with case). Modules by `stricmp` of `GetName()` (the file name,
+  e.g. `gen.osm`).
+- Persistence (all little-endian): `PersistReadWrite` writes the type
+  name in 32 bytes, then the fields. `sScrMsg`: int version 1, from,
+  to, message (int length + chars), time, flags, data, data2, data3;
+  `sScrTimerMsg` then int version 1 and the name. A multiparm: int type,
+  then 4 bytes (int/float), a string, or 12 bytes (vector).
+  `cScriptMan::SaveLoad` (0x0062FA00, the `SCRIPTSTATE` payload): int
+  posted count + messages; int timed count + per timer next time,
+  period, message, id; int data count + per datum (hash order) object,
+  class, name, value (no type name, no version); int count of scripts
+  without their BeginScript + per script class[32] and object; BOOL
+  "send BeginScript".
+- Dispatch: a message to an object goes to its scripts in list order
+  (SetObjScripts' order); `kSMF_MsgBlock` stops it. `kScrObjIDAll` goes
+  to every object in hash order. With no object at all SendMessage only
+  sets the sent flag (no time). The message's object is pushed on the
+  sending stack around each `ReceiveMessage`; SetObjScripts/ForgetObj
+  of an object on it, and ForgetAllObjs while anything is on it, are
+  deferred and run when the stack is empty (a static guard, no nesting).
+  PumpMessages takes the time once, runs the deferred actions, then the
+  due timed messages from the newest (a one shot is killed before it is
+  sent, a periodic one gets now + period), then the messages posted
+  before the pump in order. BeginScript/EndScript carry the time.
+- SetObjScripts: the new object's scripts are made at once; a class kept
+  keeps its flags (no second BeginScript); with the game running all
+  objects' due BeginScripts go out (`DispatchBeginScriptsAll`), then
+  the dropped classes get EndScript and lose their data. Returns the
+  Connect result (S_FALSE when a class is not loaded).
+- 1.37 behaviour the port keeps: `DoForgetObj` walks the posted
+  messages forward and skips the one after each it deletes; ForgetAllObjs
+  leaves messages and data of objects without scripts; SaveLoad's load
+  reads the "need BeginScript" list but never fills the filter (it
+  builds a tag and drops it), so after a load no script gets a
+  BeginScript until `PostLoad`; GameInit exposes, Inits and Releases each
+  service in one loop.
+- 1.37 bugs the port does not copy: loading a vector multiparm reads
+  into a stack copy of the freed old vector (the value is lost, the
+  pointer dangles) — the port reads into a new vector (same 12 bytes);
+  posted/timed messages left at a load are leaked — released; a datum
+  key loaded twice leaks the new one — deleted; `LoadClasses` never ends
+  the modules' class iteration — ended.
+- Port: no .osm DLLs. `cScriptMan::LoadModule` (scrptmod.obj) finds a
+  linked-in module registered with `ScriptModuleRegister("gen", init)`
+  and calls its init as `_ScriptModuleInit@20` would be called (file
+  name, manager, print function, allocator NULL). AddModule does no
+  data path lookup. Tracing keeps the API and FindDebugFlags; nothing
+  acts on the actions (editor debugger left out).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

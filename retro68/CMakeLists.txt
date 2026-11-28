@@ -109,6 +109,14 @@ set(THIEF_TECH_CXX_SOURCES
     Tech/namedres/pcx.cpp
     Tech/namedres/storezip.cpp
     Tech/namedres/zipstrm.cpp
+    Tech/script/multparm.cpp
+    Tech/script/nullsrv.cpp
+    Tech/script/persist.cpp
+    Tech/script/scrobj.cpp
+    Tech/script/scrptman.cpp
+    Tech/script/scrptmod.cpp
+    Tech/script/scrptmsg.cpp
+    Tech/script/smodinfo.cpp
     Tech/sndsrc/imaadpcm.cpp
     Tech/tagfile/tagfile.cpp
     Tech/input/kbasctab.cpp
@@ -276,6 +284,7 @@ set(THIEF_INCLUDE_OPTIONS
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/r3d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/dev2d"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/namedres"
+    "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/script"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/sndsrc"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/tagfile"
     "-iquote;${CMAKE_CURRENT_SOURCE_DIR}/Tech/input"
