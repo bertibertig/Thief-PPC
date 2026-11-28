@@ -129,6 +129,7 @@ set(THIEF_GAME_SOURCES
     # The port's test hooks (no original counterpart).
     Dark/animlgt.cpp
     Dark/bspsphr.cpp
+    Dark/campaign.cpp
     Dark/dataops.cpp
     Dark/dbfile.cpp
     Dark/dispatch.cpp

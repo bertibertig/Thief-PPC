@@ -2,13 +2,15 @@
 // client. A variable reads and writes its block raw (1.37 has no
 // per-variable read/write slots); the port swaps it through the
 // description's layout. The campaign's variables go through the
-// campaign (ICampaign, campaign.cpp: the client registers with it on the
-// application's init message); the campaign follows with its first user.
+// campaign (ICampaign, campaign.cpp: the client listens to it from the
+// application's init message on).
 
 #include "filevar.h"
 
 #include <string.h>
 
+#include "appagg.h"
+#include "campaign.h"
 #include "config.h"
 #include "dataops_.h"
 #include "dbasemsg.h"
@@ -132,6 +134,26 @@ static void SendToFileVars(ulong msg, ITagFile *file, eWhichVarFile which)
     }
 }
 
+// Dromed.exe 0x00413600: the campaign's message to its variables.
+static void FileVarCampaignMsg(const sDispatchMsg *dispatchMsg, const sDispatchListenerDesc *desc)
+{
+    const sCampaignMsg *msg = (const sCampaignMsg *)dispatchMsg;
+
+    SendToFileVars(msg->db_kind, msg->file, kCampaignVar);
+}
+
+// Dromed.exe 0x006A28B8
+static const sDispatchListenerDesc FileVarCampaignListener = { &LOOPID_FileVar, kCampaignAll, FileVarCampaignMsg, NULL };
+
+// Dromed.exe 0x00413620
+static void FileVarCampaignInit(void)
+{
+    ICampaign *campaign = AppGetObj(ICampaign);
+
+    campaign->Listen(&FileVarCampaignListener);
+    SafeRelease(campaign);
+}
+
 // The application's init message (loopapp.h).
 enum { kMsgAppInit = 0x200000 };
 
@@ -173,8 +195,8 @@ public:
             if (parts & kDBGameSys)
                 SendToFileVars(db->msg, db->file, kGameSysVar);
         }
-        // kMsgAppInit: Dromed.exe 0x00413620 registers the campaign
-        // client (ICampaign), not in the port yet.
+        if (message == kMsgAppInit)
+            FileVarCampaignInit();
         return kLoopDispatchContinue;
     }
 

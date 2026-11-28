@@ -196,26 +196,26 @@ address,size,module,category,status,name
 0x00407900,16,camera.obj,game,reconstructed,CameraGetObjID
 0x00407910,288,camera.obj,game,todo,CameraSave
 0x00407A30,224,camera.obj,game,todo,CameraLoad
-0x00407B10,176,campaign.obj,game,todo,CampaignCreate
-0x00407BC0,96,campaign.obj,game,todo,public: virtual long __stdcall cCampaign::New(void)
-0x00407C20,48,campaign.obj,game,todo,public: virtual long __stdcall cCampaign::Save(struct ITagFile *)
-0x00407C50,128,campaign.obj,game,todo,public: virtual long __stdcall cCampaign::Load(struct ITagFile *)
-0x00407CD0,0,campaign.obj,game,todo,public: virtual void * __thiscall cCampaign::`vector deleting dtor'(unsigned int)
-0x00407CD0,144,campaign.obj,game,todo,public: virtual void * __thiscall cCampaign::`scalar deleting dtor'(unsigned int)
-0x00407D60,48,campaign.obj,game,todo,public: __thiscall cBaseCampaign::cBaseCampaign(void)
-0x00407D90,16,campaign.obj,game,todo,public: __thiscall cDispatch<class cBaseCampaign>::cListeners::cListeners(void)
-0x00407DA0,0,campaign.obj,game,todo,public: virtual void * __thiscall cBaseCampaign::`vector deleting dtor'(unsigned int)
-0x00407DA0,64,campaign.obj,game,todo,public: virtual void * __thiscall cBaseCampaign::`scalar deleting dtor'(unsigned int)
-0x00407DE0,0,campaign.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::`vector deleting dtor'(unsigned int)"
-0x00407DE0,32,campaign.obj,game,todo,"public: virtual void * __thiscall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::`scalar deleting dtor'(unsigned int)"
-0x00407E00,16,campaign.obj,game,todo,public: virtual long __stdcall cCTAggregateMemberControl<0>::End(void)
-0x00407E10,96,campaign.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::QueryInterface(struct _GUID const &, void **)"
-0x00407E70,48,campaign.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::Release(void)"
-0x00407EA0,80,campaign.obj,game,todo,public: virtual long __stdcall cDispatch<class cBaseCampaign>::SendMsg(struct sDispatchMsg const *)
-0x00407EF0,0,campaign.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct ICampaign>::`vector deleting dtor'(unsigned int)
-0x00407EF0,32,campaign.obj,game,todo,public: virtual void * __thiscall cCTDelegating<struct ICampaign>::`scalar deleting dtor'(unsigned int)
-0x00407F10,16,campaign.obj,game,todo,[thunk]: public: virtual void * __thiscall cCampaign::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x00407F20,16,campaign.obj,game,todo,[thunk]: public: virtual void * __thiscall cBaseCampaign::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x00407B10,176,campaign.obj,game,reconstructed,CampaignCreate
+0x00407BC0,96,campaign.obj,game,reconstructed,public: virtual long __stdcall cCampaign::New(void)
+0x00407C20,48,campaign.obj,game,reconstructed,public: virtual long __stdcall cCampaign::Save(struct ITagFile *)
+0x00407C50,128,campaign.obj,game,reconstructed,public: virtual long __stdcall cCampaign::Load(struct ITagFile *)
+0x00407CD0,0,campaign.obj,game,reconstructed,public: virtual void * __thiscall cCampaign::`vector deleting dtor'(unsigned int)
+0x00407CD0,144,campaign.obj,game,reconstructed,public: virtual void * __thiscall cCampaign::`scalar deleting dtor'(unsigned int)
+0x00407D60,48,campaign.obj,game,reconstructed,public: __thiscall cBaseCampaign::cBaseCampaign(void)
+0x00407D90,16,campaign.obj,game,reconstructed,public: __thiscall cDispatch<class cBaseCampaign>::cListeners::cListeners(void)
+0x00407DA0,0,campaign.obj,game,reconstructed,public: virtual void * __thiscall cBaseCampaign::`vector deleting dtor'(unsigned int)
+0x00407DA0,64,campaign.obj,game,reconstructed,public: virtual void * __thiscall cBaseCampaign::`scalar deleting dtor'(unsigned int)
+0x00407DE0,0,campaign.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::`vector deleting dtor'(unsigned int)"
+0x00407DE0,32,campaign.obj,game,reconstructed,"public: virtual void * __thiscall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::`scalar deleting dtor'(unsigned int)"
+0x00407E00,16,campaign.obj,game,reconstructed,public: virtual long __stdcall cCTAggregateMemberControl<0>::End(void)
+0x00407E10,96,campaign.obj,game,reconstructed,"public: virtual long __stdcall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::QueryInterface(struct _GUID const &, void **)"
+0x00407E70,48,campaign.obj,game,reconstructed,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IAggregateMemberControl, &struct _GUID const IID_IAggregateMemberControl, 0>::Release(void)"
+0x00407EA0,80,campaign.obj,game,reconstructed,public: virtual long __stdcall cDispatch<class cBaseCampaign>::SendMsg(struct sDispatchMsg const *)
+0x00407EF0,0,campaign.obj,game,reconstructed,public: virtual void * __thiscall cCTDelegating<struct ICampaign>::`vector deleting dtor'(unsigned int)
+0x00407EF0,32,campaign.obj,game,reconstructed,public: virtual void * __thiscall cCTDelegating<struct ICampaign>::`scalar deleting dtor'(unsigned int)
+0x00407F10,16,campaign.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cCampaign::`vector deleting dtor'`adjustor{8}'(unsigned int)
+0x00407F20,16,campaign.obj,game,reconstructed,[thunk]: public: virtual void * __thiscall cBaseCampaign::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00407F30,32,chainevt.obj,game,todo,public: struct sChainedEvent const * __thiscall sChainedEvent::Find(unsigned long) const
 0x00407F50,512,cmdterm.obj,editor?,skip?,history_start
 0x00408150,192,cmdterm.obj,editor?,skip?,history_free_all

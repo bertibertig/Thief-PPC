@@ -16,6 +16,7 @@
 #include "dsound.h"
 #include "win32.h"
 
+#include "campaign.h"
 #include "cfgtool.h"
 #include "config.h"
 #include "drkinit.h"
@@ -66,7 +67,7 @@ HRESULT PropertyManagerCreate();
 // CoreEngineCreateObjects' aggregate part (Dromed.exe 0x0041C5A0, in its
 // order: the loop manager and LoopApp, the database's managers: property,
 // link and trait manager, object system, donor cache, then the quest data
-// and the sim manager), the input binder and the game shell's stand-in.
+// the sim manager and the campaign), the input binder and the game shell's stand-in.
 // _AppMain inits the aggregate after AppCreateObjects (LoopApp adds the
 // clients and modes, Dark its own).
 void StandInCreateObjects(void)
@@ -83,6 +84,7 @@ void StandInCreateObjects(void)
     DonorCacheCreate();
     QuestDataCreate();
     SimManagerCreate();
+    CampaignCreate();
     _CreateInputBinder(&IID_IInputBinder, &g_pInputBinder, aggregate);
     UnportedGameShellCreate();
     aggregate->Release();

@@ -209,11 +209,18 @@ in the phase sections stay the detailed record.
                 player, `move_game_cam`, `PlayerModeUpdate`, the player
                 parts of the save. A port fix also went in: an
                 autotest goto during the free camera's move was lost.
-         2. [ ] The real game shell (`wgshell`, `IGameShell` with the
+         2. [x] The campaign (2026-11-28): `campaign.cpp` (`ICampaign`
+                with New/Save/Load as messages to its listeners), the
+                listeners of `filevar` (the campaign's variables, e.g.
+                `MISSLOOP`) and `quesloop` (`QUEST_CMP`); New Game calls
+                `ICampaign::New` as `cNewGame::OnButtonList` does (the
+                stand-in `CampaignNew` is gone; the campaign's quest data
+                is now cleared on a new game too). On the PowerBook
+                m3_12 and m3_11 pass unchanged. Save/Load have no caller
+                until the saves (`drksave`).
+         3. [ ] The real game shell (`wgshell`, `IGameShell` with the
              platform's events and the window), `scrnman`/`scrnmode` in
-             place of the screen stand-ins, the campaign
-             (`ICampaign`, its file variables and the quest data's
-             campaign part), the checkpoint (`DarkSaveCheckpoint`/
+             place of the screen stand-ins, the checkpoint (`DarkSaveCheckpoint`/
              `DarkRestoreCheckpoint`), the sim menu on Escape (now Escape
              quits).
 3. [ ] Script system. Build the script manager:

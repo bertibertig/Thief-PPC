@@ -2,8 +2,8 @@
 // and its loop client ("Quest Data System"). The mission's entries are
 // block QUEST_DB, the campaign's QUEST_CMP (both version 0.1, which must
 // match exactly). The campaign's go through the campaign client
-// (ICampaign, registered on the application's init message together with
-// the editor's quest commands); the campaign follows with its first user.
+// (ICampaign, registered on the application's init message; the editor's
+// quest commands registered there are left out).
 //
 // Port: the entries' lengths and values are little-endian s32; the move
 // function swaps every 4-byte element.
@@ -13,8 +13,10 @@
 #include <string.h>
 
 #include "appagg.h"
+#include "campaign.h"
 #include "dbasemsg.h"
 #include "loopapi.h"
+#include "loopmsg.h"
 #include "questapi.h"
 #include "thief_platform.h"
 
@@ -112,6 +114,38 @@ static void QuestDatabaseMsg(const sDatabaseMsg *msg)
     SafeRelease(quest);
 }
 
+// Dromed.exe 0x0043E740: the campaign's part of the quest data.
+static void QuestCampaignMsg(const sDispatchMsg *dispatchMsg, const sDispatchListenerDesc *desc)
+{
+    const sCampaignMsg *msg = (const sCampaignMsg *)dispatchMsg;
+    IQuestData *quest = AppGetObj(IQuestData);
+
+    switch (msg->kind) {
+    case kCampaignReset:
+        quest->DeleteAllType(kQuestDataCampaign);
+        break;
+    case kCampaignLoad:
+        QuestDataLoadTagFile(kQuestDataCampaign, msg->file);
+        break;
+    case kCampaignSave:
+        QuestDataSaveTagFile(kQuestDataCampaign, msg->file);
+        break;
+    }
+    SafeRelease(quest);
+}
+
+// Dromed.exe 0x006ADD88
+static const sDispatchListenerDesc QuestCampaignListener = { &LOOPID_Quest, kCampaignAll, QuestCampaignMsg, NULL };
+
+// Dromed.exe 0x0043E7A0
+static void QuestCampaignInit(void)
+{
+    ICampaign *campaign = AppGetObj(ICampaign);
+
+    campaign->Listen(&QuestCampaignListener);
+    SafeRelease(campaign);
+}
+
 // Dromed.exe 0x0043E680
 static eLoopMessageResult QuestReceiveMessage(void *context, eLoopMessage message, tLoopMessageData data)
 {
@@ -122,9 +156,11 @@ static eLoopMessageResult QuestReceiveMessage(void *context, eLoopMessage messag
     case kMsgDatabase:
         QuestDatabaseMsg((const sDatabaseMsg *)data);
         break;
+    case kMsgAppInit:
+        // Then QuestEditInit: the editor's quest commands, left out.
+        QuestCampaignInit();
+        break;
     }
-    // 0x200000 (application init): the campaign client (0x0043E7A0) and
-    // QuestEditInit, not in the port.
     return kLoopDispatchContinue;
 }
 

@@ -19,6 +19,9 @@ none of the items below has been ticked by hand yet.
       "Training Anfangen" works (53f57c8, 834872b).
 - [ ] Briefing B01 plays (sound in sync) and Space skips it (c42cc21,
       082e059).
+- [ ] A second "Neues Spiel" in the same session (after Escape → menu,
+      once the sim menu exists) starts again at the training with the
+      newly chosen difficulty (not committed yet).
 - [ ] The loading screen, then the game mode at the player start; no
       hang between the states (0278bb8).
 - [ ] Escape in the game quits cleanly back to the Finder (the sim menu

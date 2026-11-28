@@ -24,6 +24,7 @@
 #include "win32.h"
 
 #include "appagg.h"
+#include "campaign.h"
 #include "cfgtool.h"
 #include "config.h"
 #include "drkmislp.h"
@@ -209,23 +210,15 @@ int StandInStringFetch(const char *table, const char *key, char *value, int size
 
 // ---------------------------------------------------------------- new game
 
-// The campaign's new game (ICampaign, campaign.cpp, not reconstructed):
-// its file variables back to their defaults (the mission loop's state:
-// mission 1).
-static void CampaignNew(void)
-{
-    cFileVarList::cNode *node;
-
-    for (node = cFileVarBase::AllFileVars()->GetFirst(); node != NULL; node = node->next)
-        if (node->item->Desc()->file == kCampaignVar)
-            node->item->Reset();
-}
-
 void UnportedNewGame(int mission, int difficulty, int unwind)
 {
-    IQuestData *quest = AppGetObj(IQuestData);
+    ICampaign *campaign = AppGetObj(ICampaign);
+    IQuestData *quest;
 
-    CampaignNew();
+    // cNewGame::OnButtonList (drkmenu.cpp, Dromed.exe 0x00591040)
+    campaign->New();
+    SafeRelease(campaign);
+    quest = AppGetObj(IQuestData);
     quest->Create("Difficulty", difficulty, kQuestDataCampaign);
     SafeRelease(quest);
     ThiefLogAlways("panel: new game, mission %d, difficulty %d", mission, difficulty);
