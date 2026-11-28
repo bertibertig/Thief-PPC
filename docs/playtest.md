@@ -79,7 +79,7 @@ none of the items below has been ticked by hand yet.
       lies still; `launch 162 X,Y,Z 0` drops the basketball, it bounces
       several times. Walking into an archery target (89) does not crash
       and the target stays put. No slowdown with the balls asleep
-      (noch nicht committet).
+      (abca773).
 
 ## Renderers
 
