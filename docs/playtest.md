@@ -59,7 +59,7 @@ none of the items below has been ticked by hand yet.
 - [ ] Walking through the training's rooms (library, sparring area,
       stream) causes no hitch or crash at the room borders (08bda65);
       the door the DoorLocker locks behind the player stays shut once
-      doors exist (not committed yet).
+      doors exist (12eb0fa).
 
 ## Renderers
 
