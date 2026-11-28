@@ -21,7 +21,7 @@ none of the items below has been ticked by hand yet.
       082e059).
 - [ ] A second "Neues Spiel" in the same session (after Escape → menu,
       once the sim menu exists) starts again at the training with the
-      newly chosen difficulty (not committed yet).
+      newly chosen difficulty (2b2f154).
 - [ ] The loading screen, then the game mode at the player start; no
       hang between the states (0278bb8).
 - [ ] Escape in the game quits cleanly back to the Finder (the sim menu
