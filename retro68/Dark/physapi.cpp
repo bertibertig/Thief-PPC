@@ -4,8 +4,14 @@
 
 #include "phmod.h"
 
+#include <math.h>
+
 #include <stdlib.h>
 #include <string.h>
+
+#include "objpos.h"
+#include "physapi.h"
+#include "playrobj.h"
 
 const mxs_vector kGravityDir = { 0, 0, -1 };
 
@@ -183,13 +189,87 @@ int PhysObjOnGround(const sPhysModel *model)
     return FALSE;
 }
 
-// The camera (camera.c CameraUpdate): the head submodel, the facing, and
-// PhysAdjustPlayerHead's eye height and tilt.
-void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch, float *bank)
+// ---------------------------------------------------------------- by object
+
+// The one model there is, if obj is its object (the player).
+static sPhysModel *ObjModel(ObjID obj)
 {
-    *pos = g_pPlayerModel->sub[PLAYER_HEAD].pos.loc.vec;
-    *heading = g_pPlayerModel->heading;
-    *pitch = g_pPlayerModel->headPitch;
-    *bank = 0;
-    PhysAdjustPlayerHead(pos, heading, pitch, bank);
+    return obj != OBJ_NULL && obj == gPlayerObj ? g_pPlayerModel : NULL;
+}
+
+static mxs_ang DegToAng(float degrees)
+{
+    return (mxs_ang)(long)floorf(degrees * (65536.0f / 360.0f) + 0.5f);
+}
+
+// Dromed.exe 0x0052B250
+int PhysObjHasPhysics(ObjID obj)
+{
+    return ObjModel(obj) != NULL;
+}
+
+// Dromed.exe 0x0052A1A0
+void PhysGetSubModLocation(ObjID obj, int subModId, mxs_vector *loc)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    if (model == NULL || subModId < 0 || subModId >= model->numSubModels) {
+        loc->x = loc->y = loc->z = 0;
+        return;
+    }
+    *loc = model->sub[subModId].pos.loc.vec;
+}
+
+// Dromed.exe 0x0052A2A0: the body's facing.
+void PhysGetModRotation(ObjID obj, mxs_angvec *ang)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    ang->tx = ang->ty = ang->tz = 0;
+    if (model != NULL)
+        ang->tz = DegToAng(model->heading);
+}
+
+// Dromed.exe 0x0052A450: the head's pitch (its turn is the body's).
+void PhysGetSubModRotation(ObjID obj, int subModId, mxs_angvec *ang)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    ang->tx = ang->ty = ang->tz = 0;
+    if (model != NULL && subModId == PLAYER_HEAD)
+        ang->ty = DegToAng(model->headPitch);
+}
+
+// Dromed.exe 0x0052A300: the head's pitch; a turn goes onto the body, as
+// playerHeadControl does in 1.37.
+void PhysSetSubModRotation(ObjID obj, int subModId, const mxs_angvec *ang)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    if (model == NULL || subModId != PLAYER_HEAD)
+        return;
+    model->headPitch = (short)ang->ty * (360.0f / 65536.0f);
+    if (ang->tz != 0) {
+        model->heading += ang->tz * (360.0f / 65536.0f);
+        if (model->heading >= 360.0f)
+            model->heading -= 360.0f;
+    }
+}
+
+// Dromed.exe 0x0052A600: the model and every submodel.
+void PhysSetVelocity(ObjID obj, const mxs_vector *velocity)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    if (model != NULL)
+        model->velocity = *velocity;
+}
+
+void PhysCreateDefaultPlayerObj(ObjID obj)
+{
+    Position *pos = ObjPosGet(obj);
+
+    if (pos == NULL || obj != gPlayerObj)
+        return;
+    PhysCreateDefaultPlayer(pos->loc.vec, pos->fac.tz * (360.0f / 65536.0f));
 }

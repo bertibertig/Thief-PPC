@@ -35,6 +35,7 @@
 /retro68/build*/
 /.emu-out/
 /.hw-out/
+/.macdbg/
 /.thiefref-out/
 /.host-out/
 __pycache__/

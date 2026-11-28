@@ -5,6 +5,7 @@
 // are in phmotion.cpp.
 
 #include "phmod.h"
+#include "physapi.h"
 
 #include <math.h>
 
@@ -45,10 +46,8 @@ static mxs_vector Cross(const mxs_vector &a, const mxs_vector &b)
     return c;
 }
 
-// Dromed.exe 0x00530650 (PhysAdjustPlayerHead): the eye 0.8 above the
-// head; the neck (head minus body position, plus 30 up) in the player's
-// own frame gives the head's tilt, added to the facing.
-void PhysAdjustPlayerHead(mxs_vector *pos, float *heading, float *pitch, float *bank)
+// PhysAdjustPlayerHead's math in degrees; FALSE when only the eye moved.
+static int AdjustHead(mxs_vector *pos, float *heading, float *pitch, float *bank)
 {
     const sPhysModel *model = g_pPlayerModel;
     mxs_vector neck, objNeck, forward = { 1, 0, 0 }, xAxis, yAxis, head[3], out[3];
@@ -57,7 +56,7 @@ void PhysAdjustPlayerHead(mxs_vector *pos, float *heading, float *pitch, float *
 
     pos->z += kEyeLoc;
     if (model == NULL || model->numSubModels < 3)
-        return;
+        return FALSE;
     neck.x = model->sub[PLAYER_HEAD].pos.loc.vec.x - model->pos.loc.vec.x - kGravityDir.x * 30.0f;
     neck.y = model->sub[PLAYER_HEAD].pos.loc.vec.y - model->pos.loc.vec.y - kGravityDir.y * 30.0f;
     neck.z = model->sub[PLAYER_HEAD].pos.loc.vec.z - model->pos.loc.vec.z - kGravityDir.z * 30.0f;
@@ -89,4 +88,24 @@ void PhysAdjustPlayerHead(mxs_vector *pos, float *heading, float *pitch, float *
     if (*heading < 0)
         *heading += 360.0f;
     *bank = atan2f(out[1].z, out[2].z) / kDegToRad;
+    return TRUE;
 }
+
+// Dromed.exe 0x00530650 (PhysAdjustPlayerHead): the eye 0.8 above the
+// head; the neck (head minus body position, plus 30 up) in the player's
+// own frame gives the head's tilt, added to the facing. Port: the mx
+// angles become degrees for the float math and back (rounded, so that an
+// upright head gives back the angles it got).
+void PhysAdjustPlayerHead(mxs_vector *pos, mxs_angvec *ang)
+{
+    float heading = ang->tz * (360.0f / 65536.0f);
+    float pitch = (short)ang->ty * (360.0f / 65536.0f);
+    float bank = (short)ang->tx * (360.0f / 65536.0f);
+
+    if (!AdjustHead(pos, &heading, &pitch, &bank))
+        return;
+    ang->tz = (mxs_ang)(long)floorf(heading * (65536.0f / 360.0f) + 0.5f);
+    ang->ty = (mxs_ang)(long)floorf(pitch * (65536.0f / 360.0f) + 0.5f);
+    ang->tx = (mxs_ang)(long)floorf(bank * (65536.0f / 360.0f) + 0.5f);
+}
+

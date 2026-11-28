@@ -6,7 +6,8 @@
 // Not reconstructed yet: in dark_init_game the overlay and fixup_player
 // commands, the screen mode constraint, the colors, the metagame, Dark's
 // reactions, links and properties, inventory,
-// creatures, lock picking, bow, body carrying, power-ups, the inventory
+// creatures, the player's arm (PlayerCbllm: its init and, in the player
+// create hook, its creation and destruction; the config's player_model), lock picking, bow, body carrying, power-ups, the inventory
 // ui, sound, breath, combat, loot, debriefing, mission data, automap,
 // loadout, messages, AI, books, voice-overs, menus, saves, reports and
 // statistics, and the sim listener for the statistics; in the sim frame
@@ -18,12 +19,52 @@
 
 #include "drkgame.h"
 
+#include "appagg.h"
 #include "drkdiff.h"
 #include "drkmislp.h"
 #include "gen_bind.h"
 #include "headmove.h"
 #include "init.h"
+#include "linkman.h"
+#include "physapi.h"
+#include "plyrloop.h"
+#include "relation.h"
 #include "simtime.h"
+
+// Dromed.exe 0x0058DE80: the player's model name from player_model, its
+// arm, and its physics.
+static void DarkPlayerCreateHook(int msg, ObjID player)
+{
+    if (msg == kPlayerCreate) {
+        // player_model: ObjSetModelName; PlayerCbllmCreate()
+        PhysCreateDefaultPlayerObj(player);
+    }
+    // kPlayerDestroy: PlayerCbllmDestroy(); kPlayerLoad: PlayerCbllmCreate()
+}
+
+// Dromed.exe 0x0058DEF0: the source of the one PlayerFactory link.
+static ObjID DarkPlayerFactory(void)
+{
+    ILinkManager *linkMan = AppGetObj(ILinkManager);
+    IRelation *factory = linkMan->GetRelationNamed("PlayerFactory");
+    LinkID link = factory != NULL ? factory->GetSingleLink(LINKOBJ_WILDCARD, LINKOBJ_WILDCARD) : LINKID_NULL;
+    sLink data;
+    ObjID obj = OBJ_NULL;
+
+    if (link != LINKID_NULL && factory->Get(link, &data))
+        obj = data.source;
+    SafeRelease(factory);
+    SafeRelease(linkMan);
+    return obj;
+}
+
+// Dromed.exe 0x0058DE60
+static void DarkPlayerInit(void)
+{
+    // PlayerCbllmInit()
+    HookPlayerCreate(DarkPlayerCreateHook);
+    HookPlayerFactory(DarkPlayerFactory);
+}
 
 // Dromed.exe 0x0058DC20
 void dark_init_game(void)
@@ -32,6 +73,7 @@ void dark_init_game(void)
     // DromEd starts in the mission loop with start_metagame or play; the
     // game always does.
     gPrimordialMode = DescribeMissionLoopMode();
+    DarkPlayerInit();
     DarkDifficultyInit();
     SetGameIBVarsFunc(InitDarkIBVars);
 }

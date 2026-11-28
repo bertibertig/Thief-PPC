@@ -182,18 +182,18 @@ address,size,module,category,status,name
 0x004072A0,80,buttpanl.obj,game,todo,public: __thiscall cModalButtonPanel::~cModalButtonPanel(void)
 0x004072F0,96,buttpanl.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct ILoopClient, &struct _GUID const IID_ILoopClient, 0>::QueryInterface(struct _GUID const &, void **)"
 0x00407350,48,buttpanl.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct ILoopClient, &struct _GUID const IID_ILoopClient, 0>::Release(void)"
-0x00407380,288,camera.obj,game,todo,CameraInit
-0x004074A0,32,camera.obj,game,todo,CameraDestroy
-0x004074C0,32,camera.obj,game,todo,CameraDetach
-0x004074E0,48,camera.obj,game,todo,CameraAttach
-0x00407510,64,camera.obj,game,todo,CameraSetLocation
-0x00407550,64,camera.obj,game,todo,CameraGetLocation
-0x00407590,80,camera.obj,game,todo,CameraSetAngOffset
-0x004075E0,80,camera.obj,game,todo,CameraGetAngOffset
-0x00407630,688,camera.obj,game,todo,CameraUpdate
-0x004078E0,16,camera.obj,game,todo,CameraSetMode
-0x004078F0,16,camera.obj,game,todo,CameraGetMode
-0x00407900,16,camera.obj,game,todo,CameraGetObjID
+0x00407380,288,camera.obj,game,reconstructed,CameraInit
+0x004074A0,32,camera.obj,game,reconstructed,CameraDestroy
+0x004074C0,32,camera.obj,game,reconstructed,CameraDetach
+0x004074E0,48,camera.obj,game,reconstructed,CameraAttach
+0x00407510,64,camera.obj,game,reconstructed,CameraSetLocation
+0x00407550,64,camera.obj,game,reconstructed,CameraGetLocation
+0x00407590,80,camera.obj,game,reconstructed,CameraSetAngOffset
+0x004075E0,80,camera.obj,game,reconstructed,CameraGetAngOffset
+0x00407630,688,camera.obj,game,partial,CameraUpdate
+0x004078E0,16,camera.obj,game,reconstructed,CameraSetMode
+0x004078F0,16,camera.obj,game,reconstructed,CameraGetMode
+0x00407900,16,camera.obj,game,reconstructed,CameraGetObjID
 0x00407910,288,camera.obj,game,todo,CameraSave
 0x00407A30,224,camera.obj,game,todo,CameraLoad
 0x00407B10,176,campaign.obj,game,todo,CampaignCreate
@@ -1024,39 +1024,39 @@ address,size,module,category,status,name
 0x004270A0,32,objmodel.obj,game,todo,objmodelSetupBitmapTexture
 0x004270C0,32,objmodel.obj,game,todo,objmodelReleaseBitmapTexture
 0x004270E0,32,objmodel.obj,game,todo,objmodelBitmapNumFrames
-0x00427120,96,objpos.obj,game,todo,ObjPosGet
-0x00427180,96,objpos.obj,game,todo,ObjPosGetLocVector
-0x004271E0,176,objpos.obj,game,todo,ObjPosUpdate
-0x00427290,112,objpos.obj,game,todo,ObjRotate
-0x00427300,144,objpos.obj,game,todo,ObjTranslate
-0x00427390,144,objpos.obj,game,todo,ObjPosSetLocation
-0x00427420,224,objpos.obj,game,todo,ObjPosUpdateUnsafe
-0x00427500,32,objpos.obj,game,todo,ObjPosCopyUpdate
-0x00427520,80,objpos.obj,game,todo,ObjPosGetUnsafe
-0x00427570,128,objpos.obj,game,todo,ObjForceReref
-0x004275F0,80,objpos.obj,game,todo,ObjPosTouch
-0x00427640,144,objpos.obj,game,todo,ObjPosListen
-0x004276D0,16,objpos.obj,game,todo,ObjPosSynchronize
-0x004276E0,448,objpos.obj,game,todo,ObjPosInit
-0x004278A0,80,objpos.obj,game,todo,"public: virtual long __stdcall cPosOps::Write(struct sDatum, struct IDataOpsFile *)"
+0x00427120,96,objpos.obj,game,reconstructed,ObjPosGet
+0x00427180,96,objpos.obj,game,reconstructed,ObjPosGetLocVector
+0x004271E0,176,objpos.obj,game,reconstructed,ObjPosUpdate
+0x00427290,112,objpos.obj,game,reconstructed,ObjRotate
+0x00427300,144,objpos.obj,game,reconstructed,ObjTranslate
+0x00427390,144,objpos.obj,game,reconstructed,ObjPosSetLocation
+0x00427420,224,objpos.obj,game,reconstructed,ObjPosUpdateUnsafe
+0x00427500,32,objpos.obj,game,reconstructed,ObjPosCopyUpdate
+0x00427520,80,objpos.obj,game,reconstructed,ObjPosGetUnsafe
+0x00427570,128,objpos.obj,game,reconstructed,ObjForceReref
+0x004275F0,80,objpos.obj,game,reconstructed,ObjPosTouch
+0x00427640,144,objpos.obj,game,reconstructed,ObjPosListen
+0x004276D0,16,objpos.obj,game,reconstructed,ObjPosSynchronize
+0x004276E0,448,objpos.obj,game,reconstructed,ObjPosInit
+0x004278A0,80,objpos.obj,game,reconstructed,"public: virtual long __stdcall cPosOps::Write(struct sDatum, struct IDataOpsFile *)"
 0x004278F0,16,objpos.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cPosProp::DescribeType(void) const
-0x00427900,64,objpos.obj,game,todo,"protected: virtual void __thiscall cPosProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
-0x00427940,0,objpos.obj,game,todo,public: virtual void * __thiscall cPosProp::`vector deleting dtor'(unsigned int)
-0x00427940,256,objpos.obj,game,todo,public: virtual void * __thiscall cPosProp::`scalar deleting dtor'(unsigned int)
+0x00427900,64,objpos.obj,game,reconstructed,"protected: virtual void __thiscall cPosProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
+0x00427940,0,objpos.obj,game,reconstructed,public: virtual void * __thiscall cPosProp::`vector deleting dtor'(unsigned int)
+0x00427940,256,objpos.obj,game,reconstructed,public: virtual void * __thiscall cPosProp::`scalar deleting dtor'(unsigned int)
 0x00427A40,0,objpos.obj,game,todo,public: virtual void * __thiscall cPosStore::`vector deleting dtor'(unsigned int)
 0x00427A40,96,objpos.obj,game,todo,public: virtual void * __thiscall cPosStore::`scalar deleting dtor'(unsigned int)
-0x00427AA0,96,objpos.obj,game,todo,ObjPosTerm
-0x00427B00,48,objpos.obj,game,todo,ObjDeleteAllRefs
-0x00427B30,256,objpos.obj,game,todo,ObjBuildAllRefs
-0x00427C30,384,objpos.obj,game,todo,public: void __thiscall cPosProp::SendChangeCalls(void)
-0x00427DB0,208,objpos.obj,game,todo,public: void __thiscall cPosProp::AddChanged(int)
-0x00427E80,176,objpos.obj,game,todo,public: void __thiscall cPosProp::ResetChanged(void)
-0x00427F30,144,objpos.obj,game,todo,"public: virtual void __stdcall cPosProp::Notify(unsigned long, void *)"
+0x00427AA0,96,objpos.obj,game,reconstructed,ObjPosTerm
+0x00427B00,48,objpos.obj,game,reconstructed,ObjDeleteAllRefs
+0x00427B30,256,objpos.obj,game,reconstructed,ObjBuildAllRefs
+0x00427C30,384,objpos.obj,game,reconstructed,public: void __thiscall cPosProp::SendChangeCalls(void)
+0x00427DB0,208,objpos.obj,game,reconstructed,public: void __thiscall cPosProp::AddChanged(int)
+0x00427E80,176,objpos.obj,game,reconstructed,public: void __thiscall cPosProp::ResetChanged(void)
+0x00427F30,144,objpos.obj,game,reconstructed,"public: virtual void __stdcall cPosProp::Notify(unsigned long, void *)"
 0x00427FC0,464,objpos.obj,game,todo,protected: void __thiscall cPosProp::LoadEOSPoses(struct ITagFile *)
-0x00428190,96,objpos.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sPropPos>::New(void)
+0x00428190,96,objpos.obj,game,reconstructed,public: virtual struct sDatum __stdcall cClassDataOps<struct sPropPos>::New(void)
 0x004281F0,64,objpos.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sPropPos>::CopyNew(struct sDatum)
 0x00428230,32,objpos.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sPropPos>::Copy(struct sDatum *, struct sDatum)"
-0x00428250,16,objpos.obj,game,todo,public: virtual long __stdcall cClassDataOps<struct sPropPos>::BlockSize(struct sDatum)
+0x00428250,16,objpos.obj,game,reconstructed,public: virtual long __stdcall cClassDataOps<struct sPropPos>::BlockSize(struct sDatum)
 0x00428260,16,objpos.obj,game,todo,public: virtual int __stdcall cClassDataOps<struct sPropPos>::Version(void)
 0x00428270,144,objpos.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sPropPos>::Read(struct sDatum *, struct IDataOpsFile *, int)"
 0x00428300,208,objpos.obj,game,todo,"public: __thiscall cArrayPropertyStore<class cPosOps>::cArrayPropertyStore<class cPosOps>(int, int)"
@@ -1454,14 +1454,14 @@ address,size,module,category,status,name
 0x00438BD0,80,plyrhdlr.obj,game,todo,PlayerHandlerFinishUse
 0x00438C20,64,plyrhdlr.obj,game,todo,PlayerHandlerEquip
 0x00438C60,80,plyrhdlr.obj,game,todo,PlayerHandlerUnEquip
-0x00438CB0,16,plyrloop.obj,game,todo,HookPlayerCreate
-0x00438CC0,16,plyrloop.obj,game,todo,PlayerObjName
-0x00438CD0,32,plyrloop.obj,game,todo,HookPlayerFactory
-0x00438CF0,112,plyrloop.obj,game,todo,PlayerDestroy
+0x00438CB0,16,plyrloop.obj,game,reconstructed,HookPlayerCreate
+0x00438CC0,16,plyrloop.obj,game,reconstructed,PlayerObjName
+0x00438CD0,32,plyrloop.obj,game,reconstructed,HookPlayerFactory
+0x00438CF0,112,plyrloop.obj,game,reconstructed,PlayerDestroy
 0x00438D60,352,plyrloop.obj,game,partial,PlayerCreate
-0x00438EC0,48,plyrloop.obj,game,todo,struct Position * __cdecl PlayerPosition(void)
+0x00438EC0,48,plyrloop.obj,game,reconstructed,struct Position * __cdecl PlayerPosition(void)
 0x00438EF0,176,plyrloop.obj,game,todo,ContainsPlayerTag
-0x004390A0,1056,plyrloop.obj,game,todo,void __cdecl create_factory_rel(void)
+0x004390A0,1056,plyrloop.obj,game,reconstructed,void __cdecl create_factory_rel(void)
 0x004394C0,32,plyrloop.obj,game,todo,move_game_cam
 0x004394E0,64,plyrloop.obj,game,todo,move_game_cam_str
 0x00439520,32,plyrloop.obj,game,todo,void __cdecl register_player_commands(void)
@@ -7197,13 +7197,13 @@ address,size,module,category,status,name
 0x00529FB0,176,physapi.obj,game,todo,PhysSetSubModLocation
 0x0052A060,256,physapi.obj,game,todo,PhysSetSubModRelLocation
 0x0052A160,64,physapi.obj,game,todo,PhysGetModLocation
-0x0052A1A0,128,physapi.obj,game,todo,PhysGetSubModLocation
+0x0052A1A0,128,physapi.obj,game,partial,PhysGetSubModLocation
 0x0052A220,128,physapi.obj,game,todo,PhysSetModRotation
-0x0052A2A0,96,physapi.obj,game,todo,PhysGetModRotation
-0x0052A300,336,physapi.obj,game,todo,PhysSetSubModRotation
-0x0052A450,256,physapi.obj,game,todo,PhysGetSubModRotation
+0x0052A2A0,96,physapi.obj,game,partial,PhysGetModRotation
+0x0052A300,336,physapi.obj,game,partial,PhysSetSubModRotation
+0x0052A450,256,physapi.obj,game,partial,PhysGetSubModRotation
 0x0052A550,176,physapi.obj,game,todo,PhysAxisSetVelocity
-0x0052A600,240,physapi.obj,game,todo,PhysSetVelocity
+0x0052A600,240,physapi.obj,game,partial,PhysSetVelocity
 0x0052A6F0,96,physapi.obj,game,todo,PhysGetVelocity
 0x0052A750,64,physapi.obj,game,todo,PhysSetRotationalVelocity
 0x0052A790,64,physapi.obj,game,todo,PhysGetRotationalVelocity
@@ -7226,7 +7226,7 @@ address,size,module,category,status,name
 0x0052AF70,464,physapi.obj,game,todo,PhysSetSubModRadius
 0x0052B140,16,physapi.obj,game,todo,PhysRegisterOBBDefault
 0x0052B150,256,physapi.obj,game,todo,PhysRegisterOBB
-0x0052B250,192,physapi.obj,game,todo,PhysObjHasPhysics
+0x0052B250,192,physapi.obj,game,partial,PhysObjHasPhysics
 0x0052B310,592,physapi.obj,game,todo,PhysObjValidPos
 0x0052B560,528,physapi.obj,game,todo,PhysSphereIntersectsDoor
 0x0052B770,992,physapi.obj,game,todo,PhysObjOnGround
@@ -7248,7 +7248,7 @@ address,size,module,category,status,name
 0x0052CA70,112,physapi.obj,game,todo,PhysObjIsRope
 0x0052CAE0,512,physapi.obj,game,todo,PhysHitRope
 0x0052CCE0,1200,physapi.obj,game,todo,PhysExplode
-0x0052D190,720,physapi.obj,game,todo,PhysCreateDefaultPlayer
+0x0052D190,720,physapi.obj,game,partial,PhysCreateDefaultPlayer
 0x0052D460,528,physapi.obj,game,todo,PhysDeregisterModel
 0x0052D670,352,physapi.obj,game,todo,PhysDeregisterAllModels
 0x0052D7D0,1392,physapi.obj,game,todo,PhysGetFriction

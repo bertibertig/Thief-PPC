@@ -60,13 +60,13 @@ enum {
 typedef void (*ObjListenerFunc)(ObjID obj, eObjNotifyMsg msg, void *data);
 typedef int tObjListenerHandle;
 
-struct sObjListenerDesc {
+typedef struct sObjListenerDesc {
     ObjListenerFunc func;
     void *data;
-};
+} sObjListenerDesc;
 
 // Whether an object belongs to a sub-partition.
-struct sObjPartitionFilter;
+typedef struct sObjPartitionFilter sObjPartitionFilter;
 typedef int (*ObjPartitionFilterFunc)(ObjID obj, const sObjPartitionFilter *filter);
 struct sObjPartitionFilter {
     ObjPartitionFilterFunc func;

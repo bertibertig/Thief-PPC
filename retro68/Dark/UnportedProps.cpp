@@ -15,7 +15,8 @@
 // are then all four (a superset of the original's).
 //
 // Left out: properties the port's own modules make (SymName, DonorType,
-// Transient, Immobile, the Diff* properties), the MetaProp relation, and
+// Transient, Immobile, the Diff* properties, Position; the relation
+// PlayerFactory), the MetaProp relation, and
 // Firer's linked property (linkprop, with its first user).
 
 #include "UnportedProps.h"
@@ -275,8 +276,6 @@ static const sUnportedProp kProps[] = {
     { 0x006DF080, { "MotorController", 0x0, NULL, 0, 0 }, kUPInt, 3, 0, 0, NULL },
     { 0x006DF178, { "SwordActionType", 0x0, NULL, 0, 0 }, kUPInt, 3, 0, 0, NULL },
     { 0x006DF148, { "TimeWarp", 0x0, NULL, 0, 0 }, kUPFloat, 3, 0, 0, NULL },
-    // objpos
-    { 0x006A9598, { "Position", 0x15, NULL, 1, 1 }, kUPBlock, 2, 22, 22, "3l5w" },
     // objtxtrp
     { 0x006AA0E8, { "OTxtRepr0", 0x0, NULL, 0, 0 }, kUPString, 2, 17, 0, NULL },
     { 0x006AA118, { "OTxtRepr1", 0x0, NULL, 0, 0 }, kUPString, 2, 22, 0, NULL },
@@ -402,7 +401,6 @@ static const sUnportedRelation kRelations[] = {
     { 0x006D30B0, { "ReactParam", 0xA, 1, 1 }, 4, 0x0, 0, "l", 0xA },
     { 0x006D3308, { "arSrc", 0x8, 1, 1 }, 12, 0x0, 0, NULL, 0xE }, // type unknown, layout raw
     { 0x006D3458, { "arSrcDesc", 0x8, 0, 0 }, 108, 0x0, 2, NULL, 0xA }, // layout raw
-    { 0x006ACC10, { "PlayerFactory", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0x0 },
     { 0x006CA970, { "Firer", 0x0, 0, 0 }, 0, 0x0, 0, NULL, 0xF }, // qcases assumed
     { 0x006C9A88, { "FrobProxy", 0x0, 0, 0 }, 4, 0x0, 0, "l", 0x6 },
     { 0x006CDC08, { "CurWeapon", 0x0, 0, 0 }, 4, 0x0, 0, "l", 0x8 },

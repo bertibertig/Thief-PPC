@@ -197,10 +197,21 @@ in the phase sections stay the detailed record.
              client counts `g_nThiefLogicTick`). `strings.crf` is on the
              Mac now (uploaded 2026-11-12). Not compared with thiefref
              (the order of the states is 1.37's by construction).
-      3. [ ] The real game shell (`wgshell`, `IGameShell` with the
+      3. [ ] The rest of the game's frame and state:
+         1. [x] The player object (2026-11-28, m3.14): `objpos` (the
+                `Position` property, listeners, refs), `PlayerCreate`/
+                `PlayerDestroy` from the player factory, the player's
+                loop client and camera (`camera.c`, `gPlayerCam`),
+                Dark's player hooks, the physics moving the player
+                object. On the PowerBook m3_11, m3_12, m3_3 and m4_3 pass
+                unchanged. Open here: `PlayerCbllm` (the arm),
+                `player_model`, moving the factory's contents to the
+                player, `move_game_cam`, `PlayerModeUpdate`, the player
+                parts of the save. A port fix also went in: an
+                autotest goto during the free camera's move was lost.
+         2. [ ] The real game shell (`wgshell`, `IGameShell` with the
              platform's events and the window), `scrnman`/`scrnmode` in
-             place of the screen stand-ins, `PlayerCreate` itself (the
-             player object from the start marker), the campaign
+             place of the screen stand-ins, the campaign
              (`ICampaign`, its file variables and the quest data's
              campaign part), the checkpoint (`DarkSaveCheckpoint`/
              `DarkRestoreCheckpoint`), the sim menu on Escape (now Escape
@@ -251,6 +262,13 @@ reconstructed front end, the movie frame rate.
 
 ## Phase 0 — start here
 
+- [ ] macdbg `project_autotest` reports `freeze (agent unreachable)` for
+      runs longer than ~110 s (`m3_3.txt`: 170 s), because the agent does
+      not answer while the game runs. The game itself finishes with
+      `result=pass`. Workaround (2026-11-28): `wait_exit ThiefPPC`, then
+      `project_logs` and `get` for the shots. Fix in macdbg: treat a
+      silent agent as busy while the app's process is known to run, or
+      make the miss count configurable.
 - [ ] Retail Thief Gold 1.37 `THIEF.EXE`: CDs arrived and installed by
       copying (2026-11-10, English, `$THIEF_CD_INSTALL_DIR`, boots to the
       main menu under Proton; findings "Retail CDs"). Open: diff its
@@ -561,7 +579,11 @@ The stand-in startup loads the mission directly (as thiefref does with
       store manager, `storeman`/`storedir`/`defstfct`/`zipstfct`, the
       Enumerate*/content iterator (cpptools `cHashSet` exists),
       `cFileSpec`/`cFilePath`), `family` (25, `fam.crf`), `texmem` (26),
-      `txtrpal` (6).
+      `txtrpal` (6). Then `StandInOpenArchive` (`UnportedPanels.cpp`)
+      goes: it builds `cZipStorage` with a NULL parent, which logs
+      "Creating zip storage without parent" per archive (harmless,
+      findings "Startup and resource files"); the original goes through
+      `cZipStorageFactory::CreateStore` with the directory storage.
 - [ ] Startup tech libraries for the screen: appcore (35, aggregate and
       `_AppMain`), dispdev (150), dev2d (234, 18 asm), g2 (322, 198 asm);
       then the real startup chain (`entrywin` WinMain → `_AppMain` →

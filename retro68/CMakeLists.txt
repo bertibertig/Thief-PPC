@@ -118,6 +118,7 @@ set(THIEF_TECH_CXX_SOURCES
 )
 # The reconstructed game (src\opt modules).
 set(THIEF_GAME_C_SOURCES
+    Dark/camera.c
     Dark/cfgtool.c
     Dark/command.c
     Dark/headmove.c
@@ -161,6 +162,7 @@ set(THIEF_GAME_SOURCES
     Dark/namemap.cpp
     Dark/nameprop.cpp
     Dark/objmodel.cpp
+    Dark/objpos.cpp
     Dark/objquery.cpp
     Dark/objremap.cpp
     Dark/objloop.cpp

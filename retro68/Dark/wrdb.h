@@ -8,6 +8,7 @@
 
 #include "lg.h"
 #include "matrixs.h"
+#include "wrobj.h"
 
 // A cell boundary or BSP plane: normal·p + plane_constant >= 0 inside.
 struct PortalPlane {
@@ -105,13 +106,6 @@ extern PortalCellMotion portal_cell_motion[MAX_CELL_MOTION];
 extern PortalCell *wr_cell[MAX_REGIONS];
 extern int wr_num_cells;
 
-// Dark Engine object location (wrobj.h Location): position, the cell it is
-// in (-1 unknown) and a hint where to look first.
-struct Location {
-    mxs_vector vec;
-    short cell;
-    short hint;
-};
 
 #define CELL_INVALID -1
 // Cell flag of a traversal in progress (cleared when it is done).

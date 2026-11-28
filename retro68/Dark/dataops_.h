@@ -143,7 +143,7 @@ public:
     }
     virtual void OnFinalRelease() {}
 
-private:
+protected:
     ulong m_Flags;             // +0x08
     const char *m_pszLayout;   // port
 };

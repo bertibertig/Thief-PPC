@@ -195,6 +195,20 @@ extra content later).
   raw inflate with zlib 1.1.2 and a 64 KB input buffer; implode through a
   dynamic explode routine). Streams are COM-style `IStoreStream`
   (SetPos 0x1C, Read 0x2C, GetSize 0x28; `storeapi.h`).
+- Who creates a `cZipStorage` (2026-11-28): only
+  `cZipStorageFactory::CreateStore` (0x00645AA0). It asserts its parent
+  (`"cZipStorageFactory: no parent!"`), opens the `.crf` through the
+  parent store (`IStore` vtable +0x30, `OpenStream(name, 0)`), wraps the
+  name in a string and constructs `cZipStorage(parent, stream, name)`,
+  then QIs the parent for the store hierarchy (`"Couldn't QI a
+  StoreHierarchy!"`). The parent is always the directory storage of the
+  store manager, so in the original a zip storage never has a NULL
+  parent. The port's stand-in `StandInOpenArchive`
+  (`Dark/UnportedPanels.cpp`) passes NULL and the constructor's check
+  logs `Assertion Failure: Creating zip storage without parent` once per
+  opened archive (seen on the PowerBook for `intrface.crf`, run
+  20261128-094011). Harmless meanwhile: without a parent the full path
+  is just the file path given, and nothing walks `GetParent()` yet.
 - `pcx.cpp`: 8-bit (1 plane) or 24-bit (3 planes) RLE PCX, version 5,
   origin 0,0; the bitmap header and pixels in one block from the
   resource's allocator; palette = 768 bytes behind a 0x0C marker at size −

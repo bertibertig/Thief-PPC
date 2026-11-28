@@ -33,9 +33,11 @@ void ScrnEndFrame(void);
 void ScrnLockDrawCanvas(void);
 void ScrnUnlockDrawCanvas(void);
 
-// camera.c CameraUpdate(gPlayerCam): the camera at the player's eye (or
-// flying freely); a goto or the start position places the player.
-void CameraUpdate(void);
+// After camera.c's CameraUpdate(gPlayerCam) in the player's frame: a goto
+// or the start position (PortDebug.h) places the player (its object and
+// its physics) with its eye there; the free camera flies; otherwise the
+// renderer's camera is the player's camera.
+void UnportedCameraFrame(void);
 // rendloop.c's cam_render_scene: the cell motion, animated lights and
 // objects, then the portal renderer from the camera.
 void CamRenderScene(void);

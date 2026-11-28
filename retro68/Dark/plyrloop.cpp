@@ -1,26 +1,30 @@
 // Thief PPC: src\sim\plyrloop.cpp (Dromed.exe module plyrloop.obj), the
-// player object's loop client: each frame the player's camera follows its
-// object, then the player's mode and movement (footsteps, landing).
+// player object and its loop client: the player made from the player
+// factory (plyrloop.h), its camera, and each frame the camera following
+// the player, then the player's mode and movement (footsteps, landing).
 //
-// Not reconstructed yet: PlayerCreate's own work and PlayerDestroy (the
-// player object from the start marker and the Garrett archetype), the
-// player factory
-// relation, the player commands, PlayerModeUpdate, the camera (camera.c;
-// UnportedGame.cpp stands in for CameraUpdate and places the player at the
-// start position and at each goto), the moving terrain, and the database
-// message's load, save and post load parts (the player mode block, the
-// player object's ID, OldPlayer).
+// Not reconstructed yet: moving the factory's contents to the player
+// (IContainSys), the player commands (move_game_cam), PlayerModeUpdate,
+// the moving terrain, and the database message's load and save parts
+// (the player mode block, the player object's ID). The sim start does not
+// put the player where DromEd's editor camera is (vm_spotlight_loc,
+// persistent_player_pos): the port has no editor.
 
 #include "loopids.h"
 #include "plyrloop.h"
 
 #include "appagg.h"
 #include "dbasemsg.h"
+#include "iobjsys.h"
+#include "linkman.h"
 #include "loopapi.h"
 #include "loopmsg.h"
 #include "objloop.h"
 #include "phmod.h"
+#include "physapi.h"
+#include "playrobj.h"
 #include "PortDebug.h"
+#include "relation.h"
 #include "simman.h"
 #include "simtime.h"
 #include "UnportedGame.h"
@@ -28,25 +32,128 @@
 
 DEFINE_LG_GUID(LOOPID_Player, 0x32A);
 
-// Dromed.exe 0x00438D60: the player object from the mission's player
-// factory (the start marker). Port: the stand-in builds the renderer's
-// objects, the creatures and the models from the object system (after
-// the difficulty's preparation removed objects), and puts the camera at
-// the start marker; CameraUpdate's stand-in creates the player's physics
-// there.
+ObjID gPlayerObj;         // Dromed.exe 0x007BC2B8
+Camera *gPlayerCam;       // Dromed.exe 0x007BC2BC
+// Dromed.exe 0x007BC2C0, 0x007BC2C4, 0x006ACBD8
+static tPlayerCreateHook s_PlayerCreateHook;
+static IRelation *s_pPlayerFactoryRel;
+static ObjID NoPlayerFactory(void);
+static tPlayerFactoryHook s_PlayerFactory = NoPlayerFactory;
+
+// Dromed.exe 0x00418610: the default factory (none).
+static ObjID NoPlayerFactory(void)
+{
+    return OBJ_NULL;
+}
+
+// Dromed.exe 0x00438CB0
+void HookPlayerCreate(tPlayerCreateHook hook)
+{
+    s_PlayerCreateHook = hook;
+}
+
+// Dromed.exe 0x00438CC0
+const char *PlayerObjName(void)
+{
+    return "Player";
+}
+
+// Dromed.exe 0x00438CD0
+void HookPlayerFactory(tPlayerFactoryHook hook)
+{
+    s_PlayerFactory = hook != NULL ? hook : NoPlayerFactory;
+}
+
+// Dromed.exe 0x00438CF0
+void PlayerDestroy(void)
+{
+    IObjectSystem *objSys;
+
+    if (gPlayerObj != OBJ_NULL) {
+        if (s_PlayerCreateHook != NULL)
+            s_PlayerCreateHook(kPlayerDestroy, gPlayerObj);
+        objSys = AppGetObj(IObjectSystem);
+        if (objSys->Exists(gPlayerObj))
+            objSys->Destroy(gPlayerObj);
+        gPlayerObj = OBJ_NULL;
+        SafeRelease(objSys);
+    }
+    if (gPlayerCam != NULL)
+        CameraDetach(gPlayerCam);
+}
+
+// Dromed.exe 0x00438E90: the camera on the player.
+static void PlayerAttachCamera(void)
+{
+    if (gPlayerObj != OBJ_NULL) {
+        CameraAttach(gPlayerCam, gPlayerObj);
+        CameraUpdate(gPlayerCam);
+    }
+}
+
+// Dromed.exe 0x00438D60: an object of the factory link's archetype (the
+// root archetype without one), the factory's clone at its position.
+// Port: before it, the stand-in builds the renderer's objects, the
+// creatures and the models from the object system (after the difficulty's
+// preparation removed objects) and puts the camera at the start marker,
+// where its frame places the player (UnportedGame.cpp).
 void PlayerCreate(void)
 {
+    IObjectSystem *objSys, *objSys2;
+    ObjID factory, archetype = ROOT_ARCHETYPE;
+    LinkID link;
+    sLink linkData;
+    Position *pos;
+
     StandInPlayerCreate();
+    PlayerDestroy();
+    objSys = AppGetObj(IObjectSystem);
+    factory = s_PlayerFactory();
+    if (factory != OBJ_NULL && (link = s_pPlayerFactoryRel->GetSingleLink(factory, LINKOBJ_WILDCARD)) != LINKID_NULL) {
+        s_pPlayerFactoryRel->Get(link, &linkData);
+        archetype = linkData.dest;
+    }
+    gPlayerObj = objSys->BeginCreate(archetype, kObjectConcrete);
+    PlayerAttachCamera();
+    objSys->NameObject(gPlayerObj, PlayerObjName());
+    if (s_PlayerCreateHook != NULL)
+        s_PlayerCreateHook(kPlayerCreate, gPlayerObj);
+    if (factory != OBJ_NULL) {
+        objSys2 = AppGetObj(IObjectSystem);
+        objSys2->CloneObject(gPlayerObj, factory);
+        // IContainSys: the factory's contents go to the player.
+        if ((pos = ObjPosGet(factory)) != NULL)
+            ObjPosCopyUpdate(gPlayerObj, pos);
+        SafeRelease(objSys2);
+    }
+    objSys->EndCreate(gPlayerObj);
+    SafeRelease(objSys);
+    ThiefLogAlways("player: object %d from archetype %d at factory %d", gPlayerObj, archetype, factory);
+}
+
+// Dromed.exe 0x00438EC0
+Position *PlayerPosition(void)
+{
+    ObjID factory;
+
+    if (gPlayerObj != OBJ_NULL)
+        return ObjPosGet(gPlayerObj);
+    if ((factory = s_PlayerFactory()) != OBJ_NULL)
+        return ObjPosGet(factory);
+    return NULL;
 }
 
 // Dromed.exe 0x00438FA0: on the sim's start (and resume) the player is
-// created if there is none, and put where the editor's camera is unless
-// persistent_player_pos. Port: the player comes from the start position
-// in CameraUpdate's stand-in.
+// made if there is none, and the camera goes on it. (DromEd then puts it
+// where the editor's camera is, see above.)
 static void PlayerSimListener(const sDispatchMsg *msg, const sDispatchListenerDesc *)
 {
     if (msg->kind != kSimInit && msg->kind != kSimResume)
         return;
+    // kSimInit: ResetMovingTerrain()
+    if (gPlayerObj == OBJ_NULL)
+        PlayerCreate();
+    PlayerAttachCamera();
 }
 
 // 0x006ACC00: start and resume.
@@ -71,12 +178,55 @@ static void PlayerUnlistenToSim(void)
     SafeRelease(simMan);
 }
 
-// Dromed.exe 0x00439250 (reset only, see above)
+// Dromed.exe 0x004391B0: the player's camera, at the origin.
+static void PlayerCameraInit(void)
+{
+    mxs_vector pos = { 0, 0, 0 };
+    mxs_angvec ang = { 0, 0, 0 };
+
+    if (gPlayerCam == NULL)
+        gPlayerCam = CameraInit(&pos, &ang, OBJ_NULL);
+}
+
+// Dromed.exe 0x004390A0 (create_factory_rel): no data, no query cases.
+static void PlayerCreateFactoryRelation(void)
+{
+    static const sRelationDesc desc = { "PlayerFactory", 0, 0, 0 };
+    static const sRelationDataDesc ddesc = LINK_NO_DATA;
+
+    s_pPlayerFactoryRel = CreateStandardRelation(&desc, &ddesc, 0);
+}
+
+// Dromed.exe 0x00439250 (reset and post load; see above): after a load
+// without a player, an object still named "Player" is renamed, and the
+// camera goes to the factory.
 static void PlayerDatabaseMsg(const sDatabaseMsg *msg)
 {
-    if (DB_MSG(msg->msg) == kDatabaseReset) {
+    IObjectSystem *objSys;
+    ObjID old;
+    Position *pos;
+
+    switch (DB_MSG(msg->msg)) {
+    case kDatabaseReset:
         PlayerMovementReset();
         PlayerModeReset();
+        PlayerDestroy();
+        break;
+    case kDatabasePostLoad:
+        if (gPlayerObj != OBJ_NULL)
+            break;
+        if (msg->msg & kObjPartConcrete) {
+            objSys = AppGetObj(IObjectSystem);
+            if ((old = objSys->GetObjectNamed(PlayerObjName())) != OBJ_NULL)
+                objSys->NameObject(old, "OldPlayer");
+            SafeRelease(objSys);
+        }
+        if ((pos = PlayerPosition()) != NULL) {
+            PlayerCameraInit();
+            CameraSetLocation(gPlayerCam, &pos->loc.vec, &pos->fac);
+        }
+        // PostLoadMovingTerrain()
+        break;
     }
 }
 
@@ -86,7 +236,10 @@ static eLoopMessageResult PlayerReceiveMessage(void *context, eLoopMessage messa
     switch (message) {
     case kMsgNormalFrame:
     case kMsgPauseFrame:
-        CameraUpdate();
+        CameraUpdate(gPlayerCam);
+        // Port: the test hooks' places and the free camera (PortDebug.h),
+        // and the renderer's camera from the player's.
+        UnportedCameraFrame();
         // PlayerModeUpdate()
         // Port: not while the camera flies.
         if (IsSimTimePassing() && !PortDebugFly())
@@ -100,9 +253,14 @@ static eLoopMessageResult PlayerReceiveMessage(void *context, eLoopMessage messa
         break;
     case kMsgAppInit:
         PlayerListenToSim();
+        PlayerCameraInit();
+        // register_player_commands()
+        PlayerCreateFactoryRelation();
+        // PlayerMovementInit(), PlayerModeInit()
         break;
     case kMsgAppTerm:
         PlayerUnlistenToSim();
+        // PlayerMovementTerm(), PlayerModeTerm()
         break;
     }
     return kLoopDispatchContinue;

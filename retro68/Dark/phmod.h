@@ -178,15 +178,11 @@ void PhysDestroyPlayer(void);
 int PhysGetFriction(sPhysModel *model, float *friction);
 void PhysAxisControlVelocity(int axis, float speed);
 void PhysStopAxisControlVelocity(int axis);
-// The camera: the head submodel and the facing (camera.c CameraUpdate,
-// phmoapi.cpp PhysAdjustPlayerHead).
-void PhysGetPlayerEye(mxs_vector *pos, float *heading, float *pitch, float *bank);
 int PhysObjOnGround(const sPhysModel *model);
 void PhysPlayerJump(float jumpSpeed);
 
 // phmoapi.cpp
 mxs_vector PlayerGetEyeOffset(void);
-void PhysAdjustPlayerHead(mxs_vector *pos, float *heading, float *pitch, float *bank);
 
 // phmotion.cpp (cPlayerMotion; motions: phmodata.h ePlayerMotion)
 void PlayerMotionActivate(int motion);

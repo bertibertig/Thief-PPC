@@ -3,10 +3,9 @@
 //
 // The properties come from the property system (dbLoad through the
 // object system's loop client); the stand-in registration of
-// UnportedProps.cpp makes them as their modules do:
+// UnportedProps.cpp makes them as their modules do; the positions are
+// objpos.cpp's (ObjPosGet):
 //
-//   Position    block 22: position 3 f32, cell s16, hint s16, bank,
-//               pitch, heading u16 (own value only, flags 0x15)
 //   ModelName   16 chars        Scale       3 f32 (not inherited)
 //   RenderType  int             SelfIllum   float (1 when not set)
 //   ExtraLight  f32 value, u32 additive (not inherited, flags 0x11)
@@ -28,6 +27,7 @@
 #include "linkman.h"
 #include "lnkquery.h"
 #include "netprops.h"
+#include "objpos.h"
 #include "playrobj.h"
 #include "propface.h"
 #include "propman.h"
@@ -78,14 +78,6 @@ static float NativeFloat(const uchar *p)
     return f;
 }
 
-static ushort Native16(const uchar *p)
-{
-    ushort u;
-
-    memcpy(&u, p, 2);
-    return u;
-}
-
 static ulong Native32(const uchar *p)
 {
     ulong u;
@@ -126,7 +118,6 @@ int StandInBuildObjects(ITagFile *mis)
     IObjectSystem *objSys = AppGetObj(IObjectSystem);
     IPropertyManager *propMan = AppGetObj(IPropertyManager);
     ILinkManager *linkMan = AppGetObj(ILinkManager);
-    IUnportedBlockProperty *position = BlockProperty(propMan, "Position");
     IUnportedBlockProperty *model = BlockProperty(propMan, "ModelName");
     IUnportedBlockProperty *scale = BlockProperty(propMan, "Scale");
     IUnportedBlockProperty *extra = BlockProperty(propMan, "ExtraLight");
@@ -139,7 +130,7 @@ int StandInBuildObjects(ITagFile *mis)
 
     StandInFreeObjects();
     ReadRendParams(mis);
-    if (position == NULL || model == NULL || scale == NULL || extra == NULL || animLight == NULL || renderType == NULL
+    if (model == NULL || scale == NULL || extra == NULL || animLight == NULL || renderType == NULL
         || selfIllum == NULL) {
         ThiefLogAlways("objects: renderer properties missing");
         max = 0;
@@ -150,7 +141,8 @@ int StandInBuildObjects(ITagFile *mis)
     s_pAnimLight = (sAnimLightEntry *)f_malloc(sizeof(sAnimLightEntry) * (n > 0 ? n : 1));
     for (obj = 1; obj < max; ++obj) {
         sStandInObject *o = &s_pObject[s_nObjects];
-        uchar *p = NULL, *name = NULL, *v = NULL;
+        uchar *name = NULL, *v = NULL;
+        Position *p;
         int type = kRenderNormally;
         float illum = 1.0f;
 
@@ -160,7 +152,7 @@ int StandInBuildObjects(ITagFile *mis)
             s_pAnimLight[s_nAnimLights].obj = obj;
             s_pAnimLight[s_nAnimLights++].data = v;
         }
-        if (!position->IsSimplyRelevant(obj) || !position->GetSimple(obj, (void **)&p) || p == NULL)
+        if ((p = ObjPosGet(obj)) == NULL)
             continue;
         ++positioned;
         if (contains != NULL && contains->AnyLinks(LINKOBJ_WILDCARD, obj)) {
@@ -174,12 +166,10 @@ int StandInBuildObjects(ITagFile *mis)
             continue;
         memset(o, 0, sizeof(*o));
         o->obj = obj;
-        o->pos.x = NativeFloat(p);
-        o->pos.y = NativeFloat(p + 4);
-        o->pos.z = NativeFloat(p + 8);
-        o->bank = Native16(p + 16);
-        o->pitch = Native16(p + 18);
-        o->heading = Native16(p + 20);
+        o->pos = p->loc.vec;
+        o->bank = p->fac.tx;
+        o->pitch = p->fac.ty;
+        o->heading = p->fac.tz;
         memcpy(o->model, name, 15);
         o->renderType = type;
         unlit += type == kRenderUnlit;
@@ -202,7 +192,6 @@ int StandInBuildObjects(ITagFile *mis)
                    "%d animated lights, ambient %.3f", s_nObjects, positioned, unlit, contained, s_nAnimLights,
                    s_fAmbient);
     SafeRelease(contains);
-    SafeRelease(position);
     SafeRelease(model);
     SafeRelease(scale);
     SafeRelease(extra);
@@ -247,43 +236,36 @@ float StandInMissionAmbient(void)
 int StandInPlayerStart(long *obj, mxs_vector *pos, ushort *bank, ushort *pitch, ushort *heading)
 {
     ILinkManager *linkMan = AppGetObj(ILinkManager);
-    IPropertyManager *propMan = AppGetObj(IPropertyManager);
     IRelation *factory = linkMan->GetRelationNamed("PlayerFactory");
-    IUnportedBlockProperty *position = BlockProperty(propMan, "Position");
     ILinkQuery *query;
     sLink link;
-    uchar *p = NULL;
+    Position *p;
     int found = FALSE;
 
-    if (factory != NULL && position != NULL) {
+    if (factory != NULL) {
         query = factory->Query(LINKOBJ_WILDCARD, LINKOBJ_WILDCARD);
         if (!query->Done()) {
             query->Link(&link);
-            if (position->GetSimple(link.source, (void **)&p) && p != NULL) {
+            if ((p = ObjPosGet(link.source)) != NULL) {
                 *obj = link.source;
-                pos->x = NativeFloat(p);
-                pos->y = NativeFloat(p + 4);
-                pos->z = NativeFloat(p + 8);
-                *bank = Native16(p + 16);
-                *pitch = Native16(p + 18);
-                *heading = Native16(p + 20);
+                *pos = p->loc.vec;
+                *bank = p->fac.tx;
+                *pitch = p->fac.ty;
+                *heading = p->fac.tz;
                 found = TRUE;
             }
         }
         query->Release();
     }
-    SafeRelease(position);
     SafeRelease(factory);
-    propMan->Release();
     linkMan->Release();
     return found;
 }
 
 // Stand-ins for what the reconstructed object system (objsys.cpp) links
-// against until playrobj.cpp and netprops.cpp come.
+// against until netprops.cpp comes.
 int ObjNetworkCategory(ObjID)
 {
     return kObjNetworkNone;
 }
 
-ObjID gPlayerObj;

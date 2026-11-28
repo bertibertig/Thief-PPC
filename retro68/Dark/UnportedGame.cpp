@@ -41,7 +41,10 @@
 #include "litprop.h"
 #include "loopapi.h"
 #include "medmotn.h"
+#include "objpos.h"
 #include "phmod.h"
+#include "playrobj.h"
+#include "plyrloop.h"
 #include "portal.h"
 #include "PortDebug.h"
 #include "simtime.h"
@@ -514,10 +517,12 @@ static void MoveCamera(sPortDebugCamera *camera, float dt)
     camera->pos.z += rise;
 }
 
-void CameraUpdate(void)
+void UnportedCameraFrame(void)
 {
     sPortDebugCamera camera;
     ulong serial = PortDebugCameraSerial();
+    mxs_vector pos;
+    mxs_angvec ang;
 
     // The player's client runs in every mode: no camera before a mission.
     if (PortDebugCamera() == NULL)
@@ -528,12 +533,15 @@ void CameraUpdate(void)
     if (serial != s_nSerial) {
         s_nSerial = serial;
         s_bLogFrame = TRUE;
-        if (!PortDebugFly()) {
+        if (!PortDebugFly() && gPlayerObj != OBJ_NULL) {
             mxs_vector at = camera.pos;
+            mxs_angvec fac = { 0, 0, 0 };
 
             // 0.05 higher: a foot exactly on the floor's plane would not
             // hit it and sink until the knee does.
             at.z -= PLAYER_HEAD_POS + PlayerGetEyeOffset().z - 0.05f;
+            fac.tz = (mxs_ang)(long)floorf(camera.heading * (65536.0f / 360.0f) + 0.5f);
+            ObjPosUpdate(gPlayerObj, &at, &fac);
             PhysCreateDefaultPlayer(at, camera.heading);
             g_pPlayerModel->headPitch = camera.pitch;
             headmoveKeyboardReset();
@@ -545,10 +553,19 @@ void CameraUpdate(void)
             return;
         }
     }
-    if (PortDebugFly() || g_pPlayerModel == NULL)
+    if (PortDebugFly() || g_pPlayerModel == NULL) {
         MoveCamera(&camera, GetSimFrameTime() * 0.001f);
-    else
-        PhysGetPlayerEye(&camera.pos, &camera.heading, &camera.pitch, &camera.bank);
+    } else {
+        CameraGetLocation(gPlayerCam, &pos, &ang);
+        camera.pos = pos;
+        camera.heading = ang.tz * (360.0f / 65536.0f);
+        camera.pitch = (short)ang.ty * (360.0f / 65536.0f);
+        camera.bank = (short)ang.tx * (360.0f / 65536.0f);
+    }
+    // GetAsyncKeyState pumps the events, and with them the autotest: a goto
+    // that came in meanwhile wins (the next frame places it).
+    if (PortDebugCameraSerial() != serial)
+        return;
     if (memcmp(&camera, PortDebugCamera(), sizeof(camera)) != 0)
         PortDebugMoveCamera(&camera);
 }

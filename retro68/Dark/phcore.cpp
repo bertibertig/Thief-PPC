@@ -19,6 +19,10 @@
 #include <math.h>
 #include <string.h>
 
+#include "objpos.h"
+#include "physapi.h"
+#include "playrobj.h"
+
 // 0x0068xxxx kMaxFrameLen (physapi.cpp PhysInit: 80, phys_max_frame_len).
 static int kMaxFrameLen = 80;
 static long s_nAccumulated;
@@ -516,6 +520,15 @@ static void UpdatePositions(sPhysModel *model)
         PhysSetLocation(&sub->pos.loc, v);
     }
     model->currentTime = 0;
+    // The model's object follows it (1.37 updates the position property of
+    // every moved model's object). Port: the one model is the player's;
+    // its facing is the body's heading.
+    if (gPlayerObj != OBJ_NULL) {
+        mxs_angvec fac;
+
+        PhysGetModRotation(gPlayerObj, &fac);
+        ObjPosUpdate(gPlayerObj, &model->pos.loc.vec, &fac);
+    }
 }
 
 // PhysicsFrame (phcore.cpp, Dromed.exe 0x0050B750)
