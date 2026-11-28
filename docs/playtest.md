@@ -70,8 +70,7 @@ none of the items below has been ticked by hand yet.
       swings open and shut smoothly (script `frob 61` / `door 61 close`
       until frobbing exists), the player walks through it when open and
       is stopped by it when closed; the picture of the moving door has
-      no gaps or jumps, no slowdown while it moves (noch nicht
-      committet).
+      no gaps or jumps, no slowdown while it moves (502556d).
 
 ## Renderers
 
