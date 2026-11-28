@@ -63,8 +63,7 @@ none of the items below has been ticked by hand yet.
 - [ ] Closed doors, crates, bookcases and furniture stop the player
       (the cross room's door from the hall at x −34.80, `where`); he
       slides along their sides, can stand on them, and walking in open
-      rooms feels as before; no stutter near many objects (noch nicht
-      committet).
+      rooms feels as before; no stutter near many objects (f57cb4a).
 
 ## Renderers
 
