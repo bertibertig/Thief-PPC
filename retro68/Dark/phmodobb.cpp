@@ -5,8 +5,8 @@
 // ones. Doors, crates and furniture are OBBs.
 //
 // Its terrain collisions and distances are not here (none in 1.37
-// either: CheckTerrainCollision returns FALSE); OBBs do not move yet
-// (critical path step 4.3).
+// either: CheckTerrainCollision returns FALSE). Of the OBBs only doors
+// move (doorphys.cpp); the face cache is dropped when one does.
 
 #include "phmod.h"
 
@@ -75,6 +75,22 @@ void PhysAngToMat(const mxs_angvec *ang, mxs_vector m[3])
     m[2].x = ch * sp * cb + sh * sb;
     m[2].y = sh * sp * cb - ch * sb;
     m[2].z = cp * cb;
+}
+
+static mxs_ang RadToAng(float radians)
+{
+    return (mxs_ang)(long)floorf(radians * (32768.0f / 3.14159265f) + 0.5f);
+}
+
+// Dromed.exe 0x005D3C50 (mx_mat2ang): pitch from the x column's z,
+// heading from its x and y, bank from the y and z columns' z.
+void PhysMatToAng(const mxs_vector m[3], mxs_angvec *ang)
+{
+    float s = -m[0].z;
+
+    ang->ty = RadToAng(asinf(s > 1 ? 1 : s < -1 ? -1 : s));
+    ang->tz = RadToAng(atan2f(m[0].y, m[0].x));
+    ang->tx = RadToAng(atan2f(m[1].z, m[2].z));
 }
 
 // Dromed.exe 0x0051AA50 (cPhysOBBModel::GetNormals): the faces' outward

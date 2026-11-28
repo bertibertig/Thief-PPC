@@ -57,5 +57,8 @@ void rendobj_init_mission(void);
 void rendobj_free(void);
 // The creatures' motions at sim time ms (before each frame).
 void rendobj_update(unsigned long ms);
+// A drawn object moved (its stand-in entry has the new position): posed
+// again, its box and cells anew.
+void rendobj_object_moved(long obj);
 
 #endif

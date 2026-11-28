@@ -4,13 +4,12 @@
 // constructor. The link manager comes from the aggregate once
 // (FUN_004C9A00 caches it in a static).
 //
-// Reconstructed: Create, Destroy, AnyExist, GetAll, GetOne, the
-// broadcast without link data; LinkKindNamed, LinkKindName, LinkGet,
-// LinkGetData/LinkSetData (1.37's link::GetData/SetData: a field of the
-// link's data by the structure description registered under the
-// relation's data type name). Not ported yet (logged no-ops, no
-// reconstructed script calls them): the broadcast filtered by link data,
-// CreateMany/DestroyMany (the object set parser),
+// Reconstructed: Create, Destroy, AnyExist, GetAll, GetOne, both
+// broadcasts; LinkKindNamed, LinkKindName, LinkGet, LinkGetData/
+// LinkSetData (1.37's link::GetData/SetData: a field of the link's data
+// by the structure description registered under the relation's data type
+// name). Not ported yet (logged no-ops, no reconstructed script calls
+// them): CreateMany/DestroyMany (the object set parser),
 // GetAllInherited/GetAllInheritedSingle (the donor queries over links).
 
 #include "linkscpt.h"
@@ -21,6 +20,8 @@
 #include "scrptapi.h"
 #include "sdesparm.h"
 #include "sdestool.h"
+
+#include <string.h>
 
 // LG's interface IDs (0x00685110, 0x00685120 in 1.37).
 DEFINE_LG_GUID(IID_ILinkScriptService, 0xEE);
@@ -139,6 +140,22 @@ linkkind::linkkind(const char *pszName)
     SafeRelease(rel);
 }
 
+// BroadcastOnAllLinks' comparison of a link's data with the caller's.
+static int SameData(const cMultiParm &a, const cMultiParm &b)
+{
+    switch (a.type) {
+    case kMT_Int:
+        return b.type == kMT_Int ? a.i == b.i : b.type == kMT_Float && (float)a.i == b.f;
+    case kMT_Float:
+        return b.type == kMT_Float ? a.f == b.f : b.type == kMT_Int && (float)b.i == a.f;
+    case kMT_String:
+        return b.type == kMT_String && a.psz != NULL && b.psz != NULL && strcmp(a.psz, b.psz) == 0;
+    case kMT_Vector:
+        return b.type == kMT_Vector && a.pVec->x == b.pVec->x && a.pVec->y == b.pVec->y && a.pVec->z == b.pVec->z;
+    }
+    return FALSE;
+}
+
 class cLinkSrv : public cScriptServiceImplBase<ILinkScriptService, &IID_ILinkScriptService> {
 private:
     // Dromed.exe 0x004C9DB0
@@ -201,12 +218,31 @@ private:
         return S_OK;
     }
 
-    // Dromed.exe 0x004C9EE0 (not ported yet: no reconstructed class
-    // broadcasts with link data)
-    virtual HRESULT BroadcastOnAllLinks(const object &, const char *, linkkind, const cMultiParm &)
+    // Dromed.exe 0x004C9EE0: as above, to the links without data and those
+    // whose data equals linkdata (an int and a float by value, strings
+    // with strcmp, vectors by their components), linkdata the message's
+    // first datum.
+    virtual HRESULT BroadcastOnAllLinks(const object &self, const char *pszMessage, linkkind recipients,
+                                        const cMultiParm &linkdata)
     {
-        SCRSRV_NOT_PORTED("Link.BroadcastOnAllLinks (with link data)");
-        return E_FAIL;
+        ILinkManager *linkMan = AppGetObj(ILinkManager);
+        IScriptMan *scriptMan = AppGetObj(IScriptMan);
+
+        if (linkMan->AnyLinks(recipients, self, 0)) {
+            ILinkQuery *query = linkMan->Query(self, 0, recipients);
+            sLink l;
+
+            for (; !query->Done(); query->Next()) {
+                if (query->Data() != NULL && !SameData(LinkDataGet(query->ID(), NULL), linkdata))
+                    continue;
+                query->Link(&l);
+                scriptMan->PostMessage2(self, l.dest, pszMessage, linkdata, cMultiParm(), cMultiParm());
+            }
+            SafeRelease(query);
+        }
+        SafeRelease(scriptMan);
+        SafeRelease(linkMan);
+        return S_OK;
     }
 
     // Dromed.exe 0x004CA2B0 (not ported: the object set parser)

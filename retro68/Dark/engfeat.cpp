@@ -9,10 +9,11 @@
 // ends the script manager (GameEnd).
 //
 // Reconstructed so far: the script parts (CreateScriptProp, GameInit /
-// GameEnd, PumpMessages, ScriptStateLoad/Save, PostLoad) and the sim
+// GameEnd, PumpMessages, ScriptStateLoad/Save, PostLoad), the door
+// properties (RotDoorPropertyInit, TransDoorPropertyInit) and the sim
 // listener (a no-op in 1.37). Left out until their systems come: the
-// other ~30 inits and terms of EngineFeaturesInit/Term (hit points, self
-// lit, shadows, tweqs, weapons, frob, doors, locks, contrast, panels,
+// other ~28 inits and terms of EngineFeaturesInit/Term (hit points, self
+// lit, shadows, tweqs, weapons, frob, locks, contrast, panels,
 // inventory, pick, quest reactions, flow groups, bash, door reports, the
 // act/react propagators), the tweqs and self lit/shadow updates of the
 // sim frame, PlaytestFrame, the post-load's lock rebuild, door
@@ -25,6 +26,7 @@
 
 #include "appagg.h"
 #include "dbasemsg.h"
+#include "doorprop.h"
 #include "loopapi.h"
 #include "loopids.h"
 #include "loopmsg.h"
@@ -65,7 +67,10 @@ static void EngineFeaturesListenSim(void)
 static void EngineFeaturesInit(void)
 {
     CreateScriptProp();
-    // HitPointsPropInit ... ScriptCommandsInit, PlaytestInitReal: left out.
+    // HitPointsPropInit ... ScriptCommandsInit, PlaytestInitReal: left
+    // out, but the doors'.
+    RotDoorPropertyInit();
+    TransDoorPropertyInit();
     EngineFeaturesListenSim();
     // invLimbInit ... MediaPropagatorInit, the culpability relations
     // (0x004BA140): left out.
@@ -77,7 +82,9 @@ static void EngineFeaturesInit(void)
 // Dromed.exe 0x004BA190
 static void EngineFeaturesTerm(void)
 {
-    // EngineLockTerm ... TermDoorReports: left out.
+    // EngineLockTerm ... TermDoorReports: left out, but the doors'.
+    RotDoorPropertyTerm();
+    TransDoorPropertyTerm();
     s_pScriptMan->GameEnd();
     SafeRelease(s_pScriptMan);
 }

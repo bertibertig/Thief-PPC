@@ -305,15 +305,20 @@ in the phase sections stay the detailed record.
               coordinator link data reads "Coordinator" (objects 68, 73,
               53), DoorLocker sets door 110's Locked and posts TurnOff
               (StdDoor, the receiver, is missing; door 110 has no
-              KeyDst). The coordinators' classes (TrainingTest family)
-              are still missing, so the reports go unheard. Still
-              missing, with what blocks them:
-              - TrainingTest family (IntroTest, VisualStealthTest,
-                WorldFrobTest, HearingStealthTest, BasicInventoryTest,
+              KeyDst). 2026-11-28 (host, step 4.2): Door, StdDoor,
+              ToggleDoor, Lock (gen), TrainingTest, IntroTest and
+              DoorReporter reconstructed; StdDoor now closes door 110
+              on DoorLocker's TurnOff, IntroTest opens it 12 s after
+              the start. The other coordinators' classes are still
+              missing, so most reports go unheard. Still missing, with
+              what blocks them:
+              - TrainingTest family (VisualStealthTest, WorldFrobTest,
+                HearingStealthTest, BasicInventoryTest,
                 TargetPracticeTest, DummySwordTest, PartnerSwordTest,
                 InventoryUseTest, ToolFrobTest, RopeTest, JumpingTest,
-                MantellingTest): DarkUI (text messages, key bindings;
-                step 8), Locked.IsLocked.
+                MantellingTest; TrainingTest::DisplayKeymapping):
+                DarkUI (text messages, key bindings; step 8); IsLocked
+                is a stand-in (the object's own Locked).
               - VOManager, LockSounds, LootSounds: Sound (step 7).
               - RoomToEndMission (Sound.PlaySchemaAmbient, SchemaDone,
                 DarkGame.EndMission; step 7 and VictoryChecker),
@@ -327,8 +332,8 @@ in the phase sections stay the detailed record.
                 act/react.
               - StdParticleGroup: PGroup. DamageRebound, TrapDestroy:
                 damage (step 5).
-              - StdDoor, DoorReporter, PracticeDummy: doors, Sound,
-                Locked.
+              - PracticeDummy (base Door): damage, Sound. StdDoor's
+                and DoorReporter's schemas: Sound (step 7).
               - StdKey, Container, EatFood, CloneContactFrob, StdScroll:
                 frob, inventory, containers, the DarkUI book (step 5/8).
               - arrow, sword: weapons and physics (step 5).
@@ -390,13 +395,32 @@ in the phase sections stay the detailed record.
               (`UpdateObjectContacts`, with 4.3); contact links and
               `PhysWrite` (saves); PhysAttr/PhysState/PhysControl/
               PhysDims still stand-ins.
-       2. [ ] Doors: `doorphys` (`P$RotDoor`/`P$TransDoor`, open and
+       2. [x] Doors: `doorphys` (`P$RotDoor`/`P$TransDoor`, open and
               closed positions, moving), `StdDoor` and `Lock` from
-              gen.osm, DoorLocker's door 110. Test: the start room's
-              door opens as in the reference. Door 61 is not drawn
-              upright (already before 4.1): from x −31 a wooden box lies
-              flat on the floor in front of its place, likely the
-              rotating door with a wrong facing/closed position.
+              gen.osm, DoorLocker's door 110. Done 2026-11-28 (PowerBook
+              m4_doors: door 110 open at y −3.88, door 61 swings open
+              and shut, walk-through to −60.3 in 2.5 s, closed stop
+              −37.56 from the west; m4_3 34/32 ms pixel-identical,
+              m4_physobj unchanged) (`doorprop`, `doorphys`,
+              `drscrpt`, `lockscpt`; phmod limits and velocity
+              controls, phcore MoveObjModels, phref per-cell lists,
+              rendobj_object_moved; Osm Door/StdDoor/ToggleDoor/Lock,
+              TrainingTest/IntroTest/DoorReporter; PortDebug `door`,
+              `frob`): door 110 opens 12 s after the start (from (15, 0)
+              as in the reference) and DoorLocker closes it; door 61
+              opens on a frob, the player walks through to x −71.8 and
+              the closed door stops him at −37.46 (west) and −34.80
+              (east). Door 61 lying "flat" is its low gate model
+              (gatesm, 4 units high), the reference looks the same.
+              `tests/autotest/m4_doors.txt`; m4_physobj, m3_rooms and
+              m4_3 unchanged. Findings: "Doors". Left: door schemas (step 7); sound and
+              vision blocking, GenerateDoorRooms; the lock system
+              (LockCnt, Lock links, NowLocked/NowUnlocked); a door
+              pushing the player or objects (the port halts it);
+              DoorSlamOpen/Closed; frob from the frob system (step 5).
+              Unexplained: the reference showed door 110 still closed
+              from the player start 60 and 90 s after launch, but open
+              from (15, 0).
        3. [ ] Object motion: gravity and dynamics for objects
               (projectiles, dropped items), `PhysReporter`,
               `CollisionStick`.
@@ -710,8 +734,8 @@ The stand-in startup loads the mission directly (as thiefref does with
         in its mesh.
 - [ ] Objects not done (m3.3):
       - Particles (`FX_particle`, the torch flames).
-      - Script states and doors' `P$TransDoor`/`P$RotDoor` positions:
-        Phase 5.
+      - Script states: Phase 5. Doors' positions: step 4.2 (moving
+        doors are posed again through rendobj_object_moved).
       - Shadows of objects on objects (`ObjShadow`).
       - Texture palette index 0 transparency and texture replacement
         properties.
@@ -889,9 +913,8 @@ belongs here.
         `m3_5.txt` on 2026-11-10).
 - [ ] AI (from m3.4): the AI's motor and its motions beyond the idle
       (walk, turn, alert, combat), senses, pathfinding.
-- [ ] Scripts (from m3.3): script states (the start room's door is
-      opened by a script in the reference), doors (`doorphys.cpp`,
-      `P$RotDoor`/`P$TransDoor` open and closed positions).
+- [ ] Scripts (from m3.3): script states. Doors: critical path step
+      4.2 (the start room's door opens by IntroTest on the host).
 
 ## Phase 6 — front end (moved from Phase 2 on 2026-11-08)
 

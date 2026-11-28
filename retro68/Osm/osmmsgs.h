@@ -14,7 +14,28 @@ struct sTweqMsg : public sScrMsg {};         // "TweqComplete" (Dromed.exe 0x004
 struct sSoundDoneMsg : public sScrMsg {};    // "SoundDone"
 struct sSchemaDoneMsg : public sScrMsg {};   // "SchemaDone"
 struct sBodyMsg : public sScrMsg {};         // "Motion*" (Dromed.exe 0x004C89A0)
-struct sFrobMsg : public sScrMsg {};         // "Frob*" (Dromed.exe 0x004BAEB0)
+// "Frob*" (Dromed.exe 0x004BAEB0). Its fields (1.37, from +0x38): where
+// the frob came from and went to (eFrobLoc: world 0, inventory 1, tool
+// 2), the object frobbed with and the one frobbed, the frobber, how long
+// it was held (seconds), aborted. Port: no persistence yet; the only
+// sender is the PortDebug "frob" command (the frob system is step 5).
+struct sFrobMsg : public sScrMsg {
+    enum eFrobLoc { kFrobLocWorld, kFrobLocInv, kFrobLocTool };
+
+    sFrobMsg() : SrcLoc(kFrobLocWorld), DstLoc(kFrobLocWorld), SrcObjId(0), DstObjId(0), Frobber(0),
+                 FrobTime(0), Abort(0) {}
+    sFrobMsg(ObjID to, const char *pszMessage)
+        : sScrMsg(to, pszMessage), SrcLoc(kFrobLocWorld), DstLoc(kFrobLocWorld), SrcObjId(0), DstObjId(0),
+          Frobber(0), FrobTime(0), Abort(0) {}
+
+    int SrcLoc;      // +0x38
+    int DstLoc;      // +0x3C
+    ObjID SrcObjId;  // +0x40
+    ObjID DstObjId;  // +0x44
+    ObjID Frobber;   // +0x48
+    float FrobTime;  // +0x4C
+    int Abort;       // +0x50
+};
 struct sCombineScrMsg : public sScrMsg {};   // "Combine"
 struct sContainerScrMsg : public sScrMsg {}; // "Container"
 struct sContainedScrMsg : public sScrMsg {}; // "Contained" (Dromed.exe 0x004B4480)

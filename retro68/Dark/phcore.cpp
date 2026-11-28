@@ -15,8 +15,9 @@
 // OBBs and spheres in the world rep cells around him (the ref system,
 // phref.cpp), a collision stops or bounces the player and makes an
 // object contact, and the contacts become constraints like the
-// terrain's. The objects themselves do not move (their dynamics, doors
-// and pushing: critical path steps 4.2 and 4.3).
+// terrain's. Of the objects only doors move (MoveObjModels: their
+// velocity controls and limits, doorphys.cpp); the other objects'
+// dynamics and pushing are critical path step 4.3.
 //
 // Most of these are static in the original, without symbols; their
 // addresses are those of the code they are in where known. Moving
@@ -28,9 +29,11 @@
 #include <math.h>
 #include <string.h>
 
+#include "doorphys.h"
 #include "objpos.h"
 #include "physapi.h"
 #include "playrobj.h"
+#include "thief_platform.h"
 
 // 0x0068xxxx kMaxFrameLen (physapi.cpp PhysInit: 80, phys_max_frame_len).
 static int kMaxFrameLen = 80;
@@ -1040,11 +1043,198 @@ static void UpdatePositions(sPhysModel *model)
     }
 }
 
-// PhysicsFrame (phcore.cpp, Dromed.exe 0x0050B750)
+// ---------------------------------------------------------------------
+// The objects' models that move: doors on their velocity controls.
+
+#define MAX_MOVING_MODELS 32
+static sPhysObjModel *s_apMoving[MAX_MOVING_MODELS];
+static int s_nMoving;
+
+void PhysSetObjModelMoving(sPhysObjModel *model, int moving)
+{
+    int i;
+
+    if (moving == model->moving)
+        return;
+    if (moving) {
+        if (s_nMoving == MAX_MOVING_MODELS) {
+            ThiefLogAlways("physics: more than %d moving models, obj %ld stays", MAX_MOVING_MODELS, (long)model->obj);
+            return;
+        }
+        s_apMoving[s_nMoving++] = model;
+        model->moving = TRUE;
+        return;
+    }
+    model->moving = FALSE;
+    for (i = 0; i < s_nMoving; ++i) {
+        if (s_apMoving[i] == model) {
+            s_apMoving[i] = s_apMoving[--s_nMoving];
+            break;
+        }
+    }
+}
+
+// Port: the list is the mission's (its models go with
+// PhysModelsDestroyAll).
+void PhysClearMovingModels(void)
+{
+    int i;
+
+    for (i = 0; i < s_nMoving; ++i)
+        s_apMoving[i]->moving = FALSE;
+    s_nMoving = 0;
+}
+
+static mxs_vector MatVec(const mxs_vector m[3], const mxs_vector &v)
+{
+    mxs_vector r = { m[0].x * v.x + m[1].x * v.y + m[2].x * v.z, m[0].y * v.x + m[1].y * v.y + m[2].y * v.z,
+                     m[0].z * v.x + m[1].z * v.y + m[2].z * v.z };
+
+    return r;
+}
+
+// The door's push against the player (1.37: the player's contact with a
+// turning or moving model, phcore.cpp; a door whose push mass is below
+// the player's stops, DoorPhysAbort). Port: one of the player's
+// submodels inside the box at the door's new place stops it.
+static int ModelHitsPlayer(const sPhysObjModel *m, const mxs_vector &loc, const mxs_vector r[3])
+{
+    const sPhysModel *player = g_pPlayerModel;
+    mxs_vector c = MatVec(r, m->obbOffset);
+    float half[3] = { m->edgeLen.x / 2, m->edgeLen.y / 2, m->edgeLen.z / 2 };
+    int i, k;
+
+    if (player == NULL || m->type[0] != kPMT_OBB)
+        return FALSE;
+    c.x += loc.x;
+    c.y += loc.y;
+    c.z += loc.z;
+    for (i = 0; i < player->numSubModels; ++i) {
+        const sPhysSubModel *sub = &player->sub[i];
+        mxs_vector d = { sub->pos.loc.vec.x - c.x, sub->pos.loc.vec.y - c.y, sub->pos.loc.vec.z - c.z };
+        float dist2 = 0, radius = sub->radius - 0.01f;
+        int inside = TRUE;
+
+        for (k = 0; k < 3; ++k) {
+            float out = fabsf(Dot(d, r[k])) - half[k];
+
+            if (out > 0) {
+                dist2 += out * out;
+                inside = FALSE;
+            }
+        }
+        if (sub->type == kPMT_Sphere && radius > 0 ? dist2 < radius * radius : inside)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// cPhysModel::UpdateModel for a controlled object model, then
+// CheckAngleLimits (Dromed.exe 0x00519E90) and CheckTransLimits
+// (0x00519C00): the frame's turn about the centre of gravity (location
+// minus facing·cog stays), the move by the control velocity; a limit
+// plane the reference axis or the location crosses calls its callback,
+// which puts a door at its end and takes its velocity controls (the
+// frame's move is then not applied).
+static void MoveObjModel(sPhysObjModel *m, float dt)
+{
+    mxs_vector r[3], rn[3], loc = m->pos.loc.vec;
+    mxs_angvec fac = m->pos.fac;
+    int i, stopped = FALSE;
+
+    PhysAngToMat(&m->pos.fac, r);
+    rn[0] = r[0];
+    rn[1] = r[1];
+    rn[2] = r[2];
+    if (m->ctrlType & kPCT_RotVelControl) {
+        const mxs_vector &w = m->ctrlRotVelocity;
+        float mag = sqrtf(Dot(w, w));
+
+        if (mag > 0.000001f) {
+            mxs_vector axis = { w.x / mag, w.y / mag, w.z / mag }, pivot, arm;
+            float a = mag * dt, ca = cosf(a), sa = sinf(a);
+
+            // mx_mk_rot_vec_mat · facing
+            for (i = 0; i < 3; ++i) {
+                const mxs_vector &v = r[i];
+                float d = Dot(axis, v);
+                mxs_vector x = { axis.y * v.z - axis.z * v.y, axis.z * v.x - axis.x * v.z,
+                                 axis.x * v.y - axis.y * v.x };
+
+                rn[i].x = v.x * ca + x.x * sa + axis.x * d * (1 - ca);
+                rn[i].y = v.y * ca + x.y * sa + axis.y * d * (1 - ca);
+                rn[i].z = v.z * ca + x.z * sa + axis.z * d * (1 - ca);
+            }
+            PhysMatToAng(rn, &fac);
+            PhysAngToMat(&fac, rn);
+            arm = MatVec(r, m->cog);
+            pivot.x = loc.x - arm.x;
+            pivot.y = loc.y - arm.y;
+            pivot.z = loc.z - arm.z;
+            arm = MatVec(rn, m->cog);
+            loc.x = pivot.x + arm.x;
+            loc.y = pivot.y + arm.y;
+            loc.z = pivot.z + arm.z;
+        }
+    }
+    if (m->ctrlType & kPCT_VelControl) {
+        loc.x += m->ctrlVelocity.x * dt;
+        loc.y += m->ctrlVelocity.y * dt;
+        loc.z += m->ctrlVelocity.z * dt;
+    }
+    if ((m->flags & kPMF_Door) && ModelHitsPlayer(m, loc, rn)) {
+        DoorPhysAbort(m->obj);
+        PhysSetObjModelMoving(m, FALSE);
+        return;
+    }
+    for (i = 0; i < m->numAngleLimits && !stopped; ++i) {
+        const sPhysAngleLimit *l = &m->angleLimits[i];
+        float before = Dot(l->normal, r[l->ref]), after = Dot(l->normal, rn[l->ref]);
+
+        if (before * after < 0 || after == 0) {
+            l->callback(m->obj);
+            stopped = !(m->ctrlType & kPCT_RotVelControl);
+        }
+    }
+    for (i = 0; i < m->numTransLimits && !stopped; ++i) {
+        const sPhysTransLimit *l = &m->transLimits[i];
+        float dist = Dot(l->normal, loc) - l->d;
+
+        if (dist < 0 && l->callback(m->obj)) {
+            stopped = !(m->ctrlType & kPCT_VelControl);
+            loc.x -= l->normal.x * dist;
+            loc.y -= l->normal.y * dist;
+            loc.z -= l->normal.z * dist;
+        }
+    }
+    if (!stopped) {
+        PhysObjSetRotation(m, &fac);
+        PhysObjSetLocation(m, loc);
+        ObjPosUpdate(m->obj, &m->pos.loc.vec, &m->pos.fac);
+    }
+    PhysRefUpdate(m);
+}
+
+static void MoveObjModels(float dt)
+{
+    sPhysObjModel *moving[MAX_MOVING_MODELS];
+    int i, n = s_nMoving;
+
+    // The callbacks take models off the list.
+    memcpy(moving, s_apMoving, n * sizeof(moving[0]));
+    for (i = 0; i < n; ++i) {
+        if (moving[i]->moving)
+            MoveObjModel(moving[i], dt);
+    }
+}
+
+// PhysicsFrame (phcore.cpp, Dromed.exe 0x0050B750). Port: the moving
+// object models first.
 static void PhysicsFrame(float dt)
 {
     sPhysModel *model = g_pPlayerModel;
 
+    MoveObjModels(dt);
     if (model == NULL)
         return;
     StartFrame(model);

@@ -106,6 +106,7 @@ void PhysModelsDestroyAll(void)
         for (i = 0; i < g_pPlayerModel->numSubModels; ++i)
             PhysDestroyAllObjectContacts(g_pPlayerModel, i);
     }
+    PhysClearMovingModels();
     PhysRefSystemClear();
     free(g_aPhysObjModels);
     g_aPhysObjModels = NULL;

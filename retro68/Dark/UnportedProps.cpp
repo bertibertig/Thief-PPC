@@ -189,9 +189,6 @@ static const sUnportedProp kProps[] = {
     { 0x006A0DD8, { "SlayResult", 0x0, NULL, 0, 0 }, kUPInt, 3, 0, 0, NULL },
     { 0x006A0D78, { "WeaponDamage", 0x0, NULL, 0, 0 }, kUPInt, 3, 0, 0, NULL },
     { 0x006A0DA8, { "WeaponType", 0x0, NULL, 0, 0 }, kUPInt, 3, 0, 0, NULL },
-    // doorprop
-    { 0x006C8800, { "RotDoor", 0x11, NULL, 1, 0 }, kUPBlock, 2, 110, 1001, NULL }, // layout: no sdesc
-    { 0x006C8B88, { "TransDoor", 0x11, NULL, 1, 0 }, kUPBlock, 2, 94, 1000, NULL }, // layout: no sdesc
     // drkamap
     { 0x0077D520, { "Automap", 0x0, NULL, 2, 0 }, kUPBlock, 2, 8, 8, NULL }, // layout: no sdesc
     // drkbreth

@@ -4,10 +4,10 @@
 // submodels, its dynamics, velocity controls, terrain and object contacts
 // and constraints, and the collisions of a frame; and the other objects'
 // models as the mission's PHYS_SYSTEM block saved them (sPhysObjModel),
-// which the player collides with. The objects stay where they were
-// saved: their dynamics and controls are critical path step 4.3, doors
-// step 4.2 (docs/todo.md). The classes of the original are plain structs
-// here.
+// which the player collides with. Of the objects only doors move (their
+// velocity controls and limits, doorphys.cpp); the other objects'
+// dynamics and controls are critical path step 4.3 (docs/todo.md). The
+// classes of the original are plain structs here.
 #ifndef PHMOD_H
 #define PHMOD_H
 
@@ -75,6 +75,27 @@ enum ePhysModelType {
 #define kPCT_LocControl 4
 #define kPCT_RotControl 8
 
+// cPhysModel's limits (phmod.cpp AddAngleLimit, AddTransLimit): a plane
+// the model's rotation or location must not cross; the callback (a
+// door's, doorphys.cpp) decides what happens there and returns TRUE when
+// the model stops.
+typedef int (*PhysLimitCallback)(ObjID obj);
+
+#define PHYS_MAX_LIMITS 2
+
+struct sPhysAngleLimit {
+    int axis;                  // the facing's axis it turns about
+    int ref;                   // the facing's axis checked against the plane
+    mxs_vector normal;         // the plane through the axis
+    PhysLimitCallback callback;
+};
+
+struct sPhysTransLimit {
+    mxs_vector normal;         // towards the side the model is on
+    float d;                   // normal·p = d on the plane
+    PhysLimitCallback callback;
+};
+
 // A model other than the player's (cPhysModel with cPhysSphereModel or
 // cPhysOBBModel), as PHYS_SYSTEM saved it (re/formats/physsys.md): the
 // fields the player's collisions use. An OBB's six submodels are its
@@ -96,12 +117,24 @@ struct sPhysObjModel {
     float mass, elasticity;
     ulong ctrlType;            // its cPhysCtrlData's kPCT_* bits
     int active;                // on the moving or stationary list
+    mxs_vector cog;            // centre of gravity: the model turns about location - facing·cog
+    // The controls a door moves by (cPhysCtrlData): velocity in the
+    // world (kPCT_VelControl), rotational velocity in the world in rad/s
+    // (kPCT_RotVelControl); and its limits.
+    mxs_vector ctrlVelocity;
+    mxs_vector ctrlRotVelocity;
+    int numAngleLimits, numTransLimits;
+    sPhysAngleLimit angleLimits[PHYS_MAX_LIMITS];
+    sPhysTransLimit transLimits[PHYS_MAX_LIMITS];
+    int moving;                // port: on phcore.cpp's list of moving models
     // Port: the broad phase's mark (phcore.cpp CheckModelObjectCollisions),
     // the box the ref system filed it by and an OBB's faces (normals and
     // plane constants), kept while the model does not move (phref.cpp
     // PhysRefSystemRebuild).
     ulong seen;
     mxs_vector bmin, bmax;
+    int *refCells;             // the cells it is filed in (phref.cpp)
+    int numRefCells;
     int obbCached;
     mxs_vector obbNormals[6];
     float obbConstants[6];
@@ -270,6 +303,8 @@ void PhysOBBGetNormals(const sPhysObjModel *model, mxs_vector normals[6]);
 void PhysOBBGetConstants(const sPhysObjModel *model, const mxs_vector normals[6], float constants[6]);
 void PhysOBBGetNormal(const sPhysObjModel *model, int side, mxs_vector *normal);
 void PhysAngToMat(const mxs_angvec *ang, mxs_vector m[3]);
+// mx_mat2ang (Dromed.exe 0x005D3C50): the facing of a rotation's columns.
+void PhysMatToAng(const mxs_vector m[3], mxs_angvec *ang);
 // Port: the faces kept (obbCached) until the model moves.
 void PhysOBBCacheFaces(sPhysObjModel *model);
 
@@ -283,6 +318,9 @@ sPhysObjModel *PhysModelsGet(ObjID obj);
 // phref.cpp: the objects' models by cell (the physics' ref system).
 void PhysRefSystemClear(void);
 void PhysRefSystemRebuild(void);
+// A model that moved (or became active) filed again by its box's cells;
+// its box and face cache with it.
+void PhysRefUpdate(sPhysObjModel *model);
 // The objects' models with refs in the cell: *list, count returned.
 int PhysRefsInCell(int cell, sPhysObjModel *const **list);
 // The cells a box reaches from the seed's cell (PortalCellsInArea).
@@ -316,8 +354,25 @@ void PhysCtrlSetVelocity(sPhysModel *model, int axis, float speed, float rate);
 void PhysCtrlStopVelocity(sPhysModel *model, int axis);
 void PhysCtrlControlVelocity(sPhysModel *model);
 
+// phmod.cpp: the limits (cPhysModel::AddAngleLimit, AddTransLimit) and
+// the control flags a door changes (cPhysCtrlData).
+void PhysClearAngleLimits(sPhysObjModel *model);
+void PhysClearTransLimits(sPhysObjModel *model);
+void PhysAddAngleLimit(sPhysObjModel *model, const mxs_angvec *facing, int axis, int degrees,
+                       PhysLimitCallback callback);
+void PhysAddTransLimit(sPhysObjModel *model, const mxs_vector &limit, PhysLimitCallback callback);
+void PhysObjSetRotation(sPhysObjModel *model, const mxs_angvec *fac);
+void PhysObjSetLocation(sPhysObjModel *model, const mxs_vector &loc);
+void PhysObjControlRotationalVelocity(sPhysObjModel *model, const mxs_vector &rotVel);
+void PhysObjControlVelocity(sPhysObjModel *model, const mxs_vector &vel);
+void PhysObjStopControl(sPhysObjModel *model);
+
 // phcore.cpp
 void PhysUpdate(long dtMsec);
+// Port: a model with a velocity control on the list the frame moves
+// (TRUE), or off it.
+void PhysSetObjModelMoving(sPhysObjModel *model, int moving);
+void PhysClearMovingModels(void);
 void PhysEmergencyStop(sPhysModel *model, int subModId);
 
 // physapi.cpp

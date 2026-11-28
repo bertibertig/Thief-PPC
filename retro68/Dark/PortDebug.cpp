@@ -10,13 +10,18 @@
 
 #include "config.h"
 #include "appagg.h"
+#include "doorphys.h"
+#include "doorprop.h"
 #include "iobjsys.h"
 #include "objpos.h"
+#include "osmmsgs.h"
 #include "phmod.h"
 #include "playrobj.h"
 #include "room.h"
 #include "rooms.h"
+#include "scrptapi.h"
 #include "thief_autotest.h"
+#include "UnportedObjProps.h"
 
 static sPortDebugCamera s_Camera;
 static int s_bCameraSet;
@@ -165,9 +170,101 @@ static void LogPlayerRoom(void)
     SafeRelease(objSys);
 }
 
+// "obj N": the object's position and its physics model's.
+static void LogObject(ObjID obj)
+{
+    const Position *pos = ObjPosGet(obj);
+    const sPhysObjModel *model = PhysModelsGet(obj);
+
+    if (pos == NULL)
+        ThiefLogAlways("obj %d: no position", obj);
+    else
+        ThiefLogAlways("obj %d: position %.2f %.2f %.2f  facing %d %d %d (bank pitch heading)", obj, pos->loc.vec.x,
+                       pos->loc.vec.y, pos->loc.vec.z, pos->fac.tx, pos->fac.ty, pos->fac.tz);
+    if (model != NULL)
+        ThiefLogAlways("obj %d: model %.2f %.2f %.2f  facing %d %d %d  flags 0x%lX  edges %.2f %.2f %.2f", obj,
+                       model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z, model->pos.fac.tx,
+                       model->pos.fac.ty, model->pos.fac.tz, model->flags, model->edgeLen.x, model->edgeLen.y,
+                       model->edgeLen.z);
+    if (IsDoor(obj)) {
+        static const char *const kStatus[] = {"closed", "open", "closing", "opening", "halted"};
+        const sDoorProp *door = GetDoorProperty(obj);
+        int status = GetDoorStatus(obj);
+
+        ThiefLogAlways("obj %d: %s door, %s, axis %d, closed %.2f open %.2f, speed %.2f", obj,
+                       door->type == kDoorRot ? "rot" : "trans", status >= 0 && status <= 4 ? kStatus[status] : "?",
+                       door->axis, door->closed, door->open, door->base_speed);
+    }
+    for (int i = 0; i < StandInObjectCount(); ++i) {
+        const sStandInObject *o = StandInObject(i);
+
+        if (o->obj == obj)
+            ThiefLogAlways("obj %d: drawn %s at %.2f %.2f %.2f  facing %d %d %d  scale %.2f %.2f %.2f", obj, o->model,
+                           o->pos.x, o->pos.y, o->pos.z, o->bank, o->pitch, o->heading, o->scale.x, o->scale.y,
+                           o->scale.z);
+    }
+}
+
+// "door N open|close|toggle": the door physics directly (doorphys.cpp
+// DoorPhysActivate, as the Door script service does).
+static int DoorCommand(const char *argument)
+{
+    ObjID obj = atoi(argument);
+    const char *what = strchr(argument, ' ');
+    int action = DOORPHYS_TOGGLE;
+
+    if (what != NULL) {
+        ++what;
+        if (strcmp(what, "open") == 0)
+            action = DOORPHYS_OPEN;
+        else if (strcmp(what, "close") == 0)
+            action = DOORPHYS_CLOSE;
+    }
+    if (!IsDoor(obj)) {
+        ThiefLogAlways("door %d: not a door", obj);
+        return TRUE;
+    }
+    int was = GetDoorStatus(obj);
+
+    DoorPhysActivate(obj, action);
+    ThiefLogAlways("door %d: %s, was status %d, now %d", obj,
+                   action == DOORPHYS_OPEN ? "open" : action == DOORPHYS_CLOSE ? "close" : "toggle", was,
+                   GetDoorStatus(obj));
+    return TRUE;
+}
+
+// "frob N": the player frobs the object in the world (FrobWorldEnd to its
+// scripts, as the frob system will send it: step 5).
+static int FrobCommand(const char *argument)
+{
+    IScriptMan *scriptMan = AppGetObj(IScriptMan);
+    sFrobMsg *msg = new sFrobMsg(atoi(argument), "FrobWorldEnd");
+    cMultiParm reply;
+
+    msg->from = gPlayerObj;
+    msg->SrcObjId = gPlayerObj;
+    msg->DstObjId = msg->to;
+    msg->Frobber = gPlayerObj;
+    ThiefLogAlways("frob %d: FrobWorldEnd from the player %d", (int)msg->to, (int)gPlayerObj);
+    scriptMan->SendMessage(msg, &reply);
+    msg->Release();
+    SafeRelease(scriptMan);
+    return TRUE;
+}
+
 static int GameCommand(const char *command, const char *argument)
 {
     sPortDebugCamera camera;
+
+    if (strcmp(command, "door") == 0)
+        return DoorCommand(argument);
+    if (strcmp(command, "frob") == 0)
+        return FrobCommand(argument);
+
+    if (strcmp(command, "obj") == 0) {
+        LogObject(atoi(argument));
+        return TRUE;
+    }
 
     if (strcmp(command, "goto") == 0) {
         if (!PortDebugParseLocation(argument, &camera))

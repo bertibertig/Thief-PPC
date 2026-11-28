@@ -969,6 +969,39 @@ void rendobj_update(unsigned long ms)
     }
 }
 
+// The object's entry (ascending object order, as the stand-in list)
+// posed at its new position: points, normals, shading, box and cells (the
+// lights chosen at the start stay).
+void rendobj_object_moved(long obj)
+{
+    int lo = 0, hi = s_nObj - 1;
+
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        sRendObj *r = &s_pObj[mid];
+        sTrans t;
+
+        if (r->obj->obj < obj) {
+            lo = mid + 1;
+            continue;
+        }
+        if (r->obj->obj > obj) {
+            hi = mid - 1;
+            continue;
+        }
+        ObjectTrans(r->obj, &t);
+        if (r->mesh != NULL)
+            TransformMesh(r, &t);
+        else
+            TransformSubobj(r, &t, 0, 0);
+        ShadeObject(r);
+        r->stamp = s_nStamp;
+        WorldBox(r, &t);
+        FindCells(r);
+        return;
+    }
+}
+
 void rendobj_render(int i, const sPortalClip *clip)
 {
     sRendObj *r = &s_pObj[i];

@@ -74,6 +74,16 @@ private:
         delete (cGameStrings *)strings;
         return S_OK;
     }
+    // Port: the tables' properties go at the aggregate's End, before the
+    // property manager's End destroys every property (whoever holds it);
+    // 1.37 releases them in the destructor, after that (a release of a
+    // freed property, harmless on Windows by chance).
+    static HRESULT ControlEnd(void *strings)
+    {
+        ((cGameStrings *)strings)->ReleaseProps();
+        return S_OK;
+    }
+    void ReleaseProps();
 
     IUnknown *m_pOuter;
     cHashTable<const char *, sGameStringTable *, cCaselessStringHashFunctions> m_Tables; // +0x10
@@ -87,11 +97,22 @@ cGameStrings::cGameStrings(IUnknown *outer) : m_pOuter(outer), m_Tables(0x65)
         info.pID = &IID_IGameStrings;
         info.pszName = "IID_IGameStrings";
         info.pAggregated = this;
-        info.pControl = CreateComplexAggregateControl(this, ControlRelease, NULL, NULL, NULL, NULL, NULL);
+        info.pControl = CreateComplexAggregateControl(this, ControlRelease, NULL, NULL, NULL, ControlEnd, NULL);
         info.controlPriority = 0x4000;
         info.pControlConstraints = NULL;
         AddToAggregate(outer, &info, 1);
         info.pControl->Release();
+    }
+}
+
+void cGameStrings::ReleaseProps()
+{
+    sGameStringTable *table;
+    int i;
+
+    for (i = m_Tables.IterFirst(); i >= 0; i = m_Tables.IterNext(i)) {
+        if (m_Tables.Lookup(m_Tables.IterKey(i), &table))
+            SafeRelease(table->prop);
     }
 }
 

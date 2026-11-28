@@ -22,6 +22,12 @@
 //   room                 log the player's room (rooms.cpp) and the room
 //                        its position is in
 //   fly 1|0              free camera without physics, or the player
+//   obj N                log the object's position, physics model, door
+//                        state and drawn position
+//   door N open|close|toggle
+//                        start the door moving (doorphys.cpp)
+//   frob N               the player frobs the object in the world
+//                        (FrobWorldEnd to its scripts)
 //   bench N              turn the camera once around in N frames and log
 //                        the frames' average time (game mode)
 //

@@ -16,7 +16,11 @@
 // The values are in native order (the ops' layouts swap them on load).
 // RENDPARAMS is a mission block of its own, read here until missrend.
 // The renderer's list is built once after the load, in ascending object
-// order (the order of the mission's P$Position block).
+// order (the order of the mission's P$Position block); an object that
+// moves afterwards (a door: doorphys.cpp) reaches it through a position
+// listener (ObjPosListen, once a frame from ObjPosSynchronize), which
+// updates the entry and has the renderer pose the object again
+// (rendobj_object_moved).
 
 #include "UnportedObjProps.h"
 
@@ -28,6 +32,7 @@
 #include "lnkquery.h"
 #include "netprops.h"
 #include "objpos.h"
+#include "portal.h"
 #include "playrobj.h"
 #include "propface.h"
 #include "propman.h"
@@ -100,6 +105,33 @@ static void ReadRendParams(ITagFile *mis)
     mis->CloseBlock();
 }
 
+// The position listener: the entry of a drawn object follows it.
+static void StandInObjectMoved(ObjID obj, const Position *pos, void *)
+{
+    int lo = 0, hi = s_nObjects - 1;
+
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        sStandInObject *o = &s_pObject[mid];
+
+        if (o->obj < obj) {
+            lo = mid + 1;
+        } else if (o->obj > obj) {
+            hi = mid - 1;
+        } else {
+            if (o->pos.x == pos->loc.vec.x && o->pos.y == pos->loc.vec.y && o->pos.z == pos->loc.vec.z
+                && o->bank == pos->fac.tx && o->pitch == pos->fac.ty && o->heading == pos->fac.tz)
+                return;
+            o->pos = pos->loc.vec;
+            o->bank = pos->fac.tx;
+            o->pitch = pos->fac.ty;
+            o->heading = pos->fac.tz;
+            rendobj_object_moved(obj);
+            return;
+        }
+    }
+}
+
 void StandInFreeObjects(void)
 {
     if (s_pObject)
@@ -128,7 +160,13 @@ int StandInBuildObjects(ITagFile *mis)
     ObjID obj, max = objSys->MaxObjID();
     int positioned = 0, unlit = 0, contained = 0, n = 0;
 
+    static int s_bListening;
+
     StandInFreeObjects();
+    if (!s_bListening) {
+        s_bListening = TRUE;
+        ObjPosListen(StandInObjectMoved, NULL);
+    }
     ReadRendParams(mis);
     if (model == NULL || scale == NULL || extra == NULL || animLight == NULL || renderType == NULL
         || selfIllum == NULL) {

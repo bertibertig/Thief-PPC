@@ -36,6 +36,8 @@ struct IDataScriptService;
 struct IQuestScriptService;
 struct IDebugScriptService;
 struct IPropertyScriptService;
+struct IDoorScriptService;
+struct ILockedScriptService;
 
 // The module's g_pScriptMan and g_pPrint (renamed: the engine has its own
 // g_pScriptMan).
@@ -51,6 +53,8 @@ extern IDataScriptService *g_pDataSrv;
 extern IQuestScriptService *g_pQuestSrv;
 extern IDebugScriptService *g_pDebugSrv;
 extern IPropertyScriptService *g_pPropertySrv;
+extern IDoorScriptService *g_pDoorSrv;
+extern ILockedScriptService *g_pLockedSrv;
 
 class cScript;
 class linkref;
@@ -106,6 +110,15 @@ protected:
     // never set. (1.37's SetData also returns the value.)
     cMultiParm GetData(const char *pszName);                        // miss01.osm 0x10005780
     void SetData(const char *pszName, const cMultiParm &value);     // miss01.osm 0x10004EC0
+    BOOL IsDataSet(const char *pszName);                            // miss01.osm 0x10004E20
+    cMultiParm ClearData(const char *pszName);                      // miss01.osm 0x10005E60
+    // miss01.osm 0x10005140 (and 0x1001E240 for the host object): a timer
+    // message "Timer" named pszName, time seconds from now.
+    tScrTimer SetOneShotTimer(ObjID to, const char *pszName, float time, const cMultiParm &data = cMultiParm());
+    tScrTimer SetOneShotTimer(const char *pszName, float time, const cMultiParm &data = cMultiParm())
+    {
+        return SetOneShotTimer(self, pszName, time, data);
+    }
     // miss01.osm 0x1000DB30: the current message's time.
     ulong GetTime() const { return m_time; }
     ObjID ObjId() const { return self; }

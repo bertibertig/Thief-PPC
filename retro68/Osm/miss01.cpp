@@ -2,9 +2,9 @@
 // the training mission's module): gen.osm's 139 classes, then the
 // mission's 30 (the TrainingTest family, VOManager, the victory and
 // evidence checkers, the room classes). Reconstructed so far: gen's
-// (gen.cpp), DoorLocker, PartnerPortController, Reporter and
-// RoomReporter (miss01.h); the others wait on their engine systems
-// (docs/todo.md, step 3.4).
+// (gen.cpp), TrainingTest, IntroTest, DoorLocker, PartnerPortController,
+// Reporter, RoomReporter and DoorReporter (miss01.h); the others wait on
+// their engine systems (docs/todo.md, step 3.4).
 //
 // miss01.osm exports only _ScriptModuleInit@20 (0x1003FB3B) and imports
 // nothing from other modules.
@@ -17,8 +17,118 @@
 #include "engscrpt.h"
 #include "gen.h"
 #include "linkscpt.h"
+#include "lockscpt.h"
 #include "objscrpt.h"
 #include "propscpt.h"
+
+// 1.37's cScrStr of an object: its number (itoa).
+static cScrStr ObjStr(ObjID obj)
+{
+    char number[12];
+
+    sprintf(number, "%d", (int)obj);
+    return cScrStr(number);
+}
+
+// miss01.osm 0x100217D0: the line to the voice-over manager.
+void cScr_TrainingTest::VoiceOver(const cScrStr &line)
+{
+    SendMessage(g_pObjectSrv->Named("VOManager"), "VoiceOver", cMultiParm((const char *)line));
+}
+
+// miss01.osm 0x10021BE0, 0x10021C20, 0x10021C60: no.
+true_bool cScr_TrainingTest::CheckForStart(const cScrStr &, const cMultiParm &, object) { return FALSE; }
+true_bool cScr_TrainingTest::CheckForSuccess(const cScrStr &, const cMultiParm &, object) { return FALSE; }
+true_bool cScr_TrainingTest::CheckForFailure(const cScrStr &, const cMultiParm &, object) { return FALSE; }
+
+// miss01.osm 0x10021CA0, 0x10021CC0, 0x10021CE0: nothing.
+void cScr_TrainingTest::Start() {}
+void cScr_TrainingTest::Success() {}
+void cScr_TrainingTest::Failure() {}
+
+// miss01.osm 0x10021D00: the destination of the first ScriptParams link
+// when its data is "Preceeds" (only the first link), else 0.
+object cScr_TrainingTest::GetNextTest()
+{
+    linkref l;
+
+    if (g_pLinkSrv->AnyExist(linkkind("ScriptParams"), object(self), object(0))) {
+        l = g_pLinkSrv->GetOne(linkkind("ScriptParams"), object(self), object(0));
+        if (ScrLinkGetData(l) == "Preceeds")
+            return ScrLinkTo(l);
+    }
+    return object(0);
+}
+
+// miss01.osm 0x10021E80
+void cScr_TrainingTest::OnSim_(sSimMsg &msg, cMultiParm *pReply)
+{
+    if (msg.starting)
+        SetData("State", 0);
+    cScr_RootScript::OnSim_(msg, pReply);
+}
+
+// miss01.osm 0x10021EF0: each message is printed; the checks in the
+// order start, failure, success.
+void cScr_TrainingTest::OnMessage_(sScrMsg &msg, cMultiParm *pReply)
+{
+    cScrStr name;
+    object next;
+
+    g_pDebugSrv->MPrint("Sender = ", ObjStr(msg.from), ", Message = ", msg.message, ", Data = ",
+                        (const char *)static_cast<cMultiParm &>(msg.data), "", "");
+    if (!g_pLockedSrv->IsLocked(object(self))) {
+        if (CheckForStart(msg.message, msg.data, object(msg.from)) && (int)GetData("State") == 0) {
+            name = g_pObjectSrv->GetName(object(self));
+            g_pDebugSrv->MPrint("Test ", name, " starting.", "", "", "", "", "");
+            SetData("State", 1);
+            Start();
+        } else if (CheckForFailure(msg.message, msg.data, object(msg.from)) && (int)GetData("State") == 1) {
+            name = g_pObjectSrv->GetName(object(self));
+            g_pDebugSrv->MPrint("Test ", name, " being failed.", "", "", "", "", "");
+            Failure();
+        } else if (CheckForSuccess(msg.message, msg.data, object(msg.from)) && (int)GetData("State") == 1) {
+            name = g_pObjectSrv->GetName(object(self));
+            g_pDebugSrv->MPrint("Test ", name, " succeeded.", "", "", "", "", "");
+            SetData("State", 2);
+            Success();
+            next = GetNextTest();
+            if (next != object(0) && g_pPropertySrv->Possessed(next, "Locked"))
+                g_pPropertySrv->Set(next, "Locked", cMultiParm(0));
+        }
+    }
+    cScr_RootScript::OnMessage_(msg, pReply);
+}
+
+// miss01.osm 0x10024140
+true_bool cScr_IntroTest::CheckForStart(const cScrStr &msg, const cMultiParm &, object)
+{
+    return strcmp((const char *)msg, "SimStart") == 0;
+}
+
+// miss01.osm 0x100241D0
+void cScr_IntroTest::Start()
+{
+    VoiceOver("INTRO_GREET");
+    VoiceOver("INTRO_GENERAL");
+    SetOneShotTimer("OpenDoor", 12.0f);
+}
+
+// miss01.osm 0x10024260
+void cScr_IntroTest::OnSim_(sSimMsg &msg, cMultiParm *pReply)
+{
+    if (msg.starting)
+        PostMessage(self, "SimStart");
+    cScr_TrainingTest::OnSim_(msg, pReply);
+}
+
+// miss01.osm 0x100242F0
+void cScr_IntroTest::OnTimer_(sScrTimerMsg &msg, cMultiParm *pReply)
+{
+    if (strcmp((const char *)msg.name, "OpenDoor") == 0)
+        PostMessage(g_pObjectSrv->Named("IntroDoor"), "TurnOn");
+    cScr_TrainingTest::OnTimer_(msg, pReply);
+}
 
 // miss01.osm 0x100285A0
 void cScr_DoorLocker::OnPlayerRoomEnter_(sRoomMsg &msg, cMultiParm *pReply)
@@ -143,14 +253,44 @@ void cScr_RoomReporter::OnPlayerRoomExit_(sRoomMsg &msg, cMultiParm *pReply)
     cScr_Room::OnPlayerRoomExit_(msg, pReply);
 }
 
+// miss01.osm 0x10029F70: as cScr_Reporter::GetCoordinator.
+object cScr_DoorReporter::GetCoordinator()
+{
+    linkref l;
+
+    if (g_pLinkSrv->AnyExist(linkkind("ScriptParams"), object(self), object(0))) {
+        l = g_pLinkSrv->GetOne(linkkind("ScriptParams"), object(self), object(0));
+        if (ScrLinkGetData(l) == "Coordinator")
+            return ScrLinkTo(l);
+    }
+    return object(0);
+}
+
+// miss01.osm 0x1002A0A0
+void cScr_DoorReporter::VoiceFlush()
+{
+    SendMessage(g_pObjectSrv->Named("VOManager"), "Flush");
+}
+
+// miss01.osm 0x1002A130
+void cScr_DoorReporter::OnDoorOpening_(sDoorMsg &msg, cMultiParm *pReply)
+{
+    VoiceFlush();
+    PostMessage(GetCoordinator(), "DoorOpen");
+    cScr_StdDoor::OnDoorOpening_(msg, pReply);
+}
+
 // gen's classes, then the mission's in 1.37's installer order (only the
 // reconstructed ones).
 static const sScrClassInstall g_aMiss01Classes[] = {
     GEN_SCRIPT_CLASSES,
+    {"TrainingTest", "RootScript", MakeScript<cScr_TrainingTest>},             // 0x10045694
+    {"IntroTest", "TrainingTest", MakeScript<cScr_IntroTest>},                 // 0x100457B0
     {"DoorLocker", "Room", MakeScript<cScr_DoorLocker>},                       // 0x10046002
     {"PartnerPortController", "Room", MakeScript<cScr_PartnerPortController>}, // 0x1004623A
     {"Reporter", "RootScript", MakeScript<cScr_Reporter>},                     // 0x100462C8
     {"RoomReporter", "Room", MakeScript<cScr_RoomReporter>},                   // 0x100463E4
+    {"DoorReporter", "StdDoor", MakeScript<cScr_DoorReporter>},                // 0x10046472
 };
 
 static cScriptModule g_Miss01Module(g_aMiss01Classes, sizeof(g_aMiss01Classes) / sizeof(g_aMiss01Classes[0]));

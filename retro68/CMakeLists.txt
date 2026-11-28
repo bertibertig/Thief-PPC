@@ -151,6 +151,9 @@ set(THIEF_GAME_SOURCES
     Dark/engscrpt.cpp
     Dark/fcytagdb.cpp
     Dark/filevar.cpp
+    Dark/doorphys.cpp
+    Dark/doorprop.cpp
+    Dark/drscrpt.cpp
     Dark/drk_bind.cpp
     Dark/gen_bind.cpp
     Dark/h2ocolor.cpp
@@ -167,6 +170,7 @@ set(THIEF_GAME_SOURCES
     Dark/linkset.cpp
     Dark/linkstor.cpp
     Dark/litprop.cpp
+    Dark/lockscpt.cpp
     Dark/lnkbyobj.cpp
     Dark/lnkquery.cpp
     Dark/main.cpp

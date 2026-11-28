@@ -4534,46 +4534,47 @@ address,size,module,category,status,name
 0x004B5BF0,32,ctrast.obj,game,todo,gamma_update
 0x004B5C10,192,ctrast.obj,game,todo,gamma_load
 0x004B5CD0,112,ctrast.obj,game,todo,ContrastInit
-0x004B5D90,336,doorphys.obj,game,todo,RotDoorOpenCallback
-0x004B60B0,352,doorphys.obj,game,todo,RotDoorCloseCallback
-0x004B6210,288,doorphys.obj,game,todo,TransDoorOpenCallback
-0x004B6330,288,doorphys.obj,game,todo,TransDoorClosedCallback
+0x004B5D90,336,doorphys.obj,game,reconstructed,RotDoorOpenCallback
+0x004B5EE0,464,doorphys.obj,game,reconstructed,SendDoorMessages
+0x004B60B0,352,doorphys.obj,game,reconstructed,RotDoorCloseCallback
+0x004B6210,288,doorphys.obj,game,reconstructed,TransDoorOpenCallback
+0x004B6330,288,doorphys.obj,game,reconstructed,TransDoorClosedCallback
 0x004B6450,256,doorphys.obj,game,todo,DoorSlamOpen
 0x004B6550,256,doorphys.obj,game,todo,DoorSlamClosed
-0x004B6650,448,doorphys.obj,game,todo,int __cdecl DoorStartOpening(int)
-0x004B6810,400,doorphys.obj,game,todo,int __cdecl DoorStartClosing(int)
-0x004B69A0,304,doorphys.obj,game,todo,DoorPhysActivate
-0x004B6AD0,240,doorphys.obj,game,todo,DoorPhysAbort
-0x004B6BC0,64,doorphys.obj,game,todo,GetDoorStatus
-0x004B6C00,240,doorphys.obj,game,todo,UpdateDoorBrush
-0x004B6CF0,784,doorphys.obj,game,todo,UpdateDoorPhysics
-0x004B7000,1008,doorphys.obj,game,todo,GenerateBaseDoorLocations
+0x004B6650,448,doorphys.obj,game,reconstructed,int __cdecl DoorStartOpening(int)
+0x004B6810,400,doorphys.obj,game,reconstructed,int __cdecl DoorStartClosing(int)
+0x004B69A0,304,doorphys.obj,game,reconstructed,DoorPhysActivate
+0x004B6AD0,240,doorphys.obj,game,reconstructed,DoorPhysAbort
+0x004B6BC0,64,doorphys.obj,game,reconstructed,GetDoorStatus
+0x004B6C00,240,doorphys.obj,game,partial,UpdateDoorBrush
+0x004B6CF0,784,doorphys.obj,game,partial,UpdateDoorPhysics
+0x004B7000,1008,doorphys.obj,game,reconstructed,GenerateBaseDoorLocations
 0x004B73F0,112,doorphys.obj,game,todo,GenerateAllDoorRooms
 0x004B7460,416,doorphys.obj,game,todo,GenerateDoorRooms
 0x004B7600,368,doorphys.obj,game,todo,UnblockVisibilityForAllOpen
 0x004B7770,176,doorphys.obj,game,todo,RemoveDoorBlocking
 0x004B7820,192,doorphys.obj,game,todo,AddDoorBlocking
-0x004B78E0,240,doorphys.obj,game,todo,IsDoor
-0x004B79D0,32,doorphys.obj,game,todo,GetDoorPushMass
-0x004B79F0,64,doorphys.obj,game,todo,DoorHardLimits
+0x004B78E0,240,doorphys.obj,game,reconstructed,IsDoor
+0x004B79D0,32,doorphys.obj,game,reconstructed,GetDoorPushMass
+0x004B79F0,64,doorphys.obj,game,reconstructed,DoorHardLimits
 0x004B7A30,48,doorphys.obj,game,todo,"protected: int __thiscall cDABase<struct sTransLimit *, 4, class cDARawSrvFns<struct sTransLimit *>>::Resize(unsigned int)"
-0x004B7A60,64,doorprop.obj,game,todo,GetDoorProperty
-0x004B7AA0,16,doorprop.obj,game,todo,public: virtual int __stdcall cRotDoorOps::Version(void)
-0x004B7AB0,320,doorprop.obj,game,todo,"public: virtual long __stdcall cRotDoorOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x004B7BF0,336,doorprop.obj,game,todo,RotDoorPropertyInit
-0x004B7D40,16,doorprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cRotDoorProp::DescribeType(void) const
+0x004B7A60,64,doorprop.obj,game,reconstructed,GetDoorProperty
+0x004B7AA0,16,doorprop.obj,game,reconstructed,public: virtual int __stdcall cRotDoorOps::Version(void)
+0x004B7AB0,320,doorprop.obj,game,reconstructed,"public: virtual long __stdcall cRotDoorOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x004B7BF0,336,doorprop.obj,game,reconstructed,RotDoorPropertyInit
+0x004B7D40,16,doorprop.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cRotDoorProp::DescribeType(void) const
 0x004B7D50,0,doorprop.obj,game,todo,public: virtual void * __thiscall cRotDoorProp::`vector deleting dtor'(unsigned int)
 0x004B7D50,240,doorprop.obj,game,todo,public: virtual void * __thiscall cRotDoorProp::`scalar deleting dtor'(unsigned int)
-0x004B7E40,80,doorprop.obj,game,todo,RotDoorPropertyTerm
-0x004B7E90,880,doorprop.obj,game,todo,"void __stdcall RotDoorListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
-0x004B8200,16,doorprop.obj,game,todo,public: virtual int __stdcall cTransDoorOps::Version(void)
-0x004B8210,272,doorprop.obj,game,todo,"public: virtual long __stdcall cTransDoorOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x004B8320,336,doorprop.obj,game,todo,TransDoorPropertyInit
-0x004B8470,16,doorprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cTransDoorProp::DescribeType(void) const
+0x004B7E40,80,doorprop.obj,game,reconstructed,RotDoorPropertyTerm
+0x004B7E90,880,doorprop.obj,game,reconstructed,"void __stdcall RotDoorListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
+0x004B8200,16,doorprop.obj,game,reconstructed,public: virtual int __stdcall cTransDoorOps::Version(void)
+0x004B8210,272,doorprop.obj,game,reconstructed,"public: virtual long __stdcall cTransDoorOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x004B8320,336,doorprop.obj,game,reconstructed,TransDoorPropertyInit
+0x004B8470,16,doorprop.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cTransDoorProp::DescribeType(void) const
 0x004B8480,0,doorprop.obj,game,todo,public: virtual void * __thiscall cTransDoorProp::`vector deleting dtor'(unsigned int)
 0x004B8480,240,doorprop.obj,game,todo,public: virtual void * __thiscall cTransDoorProp::`scalar deleting dtor'(unsigned int)
-0x004B8570,80,doorprop.obj,game,todo,TransDoorPropertyTerm
-0x004B85C0,688,doorprop.obj,game,todo,"void __stdcall TransDoorListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
+0x004B8570,80,doorprop.obj,game,reconstructed,TransDoorPropertyTerm
+0x004B85C0,688,doorprop.obj,game,reconstructed,"void __stdcall TransDoorListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
 0x004B8870,16,doorprop.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty>::DescribeType(void) const"
 0x004B8880,128,doorprop.obj,game,todo,"public: virtual long __stdcall cProperty<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty>::QueryInterface(struct _GUID const &, void **)"
 0x004B8900,96,doorprop.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty, 0>::QueryInterface(struct _GUID const &, void **)"
@@ -4595,18 +4596,18 @@ address,size,module,category,status,name
 0x004B8D20,32,doorprop.obj,game,todo,"public: virtual void * __thiscall cUnknownProperty<struct ITransDoorProperty, &struct _GUID const IID_ITransDoorProperty>::`scalar deleting dtor'(unsigned int)"
 0x004B8D40,0,doorprop.obj,game,todo,"public: virtual void * __thiscall cSpecificProperty<struct ITransDoorProperty, &struct _GUID const IID_ITransDoorProperty, struct sTransDoorProp *, class cListPropertyStore<class cTransDoorOps>>::`vector deleting dtor'(unsigned int)"
 0x004B8D40,240,doorprop.obj,game,todo,"public: virtual void * __thiscall cSpecificProperty<struct ITransDoorProperty, &struct _GUID const IID_ITransDoorProperty, struct sTransDoorProp *, class cListPropertyStore<class cTransDoorOps>>::`scalar deleting dtor'(unsigned int)"
-0x004B8E30,32,doorprop.obj,game,todo,public: __thiscall cRotDoorOps::cRotDoorOps(void)
+0x004B8E30,32,doorprop.obj,game,reconstructed,public: __thiscall cRotDoorOps::cRotDoorOps(void)
 0x004B8E50,48,doorprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sRotDoorProp>::New(void)
 0x004B8E80,64,doorprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sRotDoorProp>::CopyNew(struct sDatum)
 0x004B8EC0,32,doorprop.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sRotDoorProp>::Copy(struct sDatum *, struct sDatum)"
 0x004B8EE0,16,doorprop.obj,game,todo,public: virtual long __stdcall cClassDataOps<struct sRotDoorProp>::BlockSize(struct sDatum)
-0x004B8EF0,32,doorprop.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sRotDoorProp>::Write(struct sDatum, struct IDataOpsFile *)"
-0x004B8F10,32,doorprop.obj,game,todo,public: __thiscall cTransDoorOps::cTransDoorOps(void)
+0x004B8EF0,32,doorprop.obj,game,reconstructed,"public: virtual long __stdcall cClassDataOps<struct sRotDoorProp>::Write(struct sDatum, struct IDataOpsFile *)"
+0x004B8F10,32,doorprop.obj,game,reconstructed,public: __thiscall cTransDoorOps::cTransDoorOps(void)
 0x004B8F30,48,doorprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sTransDoorProp>::New(void)
 0x004B8F60,64,doorprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<struct sTransDoorProp>::CopyNew(struct sDatum)
 0x004B8FA0,32,doorprop.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sTransDoorProp>::Copy(struct sDatum *, struct sDatum)"
 0x004B8FC0,16,doorprop.obj,game,todo,public: virtual long __stdcall cClassDataOps<struct sTransDoorProp>::BlockSize(struct sDatum)
-0x004B8FD0,32,doorprop.obj,game,todo,"public: virtual long __stdcall cClassDataOps<struct sTransDoorProp>::Write(struct sDatum, struct IDataOpsFile *)"
+0x004B8FD0,32,doorprop.obj,game,reconstructed,"public: virtual long __stdcall cClassDataOps<struct sTransDoorProp>::Write(struct sDatum, struct IDataOpsFile *)"
 0x004B8FF0,16,doorprop.obj,game,todo,"public: __thiscall cCTUnaggregated<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty, 0>::cCTUnaggregated<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty, 0>(void)"
 0x004B9000,16,doorprop.obj,game,todo,"public: __thiscall cCTUnaggregated<struct ITransDoorProperty, &struct _GUID const IID_ITransDoorProperty, 0>::cCTUnaggregated<struct ITransDoorProperty, &struct _GUID const IID_ITransDoorProperty, 0>(void)"
 0x004B9010,16,doorprop.obj,game,todo,"[thunk]: public: virtual void * __thiscall cSpecificProperty<struct IRotDoorProperty, &struct _GUID const IID_IRotDoorProperty, struct sRotDoorProp *, class cListPropertyStore<class cRotDoorOps>>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
@@ -4742,7 +4743,7 @@ address,size,module,category,status,name
 0x004BDB40,48,lockprop.obj,game,todo,"void __stdcall LockedLinkListener(struct sRelationListenMsg *, void *)"
 0x004BDB70,1104,lockprop.obj,game,todo,EngineLockInit
 0x004BDFC0,128,lockprop.obj,game,todo,EngineLockTerm
-0x004BE040,80,lockprop.obj,game,todo,ObjSelfLocked
+0x004BE040,80,lockprop.obj,game,partial,ObjSelfLocked
 0x004BE090,64,lockprop.obj,game,todo,ObjSetSelfLocked
 0x004BE0D0,80,lockprop.obj,game,todo,ObjComputeLockedState
 0x004BE120,80,lockprop.obj,game,todo,"int __cdecl SolveLock(int, int, struct sObjAccess *)"
@@ -4762,7 +4763,7 @@ address,size,module,category,status,name
 0x004BE660,160,lockprop.obj,game,todo,"protected: __thiscall cProperty<struct IKeyInfoProperty, &struct _GUID const IID_IKeyInfoProperty>::cProperty<struct IKeyInfoProperty, &struct _GUID const IID_IKeyInfoProperty>(struct sPropertyDesc const *, struct IPropertyStore *)"
 0x004BE700,16,lockprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cKeyInfoProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x004BE710,16,lockprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IKeyInfoProperty, &struct _GUID const IID_IKeyInfoProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x004BE7A0,64,lockscpt.obj,game,todo,public: virtual int __stdcall cLockedSrv::IsLocked(class object const &)
+0x004BE7A0,64,lockscpt.obj,game,partial,public: virtual int __stdcall cLockedSrv::IsLocked(class object const &)
 0x004BE7E0,0,lockscpt.obj,game,todo,public: virtual void * __thiscall cLockedSrv::`vector deleting dtor'(unsigned int)
 0x004BE7E0,32,lockscpt.obj,game,todo,public: virtual void * __thiscall cLockedSrv::`scalar deleting dtor'(unsigned int)
 0x004BE870,96,lockscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct ILockedScriptService, &struct _GUID const IID_ILockedScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
@@ -5095,15 +5096,15 @@ address,size,module,category,status,name
 0x004C9240,0,dmgscrpt.obj,game,todo,public: virtual void * __thiscall cDamageSrv::`vector deleting dtor'(unsigned int)
 0x004C9240,32,dmgscrpt.obj,game,todo,public: virtual void * __thiscall cDamageSrv::`scalar deleting dtor'(unsigned int)
 0x004C92D0,96,dmgscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDamageScriptService, &struct _GUID const IID_IDamageScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
-0x004C93B0,80,drscrpt.obj,game,todo,public: virtual int __stdcall cDoorSrv::CloseDoor(class object)
-0x004C9400,64,drscrpt.obj,game,todo,public: virtual int __stdcall cDoorSrv::OpenDoor(class object)
-0x004C9440,48,drscrpt.obj,game,todo,public: virtual int __stdcall cDoorSrv::GetDoorState(class object)
-0x004C9470,80,drscrpt.obj,game,todo,public: virtual long __stdcall cDoorSrv::ToggleDoor(class object)
+0x004C93B0,80,drscrpt.obj,game,reconstructed,public: virtual int __stdcall cDoorSrv::CloseDoor(class object)
+0x004C9400,64,drscrpt.obj,game,reconstructed,public: virtual int __stdcall cDoorSrv::OpenDoor(class object)
+0x004C9440,48,drscrpt.obj,game,reconstructed,public: virtual int __stdcall cDoorSrv::GetDoorState(class object)
+0x004C9470,80,drscrpt.obj,game,reconstructed,public: virtual long __stdcall cDoorSrv::ToggleDoor(class object)
 0x004C94C0,0,drscrpt.obj,game,todo,public: virtual void * __thiscall cDoorSrv::`vector deleting dtor'(unsigned int)
 0x004C94C0,32,drscrpt.obj,game,todo,public: virtual void * __thiscall cDoorSrv::`scalar deleting dtor'(unsigned int)
-0x004C9550,96,drscrpt.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysDoorMsg(void)
-0x004C95F0,16,drscrpt.obj,game,todo,public: virtual char const * __thiscall sDoorMsg::GetName(void)
-0x004C9600,96,drscrpt.obj,game,todo,public: virtual int __thiscall sDoorMsg::Persistence(void)
+0x004C9550,96,drscrpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysDoorMsg(void)
+0x004C95F0,16,drscrpt.obj,game,reconstructed,public: virtual char const * __thiscall sDoorMsg::GetName(void)
+0x004C9600,96,drscrpt.obj,game,reconstructed,public: virtual int __thiscall sDoorMsg::Persistence(void)
 0x004C9660,96,drscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IDoorScriptService, &struct _GUID const IID_IDoorScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004C96C0,32,drscrpt.obj,game,todo,"public: virtual unsigned long __stdcall cCTUnaggregated<struct IDoorScriptService, &struct _GUID const IID_IDoorScriptService, 1>::Release(void)"
 0x004C9760,80,engscrpt.obj,game,reconstructed,"public: virtual long __stdcall cDebugScrSrv::MPrint(class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &, class cScrStr const &)"
@@ -5120,7 +5121,7 @@ address,size,module,category,status,name
 0x004C9E00,80,linkscpt.obj,game,reconstructed,"private: virtual struct true_bool __stdcall cLinkSrv::AnyExist(class linkkind, class object, class object)"
 0x004C9E50,64,linkscpt.obj,game,reconstructed,"private: virtual class linkset __stdcall cLinkSrv::GetAll(class linkkind, class object, class object)"
 0x004C9E90,80,linkscpt.obj,game,reconstructed,"private: virtual class link __stdcall cLinkSrv::GetOne(class linkkind, class object, class object)"
-0x004C9EE0,672,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind, class cMultiParm const &)"
+0x004C9EE0,672,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind, class cMultiParm const &)"
 0x004CA180,304,linkscpt.obj,game,reconstructed,"private: virtual long __stdcall cLinkSrv::BroadcastOnAllLinks(class object const &, char const *, class linkkind)"
 0x004CA2B0,384,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::CreateMany(class linkkind, class cScrStr const &, class cScrStr const &)"
 0x004CA430,464,linkscpt.obj,game,todo,"private: virtual long __stdcall cLinkSrv::DestroyMany(class linkkind, class cScrStr const &, class cScrStr const &)"
@@ -6792,11 +6793,11 @@ address,size,module,category,status,name
 0x00519930,192,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsRopeClimbing(void) const
 0x005199F0,32,phmod.obj,game,todo,public: void __thiscall cPhysModel::Activate(void)
 0x00519A10,32,phmod.obj,game,todo,public: void __thiscall cPhysModel::Deactivate(void)
-0x00519A30,176,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddTransLimit(struct mxs_vector const &, int (__cdecl *)(int))"
+0x00519A30,176,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddTransLimit(struct mxs_vector const &, int (__cdecl *)(int))"
 0x00519AE0,288,phmod.obj,game,todo,"public: void __thiscall cPhysModel::GetTransLimits(struct mxs_vector *, int *, int) const"
 0x00519C00,400,phmod.obj,game,todo,"public: int __thiscall cPhysModel::CheckTransLimits(struct mxs_vector const &, struct mxs_vector const &, struct mxs_vector *)"
-0x00519D90,256,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddAngleLimit(int, int, int (__cdecl *)(int))"
-0x00519E90,624,phmod.obj,game,todo,"public: int __thiscall cPhysModel::CheckAngleLimits(struct _mxs_angvec, struct _mxs_angvec, struct _mxs_angvec *)"
+0x00519D90,256,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddAngleLimit(int, int, int (__cdecl *)(int))"
+0x00519E90,624,phmod.obj,game,partial,"public: int __thiscall cPhysModel::CheckAngleLimits(struct _mxs_angvec, struct _mxs_angvec, struct _mxs_angvec *)"
 0x0051A100,192,phmod.obj,game,todo,public: virtual long __thiscall cPhysModel::InternalSize(void) const
 0x0051A1C0,96,phmod.obj,game,todo,"public: virtual void __thiscall cHashSet<class cPhysModel *, int, class cHashFunctions>::DestroyAll(void)"
 0x0051A220,32,phmod.obj,game,todo,"public: __thiscall cDABase<class cPhysDynData, 4, class cDAClsSrvFns<class cPhysDynData>>::~cDABase<class cPhysDynData, 4, class cDAClsSrvFns<class cPhysDynData>>(void)"
@@ -7228,7 +7229,7 @@ address,size,module,category,status,name
 0x0052AE40,32,physapi.obj,game,todo,PhysRegisterSphereDefault
 0x0052AE60,272,physapi.obj,game,todo,PhysRegisterSphere
 0x0052AF70,464,physapi.obj,game,todo,PhysSetSubModRadius
-0x0052B140,16,physapi.obj,game,todo,PhysRegisterOBBDefault
+0x0052B140,16,physapi.obj,game,partial,PhysRegisterOBBDefault
 0x0052B150,256,physapi.obj,game,todo,PhysRegisterOBB
 0x0052B250,192,physapi.obj,game,partial,PhysObjHasPhysics
 0x0052B310,592,physapi.obj,game,todo,PhysObjValidPos
@@ -11131,7 +11132,7 @@ address,size,module,category,status,name
 0x005D3A60,208,matang.obj,tech,todo,mx_rot_y_mat
 0x005D3B30,208,matang.obj,tech,todo,mx_rot_z_mat
 0x005D3C00,80,matang.obj,tech,partial,mx_ang2mat
-0x005D3C50,96,matang.obj,tech,todo,mx_mat2ang
+0x005D3C50,96,matang.obj,tech,reconstructed,mx_mat2ang
 0x005D3CB0,96,matang.obj,tech,todo,mx_mat2rad
 0x005D3D10,112,matvec.obj,tech,todo,mx_mat_eltmuleq_vec
 0x005D3D80,112,matvec.obj,tech,todo,mx_mat_mul_vec

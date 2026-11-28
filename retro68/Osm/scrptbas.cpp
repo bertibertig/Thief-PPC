@@ -4,11 +4,13 @@
 #include "scrptbas.h"
 
 #include "datascrs.h"
+#include "drscrpt.h"
 #include "engscrpt.h"
 #include "hashfns.h"
 #include "hashpp.h"
 #include "hashset.h"
 #include "linkscpt.h"
+#include "lockscpt.h"
 #include "objscrpt.h"
 #include "propscpt.h"
 #include "quesscpt.h"
@@ -24,6 +26,8 @@ IDataScriptService *g_pDataSrv;
 IQuestScriptService *g_pQuestSrv;
 IDebugScriptService *g_pDebugSrv;
 IPropertyScriptService *g_pPropertySrv;
+IDoorScriptService *g_pDoorSrv;
+ILockedScriptService *g_pLockedSrv;
 
 // miss01.osm 0x100475E0 (link::To)
 object ScrLinkTo(const linkref &l)
@@ -226,6 +230,36 @@ void cScript::SetData(const char *pszName, const cMultiParm &value)
     g_pOsmScriptMan->SetScriptData(&tag, &value);
 }
 
+// miss01.osm 0x10004E20
+BOOL cScript::IsDataSet(const char *pszName)
+{
+    sScrDatumTag tag;
+
+    tag.objId = self;
+    tag.pszClass = GetClassName();
+    tag.pszName = pszName;
+    return g_pOsmScriptMan->IsScriptDataSet(&tag);
+}
+
+// miss01.osm 0x10005E60: the value it had.
+cMultiParm cScript::ClearData(const char *pszName)
+{
+    sScrDatumTag tag;
+    cMultiParm value;
+
+    tag.objId = self;
+    tag.pszClass = GetClassName();
+    tag.pszName = pszName;
+    g_pOsmScriptMan->ClearScriptData(&tag, &value);
+    return value;
+}
+
+// miss01.osm 0x10005140: in milliseconds (time × 1000, truncated).
+tScrTimer cScript::SetOneShotTimer(ObjID to, const char *pszName, float time, const cMultiParm &data)
+{
+    return g_pOsmScriptMan->SetTimedMessage2(to, pszName, (ulong)(long)(time * 1000.0f), kSTM_OneShot, data);
+}
+
 // miss01.osm 0x10002330, 0x10002350, 0x10002370, 0x10002390: nothing.
 void cScript::OnMessage_(sScrMsg &, cMultiParm *) {}
 void cScript::OnBeginScript_(sScrMsg &, cMultiParm *) {}
@@ -289,6 +323,8 @@ static void AcquireServices()
     GetSrv(g_pQuestSrv, &IID_IQuestScriptService);
     GetSrv(g_pDebugSrv, &IID_IDebugScriptService);
     GetSrv(g_pPropertySrv, &IID_IPropertyScriptService);
+    GetSrv(g_pDoorSrv, &IID_IDoorScriptService);
+    GetSrv(g_pLockedSrv, &IID_ILockedScriptService);
 }
 
 static void ReleaseServices()
@@ -300,6 +336,8 @@ static void ReleaseServices()
     SafeRelease(g_pQuestSrv);
     SafeRelease(g_pDebugSrv);
     SafeRelease(g_pPropertySrv);
+    SafeRelease(g_pDoorSrv);
+    SafeRelease(g_pLockedSrv);
 }
 
 // ---------------------------------------------------------------------

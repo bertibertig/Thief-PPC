@@ -64,6 +64,14 @@ none of the items below has been ticked by hand yet.
       (the cross room's door from the hall at x −34.80, `where`); he
       slides along their sides, can stand on them, and walking in open
       rooms feels as before; no stutter near many objects (f57cb4a).
+- [ ] Doors: about 12 s after the start the start room's door slides
+      open by itself (IntroTest); after walking out into the hall it
+      closes behind the player. The cross room's gate (from the hall)
+      swings open and shut smoothly (script `frob 61` / `door 61 close`
+      until frobbing exists), the player walks through it when open and
+      is stopped by it when closed; the picture of the moving door has
+      no gaps or jumps, no slowdown while it moves (noch nicht
+      committet).
 
 ## Renderers
 

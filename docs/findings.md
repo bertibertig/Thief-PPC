@@ -2358,6 +2358,97 @@ darkengine tree only for names. Format: `re/formats/roomdb.md`.
   one name twice), OBJDESCS 30, PLAYHINT 5, PLAYACT 10, PLAYCMD 10,
   MISSFLAG 24.
 
+## Doors (2026-11-28, critical path step 4.2)
+
+- Properties (`doorprop.obj`): "RotDoor" (cRotDoorOps version 1001,
+  110 bytes) and "TransDoor" (cTransDoorOps 1000, 94 bytes), flags
+  0x11, list stores; layout in `Dark/doorprop.h` (status +0x14, the base
+  positions, room1/room2, RotDoor's clockwise and, from 1001, the
+  closed/open facings). RotDoorPropertyInit 0x004B7BF0 /
+  TransDoorPropertyInit 0x004B8320 run in EngineFeaturesInit;
+  GetDoorProperty 0x004B7A60 tries RotDoor, then TransDoor.
+- Status 0 closed, 1 open, 2 closing, 3 opening, 4 halted (5: no door,
+  GetDoorState of the service). Door messages (`drscrpt.obj`, sDoorMsg,
+  persisted as the sScrMsg, version 1, ActionType): "DoorOpen" 0,
+  "DoorClose" 1, "DoorOpening" 2, "DoorClosing" 3, "DoorHalt" 4, sent at
+  once (IScriptMan::SendMessage) by SendDoorMessages 0x004B5EE0 with
+  the previous action.
+- Listeners: RotDoorListener 0x004B7E90 is ignored while rot_door_lock
+  is set (the door code sets its own values with it); a load of a door
+  that is not closed only puts the angle limits back; a Set without
+  Modify takes the defaults, then UpdateDoorPhysics and UpdateDoorBrush;
+  a Modify clamps axis/status, normalizes the angles, UpdateDoorPhysics
+  and GenerateBaseDoorLocations. TransDoorListener 0x004B85C0: no model
+  gives a default OBB; a load puts the trans limits back; Set and Modify
+  as above, without a lock flag, so the door's own Sets (start, stop,
+  halt) put the trans limits back from where the door is.
+- Motion (`doorphys.obj`): DoorStartOpening 0x004B6650 /
+  DoorStartClosing 0x004B6810 give the model a velocity control: a
+  RotDoor turns about its axis in its base frame (base_speed rad/s,
+  clockwise negative), a TransDoor slides along the model's axis
+  (base_speed units/s, towards open or closed). The model stops at a
+  limit: AddAngleLimit 0x00519D90 (normal = cross(rot(axis, deg) ·
+  ref, axis), ref the x axis unless the axis is x) is hit when the
+  reference axis crosses the plane; AddTransLimit 0x00519A30 (normal
+  from the limit to the location, d = n·limit) when n·loc − d < 0. The
+  callbacks (RotDoorOpenCallback 0x004B5D90 etc.) snap the door to its
+  base open/closed facing and location, set the status, send the
+  message, and stop it (rot: hard_limits). DoorPhysActivate 0x004B69A0
+  (toggle: open from closed/closing/halted, close from open/opening);
+  DoorPhysAbort 0x004B6AD0 halts a moving door (velocities 0, DoorHalt).
+- GenerateBaseDoorLocations 0x004B7000: a RotDoor turns about its centre
+  of gravity (the pivot loc − R·cog stays), so the open/closed location
+  is base_loc + R_base·R_rel·cog − R_base·cog; the rel angle is nudged
+  by one angle unit towards the inside of the swing (DegToAng truncates).
+  A TransDoor (closed or open only) moves the other location by
+  R·e_axis·(open − closed). UpdateDoorPhysics 0x004B6CF0: kPMF_Door, loc
+  and rot control when there is no PhysControl, a RotDoor on axis 2
+  without PhysAttr gets cog.x = edge.x / 2 (the hinge at the edge).
+- Service `Door` (IID 0xF6): CloseDoor 0x004C93B0 (TRUE when it starts
+  closing), OpenDoor 0x004C9400 (always FALSE), GetDoorState 0x004C9440,
+  ToggleDoor 0x004C9470. `Locked` (0xFB): IsLocked 0x004BE7A0 →
+  ObjSelfLocked 0x004BE040.
+- Scripts (miss01.osm, gen's classes): Door routes the five messages;
+  StdDoor opens on TurnOn/Open, closes on TurnOff/Close, toggles on
+  FrobWorldEnd unless locked and closed (reject schema), follows
+  NowLocked/NowUnlocked, keeps its ScriptParams "Double" links in step
+  (SynchUp), plays "Event StateChange, OpenState X, OldOpenState Y" on
+  each message; ToggleDoor toggles on TurnOn and TurnOff; Lock sets
+  Locked on TurnOn/Lock and clears it on TurnOff/Unlock.
+  TrainingTest (State 0/1/2, CheckForStart/Failure/Success, the next
+  test by ScriptParams "Preceeds" unlocked on success); IntroTest posts
+  SimStart to itself at the sim's start, greets (VoiceOver INTRO_GREET,
+  INTRO_GENERAL to VOManager) and 12 s later posts TurnOn to IntroDoor
+  (object 110). DoorReporter flushes the voice overs and posts DoorOpen
+  to its coordinator when it starts to open.
+- Port: the door's motion runs in phcore's PhysicsFrame (MoveObjModels:
+  only the models in the moving list, at most 32); a door whose new
+  pose would overlap the player halts (DoorPhysAbort) instead of 1.37's
+  pushing and contacts; phref keeps per-cell lists and refiles a moved
+  model (PhysRefUpdate); the renderer follows through an ObjPos
+  listener (UnportedObjProps.cpp → rendobj_object_moved). Left out:
+  door sounds (schemas, step 7), sound/vision blocking and
+  GenerateDoorRooms (logged once), the lock system (IsLocked reads the
+  object's own Locked, no LockCnt/Lock links, no NowLocked messages),
+  door slamming, pushing objects, DisplayKeymapping.
+- Door 61 (cross room) is a RotDoor with the low gate model "gatesm"
+  (edges 3.50 × 0.25 × 4.00, centre z 2.0): its top is below eye level,
+  so from x −31 it looks like a box on the floor; the reference shows
+  the same (it is not a facing bug).
+- Host (tests/autotest/m4_doors.txt): door 110 (TransDoor, axis 0,
+  closed 0, open −3.88) opens 12 s sim time after the start to y −3.88;
+  from (15, 0) it shows the corridor as in the reference. Door 61 (axis
+  2, 0..90°, speed 2) opens by frob to (−37.88, −1.75) heading 32767
+  (90° about the hinge at y −1.75), the player walks through to x
+  −71.8; closed again at (−36.13, 0) heading 16385 it stops the player
+  coming back at x −37.46 (face −36.255 + 1.2) and from the hall at
+  −34.80 (m4_physobj). The host's sim runs faster than real time
+  (min_frame_time per frame).
+- gamestr: 1.37 releases the tables' properties in the destructor,
+  after the property manager's End destroyed every property; the port
+  releases them at the aggregate's End (AddressSanitizer: use after
+  free at exit, a crash on the host once the heap layout changed).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

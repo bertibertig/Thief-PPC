@@ -1,0 +1,47 @@
+# m4 step 4.2: doors (doorprop.cpp RotDoor/TransDoor, doorphys.cpp, the
+# Door/Locked script services, gen's StdDoor). Checks:
+#   - the start room's door (object 110, "IntroDoor"): IntroTest posts
+#     TurnOn 12 s (sim time) after the start, StdDoor opens it ("obj 110"
+#     after 15 s: open);
+#   - the cross room's door (object 61, a low gate "gatesm") drawn upright
+#     from x -31 (shot m4_doors_61_closed);
+#   - a frob by the player opens door 61 (StdDoor: ToggleDoor), the player
+#     walks through it past x -40;
+#   - door 61 closes again ("door 61 close") and stops the player coming
+#     back (east, at about x -37.2: the face at -36 plus the radius).
+# Run with
+#   tools/machw.py autotest tests/autotest/m4_doors.txt --mission 1
+# or on the host: THIEF_HOST_ARGS="ppc_mission=1"
+#   THIEF_HOST_SCRIPT=tests/autotest/m4_doors.txt tools/host_run.sh
+# (the host's sim runs faster than real time: min_frame_time).
+timeout 240
+tick 1
+wait 15000
+obj 110
+shot m4_doors_110_open
+# The hall, facing the cross room's door (going in closes and locks 110:
+# DoorLocker).
+goto -31.00,0.00,5.60,180,0,0
+wait 2000
+obj 61
+shot m4_doors_61_closed
+frob 61
+wait 4000
+obj 61
+shot m4_doors_61_open
+hold W 2500
+wait 1000
+where
+door 61 close
+wait 4000
+obj 61
+goto -31.00,0.00,5.60,180,0,0
+wait 2000
+shot m4_doors_61_closed_again
+# Back east into the closed door.
+goto -45.00,0.00,5.60,0,0,0
+wait 2000
+hold W 2500
+wait 1000
+where
+quit

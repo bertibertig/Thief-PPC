@@ -1,11 +1,61 @@
 // Thief PPC: ..\src\miss01.scr's classes (miss01.osm, after gen's 139).
-// Reconstructed so far: DoorLocker, PartnerPortController, Reporter,
-// RoomReporter. The others wait on their engine systems (docs/todo.md,
-// step 3.4).
+// Reconstructed so far: TrainingTest, IntroTest, DoorLocker,
+// PartnerPortController, Reporter, RoomReporter, DoorReporter. The others
+// wait on their engine systems (docs/todo.md, step 3.4).
 #ifndef MISS01_H
 #define MISS01_H
 
+#include "gen.h"
 #include "roomscr.h"
+#include "scrpttyp.h"
+#include "simscrm.h"
+
+// TrainingTest (base RootScript; factory miss01.osm 0x10045694,
+// constructor 0x100217A0, GetClassName 0x10022510): a test of the training. Its "State" data
+// goes 0 (waiting, set at the sim's start), 1 (running, once
+// CheckForStart accepts a message), 2 (passed, once CheckForSuccess
+// does; CheckForFailure calls Failure while it runs). A passed test
+// unlocks the next one (its ScriptParams link "Preceeds"). A locked test
+// (Locked) ignores its messages. The checks, Start, Success and Failure
+// are the subclasses'.
+class cScr_TrainingTest : public cScr_RootScript {
+public:
+    cScr_TrainingTest(const char *pszName, ObjID iHostObjId) : cScr_RootScript(pszName, iHostObjId) {}
+
+    virtual const char *GetClassName() { return "TrainingTest"; }
+
+protected:
+    virtual void OnMessage_(sScrMsg &msg, cMultiParm *pReply);     // miss01.osm 0x10021EF0
+    virtual void OnSim_(sSimMsg &msg, cMultiParm *pReply);         // miss01.osm 0x10021E80
+    // Vtable 0xB4..0xD4, the class's own (0xB8 DisplayKeymapping,
+    // 0x10021870, is left out: none of the reconstructed tests uses it).
+    virtual void VoiceOver(const cScrStr &line);                   // miss01.osm 0x100217D0
+    virtual true_bool CheckForStart(const cScrStr &msg, const cMultiParm &data, object from);   // 0x10021BE0
+    virtual true_bool CheckForSuccess(const cScrStr &msg, const cMultiParm &data, object from); // 0x10021C20
+    virtual true_bool CheckForFailure(const cScrStr &msg, const cMultiParm &data, object from); // 0x10021C60
+    virtual void Start();                                          // miss01.osm 0x10021CA0
+    virtual void Success();                                        // miss01.osm 0x10021CC0
+    virtual void Failure();                                        // miss01.osm 0x10021CE0
+    virtual object GetNextTest();                                  // miss01.osm 0x10021D00
+};
+
+// IntroTest (base TrainingTest; factory miss01.osm 0x100457B0,
+// constructor 0x10024110, GetClassName 0x100243A0): the training's first
+// test, in the start room. It starts with the sim (SimStart to itself),
+// greets the player (voice overs INTRO_GREET, INTRO_GENERAL) and 12 s
+// later opens the start room's door (TurnOn to IntroDoor).
+class cScr_IntroTest : public cScr_TrainingTest {
+public:
+    cScr_IntroTest(const char *pszName, ObjID iHostObjId) : cScr_TrainingTest(pszName, iHostObjId) {}
+
+    virtual const char *GetClassName() { return "IntroTest"; }
+
+protected:
+    virtual void OnSim_(sSimMsg &msg, cMultiParm *pReply);          // miss01.osm 0x10024260
+    virtual void OnTimer_(sScrTimerMsg &msg, cMultiParm *pReply);   // miss01.osm 0x100242F0
+    virtual true_bool CheckForStart(const cScrStr &msg, const cMultiParm &data, object from); // 0x10024140
+    virtual void Start();                                           // miss01.osm 0x100241D0
+};
 
 // DoorLocker (base Room; installer miss01.osm 0x10045FD9, factory
 // 0x10046002, constructor 0x10028570, vtable 0x10054220): when the player
@@ -81,6 +131,24 @@ protected:
     virtual void OnPlayerRoomExit_(sRoomMsg &msg, cMultiParm *pReply);  // miss01.osm 0x10029E90
     // Vtable 0xD8, the class's own.
     virtual object GetCoordinator();                                    // miss01.osm 0x10029CD0
+};
+
+// DoorReporter (base StdDoor; installer miss01.osm 0x10046449, factory
+// 0x10046472, constructor 0x10029F40, GetClassName 0x1002A1C0): a
+// station's door that, as it starts to open, flushes the voice overs
+// (Flush to VOManager) and posts "DoorOpen" to its coordinator (its
+// ScriptParams link "Coordinator").
+class cScr_DoorReporter : public cScr_StdDoor {
+public:
+    cScr_DoorReporter(const char *pszName, ObjID iHostObjId) : cScr_StdDoor(pszName, iHostObjId) {}
+
+    virtual const char *GetClassName() { return "DoorReporter"; }
+
+protected:
+    virtual void OnDoorOpening_(sDoorMsg &msg, cMultiParm *pReply); // miss01.osm 0x1002A130
+    // Vtable 0xD4, 0xD8, the class's own.
+    virtual object GetCoordinator();                                // miss01.osm 0x10029F70
+    virtual void VoiceFlush();                                      // miss01.osm 0x1002A0A0
 };
 
 #endif

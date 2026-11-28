@@ -3,7 +3,8 @@
 // end locations of the model and its submodels (the head on its spring),
 // the player's guard against walking off ledges, and the terrain contact
 // lists; for the objects' models the common part of their PHYS_SYSTEM
-// record (cPhysModel(PhysReadWrite), re/formats/physsys.md).
+// record (cPhysModel(PhysReadWrite), re/formats/physsys.md), and the
+// limits and controls a door moves with (doorphys.cpp).
 
 #include "phmod.h"
 
@@ -198,7 +199,9 @@ int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read)
             model->pos.fac.tz = ThiefReadLE16(b + 20);
         }
     }
-    Skip(read, 12); // centre of gravity
+    model->cog.x = ReadFloat(read); // centre of gravity (m_cog)
+    model->cog.y = ReadFloat(read);
+    model->cog.z = ReadFloat(read);
     if (g_PhysVersion >= 10)
         Skip(read, 12 * n); // submodel offsets
     if (g_PhysVersion >= 29 && (model->flags & kPMF_PressurePlate)) {
@@ -516,4 +519,125 @@ int PhysInTerrainContact(const sPhysModel *model)
             return TRUE;
     }
     return FALSE;
+}
+
+// ---------------------------------------------------------------------
+// The objects' models: limits and controls (doors, doorphys.cpp).
+
+static inline mxs_vector Cross(const mxs_vector &a, const mxs_vector &b)
+{
+    mxs_vector c = { a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x };
+
+    return c;
+}
+
+// Rotation by angle (radians) about the unit axis, applied to v
+// (mx_mk_rot_vec_mat and mx_mat_mul_vec in one).
+static mxs_vector RotateAbout(const mxs_vector &axis, float angle, const mxs_vector &v)
+{
+    float c = cosf(angle), s = sinf(angle), d = Dot(axis, v);
+    mxs_vector x = Cross(axis, v), r;
+
+    r.x = v.x * c + x.x * s + axis.x * d * (1 - c);
+    r.y = v.y * c + x.y * s + axis.y * d * (1 - c);
+    r.z = v.z * c + x.z * s + axis.z * d * (1 - c);
+    return r;
+}
+
+void PhysClearAngleLimits(sPhysObjModel *model)
+{
+    model->numAngleLimits = 0;
+}
+
+void PhysClearTransLimits(sPhysObjModel *model)
+{
+    model->numTransLimits = 0;
+}
+
+// Dromed.exe 0x00519D90 (cPhysModel::AddAngleLimit): the facing turned by
+// degrees about its axis; the plane through that axis and the turned
+// reference axis (z for turns about x and y, x for turns about z).
+// Port: the facing is passed (1.37 turns the object there with ObjRotate
+// for the call and back).
+void PhysAddAngleLimit(sPhysObjModel *model, const mxs_angvec *facing, int axis, int degrees,
+                       PhysLimitCallback callback)
+{
+    sPhysAngleLimit *limit;
+    mxs_vector m[3], ref;
+
+    if (model->numAngleLimits >= PHYS_MAX_LIMITS || axis < 0 || axis > 2)
+        return;
+    limit = &model->angleLimits[model->numAngleLimits++];
+    limit->axis = axis;
+    limit->ref = axis == 2 ? 0 : 2;
+    limit->callback = callback;
+    PhysAngToMat(facing, m);
+    ref = RotateAbout(m[axis], degrees * (3.14159265f / 180.0f), m[limit->ref]);
+    limit->normal = Cross(ref, m[axis]);
+}
+
+// Dromed.exe 0x00519A30 (cPhysModel::AddTransLimit): the plane through
+// the limit facing the model's location; none when the model is there.
+void PhysAddTransLimit(sPhysObjModel *model, const mxs_vector &limit, PhysLimitCallback callback)
+{
+    sPhysTransLimit *t;
+    mxs_vector n = { model->pos.loc.vec.x - limit.x, model->pos.loc.vec.y - limit.y,
+                     model->pos.loc.vec.z - limit.z };
+    float mag2 = Dot(n, n), mag;
+
+    if (model->numTransLimits >= PHYS_MAX_LIMITS || mag2 < 0.0001f)
+        return;
+    mag = sqrtf(mag2);
+    t = &model->transLimits[model->numTransLimits++];
+    t->normal.x = n.x / mag;
+    t->normal.y = n.y / mag;
+    t->normal.z = n.z / mag;
+    t->d = Dot(t->normal, limit);
+    t->callback = callback;
+}
+
+// cPhysModel::SetRotation, SetLocationVec: the model put there, its box,
+// face cache and cells with it.
+void PhysObjSetRotation(sPhysObjModel *model, const mxs_angvec *fac)
+{
+    model->pos.fac = *fac;
+    model->obbCached = FALSE;
+}
+
+void PhysObjSetLocation(sPhysObjModel *model, const mxs_vector &loc)
+{
+    PhysSetLocation(&model->pos.loc, loc);
+    model->obbCached = FALSE;
+}
+
+// cPhysCtrlData::SetControlRotationalVelocity, SetControlVelocity (rate
+// 1: the velocity at once): the rotation and location controls end.
+void PhysObjControlRotationalVelocity(sPhysObjModel *model, const mxs_vector &rotVel)
+{
+    model->ctrlType &= ~kPCT_RotControl;
+    model->ctrlType |= kPCT_RotVelControl;
+    model->ctrlRotVelocity = rotVel;
+    PhysSetObjModelMoving(model, TRUE);
+}
+
+void PhysObjControlVelocity(sPhysObjModel *model, const mxs_vector &vel)
+{
+    model->ctrlType &= ~kPCT_LocControl;
+    model->ctrlType |= kPCT_VelControl;
+    model->ctrlVelocity = vel;
+    PhysSetObjModelMoving(model, TRUE);
+}
+
+// The callbacks' StopControlVelocity and ControlLocation, ControlRotation
+// and SetSleep: held where it is.
+void PhysObjStopControl(sPhysObjModel *model)
+{
+    static const mxs_vector zero = { 0, 0, 0 };
+
+    model->ctrlType &= ~(kPCT_VelControl | kPCT_RotVelControl);
+    model->ctrlType |= kPCT_LocControl | kPCT_RotControl;
+    model->ctrlVelocity = zero;
+    model->ctrlRotVelocity = zero;
+    model->velocity = zero;
+    PhysSetObjModelMoving(model, FALSE);
 }
