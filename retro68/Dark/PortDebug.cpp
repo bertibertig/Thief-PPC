@@ -196,6 +196,15 @@ static void LogObject(ObjID obj)
                        obj, model->awake ? "awake" : "asleep", velocity.x, velocity.y, velocity.z,
                        model->numSubModels, model->radius[0], model->mass, model->elasticity);
     }
+    if (model != NULL && (model->flags & kPMF_Rope)) {
+        int type = 0;
+
+        ObjGetCollisionType(obj, &type);
+        for (int i = 0; i < model->numSubModels; ++i)
+            ThiefLogAlways("obj %d: rope point %d at %.2f %.2f %.2f", obj, i, model->subLoc[i].x,
+                           model->subLoc[i].y, model->subLoc[i].z);
+        ThiefLogAlways("obj %d: rope, collision type 0x%X, controls 0x%lX", obj, type, model->ctrlType);
+    }
     if (IsDoor(obj)) {
         static const char *const kStatus[] = {"closed", "open", "closing", "opening", "halted"};
         const sDoorProp *door = GetDoorProperty(obj);
@@ -318,6 +327,23 @@ static void LogPhysics(void)
     }
 }
 
+// "climb": the player's climb and mantle state.
+static void PortDebugLogClimb(void)
+{
+    const sPhysModel *model = g_pPlayerModel;
+
+    if (model == NULL) {
+        ThiefLogAlways("climb: no player model");
+        return;
+    }
+    ThiefLogAlways("climb: obj %d segment %d pct %.2f, mantle state %d target %.2f %.2f %.2f, mode %d, at %.2f %.2f "
+                   "%.2f velocity %.2f %.2f %.2f",
+                   (int)model->climbingObj, model->ropeSegment, model->ropePct, model->mantlingState,
+                   model->mantlingTarget.x, model->mantlingTarget.y, model->mantlingTarget.z, (int)GetPlayerMode(),
+                   model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z, model->velocity.x,
+                   model->velocity.y, model->velocity.z);
+}
+
 static int GameCommand(const char *command, const char *argument)
 {
     sPortDebugCamera camera;
@@ -342,6 +368,23 @@ static int GameCommand(const char *command, const char *argument)
     }
     if (strcmp(command, "phys") == 0) {
         LogPhysics();
+        return TRUE;
+    }
+    if (strcmp(command, "physlist") == 0) {
+        // Every OBB of the mission: centre, size and climbable sides.
+        for (int i = 0; i < g_nPhysObjModels; ++i) {
+            const sPhysObjModel *m = &g_aPhysObjModels[i];
+
+            if (m->type[0] == kPMT_OBB)
+                ThiefLogAlways("physlist: obj %d OBB at %.2f %.2f %.2f heading %d edges %.2f %.2f %.2f climbable 0x%X",
+                               (int)m->obj, m->pos.loc.vec.x + m->obbOffset.x, m->pos.loc.vec.y + m->obbOffset.y,
+                               m->pos.loc.vec.z + m->obbOffset.z, m->pos.fac.tz, m->edgeLen.x, m->edgeLen.y,
+                               m->edgeLen.z, m->climbableSides);
+        }
+        return TRUE;
+    }
+    if (strcmp(command, "climb") == 0) {
+        PortDebugLogClimb();
         return TRUE;
     }
 

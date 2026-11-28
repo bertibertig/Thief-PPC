@@ -80,6 +80,15 @@ none of the items below has been ticked by hand yet.
       several times. Walking into an archery target (89) does not crash
       and the target stays put. No slowdown with the balls asleep
       (abca773).
+- [ ] Climbing: at the Mantelling station, walking up to the wall and
+      holding jump pulls the player up onto the ledge (about 2 s, the
+      view lifts smoothly, no jerk or sinking into the wall); letting
+      go of jump early drops him back. At the Jumping station a running
+      jump clears the pit. Jumping at a low table lands on its top. At
+      the Rope station a jump at the rope grabs it; looking up and
+      walking forward climbs it, looking down climbs down; jump lets go
+      (holding jump at the course wall pulls him up). Walking in the
+      rest of the training feels as before (noch nicht committet).
 
 ## Renderers
 

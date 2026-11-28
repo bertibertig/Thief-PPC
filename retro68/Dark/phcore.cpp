@@ -27,10 +27,14 @@
 // kept on the moving model's side, and the objects do not turn
 // (rotational dynamics, rest axes: no tumbling).
 //
+// Climbing and mantling (phclimb.cpp) hook in here: no gravity while
+// climbing or mantling, the climbing constraints, the contacts that start
+// a climb or a mantle, a collision ending a mantle, the mantle's states
+// after each model update, the player stepping onto low OBBs.
+//
 // Most of these are static in the original, without symbols; their
 // addresses are those of the code they are in where known. Moving
-// terrain, water, climbing, mantling and stepping onto objects are not
-// here.
+// terrain and water are not here.
 
 #include "phmod.h"
 
@@ -201,20 +205,29 @@ static int SubModOnObjFace(const sPhysModel *model, int i, const sPhysFaceContac
 // the object cannot be pushed: a location- and rotation-controlled OBB
 // (all of Thief's crates, furniture and closed doors) or creature the
 // submodel, a door, moving terrain or a pressure plate the whole model.
-// Climbing is left out. A contact with a door, moving terrain, a
-// pressure plate or a model that moves keeps the model awake
-// (AllowedToSleep).
+// A contact with a door, moving terrain, a pressure plate or a model
+// that moves keeps the model awake (AllowedToSleep). The contacts with
+// the object climbed neither go nor constrain; the climbing constraints
+// follow (ConstrainClimbing). A rope has none.
+static void ConstrainClimbing(sPhysModel *model);
+
 static void ConstrainFromObjects(sPhysModel *model, int i)
 {
     sPhysSubModel *sub = &model->sub[i];
     int k;
 
+    if (model->objModel != NULL && (model->objModel->flags & kPMF_Rope))
+        return;
     for (k = 0; k < sub->numObj;) {
         sPhysObjModel *m2 = sub->obj[k].model;
         int j = sub->obj[k].subModId, onModel = TRUE;
         mxs_vector normal;
         float distance, maxDistance;
 
+        if (model->climbingObj != OBJ_NULL && m2->obj == model->climbingObj) {
+            ++k;
+            continue;
+        }
         if (m2->type[0] == kPMT_OBB) {
             sPhysFaceContact face;
 
@@ -251,6 +264,118 @@ static void ConstrainFromObjects(sPhysModel *model, int i)
             PhysAddConstraint(model, i, normal);
         ++k;
     }
+    if (model->climbingObj != OBJ_NULL)
+        ConstrainClimbing(model);
+}
+
+void PhysConstrainFromObjects(sPhysModel *model, int subModId)
+{
+    ConstrainFromObjects(model, subModId);
+}
+
+// ConstrainFromObjects' climbing part (Dromed.exe 0x00505BC0), model-wide
+// constraints: on a rope both ways across its segment (the model moves
+// only along it); on an OBB, with the body in front of a side (farther
+// than 2: the player lets go, BreakClimb), a side that is not climbable
+// keeps the model from moving away from it; one climbable side in front
+// holds him to it both ways, two (at an edge) the edge's normal
+// weighted by the distances.
+static void ConstrainClimbing(sPhysModel *model)
+{
+    sPhysObjModel *m2 = PhysModelsGet(model->climbingObj);
+    mxs_vector n;
+
+    if (m2 == NULL)
+        return;
+    if (PhysIsRopeClimbing(model)) {
+        int node = model->ropeSegment;
+        mxs_vector seg;
+        float len;
+
+        if (node < 1 || node >= m2->numSubModels)
+            return;
+        seg.x = m2->subLoc[node - 1].x - m2->subLoc[node].x;
+        seg.y = m2->subLoc[node - 1].y - m2->subLoc[node].y;
+        seg.z = m2->subLoc[node - 1].z - m2->subLoc[node].z;
+        len = sqrtf(Dot(seg, seg));
+        if (len <= 0.0f)
+            return;
+        seg.x /= len;
+        seg.y /= len;
+        seg.z /= len;
+        // seg × unit x, seg × unit y, each both ways.
+        n.x = 0;
+        n.y = seg.z;
+        n.z = -seg.y;
+        PhysAddConstraint(model, n);
+        n.y = -n.y;
+        n.z = -n.z;
+        PhysAddConstraint(model, n);
+        n.x = -seg.z;
+        n.y = 0;
+        n.z = seg.x;
+        PhysAddConstraint(model, n);
+        n.x = -n.x;
+        n.z = -n.z;
+        PhysAddConstraint(model, n);
+        return;
+    }
+    if (m2->type[0] == kPMT_OBB && PhysIsPlayerModel(model)) {
+        mxs_vector normals[6];
+        float constants[6], dist[6];
+        const mxs_vector &body = model->sub[PLAYER_BODY].pos.loc.vec;
+        int inFront = 0, climbable = 0, side, first = -1, second = -1;
+
+        PhysOBBGetNormals(m2, normals);
+        PhysOBBGetConstants(m2, normals, constants);
+        for (side = 0; side < 6; ++side) {
+            dist[side] = Dot(body, normals[side]) - constants[side];
+            if (dist[side] > 0.0f) {
+                inFront |= 1 << side;
+                if (!(m2->climbableSides & (1 << side)))
+                    PhysAddConstraint(model, normals[(side + 3) % 6]);
+                else
+                    ++climbable;
+            }
+            if (dist[side] > 2.0f) {
+                BreakClimb(model, FALSE, FALSE);
+                return;
+            }
+        }
+        if (climbable == 1) {
+            for (side = 0; side < 6 && !(inFront & (1 << side)); ++side)
+                ;
+            if (side == 6 || !(m2->climbableSides & (1 << side)))
+                return;
+            PhysAddConstraint(model, normals[side]);
+            PhysAddConstraint(model, normals[(side + 3) % 6]);
+        } else if (climbable == 2) {
+            float len;
+
+            for (side = 0; side < 6; ++side) {
+                if (inFront & (1 << side)) {
+                    if (first == -1)
+                        first = side;
+                    else
+                        second = side;
+                }
+            }
+            n.x = normals[first].x * dist[first] + normals[second].x * dist[second];
+            n.y = normals[first].y * dist[first] + normals[second].y * dist[second];
+            n.z = normals[first].z * dist[first] + normals[second].z * dist[second];
+            len = sqrtf(Dot(n, n));
+            if (len <= 0.0f)
+                return;
+            n.x /= len;
+            n.y /= len;
+            n.z /= len;
+            PhysAddConstraint(model, n);
+            n.x = -n.x;
+            n.y = -n.y;
+            n.z = -n.z;
+            PhysAddConstraint(model, n);
+        }
+    }
 }
 
 static void ConstrainAll(sPhysModel *model)
@@ -265,22 +390,26 @@ static void ConstrainAll(sPhysModel *model)
     }
 }
 
-// UpdateModelTransDynamics (phcore.cpp): gravity (the model's share of
-// it) and the controls' acceleration; without velocity control friction
-// against the movement (stronger vertically), never reversing it.
+// UpdateModelTransDynamics (phcore.cpp, Dromed.exe 0x0050D670): gravity
+// (the model's share of it; none while climbing or mantling) and the
+// controls' acceleration; without velocity control (or mantling)
+// friction against the movement (stronger vertically), never reversing
+// it.
 static void UpdateModelTransDynamics(sPhysModel *model, int baseFriction, float frictionAmt, float dt)
 {
     mxs_vector velocity = model->velocity, sum = model->acceleration, ideal, actual;
 
     UpdateChangedLocation(&model->pos.loc);
     model->baseFriction = 0;
-    sum.x += kGravityDir.x * kGravityAmt * model->mass * model->gravity;
-    sum.y += kGravityDir.y * kGravityAmt * model->mass * model->gravity;
-    sum.z += kGravityDir.z * kGravityAmt * model->mass * model->gravity;
+    if (model->climbingObj == OBJ_NULL && !PhysModelIsMantling(model)) {
+        sum.x += kGravityDir.x * kGravityAmt * model->mass * model->gravity;
+        sum.y += kGravityDir.y * kGravityAmt * model->mass * model->gravity;
+        sum.z += kGravityDir.z * kGravityAmt * model->mass * model->gravity;
+    }
     ideal.x = velocity.x + sum.x * dt / model->mass;
     ideal.y = velocity.y + sum.y * dt / model->mass;
     ideal.z = velocity.z + sum.z * dt / model->mass;
-    if (!model->ctrl.velControlled) {
+    if (!model->ctrl.velControlled || PhysModelIsMantling(model)) {
         frictionAmt *= model->mass * kGravityAmt;
         if (!IsZeroVector(ideal)) {
             float len = sqrtf(Dot(ideal, ideal));
@@ -367,8 +496,9 @@ static int s_nNear;
 static ulong s_nSeenStamp;
 
 // CheckModelObjectCollisions' choice of models (0x00507FB0): an active
-// model of another object, not a rope against a door nor (port) a rope
-// at all (climbing: step 4.4), whose collision type bounces or reports.
+// model of another object, not a rope against a door nor one passed
+// through (a rope jumped off, PhysObjModelPassThru), whose collision type
+// bounces or reports.
 static void FindNearModels(sPhysModel *model)
 {
     mxs_vector bmin, bmax;
@@ -414,7 +544,8 @@ static void FindNearModels(sPhysModel *model)
                 continue;
             m2->seen = s_nSeenStamp;
             if (!m2->active || m2 == model->objModel || m2->obj == model->obj || m2->obj == gPlayerObj ||
-                (m2->flags & (kPMF_Player | kPMF_Rope)))
+                (m2->flags & kPMF_Player) || PhysObjModelPassThru(m2) ||
+                ((m2->flags & kPMF_Rope) && model->objModel != NULL && (model->objModel->flags & kPMF_Door)))
                 continue;
             if (m2->bmax.x < bmin.x || m2->bmin.x > bmax.x || m2->bmax.y < bmin.y || m2->bmin.y > bmax.y ||
                 m2->bmax.z < bmin.z || m2->bmin.z > bmax.z)
@@ -634,11 +765,62 @@ static void IntegrateToCollision(sPhysModel *model, const sPhysClsn *clsn, float
     model->currentTime = clsn->t0 + clsn->dt;
 }
 
-// CheckStep (phcore.cpp): the player's foot, knee or shin against a steep
-// wall. Up 2 from the foot, a little forward along its velocity, down 4:
-// a floor there (at least 0.3 higher) lifts the player onto it, unless
-// the spheres would then hit something.
-static int CheckStep(sPhysModel *model, const sPhysClsn *clsn)
+// Dromed.exe 0x0050AAC0 (RayOBBCollideCheck): the ray from start to end
+// against the box's six face planes: outside a plane all the way (beyond
+// 0.0001 at both ends) misses; else it enters at the latest crossing from
+// outside (that face is the side hit) and leaves at the earliest from
+// inside. FALSE (as 1.37's 0) when it hits: *hit and *side then.
+static int RayOBBCollideCheck(sPhysObjModel *m2, const mxs_vector &start, const mxs_vector &end, mxs_vector *hit,
+                              int *side)
+{
+    mxs_vector normals[6];
+    float constants[6], entry = -1000000.0f, exit = 1000000.0f;
+    int k, hitSide = -1;
+
+    PhysOBBGetNormals(m2, normals);
+    PhysOBBGetConstants(m2, normals, constants);
+    for (k = 0; k < 6; ++k) {
+        float d1 = Dot(normals[k], start) - constants[k], d2 = Dot(normals[k], end) - constants[k], t;
+
+        if (d1 <= 0.0001f && d2 <= 0.0001f)
+            continue;
+        if (d1 >= -0.0001f && d2 >= -0.0001f)
+            return TRUE;
+        t = d1 / (d1 - d2);
+        if (d1 >= 0.0f) {
+            if (t > entry) {
+                entry = t;
+                hitSide = k;
+            }
+        } else if (t < exit)
+            exit = t;
+    }
+    if (hitSide == -1 || entry >= 1.0f || entry >= exit)
+        return TRUE;
+    hit->x = start.x + (end.x - start.x) * entry;
+    hit->y = start.y + (end.y - start.y) * entry;
+    hit->z = start.z + (end.z - start.z) * entry;
+    *side = hitSide;
+    return FALSE;
+}
+
+// One of CheckStep's casts: against the world rep, or (m2) only that OBB.
+// TRUE when nothing is hit.
+static int StepCast(Location *start, Location *end, Location *hit, sPhysObjModel *m2, int *side)
+{
+    if (m2 == NULL)
+        return PortalRaycast(start, end, hit, 0);
+    return RayOBBCollideCheck(m2, start->vec, end->vec, &hit->vec, side);
+}
+
+// CheckStep (phcore.cpp, Dromed.exe 0x00510510): the player's foot, knee
+// or shin against a steep wall or (m2) the side of an OBB that is not
+// climbable. Up 2 from the foot, a little forward along its velocity,
+// down 4 (against the world rep, or that OBB only): a floor there (at
+// least 0.3 higher) lifts the player onto it, unless the spheres would
+// then hit the world. A climb ends; the foot stands on the polygon or the
+// box's side hit (an object contact).
+static int CheckStep(sPhysModel *model, const sPhysClsn *clsn, sPhysObjModel *m2)
 {
     const float stepUp = 0.02f, kMinZDelta = 0.3f;
     sPhysSubModel *foot = &model->sub[PLAYER_FOOT];
@@ -646,27 +828,32 @@ static int CheckStep(sPhysModel *model, const sPhysClsn *clsn)
     Location startLoc, endLoc, hitLoc;
     sPhysClsn dummy;
     float zDelta;
-    int cell, poly, i, index;
+    int cell = CELL_INVALID, poly = -1, side = -1, i, index;
 
     (void)clsn;
     MakeHintedLocationFromVector(&startLoc, &foot->pos.loc.vec, &foot->pos.loc);
     MakeHintedLocationFromVector(&endLoc, &startLoc.vec, &startLoc);
     endLoc.vec.z += 2.0f;
-    if (!PortalRaycast(&startLoc, &endLoc, &hitLoc, 0))
+    if (!StepCast(&startLoc, &endLoc, &hitLoc, m2, &side)) {
         return FALSE;
+    }
     MakeHintedLocationFromVector(&startLoc, &endLoc.vec, &startLoc);
     endLoc.vec.x += movement.x * 0.01f;
     endLoc.vec.y += movement.y * 0.01f;
     endLoc.vec.z += movement.z * 0.01f;
-    if (!PortalRaycast(&startLoc, &endLoc, &hitLoc, 0))
+    if (!StepCast(&startLoc, &endLoc, &hitLoc, m2, &side)) {
         return FALSE;
+    }
     MakeHintedLocationFromVector(&startLoc, &endLoc.vec, &startLoc);
     endLoc.vec.z -= 4.0f;
     SetHintFromLocation(&endLoc, &startLoc);
-    if (PortalRaycast(&startLoc, &endLoc, &hitLoc, 0))
+    if (StepCast(&startLoc, &endLoc, &hitLoc, m2, &side)) {
         return FALSE;
-    cell = PortalRaycastCell;
-    poly = PortalRaycastFindPolygon();
+    }
+    if (m2 == NULL) {
+        cell = PortalRaycastCell;
+        poly = PortalRaycastFindPolygon();
+    }
     zDelta = hitLoc.vec.z - foot->pos.loc.vec.z;
     if (zDelta < kMinZDelta)
         zDelta = kMinZDelta;
@@ -683,12 +870,25 @@ static int CheckStep(sPhysModel *model, const sPhysClsn *clsn)
         sub->pos.end.hint = HintFromLocation(&sub->pos.loc);
     }
     for (i = 0; i < model->numSubModels; ++i) {
-        if (model->sub[i].type == kPMT_Sphere && PhysCheckTerrainCollision(model, i, 0, 1, &dummy))
+        if (model->sub[i].type == kPMT_Sphere && PhysCheckTerrainCollision(model, i, 0, 1, &dummy)) {
             return FALSE;
+        }
     }
     PhysSetLocation(&model->pos.loc, newPos);
     for (i = 0; i < model->numSubModels; ++i)
         PhysSetLocation(&model->sub[i].pos.loc, model->sub[i].pos.end.vec);
+    BreakClimb(model, FALSE, FALSE);
+    if (m2 != NULL) {
+        ThiefLog("phys: steps onto obj %d (side %d) by %.2f to %.2f %.2f %.2f", (int)m2->obj, side, zDelta,
+                 newPos.x, newPos.y, newPos.z);
+        PhysCreateObjectContact(model, PLAYER_FOOT, m2, side);
+        PlayerMovementSetGroundObj(TRUE);
+        if (GetPlayerMode() != kPM_Stand && GetPlayerMode() != kPM_Crouch && GetPlayerMode() != kPM_Swim)
+            SetPlayerMode(kPM_Stand);
+        // 1.37 wakes the box's contacts (WakeUpContacts of its model);
+        // the port's OBBs do not sleep or wake.
+        return TRUE;
+    }
     if (cell != CELL_INVALID && poly != -1) {
         PhysDestroyAllTerrainContacts(model, PLAYER_KNEE);
         PhysDestroyAllTerrainContacts(model, PLAYER_SHIN);
@@ -716,21 +916,28 @@ static void BounceObject(mxs_vector *velocity, float modelElasticity, const mxs_
     velocity->z -= normal.z * dp * (1.0f + dampen);
 }
 
-// CheckTerrainContact (phcore.cpp, three forms): slow enough into the
-// surface (always, for the player who does not bounce), the submodel gets
-// a contact. The foot's lands the player.
+// CheckTerrainContact (phcore.cpp, three forms, Dromed.exe 0x00511DE0,
+// 0x00512080 and the vertex's): slow enough into the surface (always,
+// for the player who does not bounce), the submodel gets a contact. The
+// foot's lands the player and ends a climb. The model's first contact
+// with a wall or overhang (a face less steep than 45° up, an edge or
+// vertex facing down) checks for a ledge to mantle (CheckMantle: the
+// player holding jump; water would not).
 static int CheckTerrainContact(sPhysModel *model, const sPhysClsn *clsn, const mxs_vector &velocity)
 {
-    int i = clsn->subModId;
+    int i = clsn->subModId, noContacts;
     float dp = Dot(velocity, clsn->normal) * model->elasticity;
 
     if (model->ctrl.velControlled && Dot(model->ctrl.velocity, clsn->normal) < 0.0f)
         dp = 0.0f;
     if (fabsf(dp) >= kBreakTerrainContactVel && model->sub[i].springTension <= 0)
         return FALSE;
+    noContacts = !PhysInTerrainContact(model) && !PhysInObjectContact(model);
     switch (clsn->type) {
     case kPC_TerrainFace:
         PhysCreateFaceContact(model, i, clsn->cell, clsn->poly);
+        if (i == PLAYER_FOOT && PhysIsPlayerModel(model))
+            BreakClimb(model, FALSE, FALSE);
         if (i == PLAYER_FOOT && PhysIsPlayerModel(model) && !PlayerMovementOnGround()) {
             if (GetPlayerMode() == kPM_Jump || (model->velocity.z < -15.0f && GetPlayerMode() != kPM_Swim)) {
                 PlayerMovementLandOnGround();
@@ -743,17 +950,29 @@ static int CheckTerrainContact(sPhysModel *model, const sPhysClsn *clsn, const m
                 PlayerMovementSetGroundObj(TRUE);
             }
         }
+        if (noContacts && clsn->normal.z < 0.7071f)
+            CheckMantle(model);
         break;
-    case kPC_TerrainEdge:
+    case kPC_TerrainEdge: {
+        sPhysEdgeContact edge = { clsn->edgeStart, clsn->edgeEnd };
+
         if (model->sub[i].type == kPMT_Point)
             PhysDestroyAllTerrainContacts(model, i);
         PhysCreateEdgeContact(model, i, clsn->edgeStart, clsn->edgeEnd);
+        if (noContacts && PhysEdgeNormal(&edge, model->sub[i].pos.loc.vec).z < 0.0f)
+            CheckMantle(model);
         break;
-    case kPC_TerrainVertex:
+    }
+    case kPC_TerrainVertex: {
+        sPhysVertexContact vertex = { clsn->vertex };
+
         if (model->sub[i].type == kPMT_Point)
             PhysDestroyAllTerrainContacts(model, i);
         PhysCreateVertexContact(model, i, clsn->vertex);
+        if (noContacts && PhysVertexNormal(&vertex, model->sub[i].pos.loc.vec).z < 0.0f)
+            CheckMantle(model);
         break;
+    }
     default:
         break;
     }
@@ -817,8 +1036,18 @@ static int TerrainCollisionMessage(sPhysModel *model, const sPhysClsn *clsn)
     return reply1 == kPM_StatusQuo || reply1 == kPM_Bounce;
 }
 
-// ResolveCollision (phcore.cpp), terrain collisions: the player steps up
-// a stair (CheckStep), the others bounce.
+// A collision while mantling ends the mantle (ResolveCollision). Port:
+// the frame's other collisions go with it (BreakMantle put the model
+// down where it is).
+static void StopMantle(sPhysModel *model)
+{
+    BreakMantle(model);
+    s_nClsns = 0;
+}
+
+// ResolveCollision (phcore.cpp, Dromed.exe 0x0050EFF0), terrain
+// collisions: a mantle stops; the player steps up a stair (CheckStep),
+// the others bounce.
 static void ResolveCollision(sPhysModel *model, const sPhysClsn *clsn, float dt)
 {
     float time = clsn->t0 + clsn->dt;
@@ -828,9 +1057,13 @@ static void ResolveCollision(sPhysModel *model, const sPhysClsn *clsn, float dt)
         PostCollisionUpdate(model, time, dt - time);
         return;
     }
+    if (PhysModelIsMantling(model)) {
+        StopMantle(model);
+        return;
+    }
     if (PhysIsPlayerModel(model) && clsn->type == kPC_TerrainFace && fabsf(clsn->normal.z) < 0.4f &&
         (clsn->subModId == PLAYER_FOOT || clsn->subModId == PLAYER_SHIN || clsn->subModId == PLAYER_KNEE) &&
-        CheckStep(model, clsn)) {
+        CheckStep(model, clsn, NULL)) {
         PostCollisionUpdate(model, time, dt - time);
         return;
     }
@@ -895,6 +1128,7 @@ static sPhysModel *MakeDyn(sPhysObjModel *m)
     d->density = m->density;
     d->baseFriction = m->baseFriction;
     d->ctrl.velocityRate = 1.0f;
+    d->ropeSegment = -1;
     d->velocity = m->velocity;
     d->numSubModels = m->numSubModels;
     d->pos.loc.cell = d->pos.loc.hint = CELL_INVALID;
@@ -1065,8 +1299,8 @@ static void WakeUpContacts(sPhysModel *model)
 
 // CheckSphereOBBContact (phcore.cpp): slow enough into the face (always
 // for the player, who does not bounce) and near enough, the submodel gets
-// a contact with it; the player's foot's first contact lands him.
-// Climbing (CheckClimb) is left out.
+// a contact with it; the player's foot's first contact lands him, his
+// first contact at all may start a climb (CheckClimb: a ladder).
 static void CheckSphereOBBContact(sPhysModel *model, int i, sPhysObjModel *m2, int side, const sPhysFaceContact *face)
 {
     sPhysSubModel *sub = &model->sub[i];
@@ -1089,6 +1323,8 @@ static void CheckSphereOBBContact(sPhysModel *model, int i, sPhysObjModel *m2, i
             PlayerMovementLandOnGround();
         if (PlayerModeLands())
             SetPlayerMode(kPM_Stand);
+        if (noContacts)
+            CheckClimb(model);
     }
 }
 
@@ -1162,8 +1398,10 @@ static void BounceSphereOBB(sPhysModel *model, int i, sPhysObjModel *m2, const s
         WakeUpContacts(model);
 }
 
-// CheckSpheresContact (phcore.cpp), a submodel against an object's sphere:
-// slow enough, a contact. A rope's would be dropped again (no ropes here).
+// CheckSpheresContact (phcore.cpp, Dromed.exe 0x00512480), a submodel
+// against an object's sphere: slow enough (1.37: always), a contact. A
+// rope's: the player's first contact at all may grab it (CheckClimb); one
+// with a rope not climbed goes again.
 static void CheckSpheresContact(sPhysModel *model, int i, sPhysObjModel *m2, int j)
 {
     sPhysSubModel *sub = &model->sub[i];
@@ -1180,9 +1418,23 @@ static void CheckSpheresContact(sPhysModel *model, int i, sPhysObjModel *m2, int
     if (model->ctrl.velControlled && Dot(model->ctrl.velocity, normal) < 0.0f)
         dp = 0.0f;
     if (fabsf(dp) < kBreakObjectContactVel) {
+        int noContacts = !PhysInObjectContact(model) && !PhysInTerrainContact(model), k;
+
         PhysCreateObjectContact(model, i, m2, j);
         if (PhysIsPlayerModel(model) && i == PLAYER_FOOT && PlayerModeLands())
             SetPlayerMode(kPM_Stand);
+        if (!(m2->flags & kPMF_Rope))
+            return;
+        if (noContacts)
+            CheckClimb(model);
+        if (model->climbingObj == m2->obj)
+            return;
+        for (k = 0; k < sub->numObj; ++k) {
+            if (sub->obj[k].model == m2 && sub->obj[k].subModId == j) {
+                PhysDestroyObjectContact(model, i, k);
+                break;
+            }
+        }
     }
 }
 
@@ -1268,10 +1520,11 @@ static int CollisionBounces(sPhysModel *model, const sPhysClsn *clsn)
     return TRUE;
 }
 
-// ResolveCollision (phcore.cpp), a model against an object: up to the
-// collision (all the way for an edge trigger); a climbable OBB under the
-// player's foot, knee or shin does nothing (stepping onto an OBB,
-// CheckStep with RayOBBCollideCheck, is left out); a bounce makes the
+// ResolveCollision (phcore.cpp, Dromed.exe 0x0050EFF0), a model against
+// an object: up to the collision (all the way for an edge trigger); a
+// mantle stops; a climbable OBB under the player's foot, knee or shin
+// does nothing, another one's steep side he steps onto when it is low
+// enough (CheckStep with RayOBBCollideCheck); a bounce makes the
 // contact and exchanges the velocities into the object, and the rest of
 // the frame runs again. A stationary sphere (kPC_StationaryObject) has no
 // bounce in 1.37.
@@ -1283,9 +1536,24 @@ static void ResolveObjectCollision(sPhysModel *model, const sPhysClsn *clsn, flo
 
     IntegrateToCollision(model, clsn, m2->type[0] == kPMT_OBB && m2->edgeTrigger ? 1.0f : 0.9f);
     bounce = CollisionBounces(model, clsn);
-    if (PhysIsPlayerModel(model) && m2->type[0] == kPMT_OBB && m2->climbableSides != 0 &&
-        (clsn->subModId == PLAYER_FOOT || clsn->subModId == PLAYER_SHIN || clsn->subModId == PLAYER_KNEE))
-        bounce = FALSE;
+    if (PhysModelIsMantling(model)) {
+        StopMantle(model);
+        return;
+    }
+    if (PhysIsPlayerModel(model) && m2->type[0] == kPMT_OBB && clsn->subModId2 >= 0 &&
+        (clsn->subModId == PLAYER_FOOT || clsn->subModId == PLAYER_SHIN || clsn->subModId == PLAYER_KNEE)) {
+        if (m2->climbableSides != 0)
+            bounce = FALSE;
+        else {
+            mxs_vector normal;
+
+            PhysOBBGetNormal(m2, clsn->subModId2, &normal);
+            if (normal.z < 0.4f && CheckStep(model, clsn, m2)) {
+                PostCollisionUpdate(model, time, dt - time);
+                return;
+            }
+        }
+    }
     if (!bounce)
         return;
     switch (clsn->type) {
@@ -1419,7 +1687,8 @@ static void StartFrame(sPhysModel *model)
 
 // UpdatePositions (phcore.cpp): the model goes to its end location, 0.01
 // short to keep the spherecaster's epsilon; the submodels with it, the
-// head on its spring to its own end.
+// head on its spring to its own end. On a rope, where it is on it
+// (ComputeRopeSegPct).
 static void UpdatePositions(sPhysModel *model)
 {
     mxs_vector move = { model->pos.end.vec.x - model->pos.loc.vec.x, model->pos.end.vec.y - model->pos.loc.vec.y,
@@ -1452,6 +1721,8 @@ static void UpdatePositions(sPhysModel *model)
         PhysSetLocation(&sub->pos.loc, v);
     }
     model->currentTime = 0;
+    if (PhysIsRopeClimbing(model))
+        PhysComputeRopeSegPct(model);
     // The model's object follows it (1.37 updates the position property of
     // every moved model's object). The player's facing is the body's
     // heading; an object's simulation goes back onto its saved model (the
@@ -1678,6 +1949,7 @@ static void PhysicsFrame(float dt)
     int n = 0, i;
 
     MoveObjModels(dt);
+    PhysUpdatePassThru(dt);
     for (i = 0; i < s_nAwake; ++i)
         sims[n++] = s_apAwake[i]->dyn;
     if (g_pPlayerModel != NULL)
@@ -1716,6 +1988,7 @@ static void PhysicsFrame(float dt)
         sPhysModel *model = sims[i];
 
         PhysUpdateModel(model, dt);
+        UpdateMantling(model, dt);
         if (model->objModel != NULL && model->allowedToSleep && model->atRest && IsZeroVector(model->velocity)) {
             PhysSetObjModelSleep(model->objModel, TRUE);
             sims[i] = NULL;

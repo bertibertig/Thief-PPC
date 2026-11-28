@@ -237,6 +237,17 @@ struct sPhysModel {
     mxs_vector constraints[PHYS_MAX_CONSTRAINTS];
     int numSubModels;
     sPhysSubModel sub[PHYS_MAX_SUBMODELS];
+    // Climbing and mantling (cPhysModel m_climbingObj, m_ropeSegment,
+    // m_ropePct, m_mantlingState, m_mantlingTargVec; phclimb.cpp): the
+    // object climbed (an OBB with climbable sides or a rope, OBJ_NULL:
+    // none), on a rope the segment (the point below, 1..7; -1: none) and
+    // how far up it the model is (0 at the point below, 1 at the one
+    // above); the mantle's state (1..4 mantling, 5 done) and its target.
+    ObjID climbingObj;
+    int ropeSegment;
+    float ropePct;
+    int mantlingState;
+    mxs_vector mantlingTarget;
 };
 
 enum ePhysClsnType {
@@ -306,6 +317,20 @@ void PhysCreateVertexContact(sPhysModel *model, int subModId, const mxs_vector &
 void PhysDestroyFaceContact(sPhysModel *model, int subModId, int index);
 void PhysDestroyAllTerrainContacts(sPhysModel *model, int subModId);
 int PhysInTerrainContact(const sPhysModel *model);
+
+// phmod.cpp: climbing and mantling's parts of cPhysModel.
+// SetTargetLocation (Dromed.exe 0x00518360): the model's target there
+// and its end with it, the submodels' targets, springs and ends anew (as
+// in a 0.1 s frame).
+void PhysSetTargetLocation(sPhysModel *model, const mxs_vector &target);
+// UpdateEndLocation(int, float) (0x00517D10): one submodel's end from
+// its velocity.
+void PhysUpdateSubModEndLocation(sPhysModel *model, int subModId, float dt);
+// IsRopeClimbing (0x00519930): climbing an object whose model is a rope.
+int PhysIsRopeClimbing(const sPhysModel *model);
+// ComputeRopeSegPct (0x00518610): after the move, the rope segment the
+// model is on and how far up it.
+void PhysComputeRopeSegPct(sPhysModel *model);
 
 // phmod.cpp: cPhysModel(PhysReadWrite) into a model; FALSE when the
 // read went wrong (a bad submodel count).
@@ -438,6 +463,39 @@ void PhysStopAxisControlVelocity(int axis);
 int PhysObjOnGround(const sPhysModel *model);
 void PhysPlayerJump(float jumpSpeed);
 
+// The model's location tried with delta added (NULL: none):
+// PhysObjValidPos (Dromed.exe 0x0052B310) checks that every sphere is in
+// the world (SphrSphereInWorld) and every point in a cell; terrain only.
+int PhysObjValidPos(const sPhysModel *model, const mxs_vector *delta);
+// PhysSetModLocation (0x00529DA0) for the player: the model and its
+// submodels put at loc (the submodels at their offsets), the move's
+// velocity kept.
+void PhysSetModLocation(sPhysModel *model, const mxs_vector &loc);
+
+// phclimb.cpp (Dromed.exe module phclimb.obj): the player climbing OBBs
+// with climbable sides and ropes, and mantling onto ledges.
+int PhysPlayerIsClimbing(void);
+int PhysPlayerIsMantling(void);
+int PhysModelIsMantling(const sPhysModel *model);
+void BreakClimb(sPhysModel *model, int jumping, int jumpThru);
+int CheckClimb(sPhysModel *model);
+void BreakMantle(sPhysModel *model);
+int CheckMantle(sPhysModel *model);
+void UpdateMantling(sPhysModel *model, float dt);
+// Port: the rope the player jumped off is not collided with for 1 s
+// (1.37's pass-through time of its model).
+int PhysObjModelPassThru(const sPhysObjModel *model);
+void PhysUpdatePassThru(float dt);
+void PhysClearPassThru(void);
+
+// phcore.cpp: ConstrainFromObjects for CheckClimb (the new climbing
+// constraints at once).
+void PhysConstrainFromObjects(sPhysModel *model, int subModId);
+
+// phoprop.cpp: the rope (PhysRope property) hung from its object's
+// position (DeployRope, Dromed.exe 0x00520350).
+int DeployRope(sPhysObjModel *model);
+
 // phmoapi.cpp
 mxs_vector PlayerGetEyeOffset(void);
 
@@ -457,6 +515,8 @@ void PlayerMovementLeaveGround(void);
 void PlayerMovementLandOnGround(void);
 void PlayerMovementSetGroundObj(int onGround);
 int PlayerMovementOnGround(void);
+// cPlayerMovement::SetLastFoot: the foot's last step there and then.
+void PlayerMovementSetLastFoot(const mxs_vector &foot, long time);
 
 // plyrmode.cpp (cPlayerMode)
 enum ePlayerMode {

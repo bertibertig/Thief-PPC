@@ -190,6 +190,7 @@ set(THIEF_GAME_SOURCES
     Dark/objsys.cpp
     Dark/collide.cpp
     Dark/collprop.cpp
+    Dark/phclimb.cpp
     Dark/phcontct.cpp
     Dark/phcore.cpp
     Dark/phctrl.cpp
@@ -201,6 +202,7 @@ set(THIEF_GAME_SOURCES
     Dark/phmodutl.cpp
     Dark/phmotion.cpp
     Dark/phmsg.cpp
+    Dark/phoprop.cpp
     Dark/phprop.cpp
     Dark/phref.cpp
     Dark/phscrpt.cpp

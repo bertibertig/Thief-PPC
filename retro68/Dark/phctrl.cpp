@@ -64,8 +64,9 @@ void PhysCtrlControlVelocity(sPhysModel *model)
             ctrl->velocity.z += axes[i].z * ctrl->speed[i];
         }
     }
-    // Out of water the player walks level at the full speed.
-    if (model->baseFriction < 0.0001f && !ctrl->axis[2]) {
+    // Out of water the player walks level at the full speed; climbing he
+    // moves along his facing (looking up, up a ladder or rope).
+    if (model->baseFriction < 0.0001f && !ctrl->axis[2] && model->climbingObj == OBJ_NULL) {
         mag = sqrtf(Dot(ctrl->velocity, ctrl->velocity));
         dp = Dot(kGravityDir, ctrl->velocity);
         ctrl->velocity.x -= kGravityDir.x * dp;
@@ -82,7 +83,7 @@ void PhysCtrlControlVelocity(sPhysModel *model)
     ctrlAccel.x = ctrl->velocity.x - model->velocity.x;
     ctrlAccel.y = ctrl->velocity.y - model->velocity.y;
     ctrlAccel.z = ctrl->velocity.z - model->velocity.z;
-    if (model->baseFriction <= 0 && !ctrl->axis[2]) {
+    if (model->baseFriction <= 0 && !ctrl->axis[2] && model->climbingObj == OBJ_NULL) {
         dp = Dot(kGravityDir, ctrlAccel);
         ctrlAccel.x -= kGravityDir.x * dp;
         ctrlAccel.y -= kGravityDir.y * dp;

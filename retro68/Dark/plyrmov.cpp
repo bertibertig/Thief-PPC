@@ -55,6 +55,14 @@ void PlayerMovementSetGroundObj(int onGround)
     s_onGround = onGround;
 }
 
+// cPlayerMovement::SetLastFoot (CheckClimb sets the members directly):
+// the foot's last step there and then.
+void PlayerMovementSetLastFoot(const mxs_vector &foot, long time)
+{
+    s_lastFootLoc = foot;
+    s_lastFootTime = time;
+}
+
 int PlayerMovementOnGround(void)
 {
     return s_onGround;

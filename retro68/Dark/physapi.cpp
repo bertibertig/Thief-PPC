@@ -18,6 +18,7 @@
 #include "physapi.h"
 #include "playrobj.h"
 #include "propman.h"
+#include "sphrcst.h"
 #include "property.h"
 #include "thief_platform.h"
 
@@ -84,7 +85,8 @@ static int PropRelevant(IPropertyManager *propMan, const char *name, ObjID obj)
 // flags from the door and moving terrain properties (loaded after
 // PHYS_SYSTEM may have been). The physics properties' values (PhysState
 // and the others, UpdatePhysProperty) are not written back: the port's
-// models keep their saved values. Port: and the refs, which 1.37's
+// models keep their saved values. The ropes are deployed. Port: and the
+// refs, which 1.37's
 // database message rebuilds just before (PhysRefSystemRebuild), and the
 // models' sleep (PhysInitObjModelSleep).
 void PhysUpdateProperties(void)
@@ -102,6 +104,12 @@ void PhysUpdateProperties(void)
             model->flags |= kPMF_Door;
     }
     propMan->Release();
+    // The ropes hang from their objects (1.37: DeployRope from PhysInit
+    // and the rope property's load, Dromed.exe 0x00520350).
+    for (i = 0; i < g_nPhysObjModels; ++i) {
+        if (g_aPhysObjModels[i].flags & kPMF_Rope)
+            DeployRope(&g_aPhysObjModels[i]);
+    }
     PhysRefSystemRebuild();
     PhysInitObjModelSleep();
 }
@@ -205,6 +213,7 @@ void PhysCreateDefaultPlayer(const mxs_vector &pos, float heading)
     model->sub[PLAYER_HEAD].springTension = DEFAULT_SPRING_TENSION;
     model->sub[PLAYER_HEAD].springDamping = DEFAULT_SPRING_DAMPING;
     model->ctrl.velocityRate = 1.0f;
+    model->ropeSegment = -1;
     model->heading = heading;
     model->pos.loc.cell = model->pos.loc.hint = CELL_INVALID;
     PhysSetLocation(&model->pos.loc, pos);
@@ -226,8 +235,9 @@ void PhysDestroyPlayer(void)
     g_pPlayerModel = NULL;
 }
 
-// PhysGetFriction (physapi.cpp): per contact underneath, kFrictionFactor ·
-// kGravityAmt times how much it faces up; nothing in the air. TRUE when
+// PhysGetFriction (physapi.cpp, Dromed.exe 0x0052D7D0): per contact
+// underneath, kFrictionFactor · kGravityAmt times how much it faces up;
+// nothing in the air, one more while climbing or mantling. TRUE when
 // the model's base friction (water) is used instead.
 int PhysGetFriction(sPhysModel *model, float *friction)
 {
@@ -269,6 +279,10 @@ int PhysGetFriction(sPhysModel *model, float *friction)
             *friction += kFrictionFactor * (dp < 0 ? -dp : 0) * kGravityAmt;
         }
     }
+    // Climbing or mantling the player holds on (texture climbability,
+    // GetObjClimbability, is left out: Thief's textures have none).
+    if (model->climbingObj != OBJ_NULL || PhysModelIsMantling(model))
+        *friction += kFrictionFactor * kGravityAmt;
     if (*friction == 0 && model->baseFriction > 0) {
         *friction = model->baseFriction;
         return TRUE;
@@ -290,19 +304,12 @@ void PhysStopAxisControlVelocity(int axis)
         PhysCtrlStopVelocity(g_pPlayerModel, axis);
 }
 
-// Dromed.exe 0x0052DE00 (PhysPlayerJump): with friction under the player
-// (more than 0.5), the level part of its velocity times 1.4 plus
-// jumpSpeed up, times the friction when that is at most 1; the player
-// leaves the ground in the jump mode. Water, climbing and mantling are
-// not in the port yet.
-void PhysPlayerJump(float jumpSpeed)
+// PhysPlayerJump's jump: with friction under the player.
+static void PlayerJumpVelocity(sPhysModel *model, float jumpSpeed)
 {
-    sPhysModel *model = g_pPlayerModel;
     mxs_vector velocity;
     float friction, dp;
 
-    if (model == NULL)
-        return;
     PhysGetFriction(model, &friction);
     if (friction <= 0.5f)
         return;
@@ -321,6 +328,30 @@ void PhysPlayerJump(float jumpSpeed)
         SetPlayerMode(kPM_Jump);
     PhysDestroyAllTerrainContacts(model, PLAYER_FOOT);
     PlayerMovementLeaveGround();
+}
+
+// Dromed.exe 0x0052DE00 (PhysPlayerJump): with friction under the player
+// (more than 0.5), the level part of its velocity times 1.4 plus
+// jumpSpeed up, times the friction when that is at most 1; the player
+// leaves the ground in the jump mode. Then a climbing player lets go
+// (BreakClimb, jumping) or grabs what he touches (CheckClimb), and a
+// mantling one stops (BreakMantle) or checks for a ledge (CheckMantle).
+// Water is not in the port yet.
+void PhysPlayerJump(float jumpSpeed)
+{
+    sPhysModel *model = g_pPlayerModel;
+
+    if (model == NULL)
+        return;
+    PlayerJumpVelocity(model, jumpSpeed);
+    if (model->climbingObj == OBJ_NULL)
+        CheckClimb(model);
+    else
+        BreakClimb(model, TRUE, FALSE);
+    if (PhysModelIsMantling(model))
+        BreakMantle(model);
+    else
+        CheckMantle(model);
 }
 
 // PhysObjOnGround (physapi.cpp): a terrain or object contact of any
@@ -535,4 +566,71 @@ void PhysCreateDefaultPlayerObj(ObjID obj)
     if (pos == NULL || obj != gPlayerObj)
         return;
     PhysCreateDefaultPlayer(pos->loc.vec, pos->fac.tz * (360.0f / 65536.0f));
+}
+
+// Dromed.exe 0x0052B310 (PhysObjValidPos): the model's location moved by
+// delta in a cell, and each submodel so moved: a sphere clear of the
+// world's solid polygons (SphrSphereInWorld), a point in a cell.
+int PhysObjValidPos(const sPhysModel *model, const mxs_vector *delta)
+{
+    static const mxs_vector kZero = { 0, 0, 0 };
+    Location loc;
+    int i;
+
+    if (model == NULL)
+        return FALSE;
+    if (delta == NULL)
+        delta = &kZero;
+    loc.vec.x = model->pos.loc.vec.x + delta->x;
+    loc.vec.y = model->pos.loc.vec.y + delta->y;
+    loc.vec.z = model->pos.loc.vec.z + delta->z;
+    loc.cell = loc.hint = CELL_INVALID;
+    if (ComputeCellForLocation(&loc) == CELL_INVALID)
+        return FALSE;
+    for (i = 0; i < model->numSubModels; ++i) {
+        const sPhysSubModel *sub = &model->sub[i];
+
+        loc.vec.x = sub->pos.loc.vec.x + delta->x;
+        loc.vec.y = sub->pos.loc.vec.y + delta->y;
+        loc.vec.z = sub->pos.loc.vec.z + delta->z;
+        loc.cell = loc.hint = CELL_INVALID;
+        if (sub->type == kPMT_Sphere || (sub->type == kPMT_SphereHat && i == 0)) {
+            if (!SphrSphereInWorld(&loc, sub->radius, 0))
+                return FALSE;
+        } else if (sub->type == kPMT_Point) {
+            if (ComputeCellForLocation(&loc) == CELL_INVALID)
+                return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+// Dromed.exe 0x00529DA0 (PhysSetModLocation): the model at loc, its
+// submodels at their offsets (the player's with the motion's) turned by
+// its heading. Port: their ends with them, so that the rest of a frame
+// does not carry them back (1.37 leaves them; its collisions of the frame
+// are then resolved from there).
+void PhysSetModLocation(sPhysModel *model, const mxs_vector &loc)
+{
+    float h = model->heading * (3.14159265f / 180.0f), c = cosf(h), sn = sinf(h);
+    int i;
+
+    PhysSetLocation(&model->pos.loc, loc);
+    model->pos.end.vec = model->pos.target.vec = loc;
+    for (i = 0; i < model->numSubModels; ++i) {
+        sPhysSubModel *sub = &model->sub[i];
+        mxs_vector offset = sub->offset, motion, at;
+
+        if (PhysIsPlayerModel(model)) {
+            PlayerMotionGetOffset(i, &motion);
+            offset.x += motion.x;
+            offset.y += motion.y;
+            offset.z += motion.z;
+        }
+        at.x = loc.x + c * offset.x - sn * offset.y;
+        at.y = loc.y + sn * offset.x + c * offset.y;
+        at.z = loc.z + offset.z;
+        PhysSetLocation(&sub->pos.loc, at);
+        sub->pos.end.vec = sub->pos.target.vec = at;
+    }
 }

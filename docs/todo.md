@@ -455,7 +455,35 @@ in the phase sections stay the detailed record.
               hopping by 0.01 (frame-rate artifact, as 1.37 at 100
               fps).
        4. [ ] Climbing and mantling (ropes, ladders, ledges): the
-              Jumping, Mantelling and Rope stations.
+              Jumping, Mantelling and Rope stations (2026-11-28, done
+              on the host; PowerBook m4_climb: the wall mantle (z 14 ->
+              20.09), the pit jump and the rope grab and climb to
+              segment 2 work; OPEN on the PowerBook (frames there
+              ~90-110 ms): no step-up onto table 343 (feet stay at z
+              3.01), and the jump from the rope to the course wall's
+              mantle breaks in state 1 and the player falls. Next: run
+              m4_climb on the host with ppc_frame_ms=100, compare with
+              1.37's step clamping and mantle break rules, fix or make
+              the test frame-independent. m4_3 34/32 ms pixel-identical
+              and m4_doors unchanged with this build; `phclimb.cpp`,
+              `phoprop.cpp` DeployRope, hooks in `phcore.cpp`/
+              `phmod.cpp`/`physapi.cpp`; test `m4_climb`, findings
+              "Climbing and mantling"). Host, ppc_frame_ms=34: the
+              Mantelling wall climbed in 2.0 s (model z 14 -> 20, y
+              195.8 -> 198.1); the Jumping pit crossed (x -16 -> 6.5);
+              table 343 stepped onto by 0.32 (CheckStep against the
+              OBB); rope 62 deployed (16.99), grabbed at segment 6,
+              climbed to segment 2 (the head at the beam), jumped off
+              (+10 east, 14.5 up) and mantled onto the course top.
+              Left: rope dynamics (swinging, the push on grabbing, the
+              rope's mesh does not follow its points; the climber's
+              facing turn to the segment); texture climbability;
+              "garclimb" sounds (step 7); the rope's 1 s pass-through
+              is a static timer, not the model field; no ladder in the
+              training (no OBB with climbable sides): the OBB climbing
+              path is untested; PhysSetModLocation also sets the end
+              and target (port deviation); check the timing and the
+              heights against thiefref and on the PowerBook.
        5. [ ] Swimming (the pool's 5 water cells): medium transitions,
               swim mode, getting out.
 5. [ ] Frob, inventory, weapons, locks. Covers WorldFrob,

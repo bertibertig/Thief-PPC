@@ -2522,6 +2522,138 @@ darkengine tree only for names. Format: `re/formats/roomdb.md`.
   one frame stays above the rest threshold), as 1.37 would at 100 fps;
   with `ppc_frame_ms=34` (the PowerBook's frame) it sleeps.
 
+## Climbing and mantling (2026-11-28, critical path step 4.4)
+
+- Model fields (cPhysModel): climbing object 0xAC, mantle state 0xB0,
+  mantle target 0xB4, rope segment 0xC0, rope share 0xC4. Climbing and
+  mantling are the player's only (BreakClimb, CheckClimb, CheckMantle,
+  BreakMantle return for other models, phclimb.cpp).
+- Mantling is against the terrain only: CheckMantle 0x004FE3C0 casts
+  with PortalRaycast (no OBBs, no CanMantleOnto check). It needs the
+  jump key held (cPlayerMode::IsJumping). Casts: from the head up by
+  the ledge height 3.5 (a hit fails), forward by twice the head radius
+  along the level facing (a hit fails), down by twice 3.5 (must hit:
+  the ledge). The target: where a forward cast from the head, then the
+  body, then the foot hits the wall, 0.55 of the forward step back from
+  it (else under the body), z = ledge + radius·1.02 − 1.8 + 1.0. Then
+  the state is 1, PlayerMotionActivate(kMoDisable), schema "garclimb".
+  Mantling (also an older mantle), the move to the target and from
+  there one step forward and 3 up must be valid positions
+  (PhysObjValidPos 0x0052B310: the model in a cell, spheres
+  SphrSphereInWorld, points in a cell; terrain only), else BreakMantle.
+- Callers: PhysPlayerJump 0x0052DE00 after the jump (climbing:
+  BreakClimb(jumping), else CheckClimb; mantling: BreakMantle, else
+  CheckMantle); a terrain face contact (0x00511DE0) when the model had
+  no contacts, is not in water and the face's normal z < 0.7071; an
+  edge contact (0x00512080) whose normal points down. JumpProc
+  (0x00418380) jumps when on the ground, in water or climbing and not
+  mantling; letting go of jump while mantling calls BreakMantle.
+- UpdateMantling 0x004FEDE0 (after cPhysModel::UpdateModel for each
+  moving model in UpdateDynamics 0x0050B810; its timer is the static
+  0x007E0D2C): 1: for 0.3 s the target is the head's x/y at the
+  model's z; 2: the mantle target, the head's spring 0.6·(1/d² when d²
+  ≥ 1); the head there (d² < 0.0001): the model at the head, all five
+  offsets 0, target 2.4 ahead along the level facing, head spring
+  0.012; 3: for 0.4 s the head's velocity ×10, then target 0.8 up, head
+  offset 1.8 again, "garclimbend"; 4: the head's velocity × 30/d²
+  clamped to 30..50 until it is there, then the offsets back (body
+  −0.6, knee −2.6, shin −2.2, foot −3), a cast down 4 from the target,
+  hit + 3.1; 5: BreakMantle. cPhysModel::SetTargetLocation 0x00518360
+  sets the target and the end, and runs the submodels' target, spring
+  and end as for a 0.1 s frame.
+- BreakMantle 0x004FE100: offsets and head spring (0.6) back,
+  PhysSetModLocation 0x00529DA0 (model and submodels at their turned
+  offsets plus the motion's), kMoEnable, state 0; an invalid position
+  is searched back along the facing, then up, 0.1 to 4 in 0.1 steps.
+- While climbing or mantling there is no gravity (0x0050D670 adds it
+  only with no climbing object and no mantle state 1..4), friction acts
+  also under velocity control while mantling, and PhysGetFriction
+  0x0052D7D0 adds kFrictionFactor·kGravityAmt (0.96) (plus texture
+  climbability, GetObjClimbability). ControlVelocity 0x005137C0 projects
+  the control velocity level only when not climbing: climbing, the
+  player moves along his facing (looking up: up). PhysAdjustPlayerHead
+  0x00530650 does not tilt the head while mantling.
+- A collision of a mantling model (ResolveCollision 0x0050EFF0, after
+  DetermineCollisionResult) ends the mantle.
+- CheckClimb 0x004FDBE0: the first object contact of a submodel with an
+  OBB side that is climbable (climbableSides bit) and not facing the
+  same way as the player (normal · facing ≤ 0), or with a rope point
+  ahead (facing · (point − submodel) > 0; segment = point, clamped to
+  1..n). Then ConstrainFromObjects for that submodel, mode Climb (3), the
+  climbed object the ground object, the foot's last step. For a rope
+  1.37 also adds 5× the head's level velocity to the point's. Callers:
+  PhysPlayerJump; the sphere–OBB contact (0x005127C0) and the
+  sphere–sphere contact (0x00512480, with a rope) when the model had
+  no contacts. A sphere–sphere contact with a rope that is not climbed
+  is destroyed again (it bounces only).
+- BreakClimb 0x004FD680: jumpThru is IsRopeClimbing (the argument is
+  overwritten); an OBB within 1 of its top (along its up axis, half its
+  z edge) is jumped through too, else the normal of the side touched.
+  Through: normal = 2·facing + 0.1·up, a rope gets 1.0 s pass-through
+  (+0x94, CheckModelObjectCollisions 0x00507FB0 skips models with
+  pass-through > 0). Jumping: velocity += 5 × (facing mirrored at the
+  side, halved, when facing it; else the facing, or the through
+  direction). All contacts go, head spring 0.6, no climbing object,
+  segment −1, ground object 0, mode Jump or Stand. Callers also: a foot
+  face contact (0x00511DE0), CheckStep after a step, ComputeRopeSegPct
+  off the rope's bottom, ConstrainFromObjects farther than 2 from the
+  box.
+- ConstrainFromObjects 0x00505BC0: returns at once for a rope model;
+  contacts with the climbed object are neither broken nor constrained;
+  then (per submodel call) a rope gives four constraints, ±(seg × x) and
+  ±(seg × y) (seg the normalised segment): only along it; an OBB, with
+  the body submodel in front of side i (distance > 0): a non-climbable
+  side constrains with normal (i+3)%6 (no moving away), one climbable
+  side in front gives ±its normal, two (an edge) ± the distance-weighted
+  sum of both normals.
+- Ropes: UpdateModel 0x00518300 runs UpdateRopeClimbing 0x00518970
+  between the model's target and end: the target on the segment
+  (point(seg) + (point(seg−1) − point(seg))·share), 1.0 behind along the
+  model's facing turned to the segment and 0.1 to its right, plus the
+  frame's move, if valid (else the model stays); the model's facing is
+  turned to the segment. ComputeRopeSegPct 0x00518610 (in
+  UpdatePositions for rope climbers): below the lower point the next
+  segment down at share 1, or BreakClimb at the last; above the upper
+  point the next up at share 0 (at the top nothing); else the share.
+- DeployRope 0x00520350 (from PhysInit and the PhysRope listener):
+  PhysRope is {length, deployed, desired length}; a cast down from the
+  object's position by desired + 1, a hit gives length = drop − 1. A
+  deployed rope's eight points start all at the top (ObjPosGet + gravity
+  · 0, as written), its springs then hang them; an undeployed one coils
+  randomly. Training: rope 62 (TestRope) at (−41, 178, 17.99), desired
+  30, the floor z 0: length 16.99 (as saved); rope 85 at (23, 226,
+  13.99), 12.99. Both ropes are creatures too (flags 0x405040), mass 5,
+  collision type 1 (bounce), points of radius 0.
+- Stepping onto OBBs: ResolveCollision 0x0050EFF0, the player's foot,
+  shin or knee against an OBB side with normal z < 0.4 (0x006886F8) of a
+  box without climbable sides runs CheckStep 0x00510510 with the box:
+  the three casts (up 2, forward the foot's velocity · 0.01, down 4) go
+  against that box only (RayOBBCollideCheck 0x0050AAC0: per side d1/d2
+  of start and end; both outside misses, the latest entry from outside
+  is the side hit, the earliest exit from inside; a hit if entry < 1 and
+  entry < exit). The lift is at least 0.3 (+0.02), the spheres are
+  checked against the terrain only; then BreakClimb, an object contact
+  of the foot with the side hit, the box the ground object, mode stand,
+  the box's contacts woken. A climbable box under foot, shin or knee
+  does not bounce. The training has no box low enough to walk onto:
+  the tables' OBBs are their tops only (343, 16, 55: 2.04..2.54 above
+  the floor, under the body sphere), the other small OBBs are wall
+  lamps; jumping at a table the foot meets the slab's side and steps
+  onto it.
+- Training data: no OBB has climbable sides (all 0x0; physlist), so the
+  ladder path is untested on mission data. The Mantelling station's
+  wall: floor z 11 (cell 57), wall y 197, ledge z 17. The Jumping
+  station's pit: course top z 11, gap x −10..−4. The rope hangs under a
+  beam (x −42..−40, z 18..20): the climber's head stops at z 18 (model
+  z 15.15).
+- Host results (m4_climb, ppc_frame_ms=34): mantle 14.00 → 20.00 in
+  2.0 s (y 195.79 → 198.07); the pit crossed running (x −16 → 6.5 at z
+  14); table 343 stepped onto by 0.32 (model z 5.54); rope grabbed at
+  segment 6, climbed to segment 2 share 0.66 (z 15.14), the jump off
+  (+10 east, 14.5 up) lands on the course top at x −34.93 after a
+  mantle at its wall (the first mantle broken in state 2 by a
+  collision, the second, still holding jump, completes).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

@@ -243,8 +243,8 @@ static void GetStates(void)
 {
     g_on_ground = g_pPlayerModel != NULL && PhysObjOnGround(g_pPlayerModel);
     g_in_water = FALSE;
-    g_climbing = FALSE;
-    g_mantling = FALSE;
+    g_climbing = PhysPlayerIsClimbing();
+    g_mantling = PhysPlayerIsMantling();
 }
 
 // Dromed.exe 0x00418120, 0x00418220, 0x004182D0 (LeanLeftProc,
@@ -299,8 +299,12 @@ static char *JumpProc(char *, char *val, int)
         SetJumpState(TRUE);
         if ((g_on_ground || g_in_water || g_climbing) && !g_mantling)
             PhysPlayerJump(14.0f);
-    } else
+    } else {
+        // Letting go of jump stops a mantle.
         SetJumpState(FALSE);
+        if (g_mantling && g_pPlayerModel != NULL)
+            BreakMantle(g_pPlayerModel);
+    }
     return NULL;
 }
 

@@ -55,7 +55,7 @@ static int AdjustHead(mxs_vector *pos, float *heading, float *pitch, float *bank
     int i;
 
     pos->z += kEyeLoc;
-    if (model == NULL || model->numSubModels < 3)
+    if (model == NULL || model->numSubModels < 3 || PhysModelIsMantling(model))
         return FALSE;
     neck.x = model->sub[PLAYER_HEAD].pos.loc.vec.x - model->pos.loc.vec.x - kGravityDir.x * 30.0f;
     neck.y = model->sub[PLAYER_HEAD].pos.loc.vec.y - model->pos.loc.vec.y - kGravityDir.y * 30.0f;
@@ -93,7 +93,8 @@ static int AdjustHead(mxs_vector *pos, float *heading, float *pitch, float *bank
 
 // Dromed.exe 0x00530650 (PhysAdjustPlayerHead): the eye 0.8 above the
 // head; the neck (head minus body position, plus 30 up) in the player's
-// own frame gives the head's tilt, added to the facing. Port: the mx
+// own frame gives the head's tilt, added to the facing; not while
+// mantling (the head leads the body up the ledge). Port: the mx
 // angles become degrees for the float math and back (rounded, so that an
 // upright head gives back the angles it got).
 void PhysAdjustPlayerHead(mxs_vector *pos, mxs_angvec *ang)

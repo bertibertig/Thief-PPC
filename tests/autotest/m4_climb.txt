@@ -1,0 +1,101 @@
+# m4 step 4.4: climbing and mantling (phclimb.cpp; phcore.cpp's hooks,
+# phmod.cpp's rope climbing, phoprop.cpp's DeployRope). The training's
+# obstacle course (the Jumping, Mantelling and Rope stations):
+#   - Mantelling: the floor z 11 before a wall 6 high (y 197, ledge z 17).
+#     Standing at the wall (y 195.8, facing north) and jumping with jump
+#     held: CheckMantle finds the ledge, the mantle's states lift the
+#     player onto it (model z 14 -> 20, y past 197), mode stand again.
+#   - Jumping: the pit x -10..-4 in the course top (z 11); running east
+#     and jumping at the edge carries the player across (x > -4, z 14).
+#   - A low OBB: the table 343 (top 2.54, slab only); walking into it the
+#     body stops at y 281.6; jumping at it the foot hits the slab's side
+#     and steps onto it (CheckStep with RayOBBCollideCheck, "phys: steps
+#     onto obj 343"; model z 5.54). A lamp (342) hangs over x 24: the run
+#     goes at x 22.3.
+#   - Rope: 62 (TestRope) hangs from (-41, 178, 17.99), deployed 16.99
+#     down to the floor z 0 (points 2.12 apart). Jumping at it from the
+#     west the player grabs it (mode 3, "phys: climbs obj 62"), looking
+#     up (PageUp) and walking forward climbs it (the head stops at the
+#     beam z 18: model z 15.15, segment 2); a jump lets go through the
+#     rope (velocity +10 east), jump held mantles onto the course top at
+#     x -36 (z 11: model z 14).
+# "climb" logs the climb (object, rope segment and share) and the mantle
+# (state, target), the player mode and position; "where" the camera.
+# Run with
+#   tools/machw.py autotest tests/autotest/m4_climb.txt --mission 1
+# or on the host with the PowerBook's frame time:
+#   THIEF_HOST_ARGS="ppc_mission=1 ppc_frame_ms=34"
+#   THIEF_HOST_SCRIPT=tests/autotest/m4_climb.txt tools/host_run.sh
+timeout 200
+tick 1
+wait 3000
+obj 62
+# Mantelling: at the wall, jump and hold it.
+goto 23.00,195.00,16.60,90,0,0
+wait 1500
+hold W 400
+where
+climb
+keydown Space
+wait 400
+climb
+wait 1200
+climb
+wait 1500
+keyup Space
+where
+climb
+hold W 800
+where
+# Jumping: run east to the pit's edge and jump.
+goto -16.00,178.00,16.60,0,0,0
+wait 1500
+where
+keydown W
+wait 450
+where
+key Space
+wait 1200
+keyup W
+wait 800
+where
+climb
+# The table: walking into it, then jumping onto it.
+goto 22.30,277.50,5.60,90,0,0
+wait 1500
+hold W 1500
+where
+goto 22.30,277.50,5.60,90,0,0
+wait 1500
+keydown W
+wait 150
+key Space
+wait 1500
+keyup W
+wait 500
+where
+climb
+# The rope: jump at it, look up, climb, jump off east holding jump.
+goto -44.50,178.00,5.60,0,0,0
+wait 1500
+where
+keydown W
+wait 300
+keydown Space
+wait 150
+keyup Space
+wait 500
+keyup W
+climb
+hold PageUp 700
+hold W 4500
+where
+climb
+keydown Space
+keydown W
+wait 1200
+keyup W
+wait 1500
+keyup Space
+where
+climb

@@ -101,11 +101,14 @@ void PhysModelsDestroyAll(void)
 {
     int i;
 
+    PhysClearPassThru();
     // Port: the player's contacts point into the array (cleared without
     // the scripts' messages); the objects' simulations go with it.
     if (g_pPlayerModel != NULL) {
         for (i = 0; i < g_pPlayerModel->numSubModels; ++i)
             g_pPlayerModel->sub[i].numObj = 0;
+        g_pPlayerModel->climbingObj = OBJ_NULL;
+        g_pPlayerModel->ropeSegment = -1;
     }
     PhysClearMovingModels();
     for (i = 0; i < g_nPhysObjModels; ++i)

@@ -453,12 +453,117 @@ static void PreventPlayerFall(sPhysModel *model)
     }
 }
 
+// Dromed.exe 0x00519930 (cPhysModel::IsRopeClimbing)
+int PhysIsRopeClimbing(const sPhysModel *model)
+{
+    const sPhysObjModel *rope;
+
+    if (model->climbingObj == OBJ_NULL)
+        return FALSE;
+    rope = PhysModelsGet(model->climbingObj);
+    return rope != NULL && (rope->flags & kPMF_Rope) != 0;
+}
+
+// Dromed.exe 0x00518970 (cPhysModel::UpdateRopeClimbing): on a rope the
+// model's target is held on its segment, at the share ropePct up from
+// the point below, 1.0 behind it along the model's level facing and 0.1
+// to the right, plus the frame's move; where that is no valid position
+// the model stays. The model's facing is turned to the segment (port:
+// left out, Thief's ropes hang straight down, where that changes
+// nothing).
+static void UpdateRopeClimbing(sPhysModel *model)
+{
+    const sPhysObjModel *rope;
+    mxs_vector seg, target, fwd, left, delta;
+    float h;
+    int node;
+
+    if (!PhysIsRopeClimbing(model))
+        return;
+    rope = PhysModelsGet(model->climbingObj);
+    node = model->ropeSegment;
+    if (node < 1 || node >= rope->numSubModels)
+        return;
+    seg.x = rope->subLoc[node - 1].x - rope->subLoc[node].x;
+    seg.y = rope->subLoc[node - 1].y - rope->subLoc[node].y;
+    seg.z = rope->subLoc[node - 1].z - rope->subLoc[node].z;
+    h = model->heading * (3.14159265f / 180.0f);
+    fwd.x = cosf(h);
+    fwd.y = sinf(h);
+    fwd.z = 0;
+    left.x = -fwd.y;
+    left.y = fwd.x;
+    left.z = 0;
+    target.x = rope->subLoc[node].x + seg.x * model->ropePct - fwd.x * 1.0f - left.x * 0.1f;
+    target.y = rope->subLoc[node].y + seg.y * model->ropePct - fwd.y * 1.0f - left.y * 0.1f;
+    target.z = rope->subLoc[node].z + seg.z * model->ropePct;
+    target.x += model->pos.target.vec.x - model->pos.loc.vec.x;
+    target.y += model->pos.target.vec.y - model->pos.loc.vec.y;
+    target.z += model->pos.target.vec.z - model->pos.loc.vec.z;
+    delta.x = target.x - model->pos.loc.vec.x;
+    delta.y = target.y - model->pos.loc.vec.y;
+    delta.z = target.z - model->pos.loc.vec.z;
+    if (PhysObjValidPos(model, &delta))
+        model->pos.target.vec = target;
+    else
+        model->pos.target.vec = model->pos.loc.vec;
+}
+
+// Dromed.exe 0x00518610 (cPhysModel::ComputeRopeSegPct), after the move:
+// below the segment's lower point the model goes to the segment below
+// (at its top), or off the rope's end (BreakClimb); above its upper
+// point to the one above (at its bottom), at the top it stays; on it,
+// how far up it is.
+void PhysComputeRopeSegPct(sPhysModel *model)
+{
+    const sPhysObjModel *rope = PhysModelsGet(model->climbingObj);
+    int node1 = model->ropeSegment, node2 = node1 - 1;
+    mxs_vector seg, d;
+    float len;
+
+    if (rope == NULL || node2 < 0 || node1 >= rope->numSubModels)
+        return;
+    seg.x = rope->subLoc[node2].x - rope->subLoc[node1].x;
+    seg.y = rope->subLoc[node2].y - rope->subLoc[node1].y;
+    seg.z = rope->subLoc[node2].z - rope->subLoc[node1].z;
+    d.x = model->pos.loc.vec.x - rope->subLoc[node1].x;
+    d.y = model->pos.loc.vec.y - rope->subLoc[node1].y;
+    d.z = model->pos.loc.vec.z - rope->subLoc[node1].z;
+    if (Dot(d, seg) < 0.0f) {
+        if (node1 >= rope->numSubModels - 1) {
+            BreakClimb(model, FALSE, FALSE);
+            return;
+        }
+        model->ropeSegment = node1 + 1;
+        model->ropePct = 1.0f;
+        return;
+    }
+    d.x = model->pos.loc.vec.x - rope->subLoc[node2].x;
+    d.y = model->pos.loc.vec.y - rope->subLoc[node2].y;
+    d.z = model->pos.loc.vec.z - rope->subLoc[node2].z;
+    if (Dot(d, seg) > 0.0f) {
+        if (node2 > 0) {
+            model->ropeSegment = node2;
+            model->ropePct = 0.0f;
+        }
+        return;
+    }
+    len = sqrtf(Dot(seg, seg));
+    if (len <= 0.0f)
+        return;
+    d.x = model->pos.loc.vec.x - rope->subLoc[node1].x;
+    d.y = model->pos.loc.vec.y - rope->subLoc[node1].y;
+    d.z = model->pos.loc.vec.z - rope->subLoc[node1].z;
+    model->ropePct = fabsf(Dot(d, seg) / len) / len;
+}
+
 // Dromed.exe 0x00518300
 void PhysUpdateModel(sPhysModel *model, float dt)
 {
     int i;
 
     UpdateTargetLocation(model, dt);
+    UpdateRopeClimbing(model);
     UpdateEndLocation(model);
     for (i = 0; i < model->numSubModels; ++i) {
         UpdateTargetLocation(model, i);
@@ -467,6 +572,25 @@ void PhysUpdateModel(sPhysModel *model, float dt)
     }
     if (PhysIsPlayerModel(model))
         PreventPlayerFall(model);
+}
+
+// Dromed.exe 0x00518360 (cPhysModel::SetTargetLocation)
+void PhysSetTargetLocation(sPhysModel *model, const mxs_vector &target)
+{
+    int i;
+
+    model->pos.target.vec = target;
+    UpdateEndLocation(model);
+    for (i = 0; i < model->numSubModels; ++i) {
+        UpdateTargetLocation(model, i);
+        UpdateSpringMechanics(model, i, 0.1f);
+        UpdateEndLocation(model, i, 0.1f);
+    }
+}
+
+void PhysUpdateSubModEndLocation(sPhysModel *model, int subModId, float dt)
+{
+    UpdateEndLocation(model, subModId, dt);
 }
 
 // cPhysModel::CreateTerrainContact(int, cFacePoly *, ObjID): once per

@@ -6598,11 +6598,11 @@ address,size,module,category,status,name
 0x004FD570,32,objmedia.obj,game,todo,PortalMediumToObjMedium
 0x004FD590,112,phclimb.obj,game,todo,PhysObjIsClimbing
 0x004FD600,128,phclimb.obj,game,todo,PhysObjIsMantling
-0x004FD680,1376,phclimb.obj,game,todo,BreakClimb
-0x004FDBE0,1312,phclimb.obj,game,todo,CheckClimb
-0x004FE100,704,phclimb.obj,game,todo,BreakMantle
-0x004FE3C0,2592,phclimb.obj,game,todo,CheckMantle
-0x004FEDE0,3104,phclimb.obj,game,todo,UpdateMantling
+0x004FD680,1376,phclimb.obj,game,partial,BreakClimb
+0x004FDBE0,1312,phclimb.obj,game,partial,CheckClimb
+0x004FE100,704,phclimb.obj,game,reconstructed,BreakMantle
+0x004FE3C0,2592,phclimb.obj,game,reconstructed,CheckMantle
+0x004FEDE0,3104,phclimb.obj,game,reconstructed,UpdateMantling
 0x004FFA00,64,phclimb.obj,game,todo,"public: class cPhysDynData const & __thiscall cDABase<class cPhysDynData, 4, class cDAClsSrvFns<class cPhysDynData>>::operator[](int) const"
 0x004FFA40,544,phclsn.obj,game,todo,public: __thiscall cPhysClsn::cPhysClsn(class cPhysClsn *)
 0x004FFC60,176,phclsn.obj,game,todo,"public: __thiscall cPhysClsn::cPhysClsn(enum ePhysClsnType, float, float, class cPhysSphereModel const *, int, struct mxs_vector const &, class cPhysSphereModel const *, int, struct mxs_vector const &)"
@@ -6693,7 +6693,7 @@ address,size,module,category,status,name
 0x00509F90,128,phcore.obj,game,reconstructed,void __cdecl WakeUpContacts(class cPhysModel *)
 0x0050A010,1376,phcore.obj,game,partial,"void __cdecl BounceSpheres(struct sPhysSubModInst const &, class cPhysDynData *, struct sPhysSubModInst const &, class cPhysDynData *, float)"
 0x0050A570,1360,phcore.obj,game,partial,"void __cdecl BounceSphereOBB(class cPhysSphereModel *, int, class cPhysModel *, class cFaceContact *)"
-0x0050AAC0,592,phcore.obj,game,todo,"int __cdecl RayOBBCollideCheck(int, struct Location *, struct Location *, struct Location *, int *)"
+0x0050AAC0,592,phcore.obj,game,reconstructed,"int __cdecl RayOBBCollideCheck(int, struct Location *, struct Location *, struct Location *, int *)"
 0x0050AD10,2464,phcore.obj,game,partial,unsigned int __cdecl DetermineCollisionResult(class cPhysClsn *)
 0x0050B6B0,1792,phcore.obj,game,reconstructed,PhysUpdate
 0x0050BDB0,10448,phcore.obj,game,todo,"public: void __thiscall cPhysModel::SetFlagState(unsigned int, int)"
@@ -6702,6 +6702,7 @@ address,size,module,category,status,name
 0x00510150,48,phcore.obj,game,todo,public: int __thiscall cPhysClsn::GetObjID2(void) const
 0x00510180,48,phcore.obj,game,todo,public: int __thiscall cPhysClsn::GetSubModId2(void) const
 0x005101B0,48,phcore.obj,game,todo,public: class cPhysModel * __thiscall cPhysClsn::GetModel2(void) const
+0x00510510,,phcore.obj,game,partial,CheckStep (static)
 0x005101E0,6528,phcore.obj,game,todo,public: void * __thiscall cPhysClsn::`scalar deleting dtor'(unsigned int)
 0x00511B60,6544,phcore.obj,game,todo,public: void * __thiscall cFacePoly::`scalar deleting dtor'(unsigned int)
 0x005134F0,64,phcore.obj,game,todo,public: struct Location const & __thiscall cPhysModel::GetLocation(int) const
@@ -6774,10 +6775,10 @@ address,size,module,category,status,name
 0x00517F60,64,phmod.obj,game,todo,"public: void __thiscall cPhysModel::SetEndRotationVec(int, struct _mxs_angvec const &)"
 0x00517FA0,864,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::PreventPlayerFall(void)
 0x00518300,96,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::UpdateModel(float)
-0x00518360,96,phmod.obj,game,todo,public: void __thiscall cPhysModel::SetTargetLocation(struct mxs_vector const &)
+0x00518360,96,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::SetTargetLocation(struct mxs_vector const &)
 0x005183C0,592,phmod.obj,game,partial,public: void __thiscall cPhysModel::UpdateTargetLocation(float)
-0x00518610,864,phmod.obj,game,todo,public: void __thiscall cPhysModel::ComputeRopeSegPct(void)
-0x00518970,832,phmod.obj,game,todo,public: void __thiscall cPhysModel::UpdateRopeClimbing(float)
+0x00518610,864,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::ComputeRopeSegPct(void)
+0x00518970,832,phmod.obj,game,partial,public: void __thiscall cPhysModel::UpdateRopeClimbing(float)
 0x00518CB0,288,phmod.obj,game,todo,public: void __thiscall cPhysModel::Squish(float)
 0x00518DD0,992,phmod.obj,game,partial,"public: void __thiscall cPhysModel::UpdateTargetLocation(int, float)"
 0x005191B0,752,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::UpdateSpringMechanics(int, float)"
@@ -6790,7 +6791,7 @@ address,size,module,category,status,name
 0x00519880,64,phmod.obj,game,todo,public: void __thiscall cPhysModel::SetPPlateState(int)
 0x005198C0,48,phmod.obj,game,todo,public: float __thiscall cPhysModel::GetPPlateCurPause(void) const
 0x005198F0,64,phmod.obj,game,todo,public: void __thiscall cPhysModel::SetPPlateCurPause(float)
-0x00519930,192,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsRopeClimbing(void) const
+0x00519930,192,phmod.obj,game,reconstructed,public: int __thiscall cPhysModel::IsRopeClimbing(void) const
 0x005199F0,32,phmod.obj,game,todo,public: void __thiscall cPhysModel::Activate(void)
 0x00519A10,32,phmod.obj,game,todo,public: void __thiscall cPhysModel::Deactivate(void)
 0x00519A30,176,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddTransLimit(struct mxs_vector const &, int (__cdecl *)(int))"
@@ -6901,7 +6902,7 @@ address,size,module,category,status,name
 0x00520220,0,phoprop.obj,game,todo,public: virtual void * __thiscall cPhysPPlateProperty::`vector deleting dtor'(unsigned int)
 0x00520220,240,phoprop.obj,game,todo,public: virtual void * __thiscall cPhysPPlateProperty::`scalar deleting dtor'(unsigned int)
 0x00520310,64,phoprop.obj,game,todo,PhysPPlatePropTerm
-0x00520350,720,phoprop.obj,game,todo,DeployRope
+0x00520350,720,phoprop.obj,game,partial,DeployRope
 0x00520620,304,phoprop.obj,game,todo,"void __stdcall PhysRopeListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
 0x00520750,384,phoprop.obj,game,todo,PhysRopePropInit
 0x005208D0,16,phoprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cPhysRopeProperty::DescribeType(void) const
@@ -7198,7 +7199,7 @@ address,size,module,category,status,name
 0x00529BC0,144,physapi.obj,game,partial,PhysRead
 0x00529C50,80,physapi.obj,game,todo,PhysWrite
 0x00529CA0,256,physapi.obj,game,partial,PhysUpdateProperties
-0x00529DA0,528,physapi.obj,game,todo,PhysSetModLocation
+0x00529DA0,528,physapi.obj,game,partial,PhysSetModLocation
 0x00529FB0,176,physapi.obj,game,todo,PhysSetSubModLocation
 0x0052A060,256,physapi.obj,game,todo,PhysSetSubModRelLocation
 0x0052A160,64,physapi.obj,game,todo,PhysGetModLocation
@@ -7232,7 +7233,7 @@ address,size,module,category,status,name
 0x0052B140,16,physapi.obj,game,partial,PhysRegisterOBBDefault
 0x0052B150,256,physapi.obj,game,todo,PhysRegisterOBB
 0x0052B250,192,physapi.obj,game,partial,PhysObjHasPhysics
-0x0052B310,592,physapi.obj,game,todo,PhysObjValidPos
+0x0052B310,592,physapi.obj,game,reconstructed,PhysObjValidPos
 0x0052B560,528,physapi.obj,game,todo,PhysSphereIntersectsDoor
 0x0052B770,992,physapi.obj,game,todo,PhysObjOnGround
 0x0052BB50,272,physapi.obj,game,todo,PhysObjOnPlatform
