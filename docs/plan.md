@@ -195,7 +195,7 @@ game uses the software renderer — the original's own fallback.
 | D3D TLVERTEX maps directly onto RAVE; RAVE quirks (flip origin, pixel snap, no clipping, slow read back) | Applied from day one in `lgd3d`. |
 | QEMU/DingusPPC always software; hardware renderer verified only on the PowerBook | Same testing rule (table below). |
 | Reference under Proton on a private Xvfb, never touch the user's own games | `thiefref` with the OldDark exe under Proton (`:80`), DirectDraw/D3D6 through wined3d; software and D3D mode. |
-| Real hardware via `classic-mac-hardware` MCP + `LaunchAPPL` through `machw.py` (MCP `execute_binary` drops after 45 s) | Same. |
+| Real hardware via `classic-mac-hardware` MCP + `LaunchAPPL` through `machw.py` (MCP `execute_binary` drops after 45 s) | Same `machw.py`, since 2026-11-28 on macdbg (MacDbgAgent, project `thief`, no time limit; `MAC_HARDWARE.md`). |
 | Performance first (count per-frame copies; draw into the window buffer; measure on the PowerBook) | Same, more critical: a 3D game at 20+ fps. |
 | ~95 % goal, no rabbit holes; small deviations to the polish phase | Same. |
 | Milestones with screenshots in `docs/milestones/` and a private release per milestone | Same; repository stays private while screenshots are in it. |

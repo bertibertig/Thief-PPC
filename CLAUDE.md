@@ -10,7 +10,8 @@ layer, RAVE device, autotest, profiler, Proton reference, hardware deploy),
 Mana PPC (`../ManaPower`, Indeo 4 decoder, x86 oracle) and JA2 PPC
 (`../JA2-PPC`). Check there before writing a shim or tool from scratch.
 
-- MCPs: `classic-mac-hardware` (`.mcp.json`, PowerBook G3 deploy) and REA
+- MCPs: `macdbg` (`.mcp.json`, PowerBook G3 deploy through MacDbgAgent,
+  project `thief`; `MAC_HARDWARE.md`) and REA
   (`mcp__rea__*`, user-level).
 - Machine-specific paths live only in the git-ignored `local.env`
   (template `local.env.example`).

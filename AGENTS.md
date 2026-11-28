@@ -38,10 +38,10 @@ Reasons: docs/plan.md "Which engine".
 
 As in Siedler4-PPC: Retro68 (`powerpc-apple-macos`) is the only compiler
 for the PPC target; `LaunchAPPL` over TCP through `tools/machw.py` is the
-only deployment path to real hardware, with the `classic-mac-hardware` MCP
-for files. Supported OS range Mac OS 8.6 through 9.2.2. Acceptance
-machine: PowerBook G3 Lombard (333 MHz, ATI Rage LT Pro 8 MB, Mac OS
-9.2.2).
+only deployment path to real hardware, now through macdbg (MacDbgAgent on
+the Mac, project `thief`; `MAC_HARDWARE.md`). Supported OS range Mac OS
+8.6 through 9.2.2. Acceptance machine: PowerBook G3 Lombard (333 MHz,
+ATI Rage LT Pro 8 MB, Mac OS 9.2.2).
 
 ## Port architecture
 
