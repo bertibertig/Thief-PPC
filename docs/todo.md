@@ -230,6 +230,26 @@ in the phase sections stay the detailed record.
          C++ linked into the game (no DLL loading).
        Rooms come with it: `ROOM_DB`, and player room enter/exit for
        `RoomReporter`/`RoomToEndMission`.
+       Sub-steps (planned 2026-11-28):
+       1. [ ] The script library (`Tech/script`, libsrc\script):
+              `multparm`, `persist`, `scrptman` (78), `scrobj` (19),
+              `scrptmsg`, `smodinfo`, `nullsrv`; about 116 functions.
+              `IScriptMan` with classes, objects' scripts, messages
+              (send, post, timed, pump), script data and `SaveLoad`.
+              Modules are statically linked classes, not DLLs. Host test
+              with a test module.
+       2. [ ] The game's side: `scrptprp` (`P$Scripts`, its inheritance
+              and DontInherit), `scrptst` (`SCRIPTSTATE`), `scrptmod`,
+              `engscrpt`, the sim's "Sim" message in place of
+              `StandInSimScriptMsg`, timers through the sim time.
+       3. [ ] The services the training's classes call (object, link,
+              property, data, quest, sound, …), each as its first class
+              needs it.
+       4. [ ] `gen.osm` classes, then `miss01.osm`; rooms.
+       Left from 2.2.3 meanwhile: the game shell and the screen manager
+       need `dispdev` (Phase 3's startup tech libraries), the sim menu
+       needs the ui/menu library, and the checkpoint needs the saves.
+       They come when those exist; Escape still quits.
 4. [ ] Object physics. Read `PHYS_SYSTEM`; object collisions and
        contacts; doors (`doorphys`, `StdDoor`); projectiles (arrows);
        ropes and climbing; mantling; swimming, or at least getting out of
