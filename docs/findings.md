@@ -743,9 +743,12 @@ extra content later).
   sampled in the reference.
 - The training mission has 5 water cells (medium 2) and 1099 air cells.
 
-## Object physics: the saved models and collisions (2026-11-10, analysis for Phase 5)
+## Object physics: the saved models and collisions (2026-11-10, analysis for Phase 5; port 2026-11-28, step 4.1)
 
-Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
+What DromEd 1.37 does; the port's step 4.1 (phprop.cpp, phmods.cpp,
+phmodobb.cpp, phref.cpp, phmodutl.cpp, collprop.cpp, collide.cpp,
+phcore.cpp) follows it on the player's side. Format details:
+`re/formats/physsys.md`.
 
 - **`PHYS_SYSTEM`** (tag version 0.1; `PhysRead` 0x00529BC0, read on the
   physics type property's load notify): int physics version (29 in
@@ -785,8 +788,12 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   sphere's radius 1.2, that is the reference's stop at −34.80.
 - **Collision dispatch** (`CheckSubModelCollisions` 0x00507BF0): table
   at 0x006D6278 by submodel type × other model's type; sphere or point
-  vs OBB is 0x00507530, sphere vs sphere 0x00506950. Models that are
-  already in object contact are not checked against each other again.
+  vs OBB is 0x00507530, sphere vs sphere 0x00506950. Sphere submodels
+  already in contact with the other model's submodel are not checked
+  again; an OBB is checked once (submodel 0) and, for a non-player,
+  skipped while in contact. The player against an OBB relies on the
+  face test itself: in contact, the constraint keeps him on the face
+  plane, both distances stay positive, no collision.
 - **Sphere vs OBB** (0x00507530): no collision for a player's point
   model against an OBB with climbable sides, or a sphere hat's submodel
   1. Radius + 0.001. Face normals are the rows of the facing's matrix
@@ -805,8 +812,34 @@ Not implemented yet; what DromEd 1.37 does, for the Phase 5 work.
   beyond the break distance (×3 for doors) or off the face. For the
   player only some contacts become constraints: doors (whole model),
   OBBs controlled in location and rotation, and moving terrain or
-  pressure plates that are moving. Against a plain OBB (a crate) the
-  player only keeps the contact and is stopped by new collisions.
+  pressure plates that are moving. In `miss1.mis` every OBB (doors,
+  crates, furniture, bookcases) has controls of type 0xC (location and
+  rotation), so all of them constrain the player's submodel; the
+  creatures are location-controlled (type 4) and constrain it too; only
+  the three loose spheres (objects 162, 182, 349, no controls) are
+  plain contacts that 1.37 pushes (`UpdateObjectContacts`).
+- **Bounce** (`BounceSphereOBB` 0x0050A570): the sphere's velocity into
+  the face goes, plus 2 % of a one-dimensional elastic exchange (the
+  OBB counts 200 when location-controlled and still: the player, 180,
+  goes back by about 0.1 % of his speed); doors and location-controlled
+  OBBs keep zero velocity. `BounceSpheres` (0x0050A010): half of the
+  exchange, a location-controlled sphere counts 1000 and stands still.
+  The player's elasticity is 0, so every touch makes a contact (break
+  velocity 5); a contact on the foot lands the player, any contact puts
+  him back in the stand mode (`CheckSphereOBBContact`).
+- **Port, step 4.1** (host, 2026-11-28): PHYS_SYSTEM read through the
+  PhysType property's load notification (63 models), the models filed
+  by cell after the load (phref.cpp: `PortalCellsInArea` over each
+  model's box, at most 64 cells), each frame the player's box (move
+  plus 2.5) finds the near models; sphere vs OBB and sphere vs sphere,
+  object contacts, constraints, bounce. Measured on the host: the hall
+  walk stops at the door at x −34.79/−34.80 (reference −34.80);
+  bookcase 10 from the front y 150.57 (face 149.37 + 1.2) and from the
+  side x −21.56 (face −22.775 + 1.2, less the 0.01 of `UpdatePositions`).
+  Left out: the objects' own movement (velocities, pushing, doors
+  opening), stepping onto OBBs (`CheckStep` with `RayOBBCollideCheck`
+  0x0050AAC0), climbing, sphere hats, the collision events and script
+  messages, `PhysWrite`, the contact links block.
 
 ## Software game mode: 8 bits through DARKPAL (2026-11-10, m3.7)
 

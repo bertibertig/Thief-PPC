@@ -2,12 +2,240 @@
 // physics model's frame update: constraints from contacts, the target and
 // end locations of the model and its submodels (the head on its spring),
 // the player's guard against walking off ledges, and the terrain contact
-// lists. Player only (phmod.h).
+// lists; for the objects' models the common part of their PHYS_SYSTEM
+// record (cPhysModel(PhysReadWrite), re/formats/physsys.md).
 
 #include "phmod.h"
 
 #include <math.h>
 #include <string.h>
+
+#include "appagg.h"
+#include "iobjsys.h"
+#include "propman.h"
+#include "property.h"
+#include "thief_platform.h"
+
+// g_PhysVersion (physapi.cpp): the version of the block being
+// read (PhysRead sets it, then the current one).
+int g_PhysVersion;
+
+// The record's fields, little-endian on disk.
+static int ReadInt(PhysReadFunc read)
+{
+    uchar b[4];
+
+    read(b, 4, 1);
+    return (int)ThiefReadLE32(b);
+}
+
+static float ReadFloat(PhysReadFunc read)
+{
+    uchar b[4];
+    uint u;
+    float f;
+
+    read(b, 4, 1);
+    u = ThiefReadLE32(b);
+    memcpy(&f, &u, 4);
+    return f;
+}
+
+static float FloatAt(const uchar *b)
+{
+    uint u = ThiefReadLE32(b);
+    float f;
+
+    memcpy(&f, &u, 4);
+    return f;
+}
+
+static void Skip(PhysReadFunc read, unsigned size)
+{
+    uchar b[128];
+
+    while (size > 0) {
+        unsigned n = size < sizeof(b) ? size : (unsigned)sizeof(b);
+
+        read(b, n, 1);
+        size -= n;
+    }
+}
+
+// cPhysPos (72 bytes): the Position (22 bytes: location, cell, hint,
+// facing) now, at the end and the target of the move, 2 bytes padding
+// and the model pointer. The location is the one kept; its cell is found
+// again (the saved one becomes the hint).
+static void ReadPhysPos(PhysReadFunc read, Position *pos)
+{
+    uchar b[72];
+
+    read(b, 72, 1);
+    pos->loc.vec.x = FloatAt(b);
+    pos->loc.vec.y = FloatAt(b + 4);
+    pos->loc.vec.z = FloatAt(b + 8);
+    pos->loc.cell = CELL_INVALID;
+    pos->loc.hint = (short)ThiefReadLE16(b + 12);
+    pos->fac.tx = ThiefReadLE16(b + 16);
+    pos->fac.ty = ThiefReadLE16(b + 18);
+    pos->fac.tz = ThiefReadLE16(b + 20);
+}
+
+// cPhysDynData (116 bytes): velocity +0x1C, mass +0x5C, elasticity +0x60.
+static void ReadDynData(PhysReadFunc read, sPhysObjModel *model)
+{
+    uchar b[116];
+
+    read(b, 116, 1);
+    if (model == NULL)
+        return;
+    model->velocity.x = FloatAt(b + 0x1C);
+    model->velocity.y = FloatAt(b + 0x20);
+    model->velocity.z = FloatAt(b + 0x24);
+    model->mass = FloatAt(b + 0x5C);
+    model->elasticity = FloatAt(b + 0x60);
+}
+
+// cPhysCtrlData (76 bytes): the type +8.
+static void ReadCtrlData(PhysReadFunc read, sPhysObjModel *model)
+{
+    uchar b[76];
+
+    read(b, 76, 1);
+    if (model != NULL)
+        model->ctrlType = ThiefReadLE32(b + 8);
+}
+
+static int IsRelevant(const char *name, ObjID obj)
+{
+    IPropertyManager *propMan = AppGetObj(IPropertyManager);
+    IProperty *prop = propMan->GetPropertyNamed(name);
+    int relevant = prop != NULL && prop->GetID() != PROPID_NULL && prop->IsRelevant(obj);
+
+    SafeRelease(prop);
+    propMan->Release();
+    return relevant;
+}
+
+// Dromed.exe 0x00514DA0 (cPhysModel::cPhysModel(PhysReadWrite)): the
+// common part of a model's record by the block's version. The moving
+// terrain and door flags come from their properties (when those are
+// loaded already; PhysUpdateProperties sets them again after the load);
+// the face-velocity and AI-collides flags (PhysFaceVel, PhysAIColl) are
+// left as saved. Read and dropped: friction, medium, springs, attachment,
+// rotation axes, climbing, rope, mantling, the squish time, the target
+// and end positions, the centre of gravity, a pressure plate's limit,
+// all but the model's own dynamics and controls.
+int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read)
+{
+    IObjectSystem *objSys = AppGetObj(IObjectSystem);
+    Position subPos;
+    int n, i, flag, count;
+
+    memset(model, 0, sizeof(*model));
+    model->obj = objSys->RemapOnLoad((ObjID)ReadInt(read));
+    objSys->Release();
+    model->numSubModels = n = ReadInt(read);
+    model->flags = (ulong)ReadInt(read);
+    if (n < 0 || n > PHYS_MAX_OBJ_SUBMODELS)
+        return FALSE;
+    if (IsRelevant("MovingTerrain", model->obj))
+        model->flags |= kPMF_MovingTerrain;
+    if (IsRelevant("RotDoor", model->obj) || IsRelevant("TransDoor", model->obj))
+        model->flags |= kPMF_Door;
+    if (g_PhysVersion >= 6)
+        ReadFloat(read); // gravity
+    for (i = 0; i < n; ++i)
+        model->type[i] = (ePhysModelType)ReadInt(read);
+    ReadFloat(read); // base friction
+    if (g_PhysVersion >= 8)
+        ReadInt(read); // medium
+    if (g_PhysVersion >= 11)
+        Skip(read, 8 * n); // spring tension and damping
+    if (g_PhysVersion >= 13)
+        ReadInt(read); // point vs terrain
+    if (g_PhysVersion >= 22)
+        ReadInt(read); // pass-through time
+    if (g_PhysVersion >= 14)
+        Skip(read, 8); // attachments, attached
+    if (g_PhysVersion >= 15)
+        Skip(read, 8); // rotation and rest axes
+    if (g_PhysVersion >= 18)
+        ReadInt(read); // climbing object
+    if (g_PhysVersion >= 21)
+        Skip(read, 8); // rope segment and percentage
+    if (g_PhysVersion >= 19)
+        Skip(read, 16); // mantling state and target
+    if (g_PhysVersion >= 25)
+        ReadInt(read); // last squish time
+    if (g_PhysVersion >= 9) {
+        for (i = 0; i < n; ++i) {
+            ReadPhysPos(read, &subPos);
+            model->subLoc[i] = subPos.loc.vec;
+        }
+        ReadPhysPos(read, &model->pos);
+    } else {
+        // Before 9: Position, end Position, ref and pointer.
+        for (i = 0; i < n; ++i) {
+            uchar b[52];
+
+            read(b, 52, 1);
+            model->subLoc[i].x = FloatAt(b);
+            model->subLoc[i].y = FloatAt(b + 4);
+            model->subLoc[i].z = FloatAt(b + 8);
+        }
+        {
+            uchar b[52];
+
+            read(b, 52, 1);
+            model->pos.loc.vec.x = FloatAt(b);
+            model->pos.loc.vec.y = FloatAt(b + 4);
+            model->pos.loc.vec.z = FloatAt(b + 8);
+            model->pos.loc.cell = CELL_INVALID;
+            model->pos.loc.hint = (short)ThiefReadLE16(b + 12);
+            model->pos.fac.tx = ThiefReadLE16(b + 16);
+            model->pos.fac.ty = ThiefReadLE16(b + 18);
+            model->pos.fac.tz = ThiefReadLE16(b + 20);
+        }
+    }
+    Skip(read, 12); // centre of gravity
+    if (g_PhysVersion >= 10)
+        Skip(read, 12 * n); // submodel offsets
+    if (g_PhysVersion >= 29 && (model->flags & kPMF_PressurePlate)) {
+        int state = ReadInt(read);
+
+        if (state == 2 || state == 3)
+            Skip(read, 12); // the limit it moves to
+    }
+    flag = ReadInt(read);
+    if ((flag == 1 || flag == 2) && g_PhysVersion < 12)
+        return FALSE; // cPhysDynData::LoadV11: older than Thief Gold's files
+    if (flag == 1)
+        ReadDynData(read, model);
+    else if (flag == 2) {
+        if (g_PhysVersion >= 12)
+            ReadDynData(read, model);
+        if (g_PhysVersion >= 28) {
+            count = ReadInt(read);
+            for (i = 0; i < count; ++i)
+                ReadDynData(read, NULL);
+        } else if (g_PhysVersion >= 12) {
+            for (i = 0; i < n; ++i)
+                ReadDynData(read, NULL);
+        }
+    }
+    flag = ReadInt(read);
+    if (flag == 1)
+        ReadCtrlData(read, model);
+    else if (flag == 2) {
+        if (g_PhysVersion >= 7)
+            ReadCtrlData(read, model);
+        count = g_PhysVersion >= 28 ? ReadInt(read) : n;
+        for (i = 0; i < count; ++i)
+            ReadCtrlData(read, NULL);
+    }
+    return TRUE;
+}
 
 static inline float Dot(const mxs_vector &a, const mxs_vector &b)
 {
@@ -69,6 +297,20 @@ void PhysApplyConstraints(sPhysModel *model, mxs_vector *vec)
 {
     if (model->numConstraints > 0)
         PhysRemNormComp(vec, model->constraints, model->numConstraints);
+}
+
+// Dromed.exe 0x00516860 (cPhysModel::AddConstraint(int, const
+// mxs_vector &)): the normal to the model's list only, once.
+void PhysAddConstraint(sPhysModel *model, const mxs_vector &norm)
+{
+    int j;
+
+    for (j = 0; j < model->numConstraints; ++j) {
+        if (EqualVectors(model->constraints[j], norm))
+            return;
+    }
+    if (model->numConstraints < PHYS_MAX_CONSTRAINTS)
+        model->constraints[model->numConstraints++] = norm;
 }
 
 // Dromed.exe 0x005170B0

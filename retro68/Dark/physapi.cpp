@@ -1,6 +1,7 @@
 // Thief PPC: src\physics\physapi.cpp (Dromed.exe module physapi.obj), the
 // physics' interface, the part the player needs: the default player model,
-// its velocity controls, the friction under it and its camera position.
+// its velocity controls, the friction under it and its camera position;
+// the PHYS_SYSTEM block's read and the models' bounding boxes.
 
 #include "phmod.h"
 
@@ -9,13 +10,137 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "appagg.h"
 #include "objpos.h"
 #include "physapi.h"
 #include "playrobj.h"
+#include "propman.h"
+#include "property.h"
+#include "thief_platform.h"
 
 const mxs_vector kGravityDir = { 0, 0, -1 };
 
 sPhysModel *g_pPlayerModel;
+
+// 0x006DBF4C g_PhysCurrentVersion: what 1.37 writes.
+static const int kPhysCurrentVersion = 29;
+
+// Dromed.exe 0x00529BC0 (PhysRead, from the PhysType property's load
+// notify): the version, the models (cPhysModels::Read). The contact links
+// (version 27 on, cPhysContactLinks::Read) and the subscriptions (17 on)
+// that follow are not read: the objects keep no contacts yet (they do not
+// move) and nothing subscribes to the physics' messages yet.
+void PhysRead(PhysReadFunc read)
+{
+    uchar b[4];
+
+    read(b, 4, 1);
+    g_PhysVersion = (int)ThiefReadLE32(b);
+    if (g_PhysVersion < 12) {
+        // 1.37 refuses below 5 ("Attempt to load outdated physics"); the
+        // port reads no record older than 12 (cPhysDynData::LoadV11).
+        ThiefLogAlways("physics: PHYS_SYSTEM version %d too old", g_PhysVersion);
+        g_PhysVersion = kPhysCurrentVersion;
+        return;
+    }
+    PhysModelsRead(read);
+    ThiefLog("physics: PHYS_SYSTEM version %d, %d models", g_PhysVersion, g_nPhysObjModels);
+    g_PhysVersion = kPhysCurrentVersion;
+}
+
+static int PropRelevant(IPropertyManager *propMan, const char *name, ObjID obj)
+{
+    IProperty *prop = propMan->GetPropertyNamed(name);
+    int relevant = prop != NULL && prop->GetID() != PROPID_NULL && prop->IsRelevant(obj);
+
+    SafeRelease(prop);
+    return relevant;
+}
+
+// Dromed.exe 0x00529CA0 (PhysUpdateProperties, after a load): the models'
+// flags from the door and moving terrain properties (loaded after
+// PHYS_SYSTEM may have been). The physics properties' values (PhysState
+// and the others, UpdatePhysProperty) are not written back yet; nothing
+// reads them before the objects move. Port: and the refs, which 1.37's
+// database message rebuilds just before (PhysRefSystemRebuild).
+void PhysUpdateProperties(void)
+{
+    IPropertyManager *propMan = AppGetObj(IPropertyManager);
+    int i;
+
+    for (i = 0; i < g_nPhysObjModels; ++i) {
+        sPhysObjModel *model = &g_aPhysObjModels[i];
+
+        model->flags &= ~(kPMF_Door | kPMF_MovingTerrain);
+        if (PropRelevant(propMan, "MovingTerrain", model->obj))
+            model->flags |= kPMF_MovingTerrain;
+        if (PropRelevant(propMan, "RotDoor", model->obj) || PropRelevant(propMan, "TransDoor", model->obj))
+            model->flags |= kPMF_Door;
+    }
+    propMan->Release();
+    PhysRefSystemRebuild();
+}
+
+static void GrowBox(mxs_vector *bmin, mxs_vector *bmax, const mxs_vector &p, float r)
+{
+    if (p.x - r < bmin->x)
+        bmin->x = p.x - r;
+    if (p.y - r < bmin->y)
+        bmin->y = p.y - r;
+    if (p.z - r < bmin->z)
+        bmin->z = p.z - r;
+    if (p.x + r > bmax->x)
+        bmax->x = p.x + r;
+    if (p.y + r > bmax->y)
+        bmax->y = p.y + r;
+    if (p.z + r > bmax->z)
+        bmax->z = p.z + r;
+}
+
+// Dromed.exe 0x0052C0A0 (PhysGetAABBox): spheres and points their
+// submodels' spheres (a creature's 10 % larger), an OBB its turned box.
+void PhysGetAABBox(const sPhysObjModel *model, mxs_vector *bmin, mxs_vector *bmax)
+{
+    int i;
+
+    if (model->type[0] == kPMT_OBB) {
+        mxs_vector m[3], c, ext;
+        const mxs_vector &o = model->obbOffset, &e = model->edgeLen;
+
+        PhysAngToMat(&model->pos.fac, m);
+        c.x = model->pos.loc.vec.x + m[0].x * o.x + m[1].x * o.y + m[2].x * o.z;
+        c.y = model->pos.loc.vec.y + m[0].y * o.x + m[1].y * o.y + m[2].y * o.z;
+        c.z = model->pos.loc.vec.z + m[0].z * o.x + m[1].z * o.y + m[2].z * o.z;
+        // The corners' extent: half of each edge along its turned axis.
+        ext.x = (fabsf(m[0].x) * e.x + fabsf(m[1].x) * e.y + fabsf(m[2].x) * e.z) / 2;
+        ext.y = (fabsf(m[0].y) * e.x + fabsf(m[1].y) * e.y + fabsf(m[2].y) * e.z) / 2;
+        ext.z = (fabsf(m[0].z) * e.x + fabsf(m[1].z) * e.y + fabsf(m[2].z) * e.z) / 2;
+        bmin->x = c.x - ext.x;
+        bmin->y = c.y - ext.y;
+        bmin->z = c.z - ext.z;
+        bmax->x = c.x + ext.x;
+        bmax->y = c.y + ext.y;
+        bmax->z = c.z + ext.z;
+        return;
+    }
+    if (model->numSubModels == 0) {
+        *bmin = *bmax = model->pos.loc.vec;
+        return;
+    }
+    *bmin = *bmax = model->subLoc[0];
+    for (i = 0; i < model->numSubModels; ++i)
+        GrowBox(bmin, bmax, model->subLoc[i], model->radius[i] * (model->flags & kPMF_Creature ? 1.1f : 1.0f));
+}
+
+// PhysGetAABBox for the player's model.
+void PhysGetPlayerAABBox(const sPhysModel *model, mxs_vector *bmin, mxs_vector *bmax)
+{
+    int i;
+
+    *bmin = *bmax = model->sub[0].pos.loc.vec;
+    for (i = 0; i < model->numSubModels; ++i)
+        GrowBox(bmin, bmax, model->sub[i].pos.loc.vec, model->sub[i].radius);
+}
 
 static void SetSubModel(sPhysModel *model, int i, float z, float radius)
 {
@@ -103,6 +228,19 @@ int PhysGetFriction(sPhysModel *model, float *friction)
             dp = n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z;
             *friction += kFrictionFactor * (dp < 0 ? -dp : 0) * kGravityAmt;
         }
+        // Object contacts: an OBB's face normal, else the normal between
+        // the two.
+        for (j = 0; j < sub->numObj; ++j) {
+            const sPhysObjContact *c = &sub->obj[j];
+            mxs_vector n;
+
+            if (c->model->type[0] == kPMT_OBB)
+                PhysOBBGetNormal(c->model, c->subModId, &n);
+            else
+                PhysGetObjsNorm(model, i, c->model, c->subModId, &n);
+            dp = n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z;
+            *friction += kFrictionFactor * (dp < 0 ? -dp : 0) * kGravityAmt;
+        }
     }
     if (*friction == 0 && model->baseFriction > 0) {
         *friction = model->baseFriction;
@@ -158,8 +296,8 @@ void PhysPlayerJump(float jumpSpeed)
     PlayerMovementLeaveGround();
 }
 
-// PhysObjOnGround (physapi.cpp): a terrain contact of any submodel faces
-// up. Object contacts are not in the port's physics yet.
+// PhysObjOnGround (physapi.cpp): a terrain or object contact of any
+// submodel faces up.
 int PhysObjOnGround(const sPhysModel *model)
 {
     int i, j;
@@ -182,6 +320,13 @@ int PhysObjOnGround(const sPhysModel *model)
         for (j = 0; j < sub->numVertex; ++j) {
             mxs_vector n = PhysVertexNormal(&sub->vertex[j], sub->pos.loc.vec);
 
+            if (n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z < 0)
+                return TRUE;
+        }
+        for (j = 0; j < sub->numObj; ++j) {
+            mxs_vector n;
+
+            PhysGetObjsNorm(model, i, sub->obj[j].model, sub->obj[j].subModId, &n);
             if (n.x * kGravityDir.x + n.y * kGravityDir.y + n.z * kGravityDir.z < 0)
                 return TRUE;
         }

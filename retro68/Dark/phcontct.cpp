@@ -1,12 +1,14 @@
 // Thief PPC: src\physics\phcontct.cpp (Dromed.exe module phcontct.obj):
 // the geometry of terrain contacts (cFaceContact, cEdgeContact,
-// cVertexContact). The original keeps them in lists per submodel
-// (cFaceContactList ...); the port keeps small arrays in the submodel
-// (phmod.cpp).
+// cVertexContact), an OBB's face as a contact, and the object contacts
+// (cPhysContactLinks: which submodel touches which other model's). The
+// original keeps them in lists per submodel (cFaceContactList ...); the
+// port keeps small arrays in the submodel (phmod.cpp).
 
 #include "phmod.h"
 
 #include <math.h>
+#include <string.h>
 
 // cFaceContact::cFaceContact(int, int): the polygon's plane and the planes
 // through its edges, facing away from its centre. The texture's friction
@@ -118,4 +120,76 @@ mxs_vector PhysVertexNormal(const sPhysVertexContact *vertex, const mxs_vector &
         n.z /= len;
     }
     return n;
+}
+
+// Dromed.exe 0x00501370 (cFaceContact::cFaceContact(cPhysOBBModel *, int,
+// int)): an OBB's face as a polygon, its plane (normal·p + d = 0, in the
+// port's form) and the four planes of the neighbouring faces as its edges.
+// The box's location now (the end-of-frame form is for a moving box).
+void PhysMakeOBBFaceContact(sPhysFaceContact *contact, const sPhysObjModel *model, int side)
+{
+    mxs_vector normals[6];
+    float constants[6];
+    int i;
+
+    PhysOBBGetNormals(model, normals);
+    PhysOBBGetConstants(model, normals, constants);
+    contact->cell = contact->poly = -1;
+    contact->plane.normal = normals[side];
+    contact->plane.d = -constants[side];
+    contact->numEdges = 0;
+    for (i = 0; i < 6; ++i) {
+        if (i % 3 == side % 3)
+            continue;
+        contact->edges[contact->numEdges].normal = normals[i];
+        contact->edges[contact->numEdges].d = constants[i];
+        ++contact->numEdges;
+    }
+}
+
+// Dromed.exe 0x00500B60 (CreateObjectContact): the player's submodel and
+// the object's, once. The original links both ways (cPhysContactLinks);
+// the port keeps the player's side only: the objects do not move, so
+// nothing asks for their contacts yet.
+void PhysCreateObjectContact(sPhysModel *model, int subModId, sPhysObjModel *model2, int subModId2)
+{
+    sPhysSubModel *sub = &model->sub[subModId];
+    int i;
+
+    for (i = 0; i < sub->numObj; ++i) {
+        if (sub->obj[i].model == model2 && sub->obj[i].subModId == subModId2)
+            return;
+    }
+    if (sub->numObj == PHYS_MAX_CONTACTS)
+        return;
+    sub->obj[sub->numObj].model = model2;
+    sub->obj[sub->numObj].subModId = subModId2;
+    ++sub->numObj;
+}
+
+// Dromed.exe 0x00500CC0 (DestroyObjectContact)
+void PhysDestroyObjectContact(sPhysModel *model, int subModId, int index)
+{
+    sPhysSubModel *sub = &model->sub[subModId];
+
+    memmove(&sub->obj[index], &sub->obj[index + 1], (sub->numObj - index - 1) * sizeof(sub->obj[0]));
+    --sub->numObj;
+}
+
+// DestroyAllObjectContacts (phcontct.cpp)
+void PhysDestroyAllObjectContacts(sPhysModel *model, int subModId)
+{
+    model->sub[subModId].numObj = 0;
+}
+
+// cPhysModel::InObjectContact
+int PhysInObjectContact(const sPhysModel *model)
+{
+    int i;
+
+    for (i = 0; i < model->numSubModels; ++i) {
+        if (model->sub[i].numObj)
+            return TRUE;
+    }
+    return FALSE;
 }

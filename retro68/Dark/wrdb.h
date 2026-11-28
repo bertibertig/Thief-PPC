@@ -189,6 +189,9 @@ int ComputeCellForLocation(Location *loc);
 #define CellFromLoc(loc) ((loc)->cell != CELL_INVALID ? (int)(loc)->cell : ComputeCellForLocation(loc))
 float PortalDistPointFromPlane(const PortalPlane *plane, const mxs_vector *point);
 int PortalTestLocationInsidePlane(const PortalPlane *plane, const mxs_vector *point);
+int portal_crosses_bbox(const PortalCell *c, const PortalPolygon *p, int voff, const mxs_vector *mn,
+                        const mxs_vector *mx);
+int PortalCellsInArea(int *cells, int max, const mxs_vector *bmin, const mxs_vector *bmax, Location *seed);
 int PortalTestInCell(int cell, const mxs_vector *point);
 
 // wrcast.cpp: does the segment from (in cell) reach to through portals?

@@ -184,13 +184,20 @@ set(THIEF_GAME_SOURCES
     Dark/objloop.cpp
     Dark/objscrpt.cpp
     Dark/objsys.cpp
+    Dark/collide.cpp
+    Dark/collprop.cpp
     Dark/phcontct.cpp
     Dark/phcore.cpp
     Dark/phctrl.cpp
     Dark/phmoapi.cpp
     Dark/phmod.cpp
+    Dark/phmodobb.cpp
+    Dark/phmods.cpp
     Dark/phmodsph.cpp
+    Dark/phmodutl.cpp
     Dark/phmotion.cpp
+    Dark/phprop.cpp
+    Dark/phref.cpp
     Dark/phutils.cpp
     Dark/physapi.cpp
     Dark/pickgame.cpp

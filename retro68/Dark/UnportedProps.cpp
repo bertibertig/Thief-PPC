@@ -174,8 +174,6 @@ static const sUnportedProp kProps[] = {
     { 0x0076EB40, { "AutoVBR", 0x0, NULL, 0, 0 }, kUPLabel, 2, 0, 0, NULL },
     // brprop
     { 0x0077C3F8, { "HasBrush", 0x0, NULL, 0, 0 }, kUPBool, 3, 0, 0, NULL },
-    // collprop
-    { 0x006D50F8, { "CollisionType", 0x10, NULL, 0, 0 }, kUPInt, 2, 0, 0, NULL },
     // contain
     { 0x006C7BE8, { "CombineType", 0x0, NULL, 0, 0 }, kUPLabel, 2, 0, 0, NULL },
     { 0x006C7C18, { "StackCount", 0x0, NULL, 0, 0 }, kUPInt, 2, 0, 0, NULL },
@@ -308,7 +306,6 @@ static const sUnportedProp kProps[] = {
     { 0x006D9968, { "PhysControl", 0x11, NULL, 1, 0 }, kUPBlock, 1, 40, 1000, NULL }, // layout: no sdesc
     { 0x006D99A8, { "PhysDims", 0x11, NULL, 1, 0 }, kUPBlock, 1, 48, 48, NULL }, // layout: no sdesc
     { 0x006D9928, { "PhysState", 0x11, NULL, 1, 0 }, kUPBlock, 1, 48, 48, NULL }, // layout: no sdesc
-    { 0x006D98A8, { "PhysType", 0x11, NULL, 1, 0 }, kUPBlock, 1, 12, 1001, NULL }, // layout: no sdesc
     // phtxtprp
     { 0x006DB650, { "CanAttach", 0x0, NULL, 0, 0 }, kUPBool, 1, 0, 0, NULL },
     { 0x006DB620, { "Climbability", 0x0, NULL, 0, 0 }, kUPFloat, 1, 0, 0, NULL },

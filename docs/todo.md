@@ -367,6 +367,43 @@ in the phase sections stay the detailed record.
        contacts; doors (`doorphys`, `StdDoor`); projectiles (arrows);
        ropes and climbing; mantling; swimming, or at least getting out of
        the pool. These cover the Jumping, Mantelling and Rope stations.
+       1. [x] Object models and the player against them: `PHYS_SYSTEM`
+              read (`cPhysModels`, sphere/point/OBB models), the objects
+              in the physics, sphere vs OBB and sphere vs sphere,
+              `P$Collision`, contacts (`ConstrainFromObjects`). Test:
+              the cross room's door (object 61) stops the player at
+              x −34.80; crates stop him.
+              Done 2026-11-28 (host; PowerBook m4_physobj: door −34.71,
+              bookcase front y 150.63, side x −21.47, i.e. 0.06–0.09
+              short of the host at ~30 fps frame steps (polish);
+              m4_3 benches 35/32 ms, shots pixel-identical; m3_rooms
+              unchanged):
+              `PHYS_SYSTEM` through the PhysType property (phprop.cpp,
+              63 models), `CollisionType` (collprop.cpp, collide.cpp),
+              the ref system by cell (phref.cpp), sphere vs OBB, sphere
+              vs sphere, contacts, constraints and bounce for the player
+              (phcore.cpp); `tests/autotest/m4_physobj.txt`: door
+              −34.80, bookcase 10 front y 150.57, side x −21.56.
+              Left: stepping onto low OBBs
+              (`CheckStep` with `RayOBBCollideCheck` 0x0050AAC0); the
+              loose spheres (objects 162, 182, 349) are not pushed
+              (`UpdateObjectContacts`, with 4.3); contact links and
+              `PhysWrite` (saves); PhysAttr/PhysState/PhysControl/
+              PhysDims still stand-ins.
+       2. [ ] Doors: `doorphys` (`P$RotDoor`/`P$TransDoor`, open and
+              closed positions, moving), `StdDoor` and `Lock` from
+              gen.osm, DoorLocker's door 110. Test: the start room's
+              door opens as in the reference. Door 61 is not drawn
+              upright (already before 4.1): from x −31 a wooden box lies
+              flat on the floor in front of its place, likely the
+              rotating door with a wrong facing/closed position.
+       3. [ ] Object motion: gravity and dynamics for objects
+              (projectiles, dropped items), `PhysReporter`,
+              `CollisionStick`.
+       4. [ ] Climbing and mantling (ropes, ladders, ledges): the
+              Jumping, Mantelling and Rope stations.
+       5. [ ] Swimming (the pool's 5 water cells): medium transitions,
+              swim mode, getting out.
 5. [ ] Frob, inventory, weapons, locks. Covers WorldFrob,
        BasicInventory, InventoryUse, ToolFrob, TargetPractice and
        DummySword.
@@ -836,11 +873,8 @@ belongs here.
       module's ops then swap the fields. The 33 relation descriptors
       built on the stack get their real query cases from their modules.
 - [ ] Player physics, rest of m3.5/m3.6 (moved from Phase 3):
-      - objects in the physics: read `PHYS_SYSTEM` (format and the
-        collision rules analysed, findings "Object physics"), sphere vs
-        OBB and sphere vs sphere collisions, object contacts and
-        `ConstrainFromObjects`, `P$Collision`; the cross room's door
-        (object 61) must stop the player at x −34.80;
+      - objects in the physics: critical path step 4.1 (host done,
+        PowerBook open);
       - climbing (ladders and rope arrows, needs objects in the
         physics), mantling and swimming (5 water cells in the training
         mission: medium transitions, swim mode and motions);

@@ -1,7 +1,8 @@
 # m3.5: the player walks through the training mission (physics against
 # the world rep: phcore.cpp, phmod.cpp, phmodsph.cpp, phctrl.cpp,
 # sphrcst.cpp, bspsphr.cpp; plyrmode.cpp speeds, headmove.c keyboard
-# turning). No objects in the physics yet: doors do not stop the player.
+# turning). Since step 4.1 the objects are in the physics: the hall walk
+# ends at the cross room's closed door, x -34.80 (m4_physobj.txt).
 # The same walk in the reference (where after each step):
 #   tools/thiefref.sh hold w 0.5; tools/thiefref.sh where
 # From the start (28.50 6.50, eye 5.60, heading 208.1) the walk climbs a

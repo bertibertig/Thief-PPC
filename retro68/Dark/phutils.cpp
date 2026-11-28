@@ -95,3 +95,33 @@ void PhysRemNormComp(mxs_vector *vec, const mxs_vector *normList, int size)
         }
     }
 }
+
+// Dromed.exe 0x00528840 (PhysSolveLnPtDist): the time in [.., dt] at
+// which a point starting at p1 with velocity v1 comes within r of p2
+// (the earlier crossing); FALSE when its line stays farther away.
+// Port: no movement gives FALSE (1.37 divides by its zero length).
+int PhysSolveLnPtDist(const mxs_vector &p1, const mxs_vector &v1, const mxs_vector &p2, float r, float dt, float *t)
+{
+    mxs_vector move = { v1.x * dt, v1.y * dt, v1.z * dt };
+    mxs_vector d = { p2.x - p1.x, p2.y - p1.y, p2.z - p1.z };
+    float len = sqrtf(Dot(move, move)), proj, dist2;
+
+    if (len == 0.0f)
+        return FALSE;
+    proj = Dot(d, move) / len;
+    dist2 = Dot(d, d) - proj * proj;
+    if (dist2 > r * r)
+        return FALSE;
+    *t = dt * ((proj - sqrtf(r * r - dist2)) / len);
+    return TRUE;
+}
+
+// Dromed.exe 0x005287F0 (PhysSolveLnPtDistVec): the same for a movement
+// over dt.
+int PhysSolveLnPtDistVec(const mxs_vector &p1, const mxs_vector &delta, const mxs_vector &p2, float r, float dt,
+                         float *t)
+{
+    mxs_vector v = { delta.x / dt, delta.y / dt, delta.z / dt };
+
+    return PhysSolveLnPtDist(p1, v, p2, r, dt, t);
+}

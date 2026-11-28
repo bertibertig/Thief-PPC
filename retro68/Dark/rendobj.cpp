@@ -555,43 +555,6 @@ static void ShadeObject(sRendObj *r)
         r->light[k] = r->light[k * 3];
 }
 
-// portal_crosses_bbox: is the portal partly inside the box? The box
-// must straddle the portal's plane and no side of the box may have all of
-// the portal's vertices outside it (conservative, as the original).
-static int PortalCrossesBox(const PortalCell *c, const PortalPolygon *p, int voff, const mxs_vector *mn,
-                            const mxs_vector *mx)
-{
-    const PortalPlane *plane = &c->plane_list[p->planeid];
-    float lo, hi;
-    int code = 63, i;
-
-    lo = (plane->normal.x < 0 ? mx->x : mn->x) * plane->normal.x +
-         (plane->normal.y < 0 ? mx->y : mn->y) * plane->normal.y +
-         (plane->normal.z < 0 ? mx->z : mn->z) * plane->normal.z + plane->plane_constant;
-    hi = (plane->normal.x < 0 ? mn->x : mx->x) * plane->normal.x +
-         (plane->normal.y < 0 ? mn->y : mx->y) * plane->normal.y +
-         (plane->normal.z < 0 ? mn->z : mx->z) * plane->normal.z + plane->plane_constant;
-    if (lo > 0 || hi < 0)
-        return FALSE;
-    for (i = 0; i < p->num_vertices; ++i) {
-        const mxs_vector *v = &c->vpool[c->vertex_list[voff + i]];
-
-        if (v->x > mn->x)
-            code &= ~1;
-        if (v->x < mx->x)
-            code &= ~2;
-        if (v->y > mn->y)
-            code &= ~4;
-        if (v->y < mx->y)
-            code &= ~8;
-        if (v->z > mn->z)
-            code &= ~16;
-        if (v->z < mx->z)
-            code &= ~32;
-    }
-    return code == 0;
-}
-
 // The model's bounding box turned into a world-aligned box
 // (ObjGetWorldBBox).
 static void WorldBox(sRendObj *r, const sTrans *t)
@@ -646,38 +609,19 @@ static void WorldBox(sRendObj *r, const sTrans *t)
     }
 }
 
-// PortalCellsInArea: the cells reachable from the centre's cell through
-// portals that cross the box.
+// PortalCellsInArea (wrfunc.cpp): the cells reachable from the centre's
+// cell through portals that cross the box.
 static void FindCells(sRendObj *r)
 {
     Location loc;
-    int cell, head = 0, i;
+    int cells[MAX_OBJ_CELLS], i;
 
     loc.vec = r->obj->pos;
     loc.cell = -1;
     loc.hint = -1;
-    cell = ComputeCellForLocation(&loc);
-    r->numCells = 0;
-    if (cell < 0)
-        return;
-    r->cells[r->numCells++] = (short)cell;
-    while (head < r->numCells) {
-        PortalCell *c = wr_cell[r->cells[head++]];
-        int first = c->num_polys - c->num_portal_polys, voff = 0;
-
-        for (i = 0; i < first; ++i)
-            voff += c->poly_list[i].num_vertices;
-        for (i = first; i < c->num_polys && r->numCells < MAX_OBJ_CELLS; voff += c->poly_list[i].num_vertices, ++i) {
-            const PortalPolygon *p = &c->poly_list[i];
-            int dest = p->destination, k;
-
-            for (k = 0; k < r->numCells && r->cells[k] != dest; ++k)
-                ;
-            if (k < r->numCells || dest >= wr_num_cells || !PortalCrossesBox(c, p, voff, &r->bmin, &r->bmax))
-                continue;
-            r->cells[r->numCells++] = (short)dest;
-        }
-    }
+    r->numCells = PortalCellsInArea(cells, MAX_OBJ_CELLS, &r->bmin, &r->bmax, &loc);
+    for (i = 0; i < r->numCells; ++i)
+        r->cells[i] = (short)cells[i];
 }
 
 void rendobj_free(void)

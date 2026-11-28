@@ -60,6 +60,11 @@ none of the items below has been ticked by hand yet.
       stream) causes no hitch or crash at the room borders (08bda65);
       the door the DoorLocker locks behind the player stays shut once
       doors exist (12eb0fa).
+- [ ] Closed doors, crates, bookcases and furniture stop the player
+      (the cross room's door from the hall at x −34.80, `where`); he
+      slides along their sides, can stand on them, and walking in open
+      rooms feels as before; no stutter near many objects (noch nicht
+      committet).
 
 ## Renderers
 

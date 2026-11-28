@@ -1,0 +1,40 @@
+# m4 step 4.1: the player against the objects' models (PHYS_SYSTEM of
+# miss1.mis: phprop.cpp, phmods.cpp, phmodobb.cpp, phref.cpp, phcore.cpp
+# sphere vs OBB). The reference (OldDark 1.37) stops the player at the
+# cross room's closed door (object 61: an OBB, face at x -36.0) with the
+# body sphere's radius 1.2 in front of it, at x -34.80.
+#   door from the hall:        -34.80  0.00 (from -30, heading 180)
+#   bookcase (object 10), front: y 150.57 (face y 149.37 + 1.2)
+#   bookcase (object 10), side:  x -21.56 (face x -22.78 + 1.2, 0.01 back)
+# Run with
+#   tools/machw.py autotest tests/autotest/m4_physobj.txt --mission 1
+# or on the host: THIEF_HOST_ARGS="ppc_mission=1"
+#   THIEF_HOST_SCRIPT=tests/autotest/m4_physobj.txt tools/host_run.sh
+timeout 200
+# The first frame of the game mode (the mission loop loads first).
+tick 1
+wait 4000
+# The hall: walk west into the closed door.
+goto -30.00,0.00,5.60,180,0,0
+wait 2000
+where
+hold W 1500
+wait 1000
+where
+shot m4_physobj_door
+# The library: walk south into a bookcase, then west into its side.
+goto -24.54,155.00,5.60,270,0,0
+wait 2000
+where
+hold W 2500
+wait 1000
+where
+shot m4_physobj_bookcase
+goto -20.00,147.60,5.60,180,0,0
+wait 2000
+where
+hold W 1500
+wait 1000
+where
+mark m4_physobj done
+quit

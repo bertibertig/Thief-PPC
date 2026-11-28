@@ -6587,9 +6587,9 @@ address,size,module,category,status,name
 0x004FC820,32,collide.obj,game,todo,struct IObjectSystem * __cdecl object_system(void)
 0x004FC840,480,collide.obj,game,todo,"int __cdecl CollideEventRaw(int, int, int, float, class cPhysClsn *)"
 0x004FCA20,80,collide.obj,game,todo,"int __cdecl CollideEvent(int, int, int, float, class cPhysClsn *)"
-0x004FCA70,80,collide.obj,game,todo,"int __cdecl CollideTest(int, int)"
-0x004FCAC0,64,collprop.obj,game,todo,CollisionTypePropInit
-0x004FCB00,96,collprop.obj,game,todo,ObjGetCollisionType
+0x004FCA70,80,collide.obj,game,reconstructed,"int __cdecl CollideTest(int, int)"
+0x004FCAC0,64,collprop.obj,game,reconstructed,CollisionTypePropInit
+0x004FCB00,96,collprop.obj,game,reconstructed,ObjGetCollisionType
 0x004FCB60,32,collprop.obj,game,todo,ObjSetCollisionType
 0x004FCB80,2304,objmedia.obj,game,todo,ObjMediaTrans
 0x004FD480,96,objmedia.obj,game,reconstructed,protected: struct tHashSetNode__* __thiscall cHashSetBase::Search(struct tHashSetKey__*) const
@@ -6617,15 +6617,15 @@ address,size,module,category,status,name
 0x00500420,144,phclsn.obj,game,todo,public: struct mxs_vector const __thiscall cPhysClsn::GetNormal(int) const
 0x005004B0,1088,phclsn.obj,game,todo,private: void __thiscall cPhysClsn::GenerateClsnPt(void)
 0x005008F0,368,phclsn.obj,game,todo,public: void __thiscall cPhysClsns::Insert(class cPhysClsn *)
-0x00500B60,352,phcontct.obj,game,todo,"void __cdecl CreateObjectContact(int, int, class cPhysModel *, int, int, class cPhysModel *)"
-0x00500CC0,336,phcontct.obj,game,todo,"void __cdecl DestroyObjectContact(int, int, class cPhysModel *, int, int, class cPhysModel *)"
+0x00500B60,352,phcontct.obj,game,partial,"void __cdecl CreateObjectContact(int, int, class cPhysModel *, int, int, class cPhysModel *)"
+0x00500CC0,336,phcontct.obj,game,partial,"void __cdecl DestroyObjectContact(int, int, class cPhysModel *, int, int, class cPhysModel *)"
 0x00500E10,48,phcontct.obj,game,todo,"int __cdecl GetObjectContacts(int, int, class cPhysModel *, class cPhysSubModelInst **)"
 0x00500E40,128,phcontct.obj,game,todo,"void __cdecl DestroyAllObjectContacts(int, int, class cPhysModel *)"
 0x00500EC0,64,phcontct.obj,game,todo,public: __thiscall cFacePoly::cFacePoly(void)
 0x00500F00,288,phcontct.obj,game,todo,public: __thiscall cFacePoly::cFacePoly(class cFacePoly const *)
 0x00501020,144,phcontct.obj,game,todo,public: __thiscall cFacePoly::~cFacePoly(void)
 0x005010B0,704,phcontct.obj,game,todo,"public: __thiscall cFaceContact::cFaceContact(int, int)"
-0x00501370,704,phcontct.obj,game,todo,"public: __thiscall cFaceContact::cFaceContact(class cPhysOBBModel *, int, int)"
+0x00501370,704,phcontct.obj,game,reconstructed,"public: __thiscall cFaceContact::cFaceContact(class cPhysOBBModel *, int, int)"
 0x00501630,480,phcontct.obj,game,todo,"public: __thiscall cFaceContact::cFaceContact(class cPhysSphereModel *, float, int)"
 0x00501810,128,phcontct.obj,game,todo,public: struct mxs_vector __thiscall cEdgeContact::GetNormal(struct mxs_vector const &) const
 0x00501890,272,phcontct.obj,game,todo,public: float __thiscall cEdgeContact::GetDist(struct mxs_vector const &) const
@@ -6678,20 +6678,22 @@ address,size,module,category,status,name
 0x00505040,64,phcontct.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cPhysObjContactLinks *, class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
 0x00505080,512,phcontct.obj,game,todo,"protected: short __thiscall cHashTable<int, class cPhysObjContactLinks *, class cHashTableFunctions<int>>::Grow(int)"
 0x00505420,1952,phcore.obj,game,reconstructed,"void __cdecl ConstrainFromTerrain(class cPhysModel *, int)"
-0x00505BC0,2656,phcore.obj,game,todo,"int __cdecl ConstrainFromObjects(class cPhysModel *, int)"
+0x00505BC0,2656,phcore.obj,game,partial,"int __cdecl ConstrainFromObjects(class cPhysModel *, int)"
 0x00506620,304,phcore.obj,game,todo,int __cdecl PressurePlateCallback(int)
 0x00506750,5136,phcore.obj,game,reconstructed,PhysEmergencyStop
-0x00507BF0,960,phcore.obj,game,todo,"void __cdecl CheckSubModelCollisions(class cPhysModel *, int, class cPhysModel **const, int, float, float)"
-0x00507FB0,2528,phcore.obj,game,todo,"void __cdecl CheckModelObjectCollisions(class cPhysModel *, float, float, int, int)"
+0x00506950,,phcore.obj,game,partial,CheckSphereVsSphere (static)
+0x00507530,,phcore.obj,game,partial,CheckSphereVsOBB (static)
+0x00507BF0,960,phcore.obj,game,partial,"void __cdecl CheckSubModelCollisions(class cPhysModel *, int, class cPhysModel **const, int, float, float)"
+0x00507FB0,2528,phcore.obj,game,partial,"void __cdecl CheckModelObjectCollisions(class cPhysModel *, float, float, int, int)"
 0x00508990,64,phcore.obj,game,todo,public: struct mxs_vector const & __thiscall cPhysModel::GetLocationVec(int) const
 0x005089D0,272,phcore.obj,game,todo,public: struct mxs_vector const & __thiscall cPhysModel::GetVelocity(int) const
 0x00508AE0,272,phcore.obj,game,todo,void __cdecl RemoveObjectCollisions(int)
 0x00508BF0,5024,phcore.obj,game,todo,"int __cdecl UpdateCreaturePhysics(int, struct mxs_vector *)"
 0x00509F90,128,phcore.obj,game,todo,void __cdecl WakeUpContacts(class cPhysModel *)
-0x0050A010,1376,phcore.obj,game,todo,"void __cdecl BounceSpheres(struct sPhysSubModInst const &, class cPhysDynData *, struct sPhysSubModInst const &, class cPhysDynData *, float)"
-0x0050A570,1360,phcore.obj,game,todo,"void __cdecl BounceSphereOBB(class cPhysSphereModel *, int, class cPhysModel *, class cFaceContact *)"
+0x0050A010,1376,phcore.obj,game,partial,"void __cdecl BounceSpheres(struct sPhysSubModInst const &, class cPhysDynData *, struct sPhysSubModInst const &, class cPhysDynData *, float)"
+0x0050A570,1360,phcore.obj,game,partial,"void __cdecl BounceSphereOBB(class cPhysSphereModel *, int, class cPhysModel *, class cFaceContact *)"
 0x0050AAC0,592,phcore.obj,game,todo,"int __cdecl RayOBBCollideCheck(int, struct Location *, struct Location *, struct Location *, int *)"
-0x0050AD10,2464,phcore.obj,game,todo,unsigned int __cdecl DetermineCollisionResult(class cPhysClsn *)
+0x0050AD10,2464,phcore.obj,game,partial,unsigned int __cdecl DetermineCollisionResult(class cPhysClsn *)
 0x0050B6B0,1792,phcore.obj,game,reconstructed,PhysUpdate
 0x0050BDB0,10448,phcore.obj,game,todo,"public: void __thiscall cPhysModel::SetFlagState(unsigned int, int)"
 0x005100F0,48,phcore.obj,game,todo,mx_dot_vec
@@ -6730,7 +6732,7 @@ address,size,module,category,status,name
 0x00514D40,64,phmod.obj,game,todo,public: virtual enum ePhysModelType __thiscall cPhysModel::GetType(int) const
 0x00514D80,0,phmod.obj,game,todo,public: virtual void * __thiscall cPhysModel::`vector deleting dtor'(unsigned int)
 0x00514D80,32,phmod.obj,game,todo,public: virtual void * __thiscall cPhysModel::`scalar deleting dtor'(unsigned int)
-0x00514DA0,3904,phmod.obj,game,todo,"public: __thiscall cPhysModel::cPhysModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x00514DA0,3904,phmod.obj,game,partial,"public: __thiscall cPhysModel::cPhysModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x00515CE0,608,phmod.obj,game,todo,public: virtual __thiscall cPhysModel::~cPhysModel(void)
 0x00515F40,1136,phmod.obj,game,todo,"public: virtual void __thiscall cPhysModel::Write(void (__cdecl *)(void *, unsigned int, unsigned int)) const"
 0x005163B0,192,phmod.obj,game,todo,"public: void __thiscall cPhysModel::SetLocationVec(int, struct mxs_vector const &)"
@@ -6740,7 +6742,7 @@ address,size,module,category,status,name
 0x005165C0,96,phmod.obj,game,todo,"public: void __thiscall cPhysModel::SetRotation(struct _mxs_angvec const &, int)"
 0x00516620,96,phmod.obj,game,todo,public: struct mxs_vector const __thiscall cPhysModel::GetCOG(void) const
 0x00516680,480,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddConstraint(int, struct mxs_vector const &, float)"
-0x00516860,448,phmod.obj,game,todo,"public: void __thiscall cPhysModel::AddConstraint(int, struct mxs_vector const &)"
+0x00516860,448,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddConstraint(int, struct mxs_vector const &)"
 0x00516A20,784,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::AddConstraint(int, int, struct mxs_vector const &)"
 0x00516D30,896,phmod.obj,game,partial,public: void __thiscall cPhysModel::ApplyConstraints(struct mxs_vector *)
 0x005170B0,192,phmod.obj,game,reconstructed,"public: void __thiscall cPhysModel::ApplyConstraints(int, struct mxs_vector *)"
@@ -6822,7 +6824,7 @@ address,size,module,category,status,name
 0x0051A6C0,16,phmodobb.obj,game,todo,public: virtual float __thiscall cPhysOBBModel::GetSize(void) const
 0x0051A6D0,0,phmodobb.obj,game,todo,public: virtual void * __thiscall cPhysOBBModel::`vector deleting dtor'(unsigned int)
 0x0051A6D0,32,phmodobb.obj,game,todo,public: virtual void * __thiscall cPhysOBBModel::`scalar deleting dtor'(unsigned int)
-0x0051A6F0,336,phmodobb.obj,game,todo,"public: __thiscall cPhysOBBModel::cPhysOBBModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x0051A6F0,336,phmodobb.obj,game,reconstructed,"public: __thiscall cPhysOBBModel::cPhysOBBModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0051A840,16,phmodobb.obj,game,todo,public: virtual __thiscall cPhysOBBModel::~cPhysOBBModel(void)
 0x0051A850,96,phmodobb.obj,game,todo,"public: virtual void __thiscall cPhysOBBModel::Write(void (__cdecl *)(void *, unsigned int, unsigned int)) const"
 0x0051A8B0,16,phmodobb.obj,game,todo,"public: virtual int __thiscall cPhysOBBModel::CheckTerrainCollision(int, float, float, class cPhysClsn **)"
@@ -6832,15 +6834,15 @@ address,size,module,category,status,name
 0x0051A9F0,32,phmodobb.obj,game,todo,"public: virtual unsigned int __thiscall cPhysOBBModel::TestLocationVec(int, struct mxs_vector const &) const"
 0x0051AA10,32,phmodobb.obj,game,todo,"public: virtual unsigned int __thiscall cPhysOBBModel::TestRotation(int, struct mxs_vector const &) const"
 0x0051AA30,32,phmodobb.obj,game,todo,public: virtual void __thiscall cPhysOBBModel::UpdateRefs(void)
-0x0051AA50,384,phmodobb.obj,game,todo,"public: void __thiscall cPhysOBBModel::GetNormals(struct mxs_vector *, struct mxs_vector *)"
-0x0051ABD0,448,phmodobb.obj,game,todo,"public: void __thiscall cPhysOBBModel::GetConstants(float *, struct mxs_vector *, float *, struct mxs_vector *)"
+0x0051AA50,384,phmodobb.obj,game,reconstructed,"public: void __thiscall cPhysOBBModel::GetNormals(struct mxs_vector *, struct mxs_vector *)"
+0x0051ABD0,448,phmodobb.obj,game,reconstructed,"public: void __thiscall cPhysOBBModel::GetConstants(float *, struct mxs_vector *, float *, struct mxs_vector *)"
 0x0051AD90,112,phmodobb.obj,game,todo,"public: void __thiscall cPhysOBBModel::GetNormal(int, struct mxs_vector *, int)"
 0x0051AE00,16,phmodobb.obj,game,todo,public: virtual long __thiscall cPhysOBBModel::InternalSize(void) const
-0x0051AE10,1072,phmods.obj,game,todo,"public: void __thiscall cPhysModels::Read(void (__cdecl *)(void *, unsigned int, unsigned int), unsigned long)"
+0x0051AE10,1072,phmods.obj,game,partial,"public: void __thiscall cPhysModels::Read(void (__cdecl *)(void *, unsigned int, unsigned int), unsigned long)"
 0x0051B240,720,phmods.obj,game,todo,"public: void __thiscall cPhysModels::Write(void (__cdecl *)(void *, unsigned int, unsigned int), unsigned long)"
 0x0051B510,528,phmods.obj,game,todo,public: void __thiscall cPhysModels::Remove(class cPhysModel *)
 0x0051B720,128,phmods.obj,game,todo,"private: void __thiscall cPhysModels::DestroyAllInList(class cDList<class cPhysModel, 0> *)"
-0x0051B7A0,64,phmods.obj,game,todo,public: void __thiscall cPhysModels::DestroyAll(void)
+0x0051B7A0,64,phmods.obj,game,partial,public: void __thiscall cPhysModels::DestroyAll(void)
 0x0051B7E0,128,phmods.obj,game,todo,public: void __thiscall cPhysModels::AddToStationary(class cPhysModel *)
 0x0051B860,384,phmods.obj,game,todo,public: void __thiscall cPhysModels::Deactivate(class cPhysModel *)
 0x0051B9E0,368,phmods.obj,game,todo,public: void __thiscall cPhysModels::ActivateToMoving(class cPhysModel *)
@@ -6854,7 +6856,7 @@ address,size,module,category,status,name
 0x0051C520,96,phmodsph.obj,game,todo,public: virtual float __thiscall cPhysSphereModel::GetSize(void) const
 0x0051C580,0,phmodsph.obj,game,todo,public: virtual void * __thiscall cPhysSphereModel::`vector deleting dtor'(unsigned int)
 0x0051C580,32,phmodsph.obj,game,todo,public: virtual void * __thiscall cPhysSphereModel::`scalar deleting dtor'(unsigned int)
-0x0051C5A0,432,phmodsph.obj,game,todo,"public: __thiscall cPhysSphereModel::cPhysSphereModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x0051C5A0,432,phmodsph.obj,game,reconstructed,"public: __thiscall cPhysSphereModel::cPhysSphereModel(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x0051C750,96,phmodsph.obj,game,todo,public: virtual __thiscall cPhysSphereModel::~cPhysSphereModel(void)
 0x0051C7B0,80,phmodsph.obj,game,todo,"public: virtual void __thiscall cPhysSphereModel::Write(void (__cdecl *)(void *, unsigned int, unsigned int)) const"
 0x0051C800,4272,phmodsph.obj,game,partial,"public: virtual int __thiscall cPhysSphereModel::CheckTerrainCollision(int, float, float, class cPhysClsn **)"
@@ -6882,7 +6884,7 @@ address,size,module,category,status,name
 0x0051EB10,32,phmodutl.obj,game,todo,"float __cdecl GetSphereHatVsBSPNormal(class cPhysModel *, int, class cPhysModel *, int, struct mxs_vector &)"
 0x0051EB30,80,phmodutl.obj,game,todo,"float __cdecl GetSphereHatVsOBBNormal(class cPhysModel *, int, class cPhysModel *, int, struct mxs_vector &)"
 0x0051EB80,144,phmodutl.obj,game,todo,"float __cdecl GetSphereHatVsSphereHatNormal(class cPhysModel *, int, class cPhysModel *, int, struct mxs_vector &)"
-0x0051EC10,80,phmodutl.obj,game,todo,PhysGetObjsNorm
+0x0051EC10,80,phmodutl.obj,game,partial,PhysGetObjsNorm
 0x0051ECB0,288,phmsg.obj,game,todo,PhysMessageFellAsleep
 0x0051EDD0,288,phmsg.obj,game,todo,PhysMessageWokeUp
 0x0051EEF0,272,phmsg.obj,game,todo,PhysMessageMadePhysical
@@ -6954,11 +6956,13 @@ address,size,module,category,status,name
 0x00521700,16,phoprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cPhysPPlateProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00521710,16,phoprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IPhysPPlateProperty, &struct _GUID const IID_IPhysPPlateProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x00521720,16,phoprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cPhysAICollideProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x00521730,160,phprop.obj,game,todo,"public: virtual long __stdcall cPhysTypeOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x00521730,160,phprop.obj,game,reconstructed,"public: virtual long __stdcall cPhysTypeOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
 0x005217D0,176,phprop.obj,game,todo,"public: virtual long __stdcall cPhysAttrOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
 0x00521880,304,phprop.obj,game,todo,"public: virtual long __stdcall cPhysControlOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x005219B0,496,phprop.obj,game,todo,InitPhysicsProperties
-0x00521BA0,320,phprop.obj,game,todo,"public: virtual void __stdcall cPhysTypeProperty::Notify(unsigned long, void *)"
+0x005219B0,496,phprop.obj,game,partial,InitPhysicsProperties
+0x00521BA0,320,phprop.obj,game,partial,"public: virtual void __stdcall cPhysTypeProperty::Notify(unsigned long, void *)"
+0x00521C60,,phprop.obj,game,reconstructed,PhysRead reader over the tag file (static)
+0x00521C80,,phprop.obj,game,reconstructed,PHYS_SYSTEM block open (static)
 0x00521CE0,16,phprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cPhysTypeProperty::DescribeType(void) const
 0x00521CF0,0,phprop.obj,game,todo,public: virtual void * __thiscall cPhysTypeProperty::`vector deleting dtor'(unsigned int)
 0x00521CF0,240,phprop.obj,game,todo,public: virtual void * __thiscall cPhysTypeProperty::`scalar deleting dtor'(unsigned int)
@@ -6992,7 +6996,7 @@ address,size,module,category,status,name
 0x00523750,272,phprop.obj,game,todo,"public: __thiscall cSpecificProperty<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty, class cPhysTypeProp *, class cListPropertyStore<class cPhysTypeOps>>::cSpecificProperty<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty, class cPhysTypeProp *, class cListPropertyStore<class cPhysTypeOps>>(struct sPropertyDesc const *)"
 0x00523860,32,phprop.obj,game,todo,public: __thiscall cPhysTypeOps::cPhysTypeOps(void)
 0x00523880,80,phprop.obj,game,todo,public: virtual struct sDatum __stdcall cClassDataOps<class cPhysTypeProp>::New(void)
-0x005238D0,16,phprop.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty>::DescribeType(void) const"
+0x005238D0,16,phprop.obj,game,reconstructed,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty>::DescribeType(void) const"
 0x005238E0,128,phprop.obj,game,todo,"public: virtual long __stdcall cProperty<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty>::QueryInterface(struct _GUID const &, void **)"
 0x00523960,96,phprop.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IPhysTypeProperty, &struct _GUID const IID_IPhysTypeProperty, 0>::QueryInterface(struct _GUID const &, void **)"
 0x005239C0,16,phprop.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cListPropertyStore<class cPhysTypeOps>::Describe(void) const
@@ -7131,9 +7135,9 @@ address,size,module,category,status,name
 0x005270D0,32,phref.obj,game,todo,PhysUpdateRefs
 0x005270F0,112,phref.obj,game,todo,PhysUpdateRefsObj
 0x00527160,64,phref.obj,game,todo,PhysRefSystemInit
-0x005271A0,112,phref.obj,game,todo,PhysRefSystemClear
+0x005271A0,112,phref.obj,game,reconstructed,PhysRefSystemClear
 0x00527210,160,phref.obj,game,todo,PhysRefSystemResize
-0x005272B0,80,phref.obj,game,todo,PhysRefSystemRebuild
+0x005272B0,80,phref.obj,game,partial,PhysRefSystemRebuild
 0x00527300,64,phref.obj,game,todo,PhysRefSystemTerm
 0x00527360,144,phreport.obj,game,todo,"void __cdecl PhysReportObjCallback(int, int, void *, char *, enum eReportPhase)"
 0x005273F0,32,phreport.obj,game,todo,InitPhysReports
@@ -7168,8 +7172,8 @@ address,size,module,category,status,name
 0x00528660,112,phutils.obj,game,reconstructed,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &)"
 0x005286D0,176,phutils.obj,game,reconstructed,"void __cdecl PhysRemNormComp(struct mxs_vector *, struct mxs_vector const &, struct mxs_vector const &)"
 0x00528780,112,phutils.obj,game,todo,"void __cdecl PhysConstrain(struct mxs_vector *, struct tConstraint const *, int)"
-0x005287F0,80,phutils.obj,game,todo,"int __cdecl PhysSolveLnPtDistVec(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
-0x00528840,256,phutils.obj,game,todo,"int __cdecl PhysSolveLnPtDist(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
+0x005287F0,80,phutils.obj,game,reconstructed,"int __cdecl PhysSolveLnPtDistVec(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
+0x00528840,256,phutils.obj,game,reconstructed,"int __cdecl PhysSolveLnPtDist(struct mxs_vector const *, struct mxs_vector const *, struct mxs_vector const *, float, float, float *)"
 0x00528940,96,physapi.obj,game,todo,void __cdecl LocationControlOBBs(void)
 0x005289A0,304,physapi.obj,game,todo,void __cdecl InitOBBDimsObj(int)
 0x00528AD0,96,physapi.obj,game,todo,void __cdecl InitOBBDims(int)
@@ -7190,9 +7194,9 @@ address,size,module,category,status,name
 0x005294A0,848,physapi.obj,game,todo,PhysInit
 0x005297F0,432,physapi.obj,game,todo,PhysTerm
 0x005299A0,544,physapi.obj,game,todo,PhysPostLoad
-0x00529BC0,144,physapi.obj,game,todo,PhysRead
+0x00529BC0,144,physapi.obj,game,partial,PhysRead
 0x00529C50,80,physapi.obj,game,todo,PhysWrite
-0x00529CA0,256,physapi.obj,game,todo,PhysUpdateProperties
+0x00529CA0,256,physapi.obj,game,partial,PhysUpdateProperties
 0x00529DA0,528,physapi.obj,game,todo,PhysSetModLocation
 0x00529FB0,176,physapi.obj,game,todo,PhysSetSubModLocation
 0x0052A060,256,physapi.obj,game,todo,PhysSetSubModRelLocation
@@ -7235,7 +7239,7 @@ address,size,module,category,status,name
 0x0052BD40,192,physapi.obj,game,todo,PhysGetObjMediaState
 0x0052BE00,416,physapi.obj,game,todo,PhysObjInWater
 0x0052BFA0,256,physapi.obj,game,todo,PhysObjGetFlow
-0x0052C0A0,1424,physapi.obj,game,todo,PhysGetAABBox
+0x0052C0A0,1424,physapi.obj,game,reconstructed,PhysGetAABBox
 0x0052C630,112,physapi.obj,game,todo,PhysSetGravity
 0x0052C6A0,112,physapi.obj,game,todo,PhysGetGravity
 0x0052C710,112,physapi.obj,game,todo,PhysSetMass
@@ -7267,6 +7271,8 @@ address,size,module,category,status,name
 0x0052F5E0,368,physcast.obj,game,todo,"void __cdecl GatherPhysObjsFromList(class cPhysModel **, int *, struct Location &, struct Location &, int)"
 0x0052F750,32,physcast.obj,game,todo,PhysRaycastSetObjlist
 0x0052F770,32,physcast.obj,game,todo,PhysRaycastClearObjlist
+0x0052F7C0,,physloop.obj,game,partial,PhysReceiveMessage (static; loop client)
+0x0052F900,,physloop.obj,game,partial,physics database message (static)
 0x0052F9C0,224,phystest.obj,game,todo,PhysicsTestRaycast
 0x0052FAA0,304,phystest.obj,game,todo,PhysicsLaunchSphere
 0x0052FBD0,112,phystest.obj,game,todo,PhysicsLaunchOBB
@@ -7884,8 +7890,8 @@ address,size,module,category,status,name
 0x00544F80,80,wrfunc.obj,game,reconstructed,PortalTestInCell
 0x00544FD0,192,wrfunc.obj,game,todo,PortalMovePointInsideCell
 0x00545090,800,wrfunc.obj,game,todo,PortalComputeBoundingSphere
-0x005453B0,448,wrfunc.obj,game,partial,portal_crosses_bbox
-0x00545570,480,wrfunc.obj,game,partial,PortalCellsInArea
+0x005453B0,448,wrfunc.obj,game,reconstructed,portal_crosses_bbox
+0x00545570,480,wrfunc.obj,game,reconstructed,PortalCellsInArea
 0x00545750,256,wrfunc.obj,game,todo,PortalBlockVision
 0x00545850,64,wrfunc.obj,game,todo,PortalBlockVisionFromLocation
 0x00545890,32,wrfunc.obj,game,todo,PortalUnblockVision

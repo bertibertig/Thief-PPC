@@ -1,12 +1,17 @@
-// Thief PPC: the physics model (src\physics phmod.h, phmodsph.h, phdyn.h,
-// phctrl.h, phcontct.h, phclsn.h, physapi.h), the part the player needs:
-// one sphere model with the player's five submodels, its dynamics,
-// velocity controls, terrain contacts and constraints, and the terrain
-// collisions of a frame. Objects and creatures have no physics yet
-// (docs/todo.md); the classes of the original are plain structs here.
+// Thief PPC: the physics model (src\physics phmod.h, phmodsph.h, phmodobb.h,
+// phmods.h, phdyn.h, phctrl.h, phcontct.h, phclsn.h, phref.h, physapi.h),
+// the part the player needs: one sphere model with the player's five
+// submodels, its dynamics, velocity controls, terrain and object contacts
+// and constraints, and the collisions of a frame; and the other objects'
+// models as the mission's PHYS_SYSTEM block saved them (sPhysObjModel),
+// which the player collides with. The objects stay where they were
+// saved: their dynamics and controls are critical path step 4.3, doors
+// step 4.2 (docs/todo.md). The classes of the original are plain structs
+// here.
 #ifndef PHMOD_H
 #define PHMOD_H
 
+#include "objpos.h"
 #include "wrdb.h"
 
 // physapi.h: the player's submodels in the original's order.
@@ -26,6 +31,7 @@
 #define DEFAULT_SPRING_DAMPING 0.02f
 
 #define PHYS_MAX_SUBMODELS 5
+#define PHYS_MAX_OBJ_SUBMODELS 8   // ropes: eight points; OBBs: six faces
 #define PHYS_MAX_CONTACTS 8
 #define PHYS_MAX_EDGES 32
 #define PHYS_MAX_CONSTRAINTS 32
@@ -38,10 +44,67 @@ extern const mxs_vector kGravityDir;
 #define kBreakTerrainContactVel 5.0f
 #define kTerrainBounce 0.1f
 #define kMaxFrameCollisions 32
+#define kBreakObjectContactVel 5.0f
+#define kBreakAllObjectContactVel 1000.0f
+#define kBreakObjectContactDist 0.2f
+#define kSphereVsOBBEpsilon 0.001f
 
+// The submodel types as the files save them.
 enum ePhysModelType {
-    kPMT_Sphere,
-    kPMT_Point
+    kPMT_Sphere = 0,
+    kPMT_BSP = 1,
+    kPMT_Point = 2,
+    kPMT_OBB = 3,
+    kPMT_SphereHat = 4
+};
+
+// cPhysModel's flags (kPMF_*).
+#define kPMF_NonMoveable 0x200
+#define kPMF_Player 0x800
+#define kPMF_Creature 0x1000
+#define kPMF_Rope 0x4000
+#define kPMF_PressurePlate 0x8000
+#define kPMF_FacesVel 0x40000
+#define kPMF_MovingTerrain 0x100000
+#define kPMF_Door 0x200000
+#define kPMF_AICollides 0x400000
+
+// cPhysCtrlData's type (kPCT_*).
+#define kPCT_VelControl 1
+#define kPCT_RotVelControl 2
+#define kPCT_LocControl 4
+#define kPCT_RotControl 8
+
+// A model other than the player's (cPhysModel with cPhysSphereModel or
+// cPhysOBBModel), as PHYS_SYSTEM saved it (re/formats/physsys.md): the
+// fields the player's collisions use. An OBB's six submodels are its
+// faces (+x +y +z, -x -y -z of its facing); the others' are spheres
+// (radius > 0) or points.
+struct sPhysObjModel {
+    ObjID obj;
+    ulong flags;               // kPMF_*
+    int numSubModels;
+    ePhysModelType type[PHYS_MAX_OBJ_SUBMODELS];
+    float radius[PHYS_MAX_OBJ_SUBMODELS];       // spheres and points
+    mxs_vector subLoc[PHYS_MAX_OBJ_SUBMODELS];  // the submodels' locations
+    Position pos;              // the model's location and facing
+    mxs_vector obbOffset;      // OBB: the box's centre from the location
+    mxs_vector edgeLen;        // OBB: the box's size along its axes
+    int edgeTrigger;           // OBB: only reports entering and leaving
+    int climbableSides;        // OBB: bit per face
+    mxs_vector velocity;       // its cPhysDynData
+    float mass, elasticity;
+    ulong ctrlType;            // its cPhysCtrlData's kPCT_* bits
+    int active;                // on the moving or stationary list
+    // Port: the broad phase's mark (phcore.cpp CheckModelObjectCollisions),
+    // the box the ref system filed it by and an OBB's faces (normals and
+    // plane constants), kept while the model does not move (phref.cpp
+    // PhysRefSystemRebuild).
+    ulong seen;
+    mxs_vector bmin, bmax;
+    int obbCached;
+    mxs_vector obbNormals[6];
+    float obbConstants[6];
 };
 
 // cFacePoly: a polygon's plane and the planes through its edges (normals
@@ -66,6 +129,13 @@ struct sPhysVertexContact {
     mxs_vector point;
 };
 
+// cPhysSubModelInst of an object contact (phcontct.cpp): a submodel of
+// another model (an OBB's: the face).
+struct sPhysObjContact {
+    sPhysObjModel *model;
+    int subModId;
+};
+
 // A location with the end and target of the frame's movement
 // (cPhysPosition: m_position, m_targetposition, m_endposition).
 struct sPhysPos {
@@ -85,6 +155,8 @@ struct sPhysSubModel {
     sPhysFaceContact face[PHYS_MAX_CONTACTS];
     sPhysEdgeContact edge[PHYS_MAX_CONTACTS];
     sPhysVertexContact vertex[PHYS_MAX_CONTACTS];
+    int numObj;
+    sPhysObjContact obj[PHYS_MAX_CONTACTS];
     int numConstraints;
     mxs_vector constraints[PHYS_MAX_CONSTRAINTS];
 };
@@ -114,12 +186,20 @@ struct sPhysModel {
 };
 
 enum ePhysClsnType {
-    kPC_TerrainFace,
-    kPC_TerrainEdge,
-    kPC_TerrainVertex
+    kPC_StationaryObject = 0x01,
+    kPC_MoveableObject = 0x02,
+    kPC_OBBObject = 0x04,
+    kPC_SphereHatObject = 0x08,
+    kPC_Object = 0x0F,
+    kPC_TerrainFace = 0x10,
+    kPC_TerrainEdge = 0x20,
+    kPC_TerrainVertex = 0x40,
+    kPC_Terrain = 0x70
 };
 
-// cPhysClsn of a terrain collision.
+// cPhysClsn: the player's submodel against the terrain or an object's
+// submodel (model2, subModId2: an OBB's face, -(face + 1) when the
+// submodel leaves an edge trigger).
 struct sPhysClsn {
     ePhysClsnType type;
     float t0, dt;              // happens at t0 + dt in the frame
@@ -129,6 +209,9 @@ struct sPhysClsn {
     short cell, poly;          // the polygon (faces; edges and vertices: one of theirs)
     mxs_vector edgeStart, edgeEnd, vertex;
     mxs_vector normal;
+    sPhysObjModel *model2;
+    int subModId2;
+    mxs_vector loc2;           // model2's location then
 };
 
 // The player's model, NULL before PhysCreateDefaultPlayer.
@@ -138,9 +221,19 @@ extern sPhysModel *g_pPlayerModel;
 void PhysRemNormComp(mxs_vector *vec, const mxs_vector *normList, int size);
 void PhysRemNormComp(mxs_vector *vec, const mxs_vector &norm);
 void PhysRemNormComp(mxs_vector *vec, const mxs_vector &norm1, const mxs_vector &norm2);
+int PhysSolveLnPtDist(const mxs_vector &p1, const mxs_vector &v1, const mxs_vector &p2, float r, float dt, float *t);
+int PhysSolveLnPtDistVec(const mxs_vector &p1, const mxs_vector &delta, const mxs_vector &p2, float r, float dt,
+                         float *t);
 
 // phcontct.cpp
 void PhysMakeFaceContact(sPhysFaceContact *contact, int cell, int poly);
+// cFaceContact(cPhysOBBModel *, int side): the face's plane as
+// normal·p + d = 0 and its four edge planes.
+void PhysMakeOBBFaceContact(sPhysFaceContact *contact, const sPhysObjModel *model, int side);
+void PhysCreateObjectContact(sPhysModel *model, int subModId, sPhysObjModel *model2, int subModId2);
+void PhysDestroyObjectContact(sPhysModel *model, int subModId, int index);
+void PhysDestroyAllObjectContacts(sPhysModel *model, int subModId);
+int PhysInObjectContact(const sPhysModel *model);
 mxs_vector PhysEdgeNormal(const sPhysEdgeContact *edge, const mxs_vector &pt);
 float PhysEdgeDist(const sPhysEdgeContact *edge, const mxs_vector &pt);
 mxs_vector PhysVertexNormal(const sPhysVertexContact *vertex, const mxs_vector &pt);
@@ -149,6 +242,7 @@ mxs_vector PhysVertexNormal(const sPhysVertexContact *vertex, const mxs_vector &
 void PhysSetLocation(Location *loc, const mxs_vector &vec);
 void PhysClearConstraints(sPhysModel *model);
 void PhysAddConstraint(sPhysModel *model, int subModId, const mxs_vector &norm);
+void PhysAddConstraint(sPhysModel *model, const mxs_vector &norm);
 void PhysApplyConstraints(sPhysModel *model, mxs_vector *vec);
 void PhysApplyConstraints(sPhysModel *model, int subModId, mxs_vector *vec);
 void PhysUpdateModel(sPhysModel *model, float dt);
@@ -159,9 +253,63 @@ void PhysDestroyFaceContact(sPhysModel *model, int subModId, int index);
 void PhysDestroyAllTerrainContacts(sPhysModel *model, int subModId);
 int PhysInTerrainContact(const sPhysModel *model);
 
+// phmod.cpp: cPhysModel(PhysReadWrite) into a model; FALSE when the
+// read went wrong (a bad submodel count).
+typedef void (*PhysReadFunc)(void *buffer, unsigned size, unsigned count);
+extern int g_PhysVersion;
+int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read);
+
 // phmodsph.cpp
+void PhysReadSphereModel(sPhysObjModel *model, PhysReadFunc read);
 int PhysCheckTerrainCollision(sPhysModel *model, int subModId, float t0, float dt, sPhysClsn *clsn);
 float PhysTerrainDistance(const sPhysModel *model, int subModId, const sPhysFaceContact *face);
+
+// phmodobb.cpp (cPhysOBBModel)
+void PhysReadOBBModel(sPhysObjModel *model, PhysReadFunc read);
+void PhysOBBGetNormals(const sPhysObjModel *model, mxs_vector normals[6]);
+void PhysOBBGetConstants(const sPhysObjModel *model, const mxs_vector normals[6], float constants[6]);
+void PhysOBBGetNormal(const sPhysObjModel *model, int side, mxs_vector *normal);
+void PhysAngToMat(const mxs_angvec *ang, mxs_vector m[3]);
+// Port: the faces kept (obbCached) until the model moves.
+void PhysOBBCacheFaces(sPhysObjModel *model);
+
+// phmods.cpp (cPhysModels): the objects' models.
+extern sPhysObjModel *g_aPhysObjModels;
+extern int g_nPhysObjModels;
+void PhysModelsRead(PhysReadFunc read);
+void PhysModelsDestroyAll(void);
+sPhysObjModel *PhysModelsGet(ObjID obj);
+
+// phref.cpp: the objects' models by cell (the physics' ref system).
+void PhysRefSystemClear(void);
+void PhysRefSystemRebuild(void);
+// The objects' models with refs in the cell: *list, count returned.
+int PhysRefsInCell(int cell, sPhysObjModel *const **list);
+// The cells a box reaches from the seed's cell (PortalCellsInArea).
+int PhysRefCellsOfBox(const mxs_vector &bmin, const mxs_vector &bmax, Location *seed, int *cells, int max);
+
+// phmodutl.cpp
+float PhysGetObjsNorm(const sPhysModel *model, int subModId, const sPhysObjModel *model2, int subModId2,
+                      mxs_vector *normal);
+
+// collprop.cpp, collide.cpp (P$CollisionType)
+#define COLLISION_NONE 0
+#define COLLISION_BOUNCE 0x01
+#define COLLISION_KILL 0x02
+#define COLLISION_SLAY 0x04
+#define COLLISION_NO_SOUND 0x08
+#define COLLISION_NORESULT 0x10
+#define COLLISION_FULL_SOUND 0x20
+#define CF_US_SHF 0
+#define CF_THEM_SHF 16
+void CollisionTypePropInit(void);
+void CollisionTypePropTerm(void);
+int ObjGetCollisionType(ObjID obj, int *type);
+int CollideTest(ObjID obj1, ObjID obj2);
+
+// phprop.cpp
+void InitPhysicsProperties(void);
+void TermPhysicsProperties(void);
 
 // phctrl.cpp
 void PhysCtrlSetVelocity(sPhysModel *model, int axis, float speed, float rate);
@@ -173,6 +321,10 @@ void PhysUpdate(long dtMsec);
 void PhysEmergencyStop(sPhysModel *model, int subModId);
 
 // physapi.cpp
+void PhysRead(PhysReadFunc read);
+void PhysUpdateProperties(void);
+void PhysGetAABBox(const sPhysObjModel *model, mxs_vector *bmin, mxs_vector *bmax);
+void PhysGetPlayerAABBox(const sPhysModel *model, mxs_vector *bmin, mxs_vector *bmax);
 void PhysCreateDefaultPlayer(const mxs_vector &pos, float heading);
 void PhysDestroyPlayer(void);
 int PhysGetFriction(sPhysModel *model, float *friction);

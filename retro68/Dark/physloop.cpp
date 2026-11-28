@@ -3,12 +3,16 @@
 // player's motions and the physics each frame; "Physics Base Client" in
 // the base mode takes the same messages (one receive function for both).
 //
-// Not reconstructed yet: the particles, the moving terrain, the
-// application init (ParticlesInit, PhysInit, PhysRefSystemInit,
-// InitPlayerMotion, the physics commands) and term, and the database
-// message (0x0052F900: the models deregistered and the contact links
-// cleared on a reset, the PHYS_SYSTEM block on a load). The port's
-// physics (phcore.cpp) has only the player's model.
+// The application init makes the physics' properties (PhysInit's
+// InitPhysicsProperties, and CollisionTypePropInit); the database
+// message drops the objects' models on a reset and files them by cell
+// after a load (the PHYS_SYSTEM block itself is read by the PhysType
+// property's load notification, phprop.cpp).
+//
+// Not reconstructed yet: the particles, the moving terrain, the rest of
+// PhysInit (the other physics properties, reports, subscriptions,
+// InitPlayerMotion, the physics commands), the contact links and the
+// models' activation after a load.
 
 #include "loopids.h"
 
@@ -44,6 +48,23 @@ static void PhysListenToSim(void)
     SafeRelease(simMan);
 }
 
+// Dromed.exe 0x0052F900 (the part for the objects' models): a reset
+// deregisters all models (PhysDeregisterAllModels, the ref system
+// cleared with them); after a load of concrete objects the properties'
+// flags and the ref system are brought up to date (PhysUpdateProperties).
+static void PhysDatabaseMsg(const sDatabaseMsg *msg)
+{
+    switch (DB_MSG(msg->msg)) {
+    case kDatabaseReset:
+        PhysModelsDestroyAll();
+        break;
+    case kDatabasePostLoad:
+        if (msg->msg & kObjPartConcrete)
+            PhysUpdateProperties();
+        break;
+    }
+}
+
 // Dromed.exe 0x0052F7C0
 static eLoopMessageResult PhysReceiveMessage(void *context, eLoopMessage message, tLoopMessageData data)
 {
@@ -61,8 +82,21 @@ static eLoopMessageResult PhysReceiveMessage(void *context, eLoopMessage message
     case kMsgEnd:
         delete (tLoopClientData *)context;
         break;
+    case kMsgDatabase:
+        PhysDatabaseMsg((const sDatabaseMsg *)data);
+        break;
     case kMsgAppInit:
+        // PhysInit (0x005294A0): InitPhysicsProperties. Port: the
+        // collision type's property with it (CollisionTypePropInit's
+        // caller is not located).
+        InitPhysicsProperties();
+        CollisionTypePropInit();
         PhysListenToSim();
+        break;
+    case kMsgAppTerm:
+        PhysModelsDestroyAll();
+        CollisionTypePropTerm();
+        TermPhysicsProperties();
         break;
     }
     return kLoopDispatchContinue;

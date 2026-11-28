@@ -1,12 +1,39 @@
 // Thief PPC: src\physics\phmodsph.cpp (Dromed.exe module phmodsph.obj),
 // the sphere model's terrain tests: a submodel's move of the frame, cast
 // against the world rep (spheres through the spherecaster, points as
-// rays), becomes a collision at the earliest contact.
+// rays), becomes a collision at the earliest contact; and the sphere
+// model's part of a PHYS_SYSTEM record.
 
 #include "phmod.h"
 #include "sphrcst.h"
 
 #include <math.h>
+#include <string.h>
+
+#include "thief_platform.h"
+
+// Dromed.exe 0x0051C5A0 (cPhysSphereModel::cPhysSphereModel(PhysReadWrite),
+// after cPhysModel's part): a radius per submodel. Two submodels with the
+// second's radius -1 are a sphere hat; otherwise a radius below 0.0001
+// makes a point.
+void PhysReadSphereModel(sPhysObjModel *model, PhysReadFunc read)
+{
+    uchar b[4 * PHYS_MAX_OBJ_SUBMODELS];
+    int i;
+
+    read(b, 4, (unsigned)model->numSubModels);
+    for (i = 0; i < model->numSubModels; ++i) {
+        uint u = ThiefReadLE32(b + 4 * i);
+
+        memcpy(&model->radius[i], &u, 4);
+    }
+    if (model->numSubModels == 2 && model->radius[1] == -1.0f) {
+        model->type[0] = model->type[1] = kPMT_SphereHat;
+        return;
+    }
+    for (i = 0; i < model->numSubModels; ++i)
+        model->type[i] = model->radius[i] < 0.0001f ? kPMT_Point : kPMT_Sphere;
+}
 
 static inline float Dot(const mxs_vector &a, const mxs_vector &b)
 {
