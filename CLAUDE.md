@@ -4,6 +4,8 @@
 
 Status, findings, plan and open work: `docs/` (plan.md, findings.md,
 todo.md). Keep todo.md current when finishing or discovering work.
+Playtest checklist: `docs/playtest.md`; add an item (with commit hash)
+with every feature, fix, new area or changed control.
 
 Sister projects: Siedler4-PPC (`../Siedler4-PPC`, the template: platform
 layer, RAVE device, autotest, profiler, Proton reference, hardware deploy),
