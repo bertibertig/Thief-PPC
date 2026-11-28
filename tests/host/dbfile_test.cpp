@@ -1,7 +1,8 @@
 // Thief PPC host test: the database load (Dark/dbfile.cpp), file variables
 // (filevar.cpp), the quest database (quest.cpp, quesloop.cpp), quest
 // variable properties (questprp.cpp) and the difficulty preparation
-// (drkdiff.cpp), against the behaviour read from Dromed.exe 1.37. The
+// (drkdiff.cpp), against the behaviour read from Dromed.exe 1.37 (the
+// script messages go to a logging stand-in of the script manager). The
 // database messages go through the real loop manager and DispatchMsg to
 // a base mode with the file variable client, the quest client and a
 // stand-in for the object system's client (which forwards them to
@@ -13,6 +14,7 @@
 //   g++ -m32 -g -std=gnu++98 -iquote retro68/Dark -iquote retro68/Tech/comtools \
 //       -iquote retro68/Tech/cpptools -iquote retro68/Tech/lg -iquote retro68/Tech/appcore \
 //       -iquote retro68/Tech/config -iquote retro68/Tech/tagfile -iquote retro68/Tech/darkloop \
+//       -iquote retro68/Tech/script \
 //       -iquote retro68/Platform -idirafter retro68/Platform/win32-include tests/host/dbfile_test.cpp \
 //       $O/Dark_objsys.cpp.o $O/Dark_objquery.cpp.o $O/Dark_objremap.cpp.o \
 //       $O/Dark_propguid.cpp.o $O/Dark_dataops.cpp.o $O/Dark_nameprop.cpp.o \
@@ -21,8 +23,9 @@
 //       $O/Dark_propstor.cpp.o $O/Dark_strprop.cpp.o $O/Dark_link*.o $O/Dark_lnk*.o \
 //       $O/Dark_querynul.cpp.o $O/Dark_rel*.o $O/Dark_trai*.o $O/Dark_trcache.cpp.o \
 //       $O/Dark_donorq.cpp.o $O/Dark_dbfile.cpp.o $O/Dark_filevar.cpp.o $O/Dark_quest*.o \
-//       $O/Dark_quesloop.cpp.o $O/Dark_drkdiff.cpp.o $O/Dark_dispatch.cpp.o $O/Dark_cfgtool.c.o $O/Tech_timer_tmwin32.c.o \
+//       $O/Dark_quesloop.cpp.o $O/Dark_quesscpt.cpp.o $O/Dark_drkdiff.cpp.o $O/Dark_dispatch.cpp.o $O/Dark_cfgtool.c.o $O/Tech_timer_tmwin32.c.o \
 //       $O/Tech_darkloop_*.o $O/Tech_comtools_*.o $O/Tech_cpptools_*.o \
+//       $O/Tech_script_multparm.cpp.o $O/Tech_script_persist.cpp.o $O/Tech_script_scrptmsg.cpp.o \
 //       $O/Tech_lg_appagg.cpp.o $O/Tech_lg_hashfns.cpp.o $O/Tech_lg_lglog.cpp.o \
 //       $O/Tech_lg_datapath.cpp.o $O/Tech_appcore_appcore.cpp.o $O/Tech_config_*.o \
 //       $O/Tech_tagfile_*.o $O/Tech_dstruct_hash.c.o $O/Platform_msvc_qsort.c.o \
@@ -39,10 +42,12 @@
 #include <string>
 #include <vector>
 
+#include "aggmemb.h"
 #include "appagg.h"
 #include "appcore.h"
 #include "config.h"
 #include "dbfile.h"
+#include "diffscrm.h"
 #include "dispatch.h"
 #include "drkdiff.h"
 #include "filevar.h"
@@ -58,13 +63,16 @@
 #include "quesloop.h"
 #include "questapi.h"
 #include "questprp.h"
+#include "quesscpt.h"
 #include "relation.h"
+#include "scrptapi.h"
 #include "tagfile.h"
 #include "thief_platform.h"
 #include "traitman.h"
 #include "trcache.h"
 #include "UnportedSim.h"
 #include "app_stubs.h"
+#include "script_stubs.h"
 
 HRESULT PropertyManagerCreate();
 
@@ -75,8 +83,12 @@ extern "C" DWORD timeGetTime(void)
 extern "C" void ThiefLog(const char *, ...) {}
 extern "C" void ThiefLogAlways(const char *, ...) {}
 // The host tests have no sim manager (dbfile.cpp asks the aggregate for
-// it) and no command scripts (cfgtool.c's run_config_script).
+// it), no campaign (filevar.cpp, quesloop.cpp), no script library (the
+// script manager below is the test's) and no command scripts (cfgtool.c's
+// run_config_script).
 DEFINE_LG_GUID(IID_ISimManager, 0x319);
+DEFINE_LG_GUID(IID_ICampaign, 0x1E5);
+DEFINE_LG_GUID(IID_IScriptMan, 0xCF);
 extern "C" void CommandRunScript(const char *) {}
 
 static int s_nFailures;
@@ -129,15 +141,26 @@ int ObjNetworkCategory(ObjID)
     return kObjNetworkNone;
 }
 
+// The script manager logs the messages sent into the test's log
+// (TurnOn/TurnOff, Difficulty and QuestChange).
+class cLogScriptMan : public cTestScriptMan {
+public:
+    virtual HRESULT SendMessage(sScrMsg *msg, sMultiParm *)
+    {
+        if (strcmp(msg->message, "Difficulty") == 0)
+            Log("Difficulty%d:%d", ((sDiffScrMsg *)msg)->difficulty, msg->to);
+        else if (strcmp(msg->message, "QuestChange") == 0)
+            Log("%s@%d:%d>%d", ((sQuestMsg *)msg)->m_pName, msg->to, ((sQuestMsg *)msg)->m_oldValue,
+                ((sQuestMsg *)msg)->m_newValue);
+        else
+            Log("%s:%d", msg->message, msg->to);
+        return S_OK;
+    }
+};
+
+static cLogScriptMan s_ScriptMan;
+
 // UnportedSim.h: the stand-ins log into the test's log.
-void StandInSendScriptMsg(ObjID obj, const char *name)
-{
-    Log("%s:%d", name, obj);
-}
-void StandInSendDifficultyMsg(ObjID obj, int difficulty)
-{
-    Log("Difficulty%d:%d", difficulty, obj);
-}
 void StandInObjSetSelfLocked(ObjID obj, int locked)
 {
     Log("lock%d:%d", locked != 0, obj);
@@ -149,10 +172,6 @@ void StandInDoorSlam(ObjID obj, int closed)
 void StandInDestroyContents(IObjectSystem *, ObjID obj)
 {
     Log("contents:%d", obj);
-}
-void QuestSendChangeMsg(ObjID obj, const char *name, int oldValue, int newValue)
-{
-    Log("%s@%d:%d>%d", name, obj, oldValue, newValue);
 }
 
 // A tag file in memory: blocks by tag, each with its version and bytes.
@@ -678,6 +697,7 @@ int main()
 
     CHECK(AppAggregateCreate(&IID_IAggregate) == S_OK);
     aggregate = AppGetObj(IAggregate);
+    TestScriptManCreate(aggregate, &s_ScriptMan);
     CHECK(LoopManagerCreate(&IID_ILoopManager, NULL, aggregate, 16) == S_OK);
     CHECK(PropertyManagerCreate() == S_OK);
     CHECK(LinkManagerCreate() == S_OK);

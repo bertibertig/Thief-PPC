@@ -15,7 +15,7 @@
 // are then all four (a superset of the original's).
 //
 // Left out: properties the port's own modules make (SymName, DonorType,
-// Transient, Immobile, the Diff* properties, Position; the relation
+// Transient, Immobile, the Diff* properties, Position, Scripts; the relation
 // PlayerFactory), the MetaProp relation, and
 // Firer's linked property (linkprop, with its first user).
 
@@ -339,8 +339,6 @@ static const sUnportedProp kProps[] = {
     { 0x006B04D0, { "SchMsg", 0x0, NULL, 0, 0 }, kUPLabel, 2, 0, 0, NULL },
     { 0x006B0310, { "SchPlayParams", 0x0, NULL, 0, 0 }, kUPBlock, 2, 20, 20, "5l" },
     { 0x006B04A0, { "SchPriority", 0x0, NULL, 0, 0 }, kUPInt, 2, 0, 0, NULL },
-    // scrptprp
-    { 0x006B12E0, { "Scripts", 0x0, NULL, 1, 1 }, kUPBlock, 2, 132, 132, "128bl" }, // layout: script names
     // simpdmg
     { 0x006B1B38, { "Culpable", 0x0, NULL, 0, 0 }, kUPBool, 2, 0, 0, NULL },
     // slitprop

@@ -14,7 +14,7 @@ DECLARE_LG_GUID(LOOPID_BaseMode);
 DECLARE_LG_GUID(LOOPID_GameMode);
 DECLARE_LG_GUID(LOOPID_DarkGameClients);  // "Dark Game mode clients"
 DECLARE_LG_GUID(LOOPID_DarkBaseClients);  // "Dark Base mode clients"
-DECLARE_LG_GUID(LOOPID_EngineFeatClients); // engfeat's "Dark Base mode clients"
+DECLARE_LG_GUID(LOOPID_EngineFeatClients); // engfeat.cpp's "Dark Base mode clients"
 
 // Clients reconstructed (in part).
 DECLARE_LG_GUID(LOOPID_Base);       // basemode.cpp
@@ -29,6 +29,7 @@ DECLARE_LG_GUID(LOOPID_ScrnMan);    // scrnloop.cpp
 DECLARE_LG_GUID(LOOPID_UI);         // uiloop.cpp (stand-in)
 DECLARE_LG_GUID(LOOPID_DarkSim);    // drksloop.cpp
 DECLARE_LG_GUID(LOOPID_DarkRender); // drkrloop.cpp
+DECLARE_LG_GUID(LOOPID_EngineFeatures); // engfeat.cpp
 
 // Clients not reconstructed yet (loopids.cpp).
 DECLARE_LG_GUID(LOOPID_Test);
@@ -41,8 +42,8 @@ DECLARE_LG_GUID(LOOPID_Room);
 DECLARE_LG_GUID(LOOPID_Biped);
 DECLARE_LG_GUID(LOOPID_AnimTexture);
 DECLARE_LG_GUID(LOOPID_Resource);
-DECLARE_LG_GUID(LOOPID_EngineFeatures);
 DECLARE_LG_GUID(LOOPID_EngineRenderFeatures);
+DECLARE_LG_GUID(LOOPID_SimFinish); // simloop.h's "Sim Finish" client
 
 extern const sLoopClientDesc BaseLoopClientDesc;
 extern const sLoopClientDesc GameLoopClientDesc;

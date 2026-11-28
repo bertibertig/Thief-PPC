@@ -143,6 +143,7 @@ set(THIEF_GAME_SOURCES
     Dark/dispatch.cpp
     Dark/donorq.cpp
     Dark/drkdiff.cpp
+    Dark/engfeat.cpp
     Dark/fcytagdb.cpp
     Dark/filevar.cpp
     Dark/drk_bind.cpp
@@ -205,6 +206,7 @@ set(THIEF_GAME_SOURCES
     Dark/pt_clut.cpp
     Dark/ptdrawhw.cpp
     Dark/quesloop.cpp
+    Dark/quesscpt.cpp
     Dark/quest.cpp
     Dark/questprp.cpp
     Dark/querynul.cpp
@@ -214,6 +216,8 @@ set(THIEF_GAME_SOURCES
     Dark/relnull.cpp
     Dark/render.cpp
     Dark/rendobj.cpp
+    Dark/scrptprp.cpp
+    Dark/scrptst.cpp
     Dark/simtime.cpp
     Dark/simstate.cpp
     Dark/simman.cpp

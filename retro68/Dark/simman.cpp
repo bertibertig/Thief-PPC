@@ -2,11 +2,11 @@
 // manager: an aggregate member (IID_ISimManager, priority 0x4000) that
 // remembers the last sim message and sends each one to its listeners
 // (cDispatch<cBaseSimMan>, idispat_.h) and, on start and stop, as the
-// "Sim" script message to every object's scripts.
+// "Sim" script message (sSimMsg, simscrm.h) to every concrete object's
+// scripts. It also begins and ends the scripts (IScriptMan) around it.
 //
-// Port: the script manager comes with critical-path step 3; until then
-// the script message is a stand-in (UnportedSim.cpp). The SIM_MAN block's
-// save side follows with the tag file write side.
+// Port: the SIM_MAN block's save side follows with the tag file write
+// side.
 
 #include "simman.h"
 
@@ -16,8 +16,10 @@
 #include "appagg.h"
 #include "dbasemsg.h"
 #include "lg.h"
+#include "iobjsys.h"
+#include "scrptapi.h"
+#include "simscrm.h"
 #include "tagfile.h"
-#include "UnportedSim.h"
 
 DEFINE_LG_GUID(IID_ISimManager, 0x319);
 
@@ -135,9 +137,34 @@ HRESULT cSimMan::Unlisten(const GUID *id)
     return S_FALSE;
 }
 
+// Dromed.exe 0x0044D6A0 (twice inlined there): a start or resume begins
+// the scripts, a stop or suspend ends them; only a start or stop sends
+// the "Sim" message to each concrete object (starting TRUE on the start).
+static void SimTellScripts(ulong kind)
+{
+    IObjectSystem *objSys = AppGetObj(IObjectSystem);
+    IScriptMan *scriptMan = AppGetObj(IScriptMan);
+    BOOL starting = kind == kSimInit || kind == kSimResume;
+    IObjectQuery *query;
+
+    if (starting)
+        scriptMan->BeginScripts();
+    if (kind == kSimInit || kind == kSimTerm) {
+        for (query = objSys->Iter(kObjectConcrete); !query->Done(); query->Next()) {
+            sSimMsg msg(query->Object(), starting);
+
+            scriptMan->SendMessage(&msg, NULL);
+        }
+        SafeRelease(query);
+    }
+    if (!starting)
+        scriptMan->EndScripts();
+    SafeRelease(scriptMan);
+    SafeRelease(objSys);
+}
+
 // Dromed.exe 0x0044D6A0: the scripts hear a start or resume before the
-// listeners, a stop or suspend after them; only start and stop send the
-// "Sim" message (sSimMsg, simscrm.h: fStarting) to the objects.
+// listeners, a stop or suspend after them.
 HRESULT cSimMan::SendMsg(const sDispatchMsg *msg)
 {
     sSimListener *listener, *next;
@@ -146,14 +173,14 @@ HRESULT cSimMan::SendMsg(const sDispatchMsg *msg)
         CriticalMsg("msg != NULL && msg->kind != 0", "r:\\prj\\cam\\src\\sim\\simman.cpp", 0x36);
     m_LastMsg = msg->kind;
     if (msg->kind == kSimInit || msg->kind == kSimResume)
-        StandInSimScriptMsg(msg->kind);
+        SimTellScripts(msg->kind);
     for (listener = m_pFirst; listener != NULL; listener = next) {
         next = listener->pNext;
         if (msg->kind & listener->desc.interests)
             listener->desc.func(msg, &listener->desc);
     }
     if (msg->kind == kSimTerm || msg->kind == kSimSuspend)
-        StandInSimScriptMsg(msg->kind);
+        SimTellScripts(msg->kind);
     return S_OK;
 }
 
@@ -229,4 +256,27 @@ void SimManagerCreate(void)
 
     new cSimMan(outer);
     SafeRelease(outer);
+}
+
+// Dromed.exe 0x0044DB80: the factory returns the sPersistent part.
+static sPersistent *g_PersistFactorysSimMsg()
+{
+    return new sSimMsg(0, TRUE);
+}
+
+static sPersistReg g_PersistRegsSimMsg(g_PersistFactorysSimMsg, "sSimMsg");
+
+// Dromed.exe 0x0044DBF0
+const char *sSimMsg::GetName()
+{
+    return "sSimMsg";
+}
+
+// Dromed.exe 0x0044DC00
+BOOL sSimMsg::Persistence()
+{
+    if (!sScrMsg::Persistence() || PersistentVersion(kSimMsgVer) != kSimMsgVer)
+        return FALSE;
+    Persistent(starting);
+    return TRUE;
 }

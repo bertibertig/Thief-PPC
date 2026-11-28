@@ -245,10 +245,22 @@ in the phase sections stay the detailed record.
               module, ASan/UBSan clean). Not wired into the game yet
               (3.2), so nothing to check on the PowerBook. Facts in
               findings.md "Script library".
-       2. [ ] The game's side: `scrptprp` (`P$Scripts`, its inheritance
-              and DontInherit), `scrptst` (`SCRIPTSTATE`), `scrptmod`,
-              `engscrpt`, the sim's "Sim" message in place of
-              `StandInSimScriptMsg`, timers through the sim time.
+       2. [x] The game's side (2026-11-28): the script manager in the
+              aggregate with sim time (timers), engfeat's client
+              (GameInit/GameEnd, PumpMessages per sim frame, SCRIPTSTATE
+              load/save, PostLoad), `scrptprp` (`P$Scripts` with donors
+              and DontInherit, the hierarchy listener, ScrModules →
+              AddModule, Create/Destroy), `scrptst`, the "Sim" message
+              (BeginScripts/EndScripts) and real sends for TurnOn/
+              TurnOff, Difficulty and QuestChange. Left out: engfeat's
+              other ~30 features and its render client, the script
+              reactions and editor commands. SCRIPTSTATE stops at the
+              first `sSchemaDoneMsg` (unregistered until step 7). The
+              training names only the module `miss01`, none linked
+              yet (3.4). On the PowerBook m3_11, m3_12, m3_3 and m4_3
+              pass unchanged (benches 34/40/35 and 34/32 ms; database
+              load 6.5 s). Findings: "Script system: the
+              game's side".
        3. [ ] The services the training's classes call (object, link,
               property, data, quest, sound, …), each as its first class
               needs it.
@@ -296,6 +308,10 @@ reconstructed front end, the movie frame rate.
 
 ## Phase 0 — start here
 
+- [ ] `tests/host/props_test.cpp` does not link (found 2026-11-28, also at
+      the commit before step 3.2): `gPlayerObj`, `IID_ICampaign` and
+      `ObjPosGet` are missing from its object list since objpos and
+      the campaign came in. Add the objects or stubs.
 - [ ] macdbg `project_autotest` reports `freeze (agent unreachable)` for
       runs longer than ~110 s (`m3_3.txt`: 170 s), because the agent does
       not answer while the game runs. The game itself finishes with

@@ -5,7 +5,8 @@
 //
 // Not reconstructed yet: the damage model (InitSimpleDamageModel), the
 // inventory (InventoryCreate), the AI's services
-// (DarkAICreateAppServices), engfeat's clients (EngineFeaturesCreate).
+// (DarkAICreateAppServices). engfeat's clients (EngineFeaturesCreate,
+// engfeat.cpp) come last in DarkInit.
 
 #include "drkinit.h"
 
@@ -14,6 +15,7 @@
 #include "aggmemb.h"
 #include "appagg.h"
 #include "drkloop.h"
+#include "engfeat.h"
 #include "loopapi.h"
 #include "loopids.h"
 
@@ -40,6 +42,7 @@ static HRESULT DarkInit(void *)
         manager->AddMode(s_DarkModes[i]);
     GameModeSetGameSpecClient(&LOOPID_DarkGameClients);
     BaseModeSetGameSpecClient(&LOOPID_DarkBaseClients);
+    EngineFeaturesCreate();
     SafeRelease(manager);
     return S_OK;
 }

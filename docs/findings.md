@@ -1973,6 +1973,86 @@ only for names.
   data path lookup. Tracing keeps the API and FindDebugFlags; nothing
   acts on the actions (editor debugger left out).
 
+## Script system: the game's side (2026-11-28, critical path step 3.2)
+
+Confirmed in DromEd 1.37 (decompiled and disassembled); the darkengine
+tree only for names.
+
+- The script manager is made in `CoreEngineCreateObjects` (0x0041C5A0),
+  after `GameShellCreate`: `_ScriptManCreate(IID_IScriptMan, NULL,
+  aggregate, GetSimTime, mprintf)`, so the timers run on sim time. The
+  port does this in `StandInCreateObjects` (Unported.cpp) before
+  `LoopManagerCreate`. Its print function goes to ThiefLog ("script: ").
+- engfeat.obj: `EngineFeaturesCreate` (0x004BA470, called from
+  `DarkInit` 0x00592480 after `BaseModeSetGameSpecClient`) adds the
+  client factory (0x006C96A8: "Engine Features" 0x006C95A0 and "Engine
+  Render Features") and the mode `LOOPID_EngineFeatClients` (0x333,
+  0x006C96C0, named "Dark Base mode clients" in 1.37). The client
+  (`LOOPID_EngineFeatures` 0x334, priority 0x4000, interests 0x0068F182:
+  end, normal/pause frame, mode messages, database, app init/term)
+  runs before SimFinish (frames), before AI and after ObjSys (app
+  init/term), after ObjSys (database).
+  - `EngineFeaturesInit` (0x004BA050, kMsgAppInit): `CreateScriptProp`
+    first, ~30 other feature inits, the sim listener (0x004BA230,
+    descriptor 0x006C9590, Init|Resume|Suspend, an empty handler
+    0x0055FC20), then `IScriptMan::GameInit` (slot 0x0C) last.
+  - `EngineFeaturesTerm` (0x004BA190, kMsgAppTerm): the terms, then
+    `GameEnd` (0x10) and Release; the receive function (0x004BA2B0) then
+    removes the factory.
+  - Normal frame with `kSimGameSpec`: `EngineFeaturesUpdateSimFrame`
+    (0x004BA260): `PumpMessages` (0x5C), then tweqs, self lit, shadows.
+  - Database (0x004BA340), mission partition only: load →
+    `ScriptStateLoad`, save → `ScriptStateSave`, post-load →
+    `IScriptMan::PostLoad` (0xAC) between the lock rebuild and the
+    player's weapon.
+- simman.obj `cSimMan::SendMsg` (0x0044D6A0) inlines the script part
+  twice: on Init/Resume before the listeners `BeginScripts` (0x14), on
+  Init also an `sSimMsg` ("Sim", starting TRUE) to every concrete object
+  through `SendMessage` (0x54); on Term/Suspend after the listeners the
+  same message with starting FALSE (Term only), then `EndScripts`
+  (0x18). `sSimMsg` is 0x3C bytes, `starting` +0x38, persistence
+  (0x0044DC00): the sScrMsg, int version 1, the BOOL.
+- scrptprp.obj, `P$Scripts` ("Scripts", IID_IScriptProperty 0x348):
+  `sScriptProp` 0x84 bytes, four 32-byte class names and a BOOL "Don't
+  Inherit" (+0x80). Sparse-hash store, `cClassDataOps` (zero-new).
+  An object's scripts (`rebuild_obj_scripts` 0x0044BED0): its donors
+  from the nearest (`GetAllDonors`), each value's non-empty names
+  appended (`add_scripts_to_array` 0x0044BE50), stopping after the
+  first value with no_inherit; non-empty → `SetObjScripts` (0x44),
+  empty → `ForgetObj` (0x48). A change of a value or the hierarchy
+  (`HierarchyListener` 0x0044C600 through `ITraitManager::Listen`)
+  rebuilds the object if concrete and each concrete heir
+  (`rebuild_all_scripts` 0x0044BF80); `OnListenMsg` (0x0044C650) on
+  unset also forgets the object. `Notify` (0x0044C6C0): object create /
+  delete → an sScrMsg "Create" / "Destroy"; reset → drop the modules,
+  `ForgetAllObjs`, `ClearModules`, `EndScripts`; mission load/save →
+  the "ScrModules" block (version 1.1, accepted when OpenBlock ≥ 0): a
+  list of 128-byte module names to the end of the block, each through
+  `AddModule` (0x0044BFE0: the list keeps each name once, newest
+  first, and calls IScriptMan::AddModule 0x20). `CreateScriptProp`
+  (0x0044CB00) also sets the modules' data path from the config's
+  `script_module_path` (`SetModuleDatapath` 0x1C).
+- scrptst.obj: block "SCRIPTSTATE", version 1.2. Save (0x0044D3B0) and
+  load (0x0044D420, exactly 1.2) pass a Move function (0x0044D400) to
+  `IScriptMan::SaveLoad` (0xA8). The load calls `ForgetAllObjs` inside
+  SaveLoad; the property's post-load pass (kListenPropLoad) sets the
+  scripts again before `PostLoad`.
+- The other senders: `cQuestDataNode::SendMsgs` (0x0043CBC0) sends an
+  `sQuestMsg` ("QuestChange", 0x44 bytes: name +0x38, old +0x3C, new
+  +0x40; quesscpt.obj, persistence 0x005CD060 writes only the base and
+  version 1); drkdiff `TurnOnObjects` (0x0058D2E0) "TurnOn"/"TurnOff"
+  and `TellScripts` (0x0058D470) an sDiffScrMsg "Difficulty" (+0x38).
+- Training mission (miss1.mis): ScrModules names only `miss01`; dark.gam
+  has no ScrModules block, so the gen classes come through another way
+  (probably miss01.osm itself; to check in 3.4). 100 concrete objects
+  carry 149 scripts of 47 classes. SCRIPTSTATE is 8259 bytes with 25
+  posted `sSchemaDoneMsg` (schema messages, step 7).
+- Port deviations: SaveLoad stops (E_FAIL) at a posted or timed message
+  of an unregistered type instead of reading on into garbage (1.37 has
+  every type registered); for miss1.mis the load now ends after 36
+  bytes. ScriptStateLoad closes a block of another version (1.37 leaves
+  it open). LoadModules NUL-terminates each 128-byte name.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

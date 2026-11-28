@@ -30,6 +30,8 @@
 #include "hashpp.h"
 #include "hashset.h"
 #include "iobjsys.h"
+#include "quesscpt.h"
+#include "scrptapi.h"
 #include "thief_platform.h"
 
 DEFINE_LG_GUID(IID_IQuestData, 0x31B);
@@ -66,13 +68,18 @@ protected:
 
 typedef cHashTable<ObjID, cQuestNodeList *, cHashTableFunctions<ObjID> > cQuestSubscribeHash;
 
-// Dromed.exe 0x0043CBC0
+// Dromed.exe 0x0043CBC0: "QuestChange" (sQuestMsg) to each subscriber.
 HRESULT cQuestDataNode::SendMsgs(int oldValue) const
 {
+    IScriptMan *scriptMan = AppGetObj(IScriptMan);
     cSimpleDList<ObjID>::cNode *node;
 
-    for (node = m_Subscribers.GetFirst(); node != NULL; node = node->next)
-        QuestSendChangeMsg(node->item, m_pName, oldValue, m_Value);
+    for (node = m_Subscribers.GetFirst(); node != NULL; node = node->next) {
+        sQuestMsg msg(node->item, m_pName, oldValue, m_Value);
+
+        scriptMan->SendMessage(&msg, NULL);
+    }
+    SafeRelease(scriptMan);
     return S_OK;
 }
 

@@ -1,7 +1,7 @@
 // Thief PPC: src\dark\drkloop.c (Dromed.exe module drkloop.obj, data
 // only): the modes that put Dark's simulation and rendering clients into
 // the game mode and the base mode. The base one also names engfeat's
-// mode (the engine features' clients, not reconstructed yet).
+// mode (the engine features' clients, engfeat.cpp).
 
 #include "drkloop.h"
 

@@ -18,7 +18,7 @@
 //   g++ -m32 -g -fsanitize=address -std=gnu++98 -iquote retro68/Dark -iquote retro68/Tech/comtools \
 //       -iquote retro68/Tech/cpptools -iquote retro68/Tech/lg -iquote retro68/Tech/appcore \
 //       -iquote retro68/Tech/config -iquote retro68/Tech/tagfile -iquote retro68/Tech/darkloop \
-//       -iquote retro68/Tech/lgalloc -iquote retro68/Platform -idirafter retro68/Platform/win32-include \
+//       -iquote retro68/Tech/lgalloc -iquote retro68/Tech/script -iquote retro68/Platform -idirafter retro68/Platform/win32-include \
 //       tests/host/props_test.cpp \
 //       $O/Dark_objsys.cpp.o $O/Dark_objquery.cpp.o $O/Dark_objremap.cpp.o \
 //       $O/Dark_propguid.cpp.o $O/Dark_dataops.cpp.o $O/Dark_nameprop.cpp.o \
@@ -27,7 +27,8 @@
 //       $O/Dark_propstor.cpp.o $O/Dark_strprop.cpp.o $O/Dark_link*.o $O/Dark_lnk*.o \
 //       $O/Dark_querynul.cpp.o $O/Dark_rel*.o $O/Dark_trai*.o $O/Dark_trcache.cpp.o \
 //       $O/Dark_donorq.cpp.o $O/Dark_dbfile.cpp.o $O/Dark_filevar.cpp.o $O/Dark_quest.cpp.o \
-//       $O/Dark_questprp.cpp.o $O/Dark_quesloop.cpp.o $O/Dark_drkdiff.cpp.o \
+//       $O/Dark_questprp.cpp.o $O/Dark_quesloop.cpp.o $O/Dark_quesscpt.cpp.o $O/Dark_drkdiff.cpp.o \
+//       $O/Tech_script_multparm.cpp.o $O/Tech_script_persist.cpp.o $O/Tech_script_scrptmsg.cpp.o \
 //       $O/Dark_dispatch.cpp.o $O/Dark_cfgtool.c.o $O/Dark_UnportedProps.cpp.o \
 //       $O/Dark_UnportedObjProps.cpp.o $O/Tech_timer_tmwin32.c.o $O/Tech_darkloop_*.o \
 //       $O/Tech_comtools_*.o $O/Tech_cpptools_*.o $O/Tech_lg_appagg.cpp.o \
@@ -76,6 +77,7 @@
 #include "UnportedProps.h"
 #include "UnportedSim.h"
 #include "app_stubs.h"
+#include "script_stubs.h"
 
 HRESULT PropertyManagerCreate();
 
@@ -107,13 +109,14 @@ extern "C" void CriticalMsg(const char *text, const char *, int)
         }                                                                    \
     } while (0)
 
-// UnportedSim.h and questapi.h: nothing to see in this test.
-void StandInSendScriptMsg(ObjID, const char *) {}
-void StandInSendDifficultyMsg(ObjID, int) {}
+// UnportedSim.h: nothing to see in this test.
 void StandInObjSetSelfLocked(ObjID, int) {}
 void StandInDoorSlam(ObjID, int) {}
 void StandInDestroyContents(IObjectSystem *, ObjID) {}
-void QuestSendChangeMsg(ObjID, const char *, int, int) {}
+
+// The script messages (quest.cpp, drkdiff.cpp) go to a silent stub.
+DEFINE_LG_GUID(IID_IScriptMan, 0xCF);
+static cTestScriptMan s_ScriptMan;
 
 // The object system's loop client (as in dbfile_test.cpp): database
 // messages to IObjectSystem::DatabaseNotify.
@@ -549,6 +552,7 @@ int main()
 
     CHECK(AppAggregateCreate(&IID_IAggregate) == S_OK);
     aggregate = AppGetObj(IAggregate);
+    TestScriptManCreate(aggregate, &s_ScriptMan);
     CHECK(LoopManagerCreate(&IID_ILoopManager, NULL, aggregate, 16) == S_OK);
     CHECK(PropertyManagerCreate() == S_OK);
     CHECK(LinkManagerCreate() == S_OK);

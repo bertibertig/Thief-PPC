@@ -3,8 +3,9 @@
 // on "Difficulty" (no inheritance, copied to new objects): bit n set
 // means "on difficulty n".
 //
-// The locks, doors, script messages and containment are stand-ins
-// (UnportedSim.cpp) until their systems are reconstructed. Left out: the
+// The locks, doors and containment are stand-ins (UnportedSim.cpp) until
+// their systems are reconstructed; the script messages go through the
+// script manager (IScriptMan). Left out: the
 // editor command process_difficulty (DarkDifficultyInit registers it).
 
 #include "drkdiff.h"
@@ -12,9 +13,11 @@
 #include <stdio.h>
 
 #include "appagg.h"
+#include "diffscrm.h"
 #include "iobjsys.h"
 #include "questapi.h"
 #include "questprp.h"
+#include "scrptapi.h"
 #include "UnportedSim.h"
 
 static const char kDifficultyVar[] = "Difficulty";
@@ -105,23 +108,32 @@ static void CloseDoors(void)
     gpDiffClose->IterStop(&iter);
 }
 
-// Dromed.exe 0x0058D2E0
+// Dromed.exe 0x0058D2E0: "TurnOn" or "TurnOff" (a plain sScrMsg) to each
+// concrete object of the property.
 static void TurnOnObjects(void)
 {
     sPropertyObjIter iter;
+    IScriptMan *scriptMan;
     ObjID obj;
 
     gpDiffTurnOn->IterStart(&iter);
     while (gpDiffTurnOn->IterNext(&iter, &obj)) {
-        if (obj > 0)
-            StandInSendScriptMsg(obj, gpDiffTurnOn->Matches(obj) ? "TurnOn" : "TurnOff");
+        if (obj > 0) {
+            scriptMan = AppGetObj(IScriptMan);
+            sScrMsg msg(obj, gpDiffTurnOn->Matches(obj) ? "TurnOn" : "TurnOff");
+
+            scriptMan->SendMessage(&msg, NULL);
+            SafeRelease(scriptMan);
+        }
     }
     gpDiffTurnOn->IterStop(&iter);
 }
 
-// Dromed.exe 0x0058D470
+// Dromed.exe 0x0058D470: "Difficulty" (sDiffScrMsg) with the difficulty
+// to each concrete object the DiffScript property matches.
 static void TellScripts(void)
 {
+    IScriptMan *scriptMan = AppGetObj(IScriptMan);
     IQuestData *quest = AppGetObj(IQuestData);
     int difficulty = quest->Get(kDifficultyVar);
     IObjectQuery *query = gpDiffScript->QueryAllMatches(kQVarMatch);
@@ -129,12 +141,16 @@ static void TellScripts(void)
 
     while (!query->Done()) {
         obj = query->Object();
-        if (obj > 0)
-            StandInSendDifficultyMsg(obj, difficulty);
+        if (obj > 0) {
+            sDiffScrMsg msg(obj, difficulty);
+
+            scriptMan->SendMessage(&msg, NULL);
+        }
         query->Next();
     }
     SafeRelease(query);
     SafeRelease(quest);
+    SafeRelease(scriptMan);
 }
 
 // Dromed.exe 0x0058D6A0: FALSE when GOAL_MIN_DIFF_n is above or

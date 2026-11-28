@@ -51,10 +51,4 @@ struct IQuestData : public IUnknown {
 
 void QuestDataCreate();
 
-// The script message an entry's subscribers get (sQuestMsg, "QuestChange"
-// to obj with the entry's name and old and new value). Port: the script
-// manager (IScriptMan::SendMessage) follows with critical-path step 3;
-// until then this goes to the stand-in in UnportedSim.cpp.
-void QuestSendChangeMsg(ObjID obj, const char *name, int oldValue, int newValue);
-
 #endif

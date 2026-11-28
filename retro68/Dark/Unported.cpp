@@ -1,13 +1,14 @@
 // Thief PPC: stand-ins for what is not reconstructed yet in the
 // application's startup (initedit.cpp): CoreEngineCreateObjects'
-// aggregate part (init.cpp 0x0041C5A0: the loop manager, the database's
-// managers, the sim manager, the input binder, the game shell with the
-// display) and the startup's config log. The front end's panels are
+// aggregate part (init.cpp 0x0041C5A0: the script manager, the loop
+// manager, the database's managers, the sim manager, the input binder,
+// the game shell with the display) and the startup's config log. The front end's panels are
 // stand-ins in UnportedPanels.cpp, the mission's load in
 // UnportedMission.cpp, the game mode's screen, camera and scene in
 // UnportedGame.cpp.
 
 #include <math.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -56,6 +57,7 @@
 #include "objloop.h"
 #include "quesloop.h"
 #include "questapi.h"
+#include "scrptapi.h"
 #include "traitman.h"
 #include "trcache.h"
 
@@ -64,8 +66,22 @@ HRESULT PropertyManagerCreate();
 #define BOOT_WIDTH 640
 #define BOOT_HEIGHT 480
 
+// mprintf, the print function 1.37 gives the script manager.
+static int ScriptPrint(const char *format, ...)
+{
+    char text[256];
+    va_list args;
+
+    va_start(args, format);
+    vsnprintf(text, sizeof(text), format, args);
+    va_end(args);
+    ThiefLog("script: %s", text);
+    return 0;
+}
+
 // CoreEngineCreateObjects' aggregate part (Dromed.exe 0x0041C5A0, in its
-// order: the loop manager and LoopApp, the database's managers: property,
+// order: the script manager (after the game shell there, with the sim
+// time as the messages' time), the loop manager and LoopApp, the database's managers: property,
 // link and trait manager, object system, donor cache, then the quest data
 // the sim manager and the campaign), the input binder and the game shell's stand-in.
 // _AppMain inits the aggregate after AppCreateObjects (LoopApp adds the
@@ -75,6 +91,7 @@ void StandInCreateObjects(void)
     IAggregate *aggregate = AppGetObj(IAggregate);
     DWORD start = GetTickCount();
 
+    _ScriptManCreate(&IID_IScriptMan, NULL, aggregate, GetSimTime, ScriptPrint);
     LoopManagerCreate(&IID_ILoopManager, NULL, aggregate, 16);
     LoopAppCreate();
     PropertyManagerCreate();

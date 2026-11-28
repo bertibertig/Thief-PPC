@@ -897,8 +897,11 @@ HRESULT cScriptMan::SaveLoad(tPersistIOFunc pfnIO, void *pContextIO, BOOL fLoadi
         for (i = 0; i < count; ++i) {
             sPersistent *p = PersistReadWrite(NULL, pfnIO, pContextIO, TRUE);
 
-            if (p != NULL)
-                m_PostedMsgs.Append(static_cast<sScrMsg *>(p));
+            // Port: a type without a factory leaves the stream at an
+            // unknown place (1.37 reads on from there); stop the load.
+            if (p == NULL)
+                return E_FAIL;
+            m_PostedMsgs.Append(static_cast<sScrMsg *>(p));
         }
     } else {
         for (i = 0; i < count; ++i)
@@ -926,7 +929,7 @@ HRESULT cScriptMan::SaveLoad(tPersistIOFunc pfnIO, void *pContextIO, BOOL fLoadi
             continue;
         if (p == NULL) {
             timed->Release();
-            continue;
+            return E_FAIL; // port: as for a posted message
         }
         timed->pMsg = static_cast<sScrMsg *>(p);
         if (timed->id >= m_NextTimerID)

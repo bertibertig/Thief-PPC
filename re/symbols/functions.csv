@@ -1975,25 +1975,25 @@ address,size,module,category,status,name
 0x0044B5D0,336,scrnovls.obj,game,todo,ScreenOverlaysUpdate
 0x0044B720,48,scrnovls.obj,game,todo,ScreenOverlaysChange
 0x0044BDE0,32,scrptcmd.obj,game,todo,ScriptCommandsInit
-0x0044BE50,128,scrptprp.obj,game,todo,"protected: int __thiscall cScriptProp::add_scripts_to_array(int, class cScriptProp::cArray &)"
-0x0044BED0,176,scrptprp.obj,game,todo,protected: void __thiscall cScriptProp::rebuild_obj_scripts(int)
-0x0044BF80,96,scrptprp.obj,game,todo,protected: void __thiscall cScriptProp::rebuild_all_scripts(int)
-0x0044BFE0,304,scrptprp.obj,game,todo,public: long __thiscall cScriptProp::AddModule(char const *)
+0x0044BE50,128,scrptprp.obj,game,reconstructed,"protected: int __thiscall cScriptProp::add_scripts_to_array(int, class cScriptProp::cArray &)"
+0x0044BED0,176,scrptprp.obj,game,reconstructed,protected: void __thiscall cScriptProp::rebuild_obj_scripts(int)
+0x0044BF80,96,scrptprp.obj,game,reconstructed,protected: void __thiscall cScriptProp::rebuild_all_scripts(int)
+0x0044BFE0,304,scrptprp.obj,game,reconstructed,public: long __thiscall cScriptProp::AddModule(char const *)
 0x0044C110,96,scrptprp.obj,game,todo,protected: void __thiscall cDListBase::Prepend(class cDListNodeBase *)
 0x0044C170,80,scrptprp.obj,game,todo,public: __thiscall cScriptProp::sModule::sModule(struct cScriptProp::sModule const &)
-0x0044C1C0,288,scrptprp.obj,game,todo,public: void __thiscall cScriptProp::DropModule(char const *)
-0x0044C2E0,160,scrptprp.obj,game,todo,public: void __thiscall cScriptProp::DropAllModules(void)
-0x0044C380,496,scrptprp.obj,game,todo,protected: void __thiscall cScriptProp::LoadModules(struct ITagFile *)
-0x0044C570,144,scrptprp.obj,game,todo,protected: void __thiscall cScriptProp::SaveModules(struct ITagFile *)
-0x0044C600,32,scrptprp.obj,game,todo,"protected: static void __stdcall cScriptProp::HierarchyListener(struct sHierarchyMsg const *, void *)"
-0x0044C620,48,scrptprp.obj,game,todo,protected: void __thiscall cScriptProp::add_listener(void)
-0x0044C650,64,scrptprp.obj,game,todo,"public: virtual void __thiscall cScriptProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
-0x0044C690,48,scrptprp.obj,game,todo,public: virtual long __stdcall cScriptProp::Delete(int)
-0x0044C6C0,640,scrptprp.obj,game,todo,"public: virtual void __stdcall cScriptProp::Notify(unsigned long, void *)"
-0x0044CB00,352,scrptprp.obj,game,todo,CreateScriptProp
-0x0044CC60,16,scrptprp.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cScriptProp::DescribeType(void) const
-0x0044CC70,0,scrptprp.obj,game,todo,public: virtual void * __thiscall cScriptProp::`vector deleting dtor'(unsigned int)
-0x0044CC70,368,scrptprp.obj,game,todo,public: virtual void * __thiscall cScriptProp::`scalar deleting dtor'(unsigned int)
+0x0044C1C0,288,scrptprp.obj,game,reconstructed,public: void __thiscall cScriptProp::DropModule(char const *)
+0x0044C2E0,160,scrptprp.obj,game,reconstructed,public: void __thiscall cScriptProp::DropAllModules(void)
+0x0044C380,496,scrptprp.obj,game,reconstructed,protected: void __thiscall cScriptProp::LoadModules(struct ITagFile *)
+0x0044C570,144,scrptprp.obj,game,reconstructed,protected: void __thiscall cScriptProp::SaveModules(struct ITagFile *)
+0x0044C600,32,scrptprp.obj,game,reconstructed,"protected: static void __stdcall cScriptProp::HierarchyListener(struct sHierarchyMsg const *, void *)"
+0x0044C620,48,scrptprp.obj,game,reconstructed,protected: void __thiscall cScriptProp::add_listener(void)
+0x0044C650,64,scrptprp.obj,game,reconstructed,"public: virtual void __thiscall cScriptProp::OnListenMsg(unsigned long, int, union uPropListenerValue)"
+0x0044C690,48,scrptprp.obj,game,reconstructed,public: virtual long __stdcall cScriptProp::Delete(int)
+0x0044C6C0,640,scrptprp.obj,game,reconstructed,"public: virtual void __stdcall cScriptProp::Notify(unsigned long, void *)"
+0x0044CB00,352,scrptprp.obj,game,partial,CreateScriptProp
+0x0044CC60,16,scrptprp.obj,game,reconstructed,public: virtual struct sPropertyTypeDesc const * __stdcall cScriptProp::DescribeType(void) const
+0x0044CC70,0,scrptprp.obj,game,reconstructed,public: virtual void * __thiscall cScriptProp::`vector deleting dtor'(unsigned int)
+0x0044CC70,368,scrptprp.obj,game,reconstructed,public: virtual void * __thiscall cScriptProp::`scalar deleting dtor'(unsigned int)
 0x0044CDE0,16,scrptprp.obj,game,todo,public: virtual struct sPropertyStoreDesc const * __stdcall cSparseHashPropertyStore<class cScriptOps>::Describe(void) const
 0x0044CDF0,16,scrptprp.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IScriptProperty, &struct _GUID const IID_IScriptProperty>::DescribeType(void) const"
 0x0044CE00,128,scrptprp.obj,game,todo,"public: virtual long __stdcall cProperty<struct IScriptProperty, &struct _GUID const IID_IScriptProperty>::QueryInterface(struct _GUID const &, void **)"
@@ -2017,13 +2017,13 @@ address,size,module,category,status,name
 0x0044D330,16,scrptprp.obj,game,todo,[thunk]: public: virtual void * __thiscall cScriptProp::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x0044D340,16,scrptprp.obj,game,todo,"[thunk]: public: virtual void * __thiscall cSpecificProperty<struct IScriptProperty, &struct _GUID const IID_IScriptProperty, struct sScriptProp *, class cScriptStore>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x0044D350,16,scrptprp.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IScriptProperty, &struct _GUID const IID_IScriptProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
-0x0044D3B0,112,scrptst.obj,game,todo,void __cdecl ScriptStateSave(struct ITagFile *)
-0x0044D420,128,scrptst.obj,game,todo,void __cdecl ScriptStateLoad(struct ITagFile *)
+0x0044D3B0,112,scrptst.obj,game,reconstructed,void __cdecl ScriptStateSave(struct ITagFile *)
+0x0044D420,128,scrptst.obj,game,reconstructed,void __cdecl ScriptStateLoad(struct ITagFile *)
 0x0044D570,128,simman.obj,game,reconstructed,"public: virtual long __stdcall cSimMan::DatabaseMsg(unsigned long, struct ITagFile *)"
 0x0044D5F0,176,simman.obj,game,reconstructed,SimManagerCreate
-0x0044D6A0,592,simman.obj,game,partial,public: virtual long __stdcall cSimMan::SendMsg(struct sDispatchMsg const *)
+0x0044D6A0,592,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::SendMsg(struct sDispatchMsg const *)
 0x0044D8F0,112,simman.obj,game,todo,public: virtual __thiscall sScrMsg::~sScrMsg(void)
-0x0044D960,96,simman.obj,game,todo,"public: __thiscall sSimMsg::sSimMsg(int, struct true_bool)"
+0x0044D960,96,simman.obj,game,reconstructed,"public: __thiscall sSimMsg::sSimMsg(int, struct true_bool)"
 0x0044D9C0,80,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::StartSim(void)
 0x0044DA10,64,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::SuspendSim(void)
 0x0044DA50,64,simman.obj,game,reconstructed,public: virtual long __stdcall cSimMan::StopSim(void)
@@ -2033,9 +2033,9 @@ address,size,module,category,status,name
 0x0044DB30,0,simman.obj,game,todo,public: virtual void * __thiscall cBaseSimMan::`vector deleting dtor'(unsigned int)
 0x0044DB30,64,simman.obj,game,todo,public: virtual void * __thiscall cBaseSimMan::`scalar deleting dtor'(unsigned int)
 0x0044DB70,16,simman.obj,game,todo,public: __thiscall cCTAggregateMemberControl<0>::cCTAggregateMemberControl<0>(void)
-0x0044DB80,112,simman.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysSimMsg(void)
-0x0044DBF0,16,simman.obj,game,todo,public: virtual char const * __thiscall sSimMsg::GetName(void)
-0x0044DC00,96,simman.obj,game,todo,public: virtual int __thiscall sSimMsg::Persistence(void)
+0x0044DB80,112,simman.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysSimMsg(void)
+0x0044DBF0,16,simman.obj,game,reconstructed,public: virtual char const * __thiscall sSimMsg::GetName(void)
+0x0044DC00,96,simman.obj,game,reconstructed,public: virtual int __thiscall sSimMsg::Persistence(void)
 0x0044DC60,16,simman.obj,game,todo,public: __thiscall cCTDelegating<struct ISimManager>::cCTDelegating<struct ISimManager>(void)
 0x0044DC70,256,simman.obj,game,reconstructed,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Listen(struct sDispatchListenerDesc const *)
 0x0044DD70,240,simman.obj,game,reconstructed,public: virtual long __stdcall cDispatch<class cBaseSimMan>::Unlisten(struct _GUID const *)
@@ -4628,10 +4628,10 @@ address,size,module,category,status,name
 0x004B9C80,0,engfeat.obj,game,todo,public: virtual void * __thiscall cBashParamsProperty::`vector deleting dtor'(unsigned int)
 0x004B9C80,240,engfeat.obj,game,todo,public: virtual void * __thiscall cBashParamsProperty::`scalar deleting dtor'(unsigned int)
 0x004B9FB0,160,engfeat.obj,game,todo,void __cdecl BashPropsTerm(void)
-0x004BA050,320,engfeat.obj,game,todo,void __cdecl EngineFeaturesInit(void)
-0x004BA190,160,engfeat.obj,game,todo,void __cdecl EngineFeaturesTerm(void)
-0x004BA260,48,engfeat.obj,game,todo,void __cdecl EngineFeaturesUpdateSimFrame(void)
-0x004BA470,80,engfeat.obj,game,todo,EngineFeaturesCreate
+0x004BA050,320,engfeat.obj,game,partial,void __cdecl EngineFeaturesInit(void)
+0x004BA190,160,engfeat.obj,game,partial,void __cdecl EngineFeaturesTerm(void)
+0x004BA260,48,engfeat.obj,game,partial,void __cdecl EngineFeaturesUpdateSimFrame(void)
+0x004BA470,80,engfeat.obj,game,partial,EngineFeaturesCreate
 0x004BA4C0,16,engfeat.obj,game,todo,"public: virtual struct sPropertyTypeDesc const * __stdcall cProperty<struct IBashParamsProperty, &struct _GUID const IID_IBashParamsProperty>::DescribeType(void) const"
 0x004BA4D0,128,engfeat.obj,game,todo,"public: virtual long __stdcall cProperty<struct IBashParamsProperty, &struct _GUID const IID_IBashParamsProperty>::QueryInterface(struct _GUID const &, void **)"
 0x004BA550,96,engfeat.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IBashParamsProperty, &struct _GUID const IID_IBashParamsProperty, 0>::QueryInterface(struct _GUID const &, void **)"
@@ -5198,8 +5198,8 @@ address,size,module,category,status,name
 0x004CC730,80,quesscpt.obj,game,todo,public: virtual int __stdcall cQuestSrv::Exists(char const *)
 0x004CC780,0,quesscpt.obj,game,todo,public: virtual void * __thiscall cQuestSrv::`vector deleting dtor'(unsigned int)
 0x004CC780,32,quesscpt.obj,game,todo,public: virtual void * __thiscall cQuestSrv::`scalar deleting dtor'(unsigned int)
-0x004CC810,96,quesscpt.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysQuestMsg(void)
-0x004CC8B0,16,quesscpt.obj,game,todo,public: virtual char const * __thiscall sQuestMsg::GetName(void)
+0x004CC810,96,quesscpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysQuestMsg(void)
+0x004CC8B0,16,quesscpt.obj,game,reconstructed,public: virtual char const * __thiscall sQuestMsg::GetName(void)
 0x004CC8C0,96,quesscpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IQuestScriptService, &struct _GUID const IID_IQuestScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x004CC970,560,sdesparm.obj,game,todo,"class cMultiParm __cdecl GetParmFromField(struct sFieldDesc const *, void *)"
 0x004CCBA0,512,sdesparm.obj,game,todo,"void __cdecl SetFieldFromParm(struct sFieldDesc const *, void *, class cMultiParm const &)"
