@@ -291,8 +291,15 @@ in the phase sections stay the detailed record.
                 MantellingTest): DarkUI (text messages, key bindings;
                 step 8), Locked.IsLocked, Data.GetString.
               - VOManager, LockSounds, LootSounds: Sound (step 7).
-              - RoomToEndMission, VictoryChecker, RoomReporter, MapPopUp
-                (+ DarkUI), DoorLocker, PartnerPortController: rooms.
+              - RoomToEndMission (Sound.PlaySchemaAmbient, SchemaDone,
+                DarkGame.EndMission; step 7 and VictoryChecker),
+                VictoryChecker (DarkGame service, DarkUI, Data.GetString,
+                Property.Get with fields, Sound), RoomReporter
+                (LinkTools.LinkGetData for its "Coordinator"
+                ScriptParams link; its receivers are the TrainingTests),
+                MapPopUp (DarkUI, Data.GetString), DoorLocker
+                (Property.Set sdesc "Locked"/KeyDst, doors, locks):
+                the room messages they wait for come now (5. below).
               - AIReporter, ResetableAI, SparringPartner, Detector,
                 CorpseFrobHack: AI (step 6).
               - PhysReporter, CollisionStick, Corpsed: physics (step 4).
@@ -309,6 +316,29 @@ in the phase sections stay the detailed record.
               - arrow, sword: weapons and physics (step 5).
               - PartnerPortTrigger: in no 1.37 module (missing in the
                 original too).
+       5. [x] Rooms (2026-11-28; PowerBook: m3_rooms finds the same
+              rooms as the host, m3_11/m4_3 unchanged, benches 34/32 ms): `ROOM_DB` 0.4
+              loaded and saved (`retro68/Dark/room`, `rportal`, `rooms`,
+              `roomcore`, `roomloop`, `roomutil`, `rooscrpt`), every
+              moving object's room kept from the position listener, the
+              room messages (Player/Creature/ObjectRoomEnter/Exit,
+              ObjRoomTransit) sent to the room objects' scripts,
+              InitObjRooms at the sim's start. OSM: the "Room" base class
+              (`Osm/roomscr`), cScript::GetData/SetData and
+              PartnerPortController (`Osm/miss01.cpp`). Host test
+              `tests/host/room_test.cpp` (87 rooms, 270 portals, write
+              round trip, all 270 portal moves with their messages);
+              autotest `tests/autotest/m3_rooms.txt` and the `room`
+              command (host run: start room 56, walking out 56 → 57 →
+              58 → 0). Left out: sound propagation, ROOM_EAX, AI_ROOM_DB
+              (step 6/7), the room callback tables (no user yet),
+              contained objects (no containment), the RoomGrav gravity
+              factor, ObjIsAI (stand-in FALSE until step 6), the spew
+              commands. Open: on the PowerBook (m3_rooms, m3_11, m4_3
+              unchanged, bench); whether 1.37 also creates the player
+              after the room system's sim listener (the port does, so
+              the player gets no first PlayerRoomEnter; compare with the
+              reference). Findings: "Rooms".
        Left from 2.2.3 meanwhile: the game shell and the screen manager
        need `dispdev` (Phase 3's startup tech libraries), the sim menu
        needs the ui/menu library, and the checkpoint needs the saves.

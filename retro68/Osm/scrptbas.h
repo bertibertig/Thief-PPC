@@ -93,6 +93,11 @@ protected:
     // miss01.osm 0x100075E0: sent from the host object.
     cMultiParm SendMessage(ObjID to, const char *pszMessage, const cMultiParm &data = cMultiParm(),
                            const cMultiParm &data2 = cMultiParm(), const cMultiParm &data3 = cMultiParm());
+    // The script's data, kept by the script manager per (object, class,
+    // name) and saved with the game: GetData gives an empty value for data
+    // never set. (1.37's SetData also returns the value.)
+    cMultiParm GetData(const char *pszName);                        // miss01.osm 0x10005780
+    void SetData(const char *pszName, const cMultiParm &value);     // miss01.osm 0x10004EC0
     // miss01.osm 0x1000DB30: the current message's time.
     ulong GetTime() const { return m_time; }
     ObjID ObjId() const { return self; }

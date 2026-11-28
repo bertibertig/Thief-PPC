@@ -19,3 +19,8 @@ void StandInDestroyContents(IObjectSystem *, ObjID obj)
 {
     ThiefLog("sim: contents of %d stay (no containment yet)", obj);
 }
+
+BOOL StandInObjIsAI(ObjID)
+{
+    return FALSE;
+}

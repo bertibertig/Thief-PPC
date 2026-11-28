@@ -28,12 +28,8 @@ void cScr_JAccuse::OnSlain_(sSlayMsg &msg, cMultiParm *pReply)
     cScr_RootScript::OnSlain_(msg, pReply);
 }
 
-// The installers of gen.scr in 1.37's order (RootScript at 0, JAccuse at
-// 93 of 139); only the reconstructed ones.
-const sScrClassInstall g_aGenClasses[] = {
-    {"RootScript", "EngineRootScript", MakeScript<cScr_RootScript>}, // MakeRootScript 0x1004049E
-    {"JAccuse", "RootScript", MakeScript<cScr_JAccuse>},             // MakeJAccuse 0x10043C82
-};
+// gen.h GEN_SCRIPT_CLASSES.
+const sScrClassInstall g_aGenClasses[] = { GEN_SCRIPT_CLASSES };
 const uint g_nGenClasses = sizeof(g_aGenClasses) / sizeof(g_aGenClasses[0]);
 
 static cScriptModule g_GenModule(g_aGenClasses, sizeof(g_aGenClasses) / sizeof(g_aGenClasses[0]));

@@ -221,6 +221,13 @@ set(THIEF_GAME_SOURCES
     Dark/relnull.cpp
     Dark/render.cpp
     Dark/rendobj.cpp
+    Dark/room.cpp
+    Dark/roomcore.cpp
+    Dark/roomloop.cpp
+    Dark/rooms.cpp
+    Dark/roomutil.cpp
+    Dark/rooscrpt.cpp
+    Dark/rportal.cpp
     Dark/scrptprp.cpp
     Dark/scrptst.cpp
     Dark/simtime.cpp
@@ -276,6 +283,7 @@ set(THIEF_GAME_SOURCES
     Osm/engrootscr.cpp
     Osm/gen.cpp
     Osm/miss01.cpp
+    Osm/roomscr.cpp
     Osm/scrptbas.cpp
 )
 

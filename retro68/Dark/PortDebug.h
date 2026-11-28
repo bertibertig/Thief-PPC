@@ -19,6 +19,8 @@
 //   goto X,Y,Z[,H,P,B]   move the camera there (the player: its eye; it
 //                        then falls to the floor as in the reference)
 //   where                log the camera and its cell, and the player
+//   room                 log the player's room (rooms.cpp) and the room
+//                        its position is in
 //   fly 1|0              free camera without physics, or the player
 //   bench N              turn the camera once around in N frames and log
 //                        the frames' average time (game mode)

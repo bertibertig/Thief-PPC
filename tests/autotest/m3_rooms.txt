@@ -1,0 +1,40 @@
+# Step 3 rooms: the player's room (ROOM_DB of miss1.mis, rooms.cpp) at
+# the start, after walking out of the start room and at test positions
+# of tests/locations/miss1.txt. A goto is a jump: the room system loses
+# the player (no exit message) and finds it again in the next frame (no
+# enter message), as in 1.37; walking gives the room messages (the
+# debug log's "room: player A -> B" lines). Run with
+#   tools/machw.py autotest tests/autotest/m3_rooms.txt --mission 1
+# or on the host: THIEF_HOST_ARGS="ppc_mission=1"
+#   THIEF_HOST_SCRIPT=tests/autotest/m3_rooms.txt tools/host_run.sh
+timeout 200
+tick 1
+wait 4000
+room
+hold W 2000
+wait 500
+where
+room
+goto 2,0,8.1,180,0,0
+wait 1000
+room
+hold W 1500
+wait 500
+where
+room
+goto -55,0,5.6,180,0,0
+wait 1000
+room
+goto -120,75,5.6,90,0,0
+wait 1000
+room
+goto -140,220,5.6,180,0,0
+wait 1000
+room
+goto -180,280,5.6,90,0,0
+wait 1000
+room
+goto -7,204,3,270,0,0
+wait 1000
+room
+quit

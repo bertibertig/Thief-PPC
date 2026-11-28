@@ -187,6 +187,30 @@ HRESULT cScript::ReceiveMessage(sScrMsg *pMsg, sMultiParm *pReply, eScrTraceActi
     return S_OK;
 }
 
+// miss01.osm 0x10005780
+cMultiParm cScript::GetData(const char *pszName)
+{
+    sScrDatumTag tag;
+    cMultiParm value;
+
+    tag.objId = self;
+    tag.pszClass = GetClassName();
+    tag.pszName = pszName;
+    g_pOsmScriptMan->GetScriptData(&tag, &value);
+    return value;
+}
+
+// miss01.osm 0x10004EC0
+void cScript::SetData(const char *pszName, const cMultiParm &value)
+{
+    sScrDatumTag tag;
+
+    tag.objId = self;
+    tag.pszClass = GetClassName();
+    tag.pszName = pszName;
+    g_pOsmScriptMan->SetScriptData(&tag, &value);
+}
+
 // miss01.osm 0x10002330, 0x10002350, 0x10002370, 0x10002390: nothing.
 void cScript::OnMessage_(sScrMsg &, cMultiParm *) {}
 void cScript::OnBeginScript_(sScrMsg &, cMultiParm *) {}

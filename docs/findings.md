@@ -2135,6 +2135,102 @@ disassembled); the darkengine tree only for names. Function list:
   "the mission names 1 script modules, 1 loaded", 46 classes missing
   (JAccuse x4 now made), JAccuse gets BeginScript and Sim at the start.
 
+## Rooms (2026-11-28, critical path step 3, rooms)
+
+Confirmed in DromEd 1.37 (roomloop, roomcore, rooms, room, rportal,
+roomutil, rooscrpt; decompiled and disassembled) and miss01.osm; the
+darkengine tree only for names. Format: `re/formats/roomdb.md`.
+
+- Loop client "Room System" (descriptor 0x006CF2B8, LOOPID_Room,
+  priority 0x4000, interests End, frames, database, AppInit, AppTerm;
+  before SimFinish (frames), DarkSim (database), Schema (init/term);
+  after AI (database, init/term), ObjSys (init/term); entry 20 of the
+  application's client list 0x006A7CA0). Receive 0x004D1240: frames →
+  ApplyPropSounds (sound propagation); database 0x004D1330; AppInit:
+  InitRooms, InitRoomEAX, SoundPropagationInit, InitAIRoomDatabase, the
+  Acoustics/Ambient/RoomGrav properties, an object listener (0x004D1550:
+  a deleted object leaves its room) and a sim listener (desc 0x006CF2A8,
+  kSimInit → InitObjRooms); AppTerm the reverse.
+- Database message: Reset → ResetRoomEAX, SoundPropagationReset,
+  ClearRooms, ResetAIRoomDatabase. Load (concrete partition): ROOM_DB
+  {0,4} (LoadRooms: s32 flag, then cRooms::Read; the flag is TRUE
+  afterwards), AI_ROOM_DB {0,5}, ROOM_EAX {0,1}. Save when the partition
+  is all concrete objects or the terrain. Default and PostLoad
+  (concrete): PostLoadRooms (the watch lists emptied, then FindObjRoom
+  for every concrete object with a Position).
+- Per frame: InitRooms registers a position listener (0x004D03D0); for
+  every object whose position changed, ObjPosSynchronize calls
+  `cRooms::UpdateRoomData` (0x004D3410). An object with a room is
+  followed through its portals: first the far room of a portal whose
+  plane the point is beyond (dist > 1e-4) and that contains the point;
+  else, when the point left the room, a neighbour that contains it or a
+  neighbour's neighbour (not the room itself; two transitions). Nothing
+  found: SetObjRoom(NULL), no exit message. An object without a room
+  gets FindObjRoom (RoomFromPoint over all rooms), no enter message.
+  Contained objects (IContainSys) make the same transitions.
+- RoomFromPoint (0x004D3CD0): up to 8 rooms that contain the point
+  (more: CriticalMsg, NULL). Of two, the one with fewer portals looks
+  for its portal to the other (none: NULL, "room_portal_warn"); the
+  point's side of that plane picks. The pair is chosen once before the
+  loop (registers cleared at 0x004D3DBB), so with three or more the same
+  decision repeats; the first remaining candidate is returned.
+- FindObjRoom (0x004D40B0): no room → SetObjRoom(NULL), FALSE. A new
+  room: out of the old room's watch lists, SetObjRoom (into the new
+  one's), and for an object with physics PhysSetGravity(gravity *
+  GetRoomGravity(room object)) (RoomGrav int property * 0.01, default
+  1.0; miss1's P$RoomGrav is empty).
+- UpdateObjRoom (0x004D3890): the watch lists follow the object; when
+  the room objects differ: transition callbacks, the portal callbacks
+  (key from<<16|to), enter and exit callbacks, SendRoomMessages; then
+  the table is set. No automap call in 1.37.
+- SendRoomMessages (0x004D3150, from, to, moving object): type player
+  (moving == gPlayerObj, non-zero), else ObjIsAI ? creature : object.
+  Always three sRoomMsg, no checks for object 0: the exit message
+  (names 0x006CFDA0 + type*8 + 4) to `from`, transition 1; the enter
+  message (names[type][0]) to `to`, transition 0; "ObjRoomTransit" to
+  the moving object, transition 2; all with SendMessage(msg, NULL).
+  sRoomMsg (0x4C): from +0x38, to +0x3C, move +0x40, type +0x44 (0
+  player, 1 remote player, 2 creature, 3 object, 4 null default),
+  transition +0x48; persistence 0x004D5F60 writes the sScrMsg, version
+  1, to, from, move, type, transition.
+- InitObjRooms (0x004D0640): FindObjRoom for every positioned object,
+  and for one found SendRoomMessages(0, room object, obj).
+- cRooms (0x90): rooms +0, object table +8 (Read also maps each room's
+  object to its room, the last one wins), portals +0x24, callback tables
+  +0x2C/+0x48/+0x64, transitions +0x80, watches +0x88 (the constructor
+  adds watch 0 = every object). cRoom (0x8A packed) and cRoomPortal
+  (0x38): `re/formats/roomdb.md`, room.h, rportal.h. SetObjRoom
+  (0x004D4380) only for obj > 0; to NULL removes the object from all of
+  the old room's lists.
+- miss01.osm "Room" (gen index 2; ctor 0x10003B10, DoAddMsgMaps
+  0x10003C60): maps the nine room messages to empty handlers (vtable
+  0xB4..0xD4). PartnerPortController (base Room, ctor 0x10029480):
+  OnSim_ starting → data PlayerIsInMe 0, State 0; "CloseNow" (OnMessage_,
+  stricmp) → State 1 and Update; PlayerRoomEnter/Exit → PlayerIsInMe
+  1/0 and Update; Update (vtable 0xD8, 0x100294B0): State == 1 and the
+  player out → PostMessage "TurnOff" to Object.Named("PartnerPortcullis").
+  cScript::GetData 0x10005780 / SetData 0x10004EC0: tag {self,
+  GetClassName(), name} to IScriptMan GetScriptData (0x78) /
+  SetScriptData (0x7C).
+- Port: all of the above except the sound propagation, room EAX, AI
+  room database, the callback tables (no user), contained objects (no
+  containment), the gravity factor (no per-object gravity; 1.0 in the
+  training) and the spew output. ObjIsAI is a stand-in (FALSE).
+  PostLoadRooms empties every list a room has (1.37: those of its two
+  watches; the port has one, so the sound's list from the file would
+  stay stale otherwise). The move function swaps 2- and 4-byte
+  elements; distances between portal centers are only read (1.37
+  computes them in AddPortal and then reads the file's over them). Host
+  run: "rooms: 87 rooms, 270 portals" at the load; the start is room 56
+  (object 64 "Library"); walking out of the start room 56 → 57 → 58 → 0
+  (objects 64, 64, 65, 22); PartnerPortController (objects 79, 83) gets
+  BeginScript, Sim, ObjectRoomEnter and ObjRoomTransit at the start. In
+  the port the player is created after the room system's sim listener
+  ran (the player's sim listener comes later), so it gets no room
+  messages from InitObjRooms and its first room comes from FindObjRoom
+  without an enter message; whether 1.37's listener order is the same
+  is open (docs/todo.md).
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

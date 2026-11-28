@@ -22,6 +22,7 @@
 #include "loopapi.h"
 #include "objloop.h"
 #include "quesloop.h"
+#include "roomloop.h"
 #include "simtime.h"
 
 DEFINE_LG_GUID(IID_LoopApp, 0x341);
@@ -44,6 +45,7 @@ static const sLoopClientDesc *s_ClientDescs[] = {
     &SimTimeLoopClientDesc,
     &QuestDataLoopClientDesc,
     &FileVarClientDesc,
+    &RoomLoopClientDesc, // 1.37: entry 20 (0x006A7CF0)
     NULL
 };
 

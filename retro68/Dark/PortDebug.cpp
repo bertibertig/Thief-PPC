@@ -9,7 +9,13 @@
 #include <string.h>
 
 #include "config.h"
+#include "appagg.h"
+#include "iobjsys.h"
+#include "objpos.h"
 #include "phmod.h"
+#include "playrobj.h"
+#include "room.h"
+#include "rooms.h"
 #include "thief_autotest.h"
 
 static sPortDebugCamera s_Camera;
@@ -129,6 +135,36 @@ int PortDebugStartLocation(sPortDebugCamera *camera)
     return config_get_raw("ppc_location", text, sizeof(text)) && PortDebugParseLocation(text, camera);
 }
 
+// "room": the player's room as the room system has it, and the room its
+// position is in (RoomFromPoint).
+static void LogPlayerRoom(void)
+{
+    IObjectSystem *objSys;
+    const Position *pos;
+    cRoom *room;
+    cRoom *pointRoom = NULL;
+    const char *name;
+
+    if (g_pRooms == NULL || gPlayerObj == 0) {
+        ThiefLogAlways("room: no player");
+        return;
+    }
+    room = g_pRooms->GetObjRoom(gPlayerObj);
+    pos = ObjPosGet(gPlayerObj);
+    if (pos != NULL)
+        pointRoom = g_pRooms->RoomFromPoint(pos->loc.vec);
+    if (room == NULL) {
+        ThiefLogAlways("room: player %d in none (of %d), point in %d", gPlayerObj, g_pRooms->GetNumRooms(),
+                       pointRoom != NULL ? pointRoom->GetRoomID() : -1);
+        return;
+    }
+    objSys = AppGetObj(IObjectSystem);
+    name = objSys->GetName(room->GetObjID());
+    ThiefLogAlways("room: player %d in room %d (obj %d %s), point in %d", gPlayerObj, room->GetRoomID(),
+                   room->GetObjID(), name != NULL ? name : "-", pointRoom != NULL ? pointRoom->GetRoomID() : -1);
+    SafeRelease(objSys);
+}
+
 static int GameCommand(const char *command, const char *argument)
 {
     sPortDebugCamera camera;
@@ -157,6 +193,10 @@ static int GameCommand(const char *command, const char *argument)
                            model->velocity.y, model->velocity.z, PlayerMovementOnGround() ? "on the ground" : "in the air",
                            model->sub[PLAYER_FOOT].numFace);
         }
+        return TRUE;
+    }
+    if (strcmp(command, "room") == 0) {
+        LogPlayerRoom();
         return TRUE;
     }
     if (strcmp(command, "hwdebug") == 0) {

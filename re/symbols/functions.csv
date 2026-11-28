@@ -5244,29 +5244,29 @@ address,size,module,category,status,name
 0x004CF2D0,64,sndscrpt.obj,game,todo,"public: class cSoundRecord *& __thiscall cDABase<class cSoundRecord *, 4, class cDARawSrvFns<class cSoundRecord *>>::operator[](int)"
 0x004CF310,16,sndscrpt.obj,game,todo,[thunk]: public: virtual void * __thiscall sSoundDoneMsg::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x004CF320,352,room.obj,game,todo,"public: __thiscall cRoom::cRoom(class cAnsiStr const &, int, struct tPlane *const, struct mxs_vector &)"
-0x004CF480,752,room.obj,game,todo,"public: __thiscall cRoom::cRoom(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x004CF770,496,room.obj,game,todo,public: __thiscall cRoom::~cRoom(void)
-0x004CF960,576,room.obj,game,todo,"public: void __thiscall cRoom::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004CF480,752,room.obj,game,reconstructed,"public: __thiscall cRoom::cRoom(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004CF770,496,room.obj,game,reconstructed,public: __thiscall cRoom::~cRoom(void)
+0x004CF960,576,room.obj,game,reconstructed,"public: void __thiscall cRoom::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x004CFBA0,96,room.obj,game,todo,public: struct mxs_vector const __thiscall cRoom::GetSize(void) const
-0x004CFC00,624,room.obj,game,todo,public: void __thiscall cRoom::AddPortal(class cRoomPortal *)
-0x004CFE70,64,room.obj,game,todo,public: int __thiscall cRoom::PointInside(struct mxs_vector const &) const
+0x004CFC00,624,room.obj,game,partial,public: void __thiscall cRoom::AddPortal(class cRoomPortal *)
+0x004CFE70,64,room.obj,game,reconstructed,public: int __thiscall cRoom::PointInside(struct mxs_vector const &) const
 0x004CFEB0,272,room.obj,game,todo,"public: int __thiscall cRoom::LineIntersect(struct mxs_vector const &, struct mxs_vector const &) const"
-0x004CFFC0,288,room.obj,game,todo,public: void __thiscall cRoom::AddWatch(int)
-0x004D00E0,112,room.obj,game,todo,public: struct tPlane const & __thiscall cRoom::GetPortalPlane(int) const
-0x004D0150,112,room.obj,game,todo,public: class cRoom * __thiscall cRoom::GetPortalFarRoom(int) const
-0x004D01C0,112,room.obj,game,todo,public: struct mxs_vector const & __thiscall cRoom::GetPortalCenter(int) const
+0x004CFFC0,288,room.obj,game,reconstructed,public: void __thiscall cRoom::AddWatch(int)
+0x004D00E0,112,room.obj,game,reconstructed,public: struct tPlane const & __thiscall cRoom::GetPortalPlane(int) const
+0x004D0150,112,room.obj,game,reconstructed,public: class cRoom * __thiscall cRoom::GetPortalFarRoom(int) const
+0x004D01C0,112,room.obj,game,reconstructed,public: struct mxs_vector const & __thiscall cRoom::GetPortalCenter(int) const
 0x004D0230,64,room.obj,game,todo,"public: int __thiscall cDABase<class cRoomPortal *, 4, class cDARawSrvFns<class cRoomPortal *>>::SetSize(unsigned int)"
 0x004D0270,80,room.obj,game,todo,"public: __thiscall cDABase<class cDynArray<int>, 4, class cDAClsSrvFns<class cDynArray<int>>>::~cDABase<class cDynArray<int>, 4, class cDAClsSrvFns<class cDynArray<int>>>(void)"
 0x004D02C0,64,room.obj,game,todo,"public: static void __cdecl cDAClsSrvFns<class cDynArray<float>>::PreSetSize(class cDynArray<float> *, unsigned int, unsigned int)"
 0x004D0300,48,room.obj,game,todo,"public: static void __cdecl cDAClsSrvFns<class cDynArray<float>>::PostSetSize(class cDynArray<float> *, unsigned int, unsigned int)"
 0x004D0330,48,room.obj,game,todo,public: void * __thiscall cDynArray<int>::`scalar deleting dtor'(unsigned int)
-0x004D0360,176,roomcore.obj,game,todo,InitRooms
-0x004D0410,80,roomcore.obj,game,todo,TermRooms
-0x004D0460,32,roomcore.obj,game,todo,ClearRooms
-0x004D0480,64,roomcore.obj,game,todo,LoadRooms
-0x004D04C0,384,roomcore.obj,game,todo,PostLoadRooms
-0x004D0640,288,roomcore.obj,game,todo,InitObjRooms
-0x004D0760,48,roomcore.obj,game,todo,SaveRooms
+0x004D0360,176,roomcore.obj,game,partial,InitRooms
+0x004D0410,80,roomcore.obj,game,reconstructed,TermRooms
+0x004D0460,32,roomcore.obj,game,reconstructed,ClearRooms
+0x004D0480,64,roomcore.obj,game,reconstructed,LoadRooms
+0x004D04C0,384,roomcore.obj,game,partial,PostLoadRooms
+0x004D0640,288,roomcore.obj,game,reconstructed,InitObjRooms
+0x004D0760,48,roomcore.obj,game,reconstructed,SaveRooms
 0x004D0790,1024,roomcore.obj,game,todo,void __cdecl SpewRooms(void)
 0x004D0B90,256,roomcore.obj,game,todo,DrawRoom
 0x004D0C90,144,roomcore.obj,game,todo,void __cdecl SpewRoomObj(int)
@@ -5330,19 +5330,19 @@ address,size,module,category,status,name
 0x004D2580,16,roomprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cAmbientProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x004D2590,16,roomprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IAmbientProperty, &struct _GUID const IID_IAmbientProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x004D25A0,16,roomprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cAcousticsProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
-0x004D2620,624,rooms.obj,game,todo,public: __thiscall cRooms::cRooms(void)
-0x004D2890,608,rooms.obj,game,todo,public: __thiscall cRooms::~cRooms(void)
-0x004D2AF0,560,rooms.obj,game,todo,"public: void __thiscall cRooms::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x004D2D20,144,rooms.obj,game,todo,"public: void __thiscall cRooms::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x004D2DB0,304,rooms.obj,game,todo,public: void __thiscall cRooms::ClearRooms(void)
-0x004D2EE0,272,rooms.obj,game,todo,"public: void __thiscall cRooms::AddWatch(int (__cdecl *)(int), int *)"
-0x004D2FF0,352,rooms.obj,game,todo,public: void __thiscall cRooms::RemoveWatch(int)
-0x004D3150,704,rooms.obj,game,todo,SendRoomMessages
-0x004D3410,1152,rooms.obj,game,todo,"public: void __thiscall cRooms::UpdateRoomData(int, struct mxs_vector const &)"
-0x004D3890,1088,rooms.obj,game,todo,"public: void __thiscall cRooms::UpdateObjRoom(int, class cRoom *, class cRoom *)"
-0x004D3CD0,992,rooms.obj,game,todo,public: class cRoom * __thiscall cRooms::RoomFromPoint(struct mxs_vector const &)
-0x004D40B0,720,rooms.obj,game,todo,"public: int __thiscall cRooms::FindObjRoom(int, struct mxs_vector const &)"
-0x004D4380,768,rooms.obj,game,todo,"public: void __thiscall cRooms::SetObjRoom(int, class cRoom *)"
+0x004D2620,624,rooms.obj,game,reconstructed,public: __thiscall cRooms::cRooms(void)
+0x004D2890,608,rooms.obj,game,reconstructed,public: __thiscall cRooms::~cRooms(void)
+0x004D2AF0,560,rooms.obj,game,reconstructed,"public: void __thiscall cRooms::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004D2D20,144,rooms.obj,game,reconstructed,"public: void __thiscall cRooms::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004D2DB0,304,rooms.obj,game,reconstructed,public: void __thiscall cRooms::ClearRooms(void)
+0x004D2EE0,272,rooms.obj,game,reconstructed,"public: void __thiscall cRooms::AddWatch(int (__cdecl *)(int), int *)"
+0x004D2FF0,352,rooms.obj,game,reconstructed,public: void __thiscall cRooms::RemoveWatch(int)
+0x004D3150,704,rooms.obj,game,reconstructed,SendRoomMessages
+0x004D3410,1152,rooms.obj,game,partial,"public: void __thiscall cRooms::UpdateRoomData(int, struct mxs_vector const &)"
+0x004D3890,1088,rooms.obj,game,partial,"public: void __thiscall cRooms::UpdateObjRoom(int, class cRoom *, class cRoom *)"
+0x004D3CD0,992,rooms.obj,game,reconstructed,public: class cRoom * __thiscall cRooms::RoomFromPoint(struct mxs_vector const &)
+0x004D40B0,720,rooms.obj,game,partial,"public: int __thiscall cRooms::FindObjRoom(int, struct mxs_vector const &)"
+0x004D4380,768,rooms.obj,game,reconstructed,"public: void __thiscall cRooms::SetObjRoom(int, class cRoom *)"
 0x004D4680,512,rooms.obj,game,todo,"protected: short __thiscall cHashTable<int, class cRoom *, class cHashTableFunctions<int>>::Grow(int)"
 0x004D4880,48,rooms.obj,game,todo,"public: virtual __thiscall cHashTable<int, class cRoom *, class cHashTableFunctions<int>>::~cHashTable<int, class cRoom *, class cHashTableFunctions<int>>(void)"
 0x004D48B0,656,rooms.obj,game,todo,"public: int __thiscall cHashTable<int, class cRoom *, class cHashTableFunctions<int>>::Set(int const &, class cRoom *const &)"
@@ -5354,7 +5354,7 @@ address,size,module,category,status,name
 0x004D4F50,64,rooms.obj,game,todo,"public: virtual void * __thiscall cHashTable<int, class cRoom *, class cHashTableFunctions<int>>::`scalar deleting dtor'(unsigned int)"
 0x004D4F90,0,rooms.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, void *, class cHashTableFunctions<long>>::`vector deleting dtor'(unsigned int)"
 0x004D4F90,64,rooms.obj,game,todo,"public: virtual void * __thiscall cHashTable<long, void *, class cHashTableFunctions<long>>::`scalar deleting dtor'(unsigned int)"
-0x004D4FD0,48,roomutil.obj,game,todo,"float __cdecl PointPlaneDist(struct tPlane const &, struct mxs_vector const &)"
+0x004D4FD0,48,roomutil.obj,game,reconstructed,"float __cdecl PointPlaneDist(struct tPlane const &, struct mxs_vector const &)"
 0x004D5000,272,roomutil.obj,game,todo,"int __cdecl RayPlaneIntersection(struct tPlane const &, struct mxs_vector const &, struct mxs_vector const &, struct mxs_vector *)"
 0x004D5110,208,roomutil.obj,game,todo,"int __cdecl LinePlaneIntersection(struct tPlane const &, struct mxs_vector const &, struct mxs_vector const &, struct mxs_vector *)"
 0x004D51E0,176,roomutil.obj,game,todo,"void __cdecl GetOBBPlanes(struct tOBB const &, struct tPlane *const)"
@@ -5368,16 +5368,16 @@ address,size,module,category,status,name
 0x004D5880,96,roomutil.obj,game,todo,"void __cdecl PortalCenter(struct mxs_vector const *const, int, struct mxs_vector *)"
 0x004D58E0,736,roomutil.obj,game,todo,"int __cdecl OBBsIntersect(struct tOBB const &, struct tOBB const &)"
 0x004D5BC0,672,roomutil.obj,game,todo,"void __cdecl FindOBBPortal(struct tOBB const &, struct tOBB const &, struct tPlane *, struct tPlane *const, int *, struct mxs_vector *)"
-0x004D5EB0,96,rooscrpt.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysRoomMsg(void)
-0x004D5F50,16,rooscrpt.obj,game,todo,public: virtual char const * __thiscall sRoomMsg::GetName(void)
-0x004D5F60,192,rooscrpt.obj,game,todo,public: virtual int __thiscall sRoomMsg::Persistence(void)
+0x004D5EB0,96,rooscrpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysRoomMsg(void)
+0x004D5F50,16,rooscrpt.obj,game,reconstructed,public: virtual char const * __thiscall sRoomMsg::GetName(void)
+0x004D5F60,192,rooscrpt.obj,game,reconstructed,public: virtual int __thiscall sRoomMsg::Persistence(void)
 0x004D6020,288,rportal.obj,game,todo,"public: __thiscall cRoomPortal::cRoomPortal(struct tPlane &, struct tPlane *const, int, struct mxs_vector &, class cRoom *, class cRoom *)"
-0x004D6140,272,rportal.obj,game,todo,"public: __thiscall cRoomPortal::cRoomPortal(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x004D6250,64,rportal.obj,game,todo,public: __thiscall cRoomPortal::~cRoomPortal(void)
-0x004D6290,208,rportal.obj,game,todo,"public: void __thiscall cRoomPortal::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
-0x004D6360,96,rportal.obj,game,todo,public: class cRoom * __thiscall cRoomPortal::GetFarRoom(void) const
-0x004D63C0,96,rportal.obj,game,todo,public: class cRoom * __thiscall cRoomPortal::GetNearRoom(void) const
-0x004D6420,96,rportal.obj,game,todo,public: class cRoomPortal * __thiscall cRoomPortal::GetFarPortal(void) const
+0x004D6140,272,rportal.obj,game,reconstructed,"public: __thiscall cRoomPortal::cRoomPortal(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004D6250,64,rportal.obj,game,reconstructed,public: __thiscall cRoomPortal::~cRoomPortal(void)
+0x004D6290,208,rportal.obj,game,reconstructed,"public: void __thiscall cRoomPortal::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x004D6360,96,rportal.obj,game,reconstructed,public: class cRoom * __thiscall cRoomPortal::GetFarRoom(void) const
+0x004D63C0,96,rportal.obj,game,reconstructed,public: class cRoom * __thiscall cRoomPortal::GetNearRoom(void) const
+0x004D6420,96,rportal.obj,game,reconstructed,public: class cRoomPortal * __thiscall cRoomPortal::GetFarPortal(void) const
 0x004D6480,176,rportal.obj,game,todo,"public: int __thiscall cRoomPortal::Raycast(struct mxs_vector &, struct mxs_vector &) const"
 0x004D6530,208,rportal.obj,game,todo,"public: int __thiscall cRoomPortal::GetRaycastProj(struct mxs_vector &, struct mxs_vector &, struct mxs_vector *) const"
 0x004D6600,128,psndapi.obj,game,todo,void __cdecl MakeSound(float)
