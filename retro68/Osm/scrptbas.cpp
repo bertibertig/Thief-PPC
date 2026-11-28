@@ -12,6 +12,7 @@
 #include "linkscpt.h"
 #include "lockscpt.h"
 #include "objscrpt.h"
+#include "phscrpt.h"
 #include "propscpt.h"
 #include "quesscpt.h"
 #include "thief_platform.h"
@@ -28,6 +29,7 @@ IDebugScriptService *g_pDebugSrv;
 IPropertyScriptService *g_pPropertySrv;
 IDoorScriptService *g_pDoorSrv;
 ILockedScriptService *g_pLockedSrv;
+IPhysSrv *g_pPhysSrv;
 
 // miss01.osm 0x100475E0 (link::To)
 object ScrLinkTo(const linkref &l)
@@ -260,6 +262,12 @@ tScrTimer cScript::SetOneShotTimer(ObjID to, const char *pszName, float time, co
     return g_pOsmScriptMan->SetTimedMessage2(to, pszName, (ulong)(long)(time * 1000.0f), kSTM_OneShot, data);
 }
 
+// miss01.osm 0x1000C350
+void cScript::KillTimer(tScrTimer timer)
+{
+    g_pOsmScriptMan->KillTimedMessage(timer);
+}
+
 // miss01.osm 0x10002330, 0x10002350, 0x10002370, 0x10002390: nothing.
 void cScript::OnMessage_(sScrMsg &, cMultiParm *) {}
 void cScript::OnBeginScript_(sScrMsg &, cMultiParm *) {}
@@ -325,6 +333,7 @@ static void AcquireServices()
     GetSrv(g_pPropertySrv, &IID_IPropertyScriptService);
     GetSrv(g_pDoorSrv, &IID_IDoorScriptService);
     GetSrv(g_pLockedSrv, &IID_ILockedScriptService);
+    GetSrv(g_pPhysSrv, &IID_IPhysSrv);
 }
 
 static void ReleaseServices()
@@ -338,6 +347,7 @@ static void ReleaseServices()
     SafeRelease(g_pPropertySrv);
     SafeRelease(g_pDoorSrv);
     SafeRelease(g_pLockedSrv);
+    SafeRelease(g_pPhysSrv);
 }
 
 // ---------------------------------------------------------------------

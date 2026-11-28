@@ -10,14 +10,22 @@
 //   stair or stop the velocity into the surface and make a contact, then
 //   the rest of the frame again), UpdatePositions.
 //
-// The objects' models (phmod.h sPhysObjModel, PHYS_SYSTEM) take part on
-// the player's side only: the player's submodels are checked against the
-// OBBs and spheres in the world rep cells around him (the ref system,
-// phref.cpp), a collision stops or bounces the player and makes an
-// object contact, and the contacts become constraints like the
-// terrain's. Of the objects only doors move (MoveObjModels: their
-// velocity controls and limits, doorphys.cpp); the other objects'
-// dynamics and pushing are critical path step 4.3.
+// The objects' models (phmod.h sPhysObjModel, PHYS_SYSTEM): the moving
+// model's submodels are checked against the OBBs and spheres in the world
+// rep cells around it (the ref system, phref.cpp), a collision bounces
+// both and makes an object contact, and the contacts become constraints
+// like the terrain's. Doors move by their velocity controls and limits
+// (MoveObjModels, doorphys.cpp). A sphere or point model that is woken
+// (a velocity, a push, a bounce, a launch) is simulated like the player's
+// on a sPhysModel of its own (sPhysObjModel::dyn) through the same frame:
+// gravity, friction, terrain and object collisions with their bounce by
+// the elasticity, the pushes of the models in contact
+// (UpdateObjectContacts); it falls asleep again (SetSleep) when it stands
+// still on the ground, and asleep it costs nothing per frame. Port: the
+// models resolve their collisions one after the other (the objects, then
+// the player) instead of 1.37's one sorted list of all, the contacts are
+// kept on the moving model's side, and the objects do not turn
+// (rotational dynamics, rest axes: no tumbling).
 //
 // Most of these are static in the original, without symbols; their
 // addresses are those of the code they are in where known. Moving
@@ -27,9 +35,11 @@
 #include "phmod.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "doorphys.h"
+#include "phmsg.h"
 #include "objpos.h"
 #include "physapi.h"
 #include "playrobj.h"
@@ -38,6 +48,11 @@
 // 0x0068xxxx kMaxFrameLen (physapi.cpp PhysInit: 80, phys_max_frame_len).
 static int kMaxFrameLen = 80;
 static long s_nAccumulated;
+
+// Port: the test hook's trace of one object (PortDebug.cpp phystrace).
+static ObjID s_traceObj;
+static float s_traceTime;
+static int s_nTraceLines;
 
 #define MAX_CLSNS 16
 static sPhysClsn s_aClsns[MAX_CLSNS];
@@ -86,7 +101,7 @@ static int SubModOnPoly(sPhysModel *model, int i, const sPhysFaceContact *face)
 static void ConstrainFromTerrain(sPhysModel *model, int i)
 {
     sPhysSubModel *sub = &model->sub[i];
-    int k;
+    int k, isPlayer = PhysIsPlayerModel(model);
 
     for (k = 0; k < sub->numFace;) {
         sPhysFaceContact *face = &sub->face[k];
@@ -98,7 +113,7 @@ static void ConstrainFromTerrain(sPhysModel *model, int i)
             ++k;
             continue;
         }
-        if (!onPoly && i == PLAYER_FOOT) {
+        if (!onPoly && i == PLAYER_FOOT && isPlayer) {
             Location start, end, hit;
 
             MakeHintedLocationFromVector(&start, &sub->pos.loc.vec, &sub->pos.loc);
@@ -126,7 +141,7 @@ static void ConstrainFromTerrain(sPhysModel *model, int i)
         // The new contact went to the end of the list (or is this one
         // again, then it goes all the same); this one goes.
         PhysDestroyFaceContact(model, i, k);
-        if (!newContact && i == PLAYER_FOOT && sub->numFace == 0)
+        if (!newContact && i == PLAYER_FOOT && isPlayer && sub->numFace == 0)
             PlayerMovementLeaveGround();
     }
     for (k = 0; k < sub->numEdge;) {
@@ -136,6 +151,7 @@ static void ConstrainFromTerrain(sPhysModel *model, int i)
         } else {
             memmove(&sub->edge[k], &sub->edge[k + 1], (sub->numEdge - k - 1) * sizeof(sub->edge[0]));
             --sub->numEdge;
+            PhysMessageContactDestroy(model->obj, i, kContactEdge, OBJ_NULL, -1);
         }
     }
     for (k = 0; k < sub->numVertex;) {
@@ -148,6 +164,7 @@ static void ConstrainFromTerrain(sPhysModel *model, int i)
         } else {
             memmove(&sub->vertex[k], &sub->vertex[k + 1], (sub->numVertex - k - 1) * sizeof(sub->vertex[0]));
             --sub->numVertex;
+            PhysMessageContactDestroy(model->obj, i, kContactVertex, OBJ_NULL, -1);
         }
     }
 }
@@ -177,12 +194,16 @@ static int SubModOnObjFace(const sPhysModel *model, int i, const sPhysFaceContac
     return TRUE;
 }
 
-// Dromed.exe 0x00505BC0 (ConstrainFromObjects), the player's side: a
-// contact farther than 0.2 from the object (a door's 0.6) or off its face
-// goes; the others constrain the player where the object cannot be
-// pushed: a location- and rotation-controlled OBB (all of Thief's crates,
-// furniture and closed doors) or creature the submodel, a door, moving
-// terrain or a pressure plate the whole model. Climbing is left out.
+// Dromed.exe 0x00505BC0 (ConstrainFromObjects): a contact farther than
+// 0.2 from the object (a door's 0.6) or off its face goes. An object's
+// other contacts all constrain its submodel (unless one of the two is
+// moving terrain or a pressure plate); the player is constrained where
+// the object cannot be pushed: a location- and rotation-controlled OBB
+// (all of Thief's crates, furniture and closed doors) or creature the
+// submodel, a door, moving terrain or a pressure plate the whole model.
+// Climbing is left out. A contact with a door, moving terrain, a
+// pressure plate or a model that moves keeps the model awake
+// (AllowedToSleep).
 static void ConstrainFromObjects(sPhysModel *model, int i)
 {
     sPhysSubModel *sub = &model->sub[i];
@@ -206,7 +227,18 @@ static void ConstrainFromObjects(sPhysModel *model, int i)
             PhysDestroyObjectContact(model, i, k);
             continue;
         }
-        if (m2->type[0] == kPMT_OBB) {
+        if (m2->flags & (kPMF_PressurePlate | kPMF_MovingTerrain | kPMF_Door)) {
+            model->allowedToSleep = FALSE;
+        } else if (m2->awake && m2->dyn != NULL) {
+            const mxs_vector &v2 = m2->dyn->velocity;
+
+            if (Dot(v2, v2) > 0.0001f)
+                model->allowedToSleep = FALSE;
+        }
+        if (!PhysIsPlayerModel(model)) {
+            if (!(m2->flags & (kPMF_PressurePlate | kPMF_MovingTerrain)))
+                PhysAddConstraint(model, i, normal);
+        } else if (m2->type[0] == kPMT_OBB) {
             if (IsLocControlled(m2) && IsRotControlled(m2))
                 PhysAddConstraint(model, i, normal);
             else if ((IsLocControlled(m2) && j == 2) || (m2->flags & (kPMF_Door | kPMF_MovingTerrain | kPMF_PressurePlate)))
@@ -226,24 +258,25 @@ static void ConstrainAll(sPhysModel *model)
     int i;
 
     PhysClearConstraints(model);
+    model->allowedToSleep = TRUE;
     for (i = 0; i < model->numSubModels; ++i) {
         ConstrainFromObjects(model, i);
         ConstrainFromTerrain(model, i);
     }
 }
 
-// UpdateModelTransDynamics (phcore.cpp): gravity and the controls'
-// acceleration; without velocity control friction against the movement
-// (stronger vertically), never reversing it.
+// UpdateModelTransDynamics (phcore.cpp): gravity (the model's share of
+// it) and the controls' acceleration; without velocity control friction
+// against the movement (stronger vertically), never reversing it.
 static void UpdateModelTransDynamics(sPhysModel *model, int baseFriction, float frictionAmt, float dt)
 {
     mxs_vector velocity = model->velocity, sum = model->acceleration, ideal, actual;
 
     UpdateChangedLocation(&model->pos.loc);
     model->baseFriction = 0;
-    sum.x += kGravityDir.x * kGravityAmt * model->mass;
-    sum.y += kGravityDir.y * kGravityAmt * model->mass;
-    sum.z += kGravityDir.z * kGravityAmt * model->mass;
+    sum.x += kGravityDir.x * kGravityAmt * model->mass * model->gravity;
+    sum.y += kGravityDir.y * kGravityAmt * model->mass * model->gravity;
+    sum.z += kGravityDir.z * kGravityAmt * model->mass * model->gravity;
     ideal.x = velocity.x + sum.x * dt / model->mass;
     ideal.y = velocity.y + sum.y * dt / model->mass;
     ideal.z = velocity.z + sum.z * dt / model->mass;
@@ -280,7 +313,10 @@ static void UpdateModelTransDynamics(sPhysModel *model, int baseFriction, float 
     model->velocity = actual;
 }
 
-// UpdateModelDynamics (phcore.cpp)
+// UpdateModelDynamics (phcore.cpp). The rest of UpdateModelRotDynamics:
+// a model without rest axes or an OBB is at rest; otherwise on the ground
+// with friction (port: a sphere does not turn onto a rest axis,
+// AdjustForRestAxes), in the air not.
 static void UpdateModelDynamics(sPhysModel *model, float dt)
 {
     float friction;
@@ -289,6 +325,12 @@ static void UpdateModelDynamics(sPhysModel *model, float dt)
     if (!model->frozen)
         UpdateModelTransDynamics(model, baseFriction, friction, dt);
     PhysApplyConstraints(model, &model->velocity);
+    if (model->objModel != NULL) {
+        if (model->objModel->restAxes == 0)
+            model->atRest = TRUE;
+        else
+            model->atRest = friction > 0 && PhysObjOnGround(model);
+    }
 }
 
 static void UpdateModelControls(sPhysModel *model)
@@ -313,11 +355,11 @@ static void CheckModelTerrainCollisions(sPhysModel *model, float t0, float dt)
     }
 }
 
-// Port: the objects' models near the player in this frame, from the ref
-// system's lists of the cells the player's box reaches (his move widened
-// by kNearMargin: what is left of the frame after a collision, a step
-// up, starts from there). 1.37 walks the player's own refs, updated with
-// each move.
+// Port: the objects' models near the moving model in this frame, from the
+// ref system's lists of the cells its box reaches (its move widened by
+// kNearMargin: what is left of the frame after a collision, a step up,
+// starts from there). 1.37 walks the model's own refs, updated with each
+// move.
 #define MAX_NEAR_MODELS 64
 #define kNearMargin 2.5f
 static sPhysObjModel *s_apNear[MAX_NEAR_MODELS];
@@ -334,9 +376,9 @@ static void FindNearModels(sPhysModel *model)
     int cells[64], numCells, c, n, k, type, i;
 
     s_nNear = 0;
-    if (gPlayerObj == OBJ_NULL || g_nPhysObjModels == 0)
+    if (model->obj == OBJ_NULL || g_nPhysObjModels == 0)
         return;
-    ObjGetCollisionType(gPlayerObj, &type);
+    ObjGetCollisionType(model->obj, &type);
     if (!(type & (COLLISION_BOUNCE | COLLISION_NORESULT)))
         return;
     bmin = bmax = model->sub[0].pos.loc.vec;
@@ -371,7 +413,8 @@ static void FindNearModels(sPhysModel *model)
             if (m2->seen == s_nSeenStamp)
                 continue;
             m2->seen = s_nSeenStamp;
-            if (!m2->active || m2->obj == gPlayerObj || (m2->flags & (kPMF_Player | kPMF_Rope)))
+            if (!m2->active || m2 == model->objModel || m2->obj == model->obj || m2->obj == gPlayerObj ||
+                (m2->flags & (kPMF_Player | kPMF_Rope)))
                 continue;
             if (m2->bmax.x < bmin.x || m2->bmin.x > bmax.x || m2->bmax.y < bmin.y || m2->bmin.y > bmax.y ||
                 m2->bmax.z < bmin.z || m2->bmin.z > bmax.z)
@@ -489,7 +532,7 @@ static int CheckSphereVsSphere(sPhysModel *model, int i, sPhysObjModel *m2, int 
 // Dromed.exe 0x00507BF0 (CheckSubModelCollisions): the submodel against
 // each near model (an OBB once, a sphere model's submodels each unless
 // already in contact); more than kMaxFrameCollisions in the frame stop
-// the player. FALSE when it stopped.
+// the model. FALSE when it stopped.
 static int CheckSubModelCollisions(sPhysModel *model, int i, float t0, float dt)
 {
     sPhysSubModel *sub = &model->sub[i];
@@ -522,7 +565,7 @@ static int CheckSubModelCollisions(sPhysModel *model, int i, float t0, float dt)
     return TRUE;
 }
 
-// Dromed.exe 0x00507FB0 (CheckModelObjectCollisions), the player's model
+// Dromed.exe 0x00507FB0 (CheckModelObjectCollisions), the moving model
 // against the near models (FindNearModels).
 static void CheckModelObjectCollisions(sPhysModel *model, float t0, float dt)
 {
@@ -688,7 +731,7 @@ static int CheckTerrainContact(sPhysModel *model, const sPhysClsn *clsn, const m
     switch (clsn->type) {
     case kPC_TerrainFace:
         PhysCreateFaceContact(model, i, clsn->cell, clsn->poly);
-        if (i == PLAYER_FOOT && !PlayerMovementOnGround()) {
+        if (i == PLAYER_FOOT && PhysIsPlayerModel(model) && !PlayerMovementOnGround()) {
             if (GetPlayerMode() == kPM_Jump || (model->velocity.z < -15.0f && GetPlayerMode() != kPM_Swim)) {
                 PlayerMovementLandOnGround();
                 if (GetPlayerMode() != kPM_Dead)
@@ -756,13 +799,36 @@ static void PostCollisionUpdate(sPhysModel *model, float t0, float dt)
     CheckModelObjectCollisions(model, t0, dt);
 }
 
-// ResolveCollision (phcore.cpp), terrain collisions of the player.
+// The collision's message to the scripts (DetermineCollisionResult's
+// PhysMessageCollision, Dromed.exe 0x0050AD10): the energy into the
+// surface; a reply Nothing (or NonPhys, Slay: not carried out) stops the
+// bounce. TRUE: bounce.
+static int TerrainCollisionMessage(sPhysModel *model, const sPhysClsn *clsn)
+{
+    int reply1, reply2;
+    float dot;
+
+    if (PhysNumSubscriptions() == 0)
+        return TRUE;
+    dot = Dot(model->sub[clsn->subModId].velocity, clsn->normal);
+    dot = 0.5f * model->mass * dot * dot;
+    PhysMessageCollision(model->obj, clsn->subModId, kCollTerrain, OBJ_NULL, 0, clsn->normal, dot, clsn->clsnPt,
+                         &reply1, &reply2);
+    return reply1 == kPM_StatusQuo || reply1 == kPM_Bounce;
+}
+
+// ResolveCollision (phcore.cpp), terrain collisions: the player steps up
+// a stair (CheckStep), the others bounce.
 static void ResolveCollision(sPhysModel *model, const sPhysClsn *clsn, float dt)
 {
     float time = clsn->t0 + clsn->dt;
 
     IntegrateToCollision(model, clsn, 0.9f);
-    if (clsn->type == kPC_TerrainFace && fabsf(clsn->normal.z) < 0.4f &&
+    if (!TerrainCollisionMessage(model, clsn)) {
+        PostCollisionUpdate(model, time, dt - time);
+        return;
+    }
+    if (PhysIsPlayerModel(model) && clsn->type == kPC_TerrainFace && fabsf(clsn->normal.z) < 0.4f &&
         (clsn->subModId == PLAYER_FOOT || clsn->subModId == PLAYER_SHIN || clsn->subModId == PLAYER_KNEE) &&
         CheckStep(model, clsn)) {
         PostCollisionUpdate(model, time, dt - time);
@@ -779,10 +845,228 @@ static inline int PlayerModeLands(void)
     return mode != kPM_Stand && mode != kPM_Crouch && mode != kPM_Swim && mode != kPM_Dead;
 }
 
+// ---------------------------------------------------------------------
+// The objects' simulations (sPhysObjModel::dyn) and the awake list.
+
+#define MAX_AWAKE_MODELS 32
+static sPhysObjModel *s_apAwake[MAX_AWAKE_MODELS];
+static int s_nAwake;
+
+int PhysIsPlayerModel(const sPhysModel *model)
+{
+    return model->objModel == NULL;
+}
+
+int PhysNumAwakeObjModels(void)
+{
+    return s_nAwake;
+}
+
+// Port: the models that move by their dynamics here: one sphere or point
+// model of up to five submodels, with a mass; not a creature, rope, door,
+// moving terrain, pressure plate or location-controlled model (they move
+// by their controls, MoveObjModels, or not at all).
+static int CanSimulate(const sPhysObjModel *m)
+{
+    if (m->numSubModels < 1 || m->numSubModels > PHYS_MAX_SUBMODELS || m->mass <= 0.0f || !m->active)
+        return FALSE;
+    if (m->type[0] != kPMT_Sphere && m->type[0] != kPMT_Point)
+        return FALSE;
+    if (m->flags & (kPMF_Player | kPMF_Creature | kPMF_Rope | kPMF_Door | kPMF_MovingTerrain | kPMF_PressurePlate))
+        return FALSE;
+    return !IsLocControlled(m) && m->obj != gPlayerObj;
+}
+
+// The simulation made from the saved model: its location, submodels at
+// their offsets in the world, velocity, mass, elasticity, friction and
+// gravity.
+static sPhysModel *MakeDyn(sPhysObjModel *m)
+{
+    sPhysModel *d = (sPhysModel *)calloc(1, sizeof(sPhysModel));
+    int i;
+
+    if (d == NULL)
+        return NULL;
+    d->obj = m->obj;
+    d->objModel = m;
+    d->gravity = m->gravity;
+    d->mass = m->mass;
+    d->elasticity = m->elasticity;
+    d->density = m->density;
+    d->baseFriction = m->baseFriction;
+    d->ctrl.velocityRate = 1.0f;
+    d->velocity = m->velocity;
+    d->numSubModels = m->numSubModels;
+    d->pos.loc.cell = d->pos.loc.hint = CELL_INVALID;
+    PhysSetLocation(&d->pos.loc, m->pos.loc.vec);
+    d->pos.target = d->pos.end = d->pos.loc;
+    for (i = 0; i < d->numSubModels; ++i) {
+        sPhysSubModel *sub = &d->sub[i];
+
+        sub->type = m->type[i];
+        sub->radius = m->radius[i];
+        sub->offset.x = m->subLoc[i].x - m->pos.loc.vec.x;
+        sub->offset.y = m->subLoc[i].y - m->pos.loc.vec.y;
+        sub->offset.z = m->subLoc[i].z - m->pos.loc.vec.z;
+        sub->velocity = d->velocity;
+        sub->pos.loc.cell = sub->pos.loc.hint = CELL_INVALID;
+        PhysSetLocation(&sub->pos.loc, m->subLoc[i]);
+        sub->pos.target = sub->pos.end = sub->pos.loc;
+    }
+    return d;
+}
+
+static void RemoveAwake(sPhysObjModel *m)
+{
+    int i;
+
+    m->awake = FALSE;
+    for (i = 0; i < s_nAwake; ++i) {
+        if (s_apAwake[i] == m) {
+            memmove(&s_apAwake[i], &s_apAwake[i + 1], (s_nAwake - i - 1) * sizeof(s_apAwake[0]));
+            --s_nAwake;
+            break;
+        }
+    }
+}
+
+// Dromed.exe 0x00517560 (cPhysModel::SetSleep). Awake: off the sleeping
+// flag, the models it touches woken too (WakeUpContacts, 0x00509F90), on
+// the moving list (cPhysModels::StartMoving, 0x0051BCA0), PhysWokeUp.
+// Asleep: off the moving list (StopMoving, 0x0051BB50), PhysFellAsleep.
+// A model that removes itself on sleep (kPMF_RemovesOnSleep, the weapons'
+// projectiles: step 5) only falls asleep here, and the projectile's firer
+// (SetProjectileFirer) is not kept.
+int PhysSetObjModelSleep(sPhysObjModel *m, int sleep)
+{
+    int i, k;
+
+    if (!sleep) {
+        if (m->awake)
+            return TRUE;
+        if (!CanSimulate(m))
+            return FALSE;
+        if (m->dyn == NULL && (m->dyn = MakeDyn(m)) == NULL)
+            return FALSE;
+        if (s_nAwake == MAX_AWAKE_MODELS) {
+            ThiefLogAlways("physics: more than %d awake models, obj %ld sleeps on", MAX_AWAKE_MODELS, (long)m->obj);
+            return FALSE;
+        }
+        m->flags &= ~kPMF_Sleeping;
+        m->awake = TRUE;
+        s_apAwake[s_nAwake++] = m;
+        for (i = 0; i < m->dyn->numSubModels; ++i) {
+            for (k = 0; k < m->dyn->sub[i].numObj; ++k)
+                PhysSetObjModelSleep(m->dyn->sub[i].obj[k].model, FALSE);
+        }
+        PhysMessageWokeUp(m->obj);
+        return TRUE;
+    }
+    if (!m->awake)
+        return TRUE;
+    RemoveAwake(m);
+    m->flags |= kPMF_Sleeping;
+    m->velocity = m->dyn->velocity;
+    PhysMessageFellAsleep(m->obj);
+    return TRUE;
+}
+
+int PhysSetObjModelVelocity(sPhysObjModel *m, const mxs_vector &velocity)
+{
+    sPhysModel *d;
+    int i;
+
+    if (!PhysSetObjModelSleep(m, FALSE))
+        return FALSE;
+    d = m->dyn;
+    d->velocity = velocity;
+    for (i = 0; i < d->numSubModels; ++i)
+        d->sub[i].velocity = velocity;
+    m->velocity = velocity;
+    return TRUE;
+}
+
+// The velocity the bounces and pushes see: an awake model's simulation's,
+// a sleeping one's as it fell asleep; zero for one that cannot move.
+static mxs_vector ObjModelVelocity(const sPhysObjModel *m)
+{
+    static const mxs_vector zero = { 0, 0, 0 };
+
+    if (m->awake && m->dyn != NULL)
+        return m->dyn->velocity;
+    return CanSimulate(m) ? m->velocity : zero;
+}
+
+// Port: 1.37 has every model on the moving list after a load; they fall
+// asleep in the first frames. Here the ones that can move start awake
+// and settle; the others cost nothing from the start.
+void PhysInitObjModelSleep(void)
+{
+    int i, n = 0;
+
+    for (i = 0; i < s_nAwake; ++i)
+        s_apAwake[i]->awake = FALSE;
+    s_nAwake = 0;
+    for (i = 0; i < g_nPhysObjModels; ++i) {
+        sPhysObjModel *m = &g_aPhysObjModels[i];
+
+        ulong saved = m->flags;
+
+        PhysFreeObjModelDyn(m);
+        m->flags |= kPMF_Sleeping;
+        if (CanSimulate(m) && PhysSetObjModelSleep(m, FALSE)) {
+            ThiefLog("physics: obj %ld awake at load (flags 0x%lX, mass %g, elasticity %g)", (long)m->obj, saved,
+                     m->mass, m->elasticity);
+            ++n;
+        }
+    }
+    ThiefLog("physics: %d of %d models awake at load", n, g_nPhysObjModels);
+}
+
+void PhysFreeObjModelDyn(sPhysObjModel *m)
+{
+    if (m->awake)
+        RemoveAwake(m);
+    free(m->dyn);
+    m->dyn = NULL;
+}
+
+void PhysPlaceObjModel(sPhysObjModel *m, const mxs_vector &loc, const mxs_angvec *fac)
+{
+    mxs_vector delta = { loc.x - m->pos.loc.vec.x, loc.y - m->pos.loc.vec.y, loc.z - m->pos.loc.vec.z };
+    int i;
+
+    PhysSetObjModelSleep(m, TRUE);
+    PhysFreeObjModelDyn(m);
+    PhysObjSetRotation(m, fac);
+    PhysObjSetLocation(m, loc);
+    for (i = 0; i < m->numSubModels; ++i) {
+        m->subLoc[i].x += delta.x;
+        m->subLoc[i].y += delta.y;
+        m->subLoc[i].z += delta.z;
+    }
+    ObjPosUpdate(m->obj, &m->pos.loc.vec, &m->pos.fac);
+    PhysRefUpdate(m);
+}
+
+// WakeUpContacts (Dromed.exe 0x00509F90) for a moving model: the models it
+// touches.
+static void WakeUpContacts(sPhysModel *model)
+{
+    int i, k;
+
+    if (model->objModel != NULL)
+        PhysSetObjModelSleep(model->objModel, FALSE);
+    for (i = 0; i < model->numSubModels; ++i) {
+        for (k = 0; k < model->sub[i].numObj; ++k)
+            PhysSetObjModelSleep(model->sub[i].obj[k].model, FALSE);
+    }
+}
+
 // CheckSphereOBBContact (phcore.cpp): slow enough into the face (always
 // for the player, who does not bounce) and near enough, the submodel gets
-// a contact with it; the foot's first contact lands the player. Climbing
-// (CheckClimb) is left out.
+// a contact with it; the player's foot's first contact lands him.
+// Climbing (CheckClimb) is left out.
 static void CheckSphereOBBContact(sPhysModel *model, int i, sPhysObjModel *m2, int side, const sPhysFaceContact *face)
 {
     sPhysSubModel *sub = &model->sub[i];
@@ -799,6 +1083,8 @@ static void CheckSphereOBBContact(sPhysModel *model, int i, sPhysObjModel *m2, i
         int noContacts = !PhysInObjectContact(model) && !PhysInTerrainContact(model);
 
         PhysCreateObjectContact(model, i, m2, side);
+        if (!PhysIsPlayerModel(model))
+            return;
         if (i == PLAYER_FOOT && noContacts)
             PlayerMovementLandOnGround();
         if (PlayerModeLands())
@@ -806,17 +1092,54 @@ static void CheckSphereOBBContact(sPhysModel *model, int i, sPhysObjModel *m2, i
     }
 }
 
-// Dromed.exe 0x0050A570 (BounceSphereOBB), the sphere's side: its velocity
-// into the face goes, with a small elastic part (2 %) of a one-dimensional
-// exchange against the box (200 when it is location-controlled and still);
-// moving terrain carries it. The box's own new velocity is not kept: the
-// objects do not move yet.
+// The one-dimensional elastic exchange of BounceSpheres and
+// BounceSphereOBB along the normal: each velocity's part along it
+// replaced by its share times scale.
+static void Exchange(const mxs_vector &v1, const mxs_vector &v2, const mxs_vector &normal, float mass1, float mass2,
+                     float scale, mxs_vector *res1, mxs_vector *res2)
+{
+    float dp1 = Dot(v1, normal), dp2 = Dot(v2, normal), sum = mass1 + mass2;
+    mxs_vector n1 = { normal.x * dp1, normal.y * dp1, normal.z * dp1 };
+    mxs_vector n2 = { normal.x * dp2, normal.y * dp2, normal.z * dp2 };
+    mxs_vector b1 = { -n1.x, -n1.y, -n1.z }, b2 = { -n2.x, -n2.y, -n2.z };
+    float a = (mass1 - mass2) / sum, b = 2 * mass2 / sum, c = 2 * mass1 / sum, d = (mass2 - mass1) / sum, len;
+
+    len = sqrtf(Dot(b1, b1));
+    if (len > 0.0f) {
+        b1.x /= len;
+        b1.y /= len;
+        b1.z /= len;
+    }
+    len = sqrtf(Dot(b2, b2));
+    if (len > 0.0f) {
+        b2.x /= len;
+        b2.y /= len;
+        b2.z /= len;
+    }
+    *res1 = v1;
+    *res2 = v2;
+    PhysRemNormComp(res1, b1);
+    PhysRemNormComp(res2, b2);
+    res1->x += (n1.x * a + n2.x * b) * scale;
+    res1->y += (n1.y * a + n2.y * b) * scale;
+    res1->z += (n1.z * a + n2.z * b) * scale;
+    res2->x += (n1.x * c + n2.x * d) * scale;
+    res2->y += (n1.y * c + n2.y * d) * scale;
+    res2->z += (n1.z * c + n2.z * d) * scale;
+}
+
+// Dromed.exe 0x0050A570 (BounceSphereOBB): along the face's normal a small
+// elastic part (2 %) of the one-dimensional exchange (a location-
+// controlled box that stands still counts 200); moving terrain carries
+// the sphere. The box's own new velocity is dropped (a location-
+// controlled box or door: zero in 1.37 too; port: no OBB moves by its
+// dynamics).
 static void BounceSphereOBB(sPhysModel *model, int i, sPhysObjModel *m2, const sPhysFaceContact *face)
 {
     sPhysSubModel *sub = &model->sub[i];
     const mxs_vector &normal = face->plane.normal;
-    mxs_vector vel1, bvel1, result;
-    float dp1, mass1, mass2, len;
+    mxs_vector vel2 = { 0, 0, 0 }, result, result2;
+    float dp1, mass2;
     int k;
 
     if (m2->flags & kPMF_MovingTerrain) {
@@ -829,32 +1152,17 @@ static void BounceSphereOBB(sPhysModel *model, int i, sPhysObjModel *m2, const s
         return;
     }
     dp1 = Dot(sub->velocity, normal);
-    vel1.x = normal.x * dp1;
-    vel1.y = normal.y * dp1;
-    vel1.z = normal.z * dp1;
-    bvel1.x = -vel1.x;
-    bvel1.y = -vel1.y;
-    bvel1.z = -vel1.z;
-    len = sqrtf(Dot(bvel1, bvel1));
-    if (len > 0.0f) {
-        bvel1.x /= len;
-        bvel1.y /= len;
-        bvel1.z /= len;
-    }
-    if (Dot(vel1, vel1) > kBreakAllObjectContactVel)
+    if (dp1 * dp1 > kBreakAllObjectContactVel)
         PhysDestroyAllObjectContacts(model, i);
-    mass1 = model->mass;
     mass2 = IsLocControlled(m2) ? 200.0f : m2->mass;
-    result = sub->velocity;
-    PhysRemNormComp(&result, bvel1);
-    result.x += vel1.x * (mass1 - mass2) / (mass1 + mass2) * 0.02f;
-    result.y += vel1.y * (mass1 - mass2) / (mass1 + mass2) * 0.02f;
-    result.z += vel1.z * (mass1 - mass2) / (mass1 + mass2) * 0.02f;
+    Exchange(sub->velocity, vel2, normal, model->mass, mass2, 0.02f, &result, &result2);
     model->velocity = result;
     sub->velocity = result;
+    if (!PhysIsPlayerModel(model))
+        WakeUpContacts(model);
 }
 
-// CheckSpheresContact (phcore.cpp), the player against an object's sphere:
+// CheckSpheresContact (phcore.cpp), a submodel against an object's sphere:
 // slow enough, a contact. A rope's would be dropped again (no ropes here).
 static void CheckSpheresContact(sPhysModel *model, int i, sPhysObjModel *m2, int j)
 {
@@ -873,72 +1181,100 @@ static void CheckSpheresContact(sPhysModel *model, int i, sPhysObjModel *m2, int
         dp = 0.0f;
     if (fabsf(dp) < kBreakObjectContactVel) {
         PhysCreateObjectContact(model, i, m2, j);
-        if (i == PLAYER_FOOT && PlayerModeLands())
+        if (PhysIsPlayerModel(model) && i == PLAYER_FOOT && PlayerModeLands())
             SetPlayerMode(kPM_Stand);
     }
 }
 
-// Dromed.exe 0x0050A010 (BounceSpheres), the player's side: along the line
-// between the centres half of a one-dimensional elastic exchange (an
-// object that cannot be pushed counts 1000 and stands still).
+// Dromed.exe 0x0050A010 (BounceSpheres): along the line between the
+// centres half of a one-dimensional elastic exchange (a location-
+// controlled model counts 1000 and stands still); both models take their
+// new velocity, the other one wakes up (WakeUpContacts).
 static void BounceSpheres(sPhysModel *model, const sPhysClsn *clsn)
 {
     sPhysSubModel *sub = &model->sub[clsn->subModId];
     sPhysObjModel *m2 = clsn->model2;
     mxs_vector normal = { clsn->loc.x - clsn->loc2.x, clsn->loc.y - clsn->loc2.y, clsn->loc.z - clsn->loc2.z };
-    mxs_vector vel1, bvel1, result;
-    float len = sqrtf(Dot(normal, normal)), dp1, mass1 = model->mass, mass2;
+    mxs_vector vel2, result, result2, rel;
+    float len = sqrtf(Dot(normal, normal)), mass2, dp1, dp2;
+    int loc2 = IsLocControlled(m2);
 
     if (len > 0.0f) {
         normal.x /= len;
         normal.y /= len;
         normal.z /= len;
     }
-    mass2 = IsLocControlled(m2) ? 1000.0f : m2->mass;
-    dp1 = Dot(sub->velocity, normal);
-    vel1.x = normal.x * dp1;
-    vel1.y = normal.y * dp1;
-    vel1.z = normal.z * dp1;
-    bvel1.x = -vel1.x;
-    bvel1.y = -vel1.y;
-    bvel1.z = -vel1.z;
-    len = sqrtf(Dot(bvel1, bvel1));
-    if (len > 0.0f) {
-        bvel1.x /= len;
-        bvel1.y /= len;
-        bvel1.z /= len;
+    if (loc2) {
+        mass2 = 1000.0f;
+        vel2.x = vel2.y = vel2.z = 0;
+    } else {
+        mass2 = m2->mass;
+        vel2 = ObjModelVelocity(m2);
     }
-    if (Dot(vel1, vel1) > kBreakAllObjectContactVel)
+    dp1 = Dot(sub->velocity, normal);
+    dp2 = Dot(vel2, normal);
+    rel.x = normal.x * (dp1 - dp2);
+    rel.y = normal.y * (dp1 - dp2);
+    rel.z = normal.z * (dp1 - dp2);
+    if (Dot(rel, rel) > kBreakAllObjectContactVel) {
         PhysDestroyAllObjectContacts(model, clsn->subModId);
-    result = sub->velocity;
-    PhysRemNormComp(&result, bvel1);
-    result.x += vel1.x * (mass1 - mass2) / (mass1 + mass2) * 0.5f;
-    result.y += vel1.y * (mass1 - mass2) / (mass1 + mass2) * 0.5f;
-    result.z += vel1.z * (mass1 - mass2) / (mass1 + mass2) * 0.5f;
+        if (m2->dyn != NULL && clsn->subModId2 >= 0 && clsn->subModId2 < m2->dyn->numSubModels)
+            PhysDestroyAllObjectContacts(m2->dyn, clsn->subModId2);
+    }
+    Exchange(sub->velocity, vel2, normal, model->mass, mass2, 0.5f, &result, &result2);
     model->velocity = result;
+    if (!loc2 && CanSimulate(m2))
+        PhysSetObjModelVelocity(m2, result2);
+    WakeUpContacts(model);
 }
 
 // Dromed.exe 0x0050AD10 (DetermineCollisionResult), for objects: an edge
-// trigger or a collision type with COLLISION_NORESULT on either side
-// does nothing, the rest bounces. The collision's events and the
-// scripts' message (CollideEvent, PhysMessageCollision) are left out.
-static int CollisionBounces(const sPhysClsn *clsn)
+// trigger gets PhysEnter or PhysExit and does nothing; a collision type
+// with COLLISION_NORESULT on either side does nothing, the rest bounces
+// unless a script's reply to PhysCollision says otherwise (Nothing; Slay
+// and NonPhys are not carried out). The collision's events (CollideEvent:
+// sounds, damage) are left out. 1.37 passes an uninitialized momentum to
+// PhysCollision; the port the kinetic energy into the contact.
+static int CollisionBounces(sPhysModel *model, const sPhysClsn *clsn)
 {
-    int test = CollideTest(gPlayerObj, clsn->model2->obj);
+    sPhysObjModel *m2 = clsn->model2;
+    int test, reply1, reply2;
 
-    if (clsn->model2->type[0] == kPMT_OBB && clsn->model2->edgeTrigger)
+    if (m2->type[0] == kPMT_OBB && m2->edgeTrigger) {
+        if (clsn->subModId2 < 0)
+            PhysMessageExit(m2->obj, model->obj, clsn->subModId);
+        else
+            PhysMessageEnter(m2->obj, model->obj, clsn->subModId);
         return FALSE;
+    }
+    test = CollideTest(model->obj, m2->obj);
     if (((test >> CF_US_SHF) | (test >> CF_THEM_SHF)) & COLLISION_NORESULT)
         return FALSE;
+    if (PhysNumSubscriptions() > 0) {
+        mxs_vector normal, vel2 = ObjModelVelocity(m2);
+        float dot, energy;
+
+        PhysGetObjsNorm(model, clsn->subModId, m2, clsn->subModId2, &normal);
+        dot = -Dot(model->velocity, normal);
+        energy = dot > 0 ? 0.5f * model->mass * dot * dot : 0;
+        dot = Dot(vel2, normal);
+        if (dot > 0)
+            energy += 0.5f * m2->mass * dot * dot;
+        PhysMessageCollision(model->obj, clsn->subModId, kCollObject, m2->obj, clsn->subModId2, normal, energy,
+                             clsn->clsnPt, &reply1, &reply2);
+        if (reply1 == kPM_Nothing || reply2 == kPM_Nothing || reply1 == kPM_NonPhys || reply2 == kPM_NonPhys)
+            return FALSE;
+    }
     return TRUE;
 }
 
-// ResolveCollision (phcore.cpp), the player against an object: up to the
+// ResolveCollision (phcore.cpp), a model against an object: up to the
 // collision (all the way for an edge trigger); a climbable OBB under the
-// foot, knee or shin does nothing (stepping onto an OBB, CheckStep with
-// RayOBBCollideCheck, is left out); a bounce makes the contact and stops
-// the velocity into the object, and the rest of the frame runs again. A
-// stationary sphere (kPC_StationaryObject) has no bounce in 1.37.
+// player's foot, knee or shin does nothing (stepping onto an OBB,
+// CheckStep with RayOBBCollideCheck, is left out); a bounce makes the
+// contact and exchanges the velocities into the object, and the rest of
+// the frame runs again. A stationary sphere (kPC_StationaryObject) has no
+// bounce in 1.37.
 static void ResolveObjectCollision(sPhysModel *model, const sPhysClsn *clsn, float dt)
 {
     float time = clsn->t0 + clsn->dt;
@@ -946,8 +1282,8 @@ static void ResolveObjectCollision(sPhysModel *model, const sPhysClsn *clsn, flo
     int bounce;
 
     IntegrateToCollision(model, clsn, m2->type[0] == kPMT_OBB && m2->edgeTrigger ? 1.0f : 0.9f);
-    bounce = CollisionBounces(clsn);
-    if (m2->type[0] == kPMT_OBB && m2->climbableSides != 0 &&
+    bounce = CollisionBounces(model, clsn);
+    if (PhysIsPlayerModel(model) && m2->type[0] == kPMT_OBB && m2->climbableSides != 0 &&
         (clsn->subModId == PLAYER_FOOT || clsn->subModId == PLAYER_SHIN || clsn->subModId == PLAYER_KNEE))
         bounce = FALSE;
     if (!bounce)
@@ -973,7 +1309,7 @@ static void ResolveObjectCollision(sPhysModel *model, const sPhysClsn *clsn, flo
     PostCollisionUpdate(model, time, dt - time);
 }
 
-static void ResolveCollisions(float dt)
+static void ResolveCollisions(sPhysModel *model, float dt)
 {
     while (s_nClsns > 0) {
         sPhysClsn clsn = s_aClsns[0];
@@ -983,9 +1319,93 @@ static void ResolveCollisions(float dt)
         if (clsn.dt <= 0)
             continue;
         if (clsn.type & kPC_Object)
-            ResolveObjectCollision(g_pPlayerModel, &clsn, dt);
+            ResolveObjectCollision(model, &clsn, dt);
         else
-            ResolveCollision(g_pPlayerModel, &clsn, dt);
+            ResolveCollision(model, &clsn, dt);
+    }
+}
+
+// Dromed.exe 0x00505BC0's other half (UpdateObjectContacts, phcore.cpp):
+// a model pushes the sphere models it touches. Along the normal between
+// them (level between two spheres unless one is straight above the
+// other), when they move towards each other, both take the mass-weighted
+// half of their velocities along it; a pushed model that its constraints
+// stop constrains the pusher (and the other way round); the pushed model
+// wakes up. Models that are attached, moving terrain, location-
+// controlled, a pressure plate or a door neither push nor get pushed; the
+// turning models' push (doors against the player) is left out (doors
+// stop at the player instead, MoveObjModel).
+static void UpdateObjectContacts(sPhysModel *model, float dt)
+{
+    const ulong kNoPush = kPMF_MovingTerrain | kPMF_PressurePlate | kPMF_Door;
+    int i, k;
+
+    (void)dt;
+    if (model->objModel != NULL && (IsLocControlled(model->objModel) || (model->objModel->flags & kNoPush)))
+        return;
+    for (i = 0; i < model->numSubModels; ++i) {
+        for (k = 0; k < model->sub[i].numObj; ++k) {
+            sPhysObjModel *m2 = model->sub[i].obj[k].model;
+            int j = model->sub[i].obj[k].subModId;
+            mxs_vector norm, revnorm, vel1, vel2, nvel1, nvel2, resvel, relvel;
+            float dp1, dp2, mass1 = model->mass, mass2 = m2->mass, rel;
+
+            if (IsLocControlled(m2) || (m2->flags & kNoPush) || !CanSimulate(m2))
+                continue;
+            if (m2->dyn == NULL && (m2->dyn = MakeDyn(m2)) == NULL)
+                continue;
+            PhysGetObjsNorm(model, i, m2, j, &norm);
+            if (model->sub[i].type == kPMT_Sphere && m2->type[j] == kPMT_Sphere && fabsf(norm.z) < 1.0f) {
+                float len;
+
+                norm.z = 0;
+                len = sqrtf(Dot(norm, norm));
+                if (len > 0) {
+                    norm.x /= len;
+                    norm.y /= len;
+                }
+            }
+            revnorm.x = -norm.x;
+            revnorm.y = -norm.y;
+            revnorm.z = -norm.z;
+            vel1 = model->velocity;
+            vel2 = ObjModelVelocity(m2);
+            PhysApplyConstraints(model, &vel1);
+            PhysApplyConstraints(m2->dyn, &vel2);
+            dp1 = Dot(vel1, norm);
+            dp2 = Dot(vel2, norm);
+            resvel.x = (norm.x * dp1 * mass1 + norm.x * dp2 * mass2) * (0.5f / (mass1 + mass2));
+            resvel.y = (norm.y * dp1 * mass1 + norm.y * dp2 * mass2) * (0.5f / (mass1 + mass2));
+            resvel.z = (norm.z * dp1 * mass1 + norm.z * dp2 * mass2) * (0.5f / (mass1 + mass2));
+            relvel.x = vel1.x - vel2.x;
+            relvel.y = vel1.y - vel2.y;
+            relvel.z = vel1.z - vel2.z;
+            rel = Dot(relvel, norm);
+            if (!(rel < 0 && fabsf(rel) > 0.001f))
+                continue;
+            PhysRemNormComp(&vel1, norm);
+            PhysRemNormComp(&vel2, norm);
+            PhysRemNormComp(&vel1, revnorm);
+            PhysRemNormComp(&vel2, revnorm);
+            vel1.x += resvel.x;
+            vel1.y += resvel.y;
+            vel1.z += resvel.z;
+            vel2.x += resvel.x;
+            vel2.y += resvel.y;
+            vel2.z += resvel.z;
+            nvel1 = vel1;
+            PhysApplyConstraints(model, &nvel1);
+            nvel2 = vel2;
+            PhysApplyConstraints(m2->dyn, &nvel2);
+            if (nvel1.x != vel1.x || nvel1.y != vel1.y || nvel1.z != vel1.z)
+                PhysAddConstraint(m2->dyn, revnorm);
+            if (nvel2.x != vel2.x || nvel2.y != vel2.y || nvel2.z != vel2.z)
+                PhysAddConstraint(model, norm);
+            PhysApplyConstraints(model, &vel1);
+            PhysApplyConstraints(m2->dyn, &vel2);
+            model->velocity = vel1;
+            PhysSetObjModelVelocity(m2, vel2);
+        }
     }
 }
 
@@ -1033,9 +1453,19 @@ static void UpdatePositions(sPhysModel *model)
     }
     model->currentTime = 0;
     // The model's object follows it (1.37 updates the position property of
-    // every moved model's object). Port: the one model is the player's;
-    // its facing is the body's heading.
-    if (gPlayerObj != OBJ_NULL) {
+    // every moved model's object). The player's facing is the body's
+    // heading; an object's simulation goes back onto its saved model (the
+    // one the other models collide with), refs and box with it.
+    if (model->objModel != NULL) {
+        sPhysObjModel *m = model->objModel;
+
+        PhysObjSetLocation(m, model->pos.loc.vec);
+        for (i = 0; i < model->numSubModels; ++i)
+            m->subLoc[i] = model->sub[i].pos.loc.vec;
+        m->velocity = model->velocity;
+        ObjPosUpdate(m->obj, &m->pos.loc.vec, &m->pos.fac);
+        PhysRefUpdate(m);
+    } else if (gPlayerObj != OBJ_NULL) {
         mxs_angvec fac;
 
         PhysGetModRotation(gPlayerObj, &fac);
@@ -1074,7 +1504,7 @@ void PhysSetObjModelMoving(sPhysObjModel *model, int moving)
     }
 }
 
-// Port: the list is the mission's (its models go with
+// Port: the lists are the mission's (its models go with
 // PhysModelsDestroyAll).
 void PhysClearMovingModels(void)
 {
@@ -1083,6 +1513,9 @@ void PhysClearMovingModels(void)
     for (i = 0; i < s_nMoving; ++i)
         s_apMoving[i]->moving = FALSE;
     s_nMoving = 0;
+    for (i = 0; i < s_nAwake; ++i)
+        s_apAwake[i]->awake = FALSE;
+    s_nAwake = 0;
 }
 
 static mxs_vector MatVec(const mxs_vector m[3], const mxs_vector &v)
@@ -1228,26 +1661,97 @@ static void MoveObjModels(float dt)
     }
 }
 
-// PhysicsFrame (phcore.cpp, Dromed.exe 0x0050B750). Port: the moving
-// object models first.
+// Port: the test hook's trace of one object (PortDebug.cpp phystrace).
+
+// Dromed.exe 0x0050B750 (PhysicsFrame) with UpdateDynamics (0x0050B810):
+// the controlled object models move first (port: MoveObjModels); then for
+// the moving models (the awake objects' simulations and the player's)
+// each step in turn: start of frame, controls, contacts into constraints,
+// gravity and friction, the pushes between models in contact, the end of
+// the frame's move and the sleep check (not the player: AllowedToSleep,
+// no velocity left, at rest), and each model's terrain and object
+// collisions resolved and its position updated, the objects before the
+// player. Asleep, a model costs nothing here.
 static void PhysicsFrame(float dt)
 {
-    sPhysModel *model = g_pPlayerModel;
+    sPhysModel *sims[MAX_AWAKE_MODELS + 1];
+    int n = 0, i;
 
     MoveObjModels(dt);
-    if (model == NULL)
+    for (i = 0; i < s_nAwake; ++i)
+        sims[n++] = s_apAwake[i]->dyn;
+    if (g_pPlayerModel != NULL)
+        sims[n++] = g_pPlayerModel;
+    if (n == 0)
         return;
-    StartFrame(model);
-    UpdateModelControls(model);
-    ConstrainAll(model);
-    UpdateModelDynamics(model, dt);
-    PhysUpdateModel(model, dt);
-    s_nClsns = 0;
-    CheckModelTerrainCollisions(model, 0, dt);
-    FindNearModels(model);
-    CheckModelObjectCollisions(model, 0, dt);
-    ResolveCollisions(dt);
-    UpdatePositions(model);
+    for (i = 0; i < n; ++i)
+        StartFrame(sims[i]);
+    for (i = 0; i < n; ++i)
+        UpdateModelControls(sims[i]);
+    for (i = 0; i < n; ++i)
+        ConstrainAll(sims[i]);
+    for (i = 0; i < n; ++i)
+        UpdateModelDynamics(sims[i], dt);
+    for (i = 0; i < n; ++i)
+        UpdateObjectContacts(sims[i], dt);
+    // Port: the models the pushes woke join the frame with their new
+    // velocity (on 1.37's moving list at once), before the player.
+    {
+        int numObjs = n - (g_pPlayerModel != NULL), k;
+
+        for (k = numObjs; k < s_nAwake && n <= MAX_AWAKE_MODELS; ++k) {
+            sPhysModel *woken = s_apAwake[k]->dyn;
+
+            StartFrame(woken);
+            ConstrainAll(woken);
+            if (g_pPlayerModel != NULL) {
+                sims[n] = g_pPlayerModel;
+                sims[n - 1] = woken;
+            } else
+                sims[n] = woken;
+            ++n;
+        }
+    }
+    for (i = 0; i < n; ++i) {
+        sPhysModel *model = sims[i];
+
+        PhysUpdateModel(model, dt);
+        if (model->objModel != NULL && model->allowedToSleep && model->atRest && IsZeroVector(model->velocity)) {
+            PhysSetObjModelSleep(model->objModel, TRUE);
+            sims[i] = NULL;
+            if (model->obj == s_traceObj)
+                ThiefLogAlways("phystrace: obj %ld asleep after %.3f s at %.2f %.2f %.2f", (long)model->obj,
+                               s_traceTime, model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z);
+        }
+    }
+    for (i = 0; i < n; ++i) {
+        sPhysModel *model = sims[i];
+
+        if (model == NULL || (model->objModel != NULL && !model->objModel->awake))
+            continue;
+        s_nClsns = 0;
+        CheckModelTerrainCollisions(model, 0, dt);
+        FindNearModels(model);
+        CheckModelObjectCollisions(model, 0, dt);
+        ResolveCollisions(model, dt);
+        UpdatePositions(model);
+        if (model->obj == s_traceObj && model->objModel != NULL) {
+            s_traceTime += dt;
+            if (s_nTraceLines < 400) {
+                ++s_nTraceLines;
+                ThiefLogAlways("phystrace: obj %ld t %.3f at %.2f %.2f %.2f velocity %.2f %.2f %.2f", (long)model->obj,
+                               s_traceTime, model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z,
+                               model->velocity.x, model->velocity.y, model->velocity.z);
+            }
+        }
+    }
+}
+
+void PhysTraceObj(ObjID obj)
+{
+    s_traceObj = obj;
+    s_traceTime = 0;
+    s_nTraceLines = 0;
 }
 
 // Dromed.exe 0x0050B6B0: whole 80 ms frames while more has passed (the

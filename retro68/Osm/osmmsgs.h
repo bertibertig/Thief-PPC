@@ -38,8 +38,15 @@ struct sFrobMsg : public sScrMsg {
 };
 struct sCombineScrMsg : public sScrMsg {};   // "Combine"
 struct sContainerScrMsg : public sScrMsg {}; // "Container"
-struct sContainedScrMsg : public sScrMsg {}; // "Contained" (Dromed.exe 0x004B4480)
+// "Contained" (Dromed.exe 0x004B4480): the container event (2: removed
+// from the container) at +0x38, the container +0x3C. Not sent yet.
+struct sContainedScrMsg : public sScrMsg {
+    int event;        // +0x38
+    ObjID container;  // +0x3C
+};
 struct sDamageScrMsg : public sScrMsg {};    // "Damage" (Dromed.exe 0x004C8E30)
 struct sReportMsg : public sScrMsg {};       // "ReportMessage"
+// "<stimulus>Stimulus" (the act/react system's, not ported: never sent).
+struct sStimMsg : public sScrMsg {};
 
 #endif

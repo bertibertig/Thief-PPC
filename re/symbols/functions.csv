@@ -2226,11 +2226,11 @@ address,size,module,category,status,name
 0x00455500,32,status.obj,editor?,skip?,StatusUpdate
 0x00455520,48,subscrip.obj,game,todo,public: __thiscall cSubscribeService::cSubscribeService(int)
 0x00455550,32,subscrip.obj,game,todo,public: __thiscall cSubscribeService::~cSubscribeService(void)
-0x00455570,16,subscrip.obj,game,todo,public: void __thiscall cSubscribeService::Reset(void)
-0x00455580,240,subscrip.obj,game,todo,"public: void __thiscall cSubscribeService::Subscribe(int, int)"
-0x00455670,384,subscrip.obj,game,todo,"public: void __thiscall cSubscribeService::Unsubscribe(int, int)"
-0x004557F0,176,subscrip.obj,game,todo,"public: int __thiscall cSubscribeService::IsSubscribed(int, int)"
-0x004558A0,160,subscrip.obj,game,todo,"public: void __thiscall cSubscribeService::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x00455570,16,subscrip.obj,game,reconstructed,public: void __thiscall cSubscribeService::Reset(void)
+0x00455580,240,subscrip.obj,game,reconstructed,"public: void __thiscall cSubscribeService::Subscribe(int, int)"
+0x00455670,384,subscrip.obj,game,reconstructed,"public: void __thiscall cSubscribeService::Unsubscribe(int, int)"
+0x004557F0,176,subscrip.obj,game,reconstructed,"public: int __thiscall cSubscribeService::IsSubscribed(int, int)"
+0x004558A0,160,subscrip.obj,game,reconstructed,"public: void __thiscall cSubscribeService::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x00455940,192,subscrip.obj,game,todo,"public: void __thiscall cSubscribeService::Write(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x00455A00,96,subscrip.obj,game,todo,"public: virtual void __thiscall cHashSet<class cSubscription *, int const *, class cHashFunctions>::DestroyAll(void)"
 0x00455A60,32,subscrip.obj,game,todo,"protected: virtual int __thiscall cHashSet<class cSubscription *, int const *, class cHashFunctions>::IsEqual(struct tHashSetKey__*, struct tHashSetKey__*) const"
@@ -6653,7 +6653,7 @@ address,size,module,category,status,name
 0x00503160,320,phcontct.obj,game,todo,"public: int __thiscall cPhysObjContactLinks::DestroyObjectLink(int, int, int)"
 0x005032A0,160,phcontct.obj,game,todo,"public: int __thiscall cPhysObjContactLinks::GetObjectLink(int, int, int, class cPhysSubModelInst **) const"
 0x00503340,176,phcontct.obj,game,todo,"public: int __thiscall cPhysObjContactLinks::GetObjectLinks(int, class cPhysSubModelInst **) const"
-0x005033F0,1616,phcontct.obj,game,todo,"public: void __thiscall cPhysContactLinks::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
+0x005033F0,1616,phcontct.obj,game,partial,"public: void __thiscall cPhysContactLinks::Read(void (__cdecl *)(void *, unsigned int, unsigned int))"
 0x00503A40,32,phcontct.obj,game,todo,public: void __thiscall cPhysModel::SetObjectContact(int)
 0x00503A60,32,phcontct.obj,game,todo,public: __thiscall cPhysObjContactLinks::cPhysObjContactLinks(void)
 0x00503A80,160,phcontct.obj,game,todo,"public: void __thiscall cPhysContactLinks::Write(void (__cdecl *)(void *, unsigned int, unsigned int)) const"
@@ -6690,7 +6690,7 @@ address,size,module,category,status,name
 0x005089D0,272,phcore.obj,game,todo,public: struct mxs_vector const & __thiscall cPhysModel::GetVelocity(int) const
 0x00508AE0,272,phcore.obj,game,todo,void __cdecl RemoveObjectCollisions(int)
 0x00508BF0,5024,phcore.obj,game,todo,"int __cdecl UpdateCreaturePhysics(int, struct mxs_vector *)"
-0x00509F90,128,phcore.obj,game,todo,void __cdecl WakeUpContacts(class cPhysModel *)
+0x00509F90,128,phcore.obj,game,reconstructed,void __cdecl WakeUpContacts(class cPhysModel *)
 0x0050A010,1376,phcore.obj,game,partial,"void __cdecl BounceSpheres(struct sPhysSubModInst const &, class cPhysDynData *, struct sPhysSubModInst const &, class cPhysDynData *, float)"
 0x0050A570,1360,phcore.obj,game,partial,"void __cdecl BounceSphereOBB(class cPhysSphereModel *, int, class cPhysModel *, class cFaceContact *)"
 0x0050AAC0,592,phcore.obj,game,todo,"int __cdecl RayOBBCollideCheck(int, struct Location *, struct Location *, struct Location *, int *)"
@@ -6754,7 +6754,7 @@ address,size,module,category,status,name
 0x005173B0,144,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsRotationalVelocityControlled(void)
 0x00517440,144,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsLocationControlled(void)
 0x005174D0,144,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsRotationControlled(void)
-0x00517560,512,phmod.obj,game,todo,public: void __thiscall cPhysModel::SetSleep(int)
+0x00517560,512,phmod.obj,game,reconstructed,public: void __thiscall cPhysModel::SetSleep(int)
 0x00517760,432,phmod.obj,game,todo,public: int __thiscall cPhysModel::IsTranslating(void) const
 0x00517910,112,phmod.obj,game,todo,"public: void __thiscall cPhysModel::CreateTerrainContact(int, class cFacePoly const *, int)"
 0x00517980,112,phmod.obj,game,todo,"public: void __thiscall cPhysModel::CreateTerrainContact(int, struct mxs_vector const &, struct mxs_vector const &)"
@@ -6886,15 +6886,15 @@ address,size,module,category,status,name
 0x0051EB30,80,phmodutl.obj,game,todo,"float __cdecl GetSphereHatVsOBBNormal(class cPhysModel *, int, class cPhysModel *, int, struct mxs_vector &)"
 0x0051EB80,144,phmodutl.obj,game,todo,"float __cdecl GetSphereHatVsSphereHatNormal(class cPhysModel *, int, class cPhysModel *, int, struct mxs_vector &)"
 0x0051EC10,80,phmodutl.obj,game,partial,PhysGetObjsNorm
-0x0051ECB0,288,phmsg.obj,game,todo,PhysMessageFellAsleep
-0x0051EDD0,288,phmsg.obj,game,todo,PhysMessageWokeUp
-0x0051EEF0,272,phmsg.obj,game,todo,PhysMessageMadePhysical
-0x0051F000,272,phmsg.obj,game,todo,PhysMessageMadeNonPhysical
-0x0051F110,1520,phmsg.obj,game,todo,PhysMessageCollision
-0x0051F700,608,phmsg.obj,game,todo,PhysMessageContactCreate
-0x0051F960,608,phmsg.obj,game,todo,PhysMessageContactDestroy
-0x0051FBC0,368,phmsg.obj,game,todo,PhysMessageEnter
-0x0051FD30,368,phmsg.obj,game,todo,PhysMessageExit
+0x0051ECB0,288,phmsg.obj,game,reconstructed,PhysMessageFellAsleep
+0x0051EDD0,288,phmsg.obj,game,reconstructed,PhysMessageWokeUp
+0x0051EEF0,272,phmsg.obj,game,reconstructed,PhysMessageMadePhysical
+0x0051F000,272,phmsg.obj,game,reconstructed,PhysMessageMadeNonPhysical
+0x0051F110,1520,phmsg.obj,game,partial,PhysMessageCollision
+0x0051F700,608,phmsg.obj,game,partial,PhysMessageContactCreate
+0x0051F960,608,phmsg.obj,game,partial,PhysMessageContactDestroy
+0x0051FBC0,368,phmsg.obj,game,reconstructed,PhysMessageEnter
+0x0051FD30,368,phmsg.obj,game,reconstructed,PhysMessageExit
 0x0051FEA0,496,phoprop.obj,game,todo,"void __stdcall PhysPPlateListener(struct sPropertyListenMsg *, struct PropListenerData__*)"
 0x00520090,384,phoprop.obj,game,todo,PhysPPlatePropInit
 0x00520210,16,phoprop.obj,game,todo,public: virtual struct sPropertyTypeDesc const * __stdcall cPhysPPlateProperty::DescribeType(void) const
@@ -6958,8 +6958,8 @@ address,size,module,category,status,name
 0x00521710,16,phoprop.obj,game,todo,"[thunk]: protected: virtual void * __thiscall cProperty<struct IPhysPPlateProperty, &struct _GUID const IID_IPhysPPlateProperty>::`vector deleting dtor'`adjustor{8}'(unsigned int)"
 0x00521720,16,phoprop.obj,game,todo,[thunk]: public: virtual void * __thiscall cPhysAICollideProperty::`vector deleting dtor'`adjustor{8}'(unsigned int)
 0x00521730,160,phprop.obj,game,reconstructed,"public: virtual long __stdcall cPhysTypeOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x005217D0,176,phprop.obj,game,todo,"public: virtual long __stdcall cPhysAttrOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
-0x00521880,304,phprop.obj,game,todo,"public: virtual long __stdcall cPhysControlOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x005217D0,176,phprop.obj,game,reconstructed,"public: virtual long __stdcall cPhysAttrOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
+0x00521880,304,phprop.obj,game,reconstructed,"public: virtual long __stdcall cPhysControlOps::Read(struct sDatum *, struct IDataOpsFile *, int)"
 0x005219B0,496,phprop.obj,game,partial,InitPhysicsProperties
 0x00521BA0,320,phprop.obj,game,partial,"public: virtual void __stdcall cPhysTypeProperty::Notify(unsigned long, void *)"
 0x00521C60,,phprop.obj,game,reconstructed,PhysRead reader over the tag file (static)
@@ -7148,18 +7148,18 @@ address,size,module,category,status,name
 0x00527AB0,48,phsubmod.obj,game,todo,public: __thiscall cPhysSubModelList::~cPhysSubModelList(void)
 0x00527AE0,80,phsubmod.obj,game,todo,"public: int __thiscall cPhysSubModelInst::Find(int, int, class cPhysSubModelInst **)"
 0x00527B30,48,phsubmod.obj,game,todo,"public: int __thiscall cPhysSubModelList::Find(int, int, class cPhysSubModelInst **) const"
-0x00527BE0,64,phscrpt.obj,game,todo,"public: virtual long __stdcall cPhysSrv::SubscribeMsg(class object, int)"
-0x00527C20,64,phscrpt.obj,game,todo,"public: virtual long __stdcall cPhysSrv::UnsubscribeMsg(class object, int)"
-0x00527C60,48,phscrpt.obj,game,todo,"public: virtual class object __stdcall cPhysSrv::LaunchProjectile(class object, class object, float, int, class cScrVec const &)"
-0x00527C90,32,phscrpt.obj,game,todo,"public: virtual long __stdcall cPhysSrv::SetVelocity(class object, class cScrVec const &)"
-0x00527CB0,32,phscrpt.obj,game,todo,"public: virtual long __stdcall cPhysSrv::GetVelocity(class object, class cScrVec &)"
-0x00527CD0,32,phscrpt.obj,game,todo,"public: virtual long __stdcall cPhysSrv::SetGravity(class object, float)"
-0x00527CF0,48,phscrpt.obj,game,todo,public: virtual float __stdcall cPhysSrv::GetGravity(class object)
+0x00527BE0,64,phscrpt.obj,game,reconstructed,"public: virtual long __stdcall cPhysSrv::SubscribeMsg(class object, int)"
+0x00527C20,64,phscrpt.obj,game,reconstructed,"public: virtual long __stdcall cPhysSrv::UnsubscribeMsg(class object, int)"
+0x00527C60,48,phscrpt.obj,game,partial,"public: virtual class object __stdcall cPhysSrv::LaunchProjectile(class object, class object, float, int, class cScrVec const &)"
+0x00527C90,32,phscrpt.obj,game,reconstructed,"public: virtual long __stdcall cPhysSrv::SetVelocity(class object, class cScrVec const &)"
+0x00527CB0,32,phscrpt.obj,game,reconstructed,"public: virtual long __stdcall cPhysSrv::GetVelocity(class object, class cScrVec &)"
+0x00527CD0,32,phscrpt.obj,game,reconstructed,"public: virtual long __stdcall cPhysSrv::SetGravity(class object, float)"
+0x00527CF0,48,phscrpt.obj,game,reconstructed,public: virtual float __stdcall cPhysSrv::GetGravity(class object)
 0x00527D20,0,phscrpt.obj,game,todo,public: virtual void * __thiscall cPhysSrv::`vector deleting dtor'(unsigned int)
 0x00527D20,32,phscrpt.obj,game,todo,public: virtual void * __thiscall cPhysSrv::`scalar deleting dtor'(unsigned int)
-0x00527DB0,96,phscrpt.obj,game,todo,struct sPersistent * __cdecl g_PersistFactorysPhysMsg(void)
-0x00527E50,16,phscrpt.obj,game,todo,public: virtual char const * __thiscall sPhysMsg::GetName(void)
-0x00527E60,64,phscrpt.obj,game,todo,public: virtual int __thiscall sPhysMsg::Persistence(void)
+0x00527DB0,96,phscrpt.obj,game,reconstructed,struct sPersistent * __cdecl g_PersistFactorysPhysMsg(void)
+0x00527E50,16,phscrpt.obj,game,reconstructed,public: virtual char const * __thiscall sPhysMsg::GetName(void)
+0x00527E60,64,phscrpt.obj,game,reconstructed,public: virtual int __thiscall sPhysMsg::Persistence(void)
 0x00527EA0,96,phscrpt.obj,game,todo,"public: virtual long __stdcall cCTUnaggregated<struct IPhysicsScriptService, &struct _GUID const IID_IPhysicsScriptService, 1>::QueryInterface(struct _GUID const &, void **)"
 0x00527F00,32,phterr.obj,game,todo,public: __thiscall cPhysTerrPolyList::~cPhysTerrPolyList(void)
 0x00527F20,816,phterr.obj,game,todo,"public: int __thiscall cPhysTerrPolyList::GetNormal(struct mxs_vector &, struct mxs_vector const &, float) const"
@@ -7208,8 +7208,8 @@ address,size,module,category,status,name
 0x0052A300,336,physapi.obj,game,partial,PhysSetSubModRotation
 0x0052A450,256,physapi.obj,game,partial,PhysGetSubModRotation
 0x0052A550,176,physapi.obj,game,todo,PhysAxisSetVelocity
-0x0052A600,240,physapi.obj,game,partial,PhysSetVelocity
-0x0052A6F0,96,physapi.obj,game,todo,PhysGetVelocity
+0x0052A600,240,physapi.obj,game,reconstructed,PhysSetVelocity
+0x0052A6F0,96,physapi.obj,game,reconstructed,PhysGetVelocity
 0x0052A750,64,physapi.obj,game,todo,PhysSetRotationalVelocity
 0x0052A790,64,physapi.obj,game,todo,PhysGetRotationalVelocity
 0x0052A7D0,80,physapi.obj,game,reconstructed,PhysAxisControlVelocity
@@ -7241,8 +7241,8 @@ address,size,module,category,status,name
 0x0052BE00,416,physapi.obj,game,todo,PhysObjInWater
 0x0052BFA0,256,physapi.obj,game,todo,PhysObjGetFlow
 0x0052C0A0,1424,physapi.obj,game,reconstructed,PhysGetAABBox
-0x0052C630,112,physapi.obj,game,todo,PhysSetGravity
-0x0052C6A0,112,physapi.obj,game,todo,PhysGetGravity
+0x0052C630,112,physapi.obj,game,reconstructed,PhysSetGravity
+0x0052C6A0,112,physapi.obj,game,reconstructed,PhysGetGravity
 0x0052C710,112,physapi.obj,game,todo,PhysSetMass
 0x0052C780,112,physapi.obj,game,todo,PhysGetMass
 0x0052C7F0,128,physapi.obj,game,todo,PhysSetElasticity

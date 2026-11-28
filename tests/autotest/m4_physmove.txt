@@ -1,0 +1,76 @@
+# m4 step 4.3: the objects' dynamics (phcore.cpp: an awake sphere model's
+# simulation, sleep, bounce, pushes). The training's loose spheres (obj
+# 162: mass 6, elasticity 7, radius 0.6; 182: mass 30, elasticity 1,
+# radius 0.37; 349: mass 30, elasticity 1, radius 1.02) start awake, settle
+# and fall asleep at once (nothing moves on its own). A velocity (push,
+# as Physics.SetVelocity) wakes one: it flies, falls with the gravity
+# (32/s²), bounces by its elasticity (dampen elasticity · 0.1) and falls
+# asleep on the floor; a drop (launch with power 0) from 5 above the
+# floor. The player walking into 162 pushes it (UpdateObjectContacts,
+# BounceSpheres). The physics' messages: 7 objects subscribed (5
+# PhysReporter, 2 CollisionStick), "phys" shows the count.
+# phystrace logs the object's every physics frame (sim time, position,
+# velocity) and when it falls asleep; the waits are the frames' time.
+# Run with
+#   tools/machw.py autotest tests/autotest/m4_physmove.txt --mission 1
+# or on the host with the PowerBook's frame time (the host's 10 ms frames
+# keep 162, elasticity 7, hopping by 0.01 as 1.37 would at 100 fps):
+#   THIEF_HOST_ARGS="ppc_mission=1 ppc_frame_ms=34"
+#   THIEF_HOST_SCRIPT=tests/autotest/m4_physmove.txt tools/host_run.sh
+timeout 200
+tick 1
+wait 4000
+# At rest after the load: none awake, where the mission put them.
+phys
+obj 162
+obj 182
+obj 349
+# 349 straight up at 20/s: up 6.25 in 0.63 s, back on the floor after
+# 1.25 s, a small bounce (10 %), asleep.
+phystrace 349
+push 349 0 0 20
+wait 3000
+phys
+obj 349
+# 349 along the floor at 10/s (away from the wall at x 30): friction
+# stops it.
+phystrace 349
+push 349 -10 0 0
+wait 3000
+phys
+obj 349
+# 182 dropped from 5 above its place.
+phystrace 182
+launch 182 -179.79,255.41,5.85 0
+wait 3000
+phys
+obj 182
+# 162 (elasticity 7: dampen 0.7) dropped from 6 above its place: bounces
+# several times.
+phystrace 162
+launch 162 -171.01,278.60,7.07 0
+wait 4000
+phys
+obj 162
+# The player walks south into 162 and pushes it.
+goto -171.00,284.50,5.60,270,0,0
+wait 2000
+where
+phystrace 162
+hold W 1500
+where
+obj 162
+wait 3000
+phys
+obj 162
+where
+shot m4_physmove_push
+# The archery target 89 (PhysReporter, subscribed to its contacts): the
+# player walking into it makes a contact, "physics: PhysContactCreate to
+# obj 89".
+goto -180.00,208.00,8.00,180,0,0
+wait 1000
+hold W 1200
+where
+mark m4_physmove done
+quit

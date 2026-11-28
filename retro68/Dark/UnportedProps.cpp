@@ -298,11 +298,6 @@ static const sUnportedProp kProps[] = {
     { 0x006D9050, { "PhysInitVel", 0x10, NULL, 0, 0 }, kUPVector, 3, 0, 0, NULL },
     { 0x006D8D38, { "PhysPPlate", 0x11, NULL, 1, 0 }, kUPBlock, 2, 28, 1000, "5l8b" }, // layout: gaps 8
     { 0x006D8EF0, { "PhysRope", 0x11, NULL, 1, 0 }, kUPBlock, 2, 12, 1001, "3l" },
-    // phprop
-    { 0x006D98E8, { "PhysAttr", 0x11, NULL, 1, 0 }, kUPBlock, 1, 48, 1000, NULL }, // layout: no sdesc
-    { 0x006D9968, { "PhysControl", 0x11, NULL, 1, 0 }, kUPBlock, 1, 40, 1000, NULL }, // layout: no sdesc
-    { 0x006D99A8, { "PhysDims", 0x11, NULL, 1, 0 }, kUPBlock, 1, 48, 48, NULL }, // layout: no sdesc
-    { 0x006D9928, { "PhysState", 0x11, NULL, 1, 0 }, kUPBlock, 1, 48, 48, NULL }, // layout: no sdesc
     // phtxtprp
     { 0x006DB650, { "CanAttach", 0x0, NULL, 0, 0 }, kUPBool, 1, 0, 0, NULL },
     { 0x006DB620, { "Climbability", 0x0, NULL, 0, 0 }, kUPFloat, 1, 0, 0, NULL },

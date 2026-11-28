@@ -2449,6 +2449,79 @@ darkengine tree only for names. Format: `re/formats/roomdb.md`.
   releases them at the aggregate's End (AddressSanitizer: use after
   free at exit, a crash on the host once the heap layout changed).
 
+## Object motion (2026-11-28, critical path step 4.3)
+
+- Which objects simulate: an object model with 1..5 submodels, mass > 0,
+  sphere or point type, not the player, a creature, rope, door, moving
+  terrain or pressure plate and not location-controlled (PhysControl
+  flag) gets a dynamics block and runs through the same pipeline as the
+  player (StartFrame, controls, ConstrainAll, dynamics, object
+  contacts, terrain and object collisions, resolve, positions).
+  PhysicsFrame (inside PhysUpdate 0x0050B6B0, at 0x0050B750) runs the
+  doors first, then the awake models, the player last; models woken by
+  a push in this frame join before the player.
+- Training: of the 63 saved models three can move, the loose spheres
+  162 (mass 6, elasticity 7, radius 0.6), 182 (30, 1, 0.37) and 349
+  (30, 1, 1.02). All three are saved awake (flags 0x0) a little above
+  the floor (162 at 1.07 → rests at 0.61, 182 0.85 → 0.38, 349 1.165 →
+  1.02); they drop and sleep within the first second. Nothing moves
+  after that by itself.
+- Sleep (cPhysModel::SetSleep 0x00517560): a model sleeps once it is
+  allowed to (no door, moving terrain or pressure plate contact, no
+  contact moving faster than 0.01), at rest (no rest axes, or friction
+  and PhysObjOnGround) and its velocity is zero. Waking wakes its
+  contacts (WakeUpContacts 0x00509F90). A sleeping model is off the
+  awake list and costs nothing per frame.
+- Gravity is kGravityAmt (32/s²) times the model's m_gravity (Physics.SetGravity
+  0x0052C630). The bounce dampens a sphere's velocity into the wall by
+  elasticity · 0.1 (162: 70 %, 182/349: 10 %).
+- BounceSphereOBB 0x0050A570: a 2 % elastic exchange along the face
+  normal, a location-controlled box counting 200; BounceSpheres
+  0x0050A010: half the one-dimensional exchange along the centre line,
+  a location-controlled model counting 1000 and standing still.
+- Pushes (UpdateObjectContacts, the second half of ConstrainFromObjects
+  0x00505BC0): two models in contact and closing along their normal
+  (level between spheres unless one is straight above) both take the
+  mass-weighted half of their velocities; a pushed model its
+  constraints stop constrains the pusher.
+- PHYS_SYSTEM's tail: the contact links are a code list (1..4 records,
+  5 = done, cPhysContactLinks::Read 0x005033F0), then the subscriptions
+  (cSubscribeService::Read 0x004558A0: num_bits, count, per entry obj
+  and 14 shorts). re/formats/physsys.md.
+- Messages (phmsg.obj): cSubscribeService made with 3 bits (PhysInit,
+  push 3 at 0x0052967C); IsSubscribed checks only those 3 bits, so any
+  subscribed object also gets PhysFellAsleep/PhysWokeUp (bits 0x08,
+  0x10). MadePhysical/MadeNonPhysical go to every object. Collisions go
+  to both objects, the second with the normal reversed and the first as
+  its collision object. sPhysMsg is 0x78 bytes; its persistence writes
+  the sScrMsg and version 3 only. 1.37 passes an uninitialized local as
+  the collision's momentum (the port: the kinetic energy into the
+  contact).
+- Physics service (IID 0x141): Subscribe/UnsubscribeMsg return S_FALSE;
+  LaunchProjectile is gunproj's launchProjectile (0x004BF1D0); Set/
+  GetVelocity and Set/GetGravity act on the model.
+- Properties: PhysAttr (cPhysAttrOps::Read 0x005217D0: 12 fields in
+  order, edge_trigger to a bool) and PhysControl (cPhysControlOps::Read
+  0x00521880: from version 1000 the type and three vectors; before, a
+  flag word in front of each value: 1 axis velocity, 2 velocity, 4 rot
+  velocity, 8 and 0x10 two flag-only words) are read; PhysState and
+  PhysDims are plain 12-long blocks.
+- OSM (miss01.osm): Physics (base of the physics scripts, nine empty
+  handlers); CollisionStick subscribes to its collisions on
+  BeginScript; CanAttachTo needs CanAttach true, then a Texture always,
+  else an Immobile object that is no RotDoor/TransDoor/MovingTerrain,
+  with RandFlt0to1·100 ≤ its own scriptTiming (default 100); it replies
+  NonPhys (4) when it sticks, Slay (3) otherwise; the stuck arrow lives
+  30 s (×5 when the player is CulpableFor it) and goes unless rendered
+  that frame. PhysReporter (the archery targets) subscribes to contacts
+  and posts PhysContactCreate (and PokeStim on the poke stimulus) to its
+  ScriptParams "Coordinator". In the training 7 objects subscribe (5
+  PhysReporter, 2 CollisionStick).
+- Host timing: the host's sim frames are 10 ms. With them sphere 162
+  (elasticity 7) keeps hopping by about 0.01 on the floor (the drop in
+  one frame stays above the rest threshold), as 1.37 would at 100 fps;
+  with `ppc_frame_ms=34` (the PowerBook's frame) it sleeps.
+
 ## Open questions
 
 - Retail OldDark `THIEF.EXE` 1.37: now in `$THIEF_CD_INSTALL_DIR` (2026-11-10); diff against DromEd 1.37 still open. NewDark `THIEF.EXE`: no symbols in the file (only an RSDS pointer to `dark.pdb`), Direct3D 9 with pixel shaders (`cD8Effect_PostProcess`, bloom).

@@ -4,10 +4,11 @@
 // submodels, its dynamics, velocity controls, terrain and object contacts
 // and constraints, and the collisions of a frame; and the other objects'
 // models as the mission's PHYS_SYSTEM block saved them (sPhysObjModel),
-// which the player collides with. Of the objects only doors move (their
-// velocity controls and limits, doorphys.cpp); the other objects'
-// dynamics and controls are critical path step 4.3 (docs/todo.md). The
-// classes of the original are plain structs here.
+// which the player collides with. Doors move on their velocity controls
+// and limits (doorphys.cpp); a sphere or point model that wakes up (a
+// velocity, a push, a launch) is simulated like the player's on a
+// sPhysModel of its own (sPhysObjModel::dyn, phcore.cpp) until it falls
+// asleep again. The classes of the original are plain structs here.
 #ifndef PHMOD_H
 #define PHMOD_H
 
@@ -59,11 +60,14 @@ enum ePhysModelType {
 };
 
 // cPhysModel's flags (kPMF_*).
+#define kPMF_Sleeping 0x40
 #define kPMF_NonMoveable 0x200
 #define kPMF_Player 0x800
 #define kPMF_Creature 0x1000
 #define kPMF_Rope 0x4000
+#define kPMF_RemovesOnSleep 0x2000
 #define kPMF_PressurePlate 0x8000
+#define kPMF_Weapon 0x10000
 #define kPMF_FacesVel 0x40000
 #define kPMF_MovingTerrain 0x100000
 #define kPMF_Door 0x200000
@@ -101,6 +105,8 @@ struct sPhysTransLimit {
 // fields the player's collisions use. An OBB's six submodels are its
 // faces (+x +y +z, -x -y -z of its facing); the others' are spheres
 // (radius > 0) or points.
+struct sPhysModel;
+
 struct sPhysObjModel {
     ObjID obj;
     ulong flags;               // kPMF_*
@@ -114,7 +120,10 @@ struct sPhysObjModel {
     int edgeTrigger;           // OBB: only reports entering and leaving
     int climbableSides;        // OBB: bit per face
     mxs_vector velocity;       // its cPhysDynData
-    float mass, elasticity;
+    float mass, elasticity, density;
+    float gravity;             // m_gravity: the share of kGravityAmt (PhysAttr's gravity / 100)
+    float baseFriction;
+    int rotAxes, restAxes;     // ePhysAxes bits (rest: +x +y +z -x -y -z)
     ulong ctrlType;            // its cPhysCtrlData's kPCT_* bits
     int active;                // on the moving or stationary list
     mxs_vector cog;            // centre of gravity: the model turns about location - facing·cog
@@ -127,6 +136,11 @@ struct sPhysObjModel {
     sPhysAngleLimit angleLimits[PHYS_MAX_LIMITS];
     sPhysTransLimit transLimits[PHYS_MAX_LIMITS];
     int moving;                // port: on phcore.cpp's list of moving models
+    // Port: a sphere or point model's simulation while it is awake
+    // (phcore.cpp PhysWakeObjModel; kept while it sleeps, for its
+    // contacts and constraints), and whether it is on the awake list.
+    struct sPhysModel *dyn;
+    int awake;
     // Port: the broad phase's mark (phcore.cpp CheckModelObjectCollisions),
     // the box the ref system filed it by and an OBB's faces (normals and
     // plane constants), kept while the model does not move (phref.cpp
@@ -204,6 +218,13 @@ struct sPhysCtrl {
 };
 
 struct sPhysModel {
+    // Port: the model's object and, for an object's simulation, its
+    // saved model (NULL: the player's model).
+    ObjID obj;
+    sPhysObjModel *objModel;
+    float gravity;             // m_gravity (1 for the player)
+    int allowedToSleep;        // cPhysModel::AllowedToSleep: no moving object under it
+    int atRest;                // cPhysModel::AtRest
     sPhysPos pos;
     float heading;             // degrees, the model's facing (tz)
     float headPitch;           // degrees, the head submodel's (ty)
@@ -369,6 +390,32 @@ void PhysObjStopControl(sPhysObjModel *model);
 
 // phcore.cpp
 void PhysUpdate(long dtMsec);
+// cPhysModel::SetSleep for an object's model (Dromed.exe 0x00517560):
+// awake, a sphere or point model is simulated (its sPhysModel made from
+// the saved one on the first wake-up) and goes on the moving list; asleep
+// it costs nothing per frame. The messages PhysWokeUp/PhysFellAsleep go
+// to subscribed scripts. FALSE when the model cannot wake (an OBB, a
+// rope or creature, a location-controlled model: they move only by their
+// controls, MoveObjModels).
+int PhysSetObjModelSleep(sPhysObjModel *model, int sleep);
+// The object's velocity (cPhysDynData::SetVelocity) on its simulation,
+// which wakes up; FALSE when the model cannot move by itself.
+int PhysSetObjModelVelocity(sPhysObjModel *model, const mxs_vector &velocity);
+// At the database's load (PhysUpdateProperties): every model asleep, the
+// loose spheres awake for their first frames, as 1.37's moving list after
+// a load (they settle and fall asleep).
+void PhysInitObjModelSleep(void);
+// The model put at loc with the facing, asleep, its simulation made anew
+// on the next wake-up (a launch, a teleport).
+void PhysPlaceObjModel(sPhysObjModel *model, const mxs_vector &loc, const mxs_angvec *fac);
+// Port: the simulations go with the mission's models (PhysModelsDestroyAll).
+void PhysFreeObjModelDyn(sPhysObjModel *model);
+// The awake models (port: for the debug commands and tests).
+int PhysNumAwakeObjModels(void);
+// Port: log the object's simulation every frame (and its falling asleep),
+// OBJ_NULL: none.
+void PhysTraceObj(ObjID obj);
+int PhysIsPlayerModel(const sPhysModel *model);
 // Port: a model with a velocity control on the list the frame moves
 // (TRUE), or off it.
 void PhysSetObjModelMoving(sPhysObjModel *model, int moving);
@@ -381,6 +428,9 @@ void PhysUpdateProperties(void);
 void PhysGetAABBox(const sPhysObjModel *model, mxs_vector *bmin, mxs_vector *bmax);
 void PhysGetPlayerAABBox(const sPhysModel *model, mxs_vector *bmin, mxs_vector *bmax);
 void PhysCreateDefaultPlayer(const mxs_vector &pos, float heading);
+// PhysGetVelocity, PhysSetVelocity (physapi.cpp) by model; the launch of a
+// projectile model (launchProjectile's physics part, gunproj.cpp).
+int PhysGetObjVelocity(ObjID obj, mxs_vector *velocity);
 void PhysDestroyPlayer(void);
 int PhysGetFriction(sPhysModel *model, float *friction);
 void PhysAxisControlVelocity(int axis, float speed);

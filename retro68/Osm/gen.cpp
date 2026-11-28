@@ -13,7 +13,9 @@
 #include "doorprop.h"
 #include "linkscpt.h"
 #include "lockscpt.h"
+#include "datascrs.h"
 #include "objscrpt.h"
+#include "phscrpt.h"
 #include "propscpt.h"
 #include "thief_platform.h"
 
@@ -23,6 +25,50 @@ void cScr_Door::OnDoorClose_(sDoorMsg &, cMultiParm *) {}
 void cScr_Door::OnDoorOpening_(sDoorMsg &, cMultiParm *) {}
 void cScr_Door::OnDoorClosing_(sDoorMsg &, cMultiParm *) {}
 void cScr_Door::OnDoorHalt_(sDoorMsg &, cMultiParm *) {}
+
+// The physics handlers: nothing.
+void cScr_Physics::OnPhysFellAsleep_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysWokeUp_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysMadePhysical_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysMadeNonPhysical_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysCollision_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysContactCreate_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysContactDestroy_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysEnter_(sPhysMsg &, cMultiParm *) {}
+void cScr_Physics::OnPhysExit_(sPhysMsg &, cMultiParm *) {}
+
+// miss01.osm 0x10004730
+void cScr_Physics::DoAddMsgMaps()
+{
+    cScr_RootScript::DoAddMsgMaps();
+    AddMsgMapEntry("PhysFellAsleep", SCRIPT_ROUTER(&cScr_Physics::RouteFellAsleep));
+    AddMsgMapEntry("PhysWokeUp", SCRIPT_ROUTER(&cScr_Physics::RouteWokeUp));
+    AddMsgMapEntry("PhysMadePhysical", SCRIPT_ROUTER(&cScr_Physics::RouteMadePhysical));
+    AddMsgMapEntry("PhysMadeNonPhysical", SCRIPT_ROUTER(&cScr_Physics::RouteMadeNonPhysical));
+    AddMsgMapEntry("PhysCollision", SCRIPT_ROUTER(&cScr_Physics::RouteCollision));
+    AddMsgMapEntry("PhysContactCreate", SCRIPT_ROUTER(&cScr_Physics::RouteContactCreate));
+    AddMsgMapEntry("PhysContactDestroy", SCRIPT_ROUTER(&cScr_Physics::RouteContactDestroy));
+    AddMsgMapEntry("PhysEnter", SCRIPT_ROUTER(&cScr_Physics::RouteEnter));
+    AddMsgMapEntry("PhysExit", SCRIPT_ROUTER(&cScr_Physics::RouteExit));
+}
+
+#define PHYS_ROUTE(route, handler)                                    \
+    void cScr_Physics::route(sScrMsg *pMsg, cMultiParm *pReply)       \
+    {                                                                 \
+        handler(*static_cast<sPhysMsg *>(pMsg), pReply);              \
+    }
+
+PHYS_ROUTE(RouteFellAsleep, OnPhysFellAsleep_)
+PHYS_ROUTE(RouteWokeUp, OnPhysWokeUp_)
+PHYS_ROUTE(RouteMadePhysical, OnPhysMadePhysical_)
+PHYS_ROUTE(RouteMadeNonPhysical, OnPhysMadeNonPhysical_)
+PHYS_ROUTE(RouteCollision, OnPhysCollision_)
+PHYS_ROUTE(RouteContactCreate, OnPhysContactCreate_)
+PHYS_ROUTE(RouteContactDestroy, OnPhysContactDestroy_)
+PHYS_ROUTE(RouteEnter, OnPhysEnter_)
+PHYS_ROUTE(RouteExit, OnPhysExit_)
+
+#undef PHYS_ROUTE
 
 // miss01.osm 0x10003FF0
 void cScr_Door::DoAddMsgMaps()
@@ -218,6 +264,96 @@ void cScr_Lock::OnMessage_(sScrMsg &msg, cMultiParm *pReply)
             g_pPropertySrv->Set(object(self), "Locked", cMultiParm(0));
     }
     cScr_RootScript::OnMessage_(msg, pReply);
+}
+
+// miss01.osm 0x1000E3E0
+true_bool cScr_CollisionStick::CanAttachTo(object obj)
+{
+    float chance = 100.0f;
+
+    if (obj == object(0))
+        return FALSE;
+    if (!g_pPropertySrv->Possessed(obj, "CanAttach") || !(int)g_pPropertySrv->Get(obj, "CanAttach", NULL))
+        return FALSE;
+    if (g_pObjectSrv->InheritsFrom(obj, g_pObjectSrv->Named("Texture")))
+        return TRUE;
+    if (!g_pPropertySrv->Possessed(obj, "Immobile") || !(int)g_pPropertySrv->Get(obj, "Immobile", NULL))
+        return FALSE;
+    if (g_pPropertySrv->Possessed(obj, "RotDoor") || g_pPropertySrv->Possessed(obj, "TransDoor") ||
+        g_pPropertySrv->Possessed(obj, "MovingTerrain"))
+        return FALSE;
+    if (g_pPropertySrv->Possessed(object(self), "scriptTiming"))
+        chance = (float)g_pPropertySrv->Get(object(self), "scriptTiming", NULL);
+    return g_pDataSrv->RandFlt0to1() * 100.0f <= chance;
+}
+
+// miss01.osm 0x1000E6B0
+float cScr_CollisionStick::LifeSpan()
+{
+    float span = 30.0f;
+
+    if (g_pLinkSrv->AnyExist(linkkind("CulpableFor"), g_pObjectSrv->Named("Player"), object(self)))
+        span *= 5.0f;
+    return span;
+}
+
+// miss01.osm 0x1000E750: to its collisions (cScript's BeginScript after).
+void cScr_CollisionStick::OnBeginScript_(sScrMsg &msg, cMultiParm *pReply)
+{
+    g_pPhysSrv->SubscribeMsg(object(self), kCollisionMsg);
+    cScript::OnBeginScript_(msg, pReply);
+}
+
+// miss01.osm 0x1000E7A0
+void cScr_CollisionStick::OnEndScript_(sScrMsg &msg, cMultiParm *pReply)
+{
+    g_pPhysSrv->UnsubscribeMsg(object(self), kCollisionMsg);
+    cScript::OnEndScript_(msg, pReply);
+}
+
+// miss01.osm 0x1000E7F0: NonPhys (stuck) or Slay.
+void cScr_CollisionStick::OnPhysCollision_(sPhysMsg &msg, cMultiParm *pReply)
+{
+    true_bool attach = CanAttachTo(object(msg.collObj));
+
+    if (attach) {
+        if (!IsDataSet("timeout")) {
+            tScrTimer timer = SetOneShotTimer(self, "Tick", LifeSpan());
+
+            SetData("timeout", cMultiParm((int)(long)timer));
+        }
+        if (!g_pPropertySrv->Possessed(object(self), "StackCount")) {
+            g_pPropertySrv->Add(object(self), "StackCount");
+            g_pPropertySrv->Set(object(self), "StackCount", cMultiParm(1));
+        }
+    }
+    if (pReply != NULL)
+        *pReply = attach ? kPM_NonPhys : kPM_Slay;
+}
+
+// miss01.osm 0x1000E9A0: gone when not seen, else another 30 s.
+void cScr_CollisionStick::OnTimer_(sScrTimerMsg &msg, cMultiParm *pReply)
+{
+    if (strcmp((const char *)msg.name, "Tick") == 0) {
+        if (!g_pObjectSrv->RenderedThisFrame(object(self))) {
+            g_pObjectSrv->Destroy(object(self));
+        } else {
+            tScrTimer timer = SetOneShotTimer(self, "Tick", 30.0f);
+
+            SetData("timeout", cMultiParm((int)(long)timer));
+        }
+    }
+    cScript::OnTimer_(msg, pReply);
+}
+
+// miss01.osm 0x1000EAC0: picked up (event 2), the timer goes.
+void cScr_CollisionStick::OnContained_(sContainedScrMsg &msg, cMultiParm *pReply)
+{
+    if (msg.event == 2 && IsDataSet("timeout")) {
+        KillTimer((tScrTimer)(long)(int)GetData("timeout"));
+        ClearData("timeout");
+    }
+    cScr_EngineRootScript::OnContained_(msg, pReply);
 }
 
 // miss01.osm 0x10017CC0

@@ -3,8 +3,8 @@
 // mission's 30 (the TrainingTest family, VOManager, the victory and
 // evidence checkers, the room classes). Reconstructed so far: gen's
 // (gen.cpp), TrainingTest, IntroTest, DoorLocker, PartnerPortController,
-// Reporter, RoomReporter and DoorReporter (miss01.h); the others wait on
-// their engine systems (docs/todo.md, step 3.4).
+// Reporter, RoomReporter, DoorReporter and PhysReporter (miss01.h); the
+// others wait on their engine systems (docs/todo.md, step 3.4).
 //
 // miss01.osm exports only _ScriptModuleInit@20 (0x1003FB3B) and imports
 // nothing from other modules.
@@ -19,6 +19,7 @@
 #include "linkscpt.h"
 #include "lockscpt.h"
 #include "objscrpt.h"
+#include "phscrpt.h"
 #include "propscpt.h"
 
 // 1.37's cScrStr of an object: its number (itoa).
@@ -280,6 +281,52 @@ void cScr_DoorReporter::OnDoorOpening_(sDoorMsg &msg, cMultiParm *pReply)
     cScr_StdDoor::OnDoorOpening_(msg, pReply);
 }
 
+// miss01.osm 0x1002A210: as cScr_Reporter::GetCoordinator.
+object cScr_PhysReporter::GetCoordinator()
+{
+    linkref l;
+
+    if (g_pLinkSrv->AnyExist(linkkind("ScriptParams"), object(self), object(0))) {
+        l = g_pLinkSrv->GetOne(linkkind("ScriptParams"), object(self), object(0));
+        if (ScrLinkGetData(l) == "Coordinator")
+            return ScrLinkTo(l);
+    }
+    return object(0);
+}
+
+// miss01.osm 0x1002A340: to its contacts (cScript's BeginScript after).
+void cScr_PhysReporter::OnBeginScript_(sScrMsg &msg, cMultiParm *pReply)
+{
+    g_pPhysSrv->SubscribeMsg(object(self), kContactMsg);
+    cScript::OnBeginScript_(msg, pReply);
+}
+
+// miss01.osm 0x1002A390
+void cScr_PhysReporter::OnPhysContactCreate_(sPhysMsg &msg, cMultiParm *pReply)
+{
+    PostMessage(GetCoordinator(), "PhysContactCreate");
+    cScr_Physics::OnPhysContactCreate_(msg, pReply);
+}
+
+// miss01.osm 0x1002A420
+void cScr_PhysReporter::OnPokeStimStimulus_(sStimMsg &, cMultiParm *)
+{
+    PostMessage(GetCoordinator(), "PokeStim");
+}
+
+// miss01.osm 0x1002A4A0
+void cScr_PhysReporter::DoAddMsgMaps()
+{
+    cScr_Physics::DoAddMsgMaps();
+    AddMsgMapEntry("PokeStimStimulus", SCRIPT_ROUTER(&cScr_PhysReporter::RoutePokeStimStimulus));
+}
+
+// miss01.osm 0x1002A4D0
+void cScr_PhysReporter::RoutePokeStimStimulus(sScrMsg *pMsg, cMultiParm *pReply)
+{
+    OnPokeStimStimulus_(*static_cast<sStimMsg *>(pMsg), pReply);
+}
+
 // gen's classes, then the mission's in 1.37's installer order (only the
 // reconstructed ones).
 static const sScrClassInstall g_aMiss01Classes[] = {
@@ -291,6 +338,7 @@ static const sScrClassInstall g_aMiss01Classes[] = {
     {"Reporter", "RootScript", MakeScript<cScr_Reporter>},                     // 0x100462C8
     {"RoomReporter", "Room", MakeScript<cScr_RoomReporter>},                   // 0x100463E4
     {"DoorReporter", "StdDoor", MakeScript<cScr_DoorReporter>},                // 0x10046472
+    {"PhysReporter", "Physics", MakeScript<cScr_PhysReporter>},                // 0x10046500
 };
 
 static cScriptModule g_Miss01Module(g_aMiss01Classes, sizeof(g_aMiss01Classes) / sizeof(g_aMiss01Classes[0]));

@@ -392,9 +392,9 @@ in the phase sections stay the detailed record.
               Left: stepping onto low OBBs
               (`CheckStep` with `RayOBBCollideCheck` 0x0050AAC0); the
               loose spheres (objects 162, 182, 349) are not pushed
-              (`UpdateObjectContacts`, with 4.3); contact links and
+              (`UpdateObjectContacts`, done in 4.3); contact links and
               `PhysWrite` (saves); PhysAttr/PhysState/PhysControl/
-              PhysDims still stand-ins.
+              PhysDims still stand-ins (real properties since 4.3).
        2. [x] Doors: `doorphys` (`P$RotDoor`/`P$TransDoor`, open and
               closed positions, moving), `StdDoor` and `Lock` from
               gen.osm, DoorLocker's door 110. Done 2026-11-28 (PowerBook
@@ -421,9 +421,39 @@ in the phase sections stay the detailed record.
               Unexplained: the reference showed door 110 still closed
               from the player start 60 and 90 s after launch, but open
               from (15, 0).
-       3. [ ] Object motion: gravity and dynamics for objects
+       3. [x] Object motion: gravity and dynamics for objects
               (projectiles, dropped items), `PhysReporter`,
-              `CollisionStick`.
+              `CollisionStick`. Done 2026-11-28 (PowerBook m4_physmove:
+              the same settle/sleep values as the host within 0.1 s,
+              player pushes 162 by 0.69 and walks past it, target 89
+              gets PhysContactCreate; m4_3 34/32 ms pixel-identical;
+              m4_doors unchanged) (phcore awake list, sleep, BounceSpheres/
+              BounceSphereOBB, UpdateObjectContacts pushes; phmsg
+              messages and subscriptions; phscrpt sPhysMsg and the
+              Physics service; PhysAttr/PhysState/PhysControl/PhysDims
+              properties; PhysLaunchObject for step 5; Osm Physics,
+              CollisionStick, PhysReporter; PortDebug `push`, `launch`,
+              `phys`, `phystrace`). `tests/autotest/m4_physmove.txt`
+              (host with `ppc_frame_ms=34`): spheres 162/182/349 settle
+              and sleep at load (0 awake after 4 s); 349 pushed up at
+              20 sleeps after 1.21 s at z 1.02, along the floor at 10
+              friction stops it in 0.33 s (1.40 units); 182 dropped
+              from 5 sleeps after 0.69 s; 162 dropped from 6 bounces
+              (70 %) and sleeps after 2.6–2.8 s; the player walking
+              into 162 pushes it 1.15 units; touching target 89 sends
+              PhysContactCreate (7 objects subscribed). m4_physobj,
+              m4_doors, m3_rooms unchanged; m4_3 1/103 ms.
+              Left: rotational dynamics (tumbling, rot_axes), the
+              player overtakes a ball he pushes (his knee/shin contacts
+              stay, the ball loses its speed to friction; check
+              against the reference); saved contact links (only the
+              end code is read); code listeners (PhysListen);
+              Slay/NonPhys replies (logged only, step 5's damage);
+              LaunchProjectile's object creation (step 5); collision
+              events (sounds, damage); a door pushing objects;
+              PhysWrite (saves); the host's 10 ms frames keep 162
+              hopping by 0.01 (frame-rate artifact, as 1.37 at 100
+              fps).
        4. [ ] Climbing and mantling (ropes, ladders, ledges): the
               Jumping, Mantelling and Rope stations.
        5. [ ] Swimming (the pool's 5 water cells): medium transitions,

@@ -6,6 +6,7 @@
 // port keeps small arrays in the submodel (phmod.cpp).
 
 #include "phmod.h"
+#include "phmsg.h"
 
 #include <math.h>
 #include <string.h>
@@ -147,14 +148,25 @@ void PhysMakeOBBFaceContact(sPhysFaceContact *contact, const sPhysObjModel *mode
     }
 }
 
-// Dromed.exe 0x00500B60 (CreateObjectContact): the player's submodel and
-// the object's, once. The original links both ways (cPhysContactLinks);
-// the port keeps the player's side only: the objects do not move, so
-// nothing asks for their contacts yet.
+// The contact's type as the scripts get it (phmsg.h kContact*).
+static int ContactType(const sPhysObjModel *model2, int subModId2)
+{
+    if (model2->type[0] == kPMT_OBB)
+        return kContactOBB;
+    if (model2->type[subModId2] == kPMT_SphereHat)
+        return kContactSphereHat;
+    return kContactSphere;
+}
+
+// Dromed.exe 0x00500B60 (CreateObjectContact): the moving model's
+// submodel and the object's, once; both objects get PhysContactCreate.
+// The original links both ways (cPhysContactLinks); the port keeps the
+// side of the model that moves (the player's, an awake object's
+// simulation, phcore.cpp).
 void PhysCreateObjectContact(sPhysModel *model, int subModId, sPhysObjModel *model2, int subModId2)
 {
     sPhysSubModel *sub = &model->sub[subModId];
-    int i;
+    int i, type;
 
     for (i = 0; i < sub->numObj; ++i) {
         if (sub->obj[i].model == model2 && sub->obj[i].subModId == subModId2)
@@ -165,21 +177,30 @@ void PhysCreateObjectContact(sPhysModel *model, int subModId, sPhysObjModel *mod
     sub->obj[sub->numObj].model = model2;
     sub->obj[sub->numObj].subModId = subModId2;
     ++sub->numObj;
+    type = ContactType(model2, subModId2);
+    PhysMessageContactCreate(model->obj, subModId, type, model2->obj, subModId2);
+    PhysMessageContactCreate(model2->obj, subModId2, type, model->obj, subModId);
 }
 
-// Dromed.exe 0x00500CC0 (DestroyObjectContact)
+// Dromed.exe 0x00500CC0 (DestroyObjectContact): both get
+// PhysContactDestroy.
 void PhysDestroyObjectContact(sPhysModel *model, int subModId, int index)
 {
     sPhysSubModel *sub = &model->sub[subModId];
+    sPhysObjModel *model2 = sub->obj[index].model;
+    int subModId2 = sub->obj[index].subModId, type = ContactType(model2, subModId2);
 
     memmove(&sub->obj[index], &sub->obj[index + 1], (sub->numObj - index - 1) * sizeof(sub->obj[0]));
     --sub->numObj;
+    PhysMessageContactDestroy(model->obj, subModId, type, model2->obj, subModId2);
+    PhysMessageContactDestroy(model2->obj, subModId2, type, model->obj, subModId);
 }
 
 // DestroyAllObjectContacts (phcontct.cpp)
 void PhysDestroyAllObjectContacts(sPhysModel *model, int subModId)
 {
-    model->sub[subModId].numObj = 0;
+    while (model->sub[subModId].numObj > 0)
+        PhysDestroyObjectContact(model, subModId, model->sub[subModId].numObj - 1);
 }
 
 // cPhysModel::InObjectContact

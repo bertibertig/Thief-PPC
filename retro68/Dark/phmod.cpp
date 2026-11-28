@@ -7,6 +7,7 @@
 // limits and controls a door moves with (doorphys.cpp).
 
 #include "phmod.h"
+#include "phmsg.h"
 
 #include <math.h>
 #include <string.h>
@@ -95,6 +96,7 @@ static void ReadDynData(PhysReadFunc read, sPhysObjModel *model)
     model->velocity.z = FloatAt(b + 0x24);
     model->mass = FloatAt(b + 0x5C);
     model->elasticity = FloatAt(b + 0x60);
+    model->density = FloatAt(b + 0x64);
 }
 
 // cPhysCtrlData (76 bytes): the type +8.
@@ -123,10 +125,12 @@ static int IsRelevant(const char *name, ObjID obj)
 // terrain and door flags come from their properties (when those are
 // loaded already; PhysUpdateProperties sets them again after the load);
 // the face-velocity and AI-collides flags (PhysFaceVel, PhysAIColl) are
-// left as saved. Read and dropped: friction, medium, springs, attachment,
-// rotation axes, climbing, rope, mantling, the squish time, the target
-// and end positions, the centre of gravity, a pressure plate's limit,
-// all but the model's own dynamics and controls.
+// left as saved. Kept for the objects' dynamics (phcore.cpp): gravity,
+// base friction, the rotation and rest axes, the centre of gravity, the
+// model's own dynamics and controls. Read and dropped: medium, springs,
+// attachment, climbing, rope, mantling, the squish time, the target and
+// end positions, a pressure plate's limit, the submodels' dynamics and
+// controls.
 int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read)
 {
     IObjectSystem *objSys = AppGetObj(IObjectSystem);
@@ -144,11 +148,10 @@ int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read)
         model->flags |= kPMF_MovingTerrain;
     if (IsRelevant("RotDoor", model->obj) || IsRelevant("TransDoor", model->obj))
         model->flags |= kPMF_Door;
-    if (g_PhysVersion >= 6)
-        ReadFloat(read); // gravity
+    model->gravity = g_PhysVersion >= 6 ? ReadFloat(read) : 1.0f;
     for (i = 0; i < n; ++i)
         model->type[i] = (ePhysModelType)ReadInt(read);
-    ReadFloat(read); // base friction
+    model->baseFriction = ReadFloat(read);
     if (g_PhysVersion >= 8)
         ReadInt(read); // medium
     if (g_PhysVersion >= 11)
@@ -159,8 +162,12 @@ int PhysReadObjModel(sPhysObjModel *model, PhysReadFunc read)
         ReadInt(read); // pass-through time
     if (g_PhysVersion >= 14)
         Skip(read, 8); // attachments, attached
-    if (g_PhysVersion >= 15)
-        Skip(read, 8); // rotation and rest axes
+    model->rotAxes = 7;    // XAxis | YAxis | ZAxis
+    model->restAxes = 63;  // all six
+    if (g_PhysVersion >= 15) {
+        model->rotAxes = ReadInt(read);
+        model->restAxes = ReadInt(read);
+    }
     if (g_PhysVersion >= 18)
         ReadInt(read); // climbing object
     if (g_PhysVersion >= 21)
@@ -345,13 +352,23 @@ static void UpdateEndLocation(sPhysModel *model)
 }
 
 // Dromed.exe 0x00518DD0: the player's submodels sit at their offsets,
-// turned by the model's heading only.
+// turned by the model's heading only. Port: an object's (a sphere model
+// that does not turn, phcore.cpp) at its offset in the world.
 static void UpdateTargetLocation(sPhysModel *model, int i)
 {
     sPhysSubModel *sub = &model->sub[i];
     mxs_vector offset, motion;
-    float h = model->heading * (3.14159265f / 180.0f), c = cosf(h), s = sinf(h);
+    float h, c, s;
 
+    if (!PhysIsPlayerModel(model)) {
+        sub->pos.target.vec.x = model->pos.target.vec.x + sub->offset.x;
+        sub->pos.target.vec.y = model->pos.target.vec.y + sub->offset.y;
+        sub->pos.target.vec.z = model->pos.target.vec.z + sub->offset.z;
+        return;
+    }
+    h = model->heading * (3.14159265f / 180.0f);
+    c = cosf(h);
+    s = sinf(h);
     PlayerMotionGetOffset(i, &motion);
     offset.x = sub->offset.x + motion.x;
     offset.y = sub->offset.y + motion.y;
@@ -396,9 +413,10 @@ static void UpdateSpringMechanics(sPhysModel *model, int i, float dt)
 static void UpdateEndLocation(sPhysModel *model, int i, float dt)
 {
     sPhysSubModel *sub = &model->sub[i];
-    mxs_vector motion;
+    mxs_vector motion = { 0, 0, 0 };
 
-    PlayerMotionGetOffset(i, &motion);
+    if (PhysIsPlayerModel(model))
+        PlayerMotionGetOffset(i, &motion);
     if (sub->springTension > 0.0f || motion.x != 0 || motion.y != 0 || motion.z != 0) {
         sub->pos.end.vec.x = sub->pos.loc.vec.x + sub->velocity.x * dt;
         sub->pos.end.vec.y = sub->pos.loc.vec.y + sub->velocity.y * dt;
@@ -447,7 +465,8 @@ void PhysUpdateModel(sPhysModel *model, float dt)
         UpdateSpringMechanics(model, i, dt);
         UpdateEndLocation(model, i, dt);
     }
-    PreventPlayerFall(model);
+    if (PhysIsPlayerModel(model))
+        PreventPlayerFall(model);
 }
 
 // cPhysModel::CreateTerrainContact(int, cFacePoly *, ObjID): once per
@@ -464,6 +483,7 @@ int PhysCreateFaceContact(sPhysModel *model, int subModId, int cell, int poly)
     if (sub->numFace == PHYS_MAX_CONTACTS)
         return -1;
     PhysMakeFaceContact(&sub->face[sub->numFace], cell, poly);
+    PhysMessageContactCreate(model->obj, subModId, kContactFace, OBJ_NULL, -1);
     return sub->numFace++;
 }
 
@@ -481,6 +501,7 @@ void PhysCreateEdgeContact(sPhysModel *model, int subModId, const mxs_vector &st
     sub->edge[sub->numEdge].start = start;
     sub->edge[sub->numEdge].end = end;
     ++sub->numEdge;
+    PhysMessageContactCreate(model->obj, subModId, kContactEdge, OBJ_NULL, -1);
 }
 
 void PhysCreateVertexContact(sPhysModel *model, int subModId, const mxs_vector &point)
@@ -495,6 +516,7 @@ void PhysCreateVertexContact(sPhysModel *model, int subModId, const mxs_vector &
     if (sub->numVertex == PHYS_MAX_CONTACTS)
         return;
     sub->vertex[sub->numVertex++].point = point;
+    PhysMessageContactCreate(model->obj, subModId, kContactVertex, OBJ_NULL, -1);
 }
 
 void PhysDestroyFaceContact(sPhysModel *model, int subModId, int index)
@@ -503,11 +525,24 @@ void PhysDestroyFaceContact(sPhysModel *model, int subModId, int index)
 
     memmove(&sub->face[index], &sub->face[index + 1], (sub->numFace - index - 1) * sizeof(sub->face[0]));
     --sub->numFace;
+    PhysMessageContactDestroy(model->obj, subModId, kContactFace, OBJ_NULL, -1);
 }
 
 void PhysDestroyAllTerrainContacts(sPhysModel *model, int subModId)
 {
-    model->sub[subModId].numFace = model->sub[subModId].numEdge = model->sub[subModId].numVertex = 0;
+    sPhysSubModel *sub = &model->sub[subModId];
+    int i;
+
+    // The scripts' messages only when someone listens (the loop costs).
+    if (PhysNumSubscriptions() > 0) {
+        for (i = 0; i < sub->numFace; ++i)
+            PhysMessageContactDestroy(model->obj, subModId, kContactFace, OBJ_NULL, -1);
+        for (i = 0; i < sub->numEdge; ++i)
+            PhysMessageContactDestroy(model->obj, subModId, kContactEdge, OBJ_NULL, -1);
+        for (i = 0; i < sub->numVertex; ++i)
+            PhysMessageContactDestroy(model->obj, subModId, kContactVertex, OBJ_NULL, -1);
+    }
+    sub->numFace = sub->numEdge = sub->numVertex = 0;
 }
 
 int PhysInTerrainContact(const sPhysModel *model)

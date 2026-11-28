@@ -101,12 +101,15 @@ void PhysModelsDestroyAll(void)
 {
     int i;
 
-    // Port: the player's contacts point into the array.
+    // Port: the player's contacts point into the array (cleared without
+    // the scripts' messages); the objects' simulations go with it.
     if (g_pPlayerModel != NULL) {
         for (i = 0; i < g_pPlayerModel->numSubModels; ++i)
-            PhysDestroyAllObjectContacts(g_pPlayerModel, i);
+            g_pPlayerModel->sub[i].numObj = 0;
     }
     PhysClearMovingModels();
+    for (i = 0; i < g_nPhysObjModels; ++i)
+        PhysFreeObjModelDyn(&g_aPhysObjModels[i]);
     PhysRefSystemClear();
     free(g_aPhysObjModels);
     g_aPhysObjModels = NULL;

@@ -38,6 +38,7 @@ struct IDebugScriptService;
 struct IPropertyScriptService;
 struct IDoorScriptService;
 struct ILockedScriptService;
+struct IPhysSrv;
 
 // The module's g_pScriptMan and g_pPrint (renamed: the engine has its own
 // g_pScriptMan).
@@ -55,6 +56,7 @@ extern IDebugScriptService *g_pDebugSrv;
 extern IPropertyScriptService *g_pPropertySrv;
 extern IDoorScriptService *g_pDoorSrv;
 extern ILockedScriptService *g_pLockedSrv;
+extern IPhysSrv *g_pPhysSrv;
 
 class cScript;
 class linkref;
@@ -119,6 +121,8 @@ protected:
     {
         return SetOneShotTimer(self, pszName, time, data);
     }
+    // miss01.osm 0x1000C350
+    void KillTimer(tScrTimer timer);
     // miss01.osm 0x1000DB30: the current message's time.
     ulong GetTime() const { return m_time; }
     ObjID ObjId() const { return self; }

@@ -22,8 +22,17 @@
 //   room                 log the player's room (rooms.cpp) and the room
 //                        its position is in
 //   fly 1|0              free camera without physics, or the player
-//   obj N                log the object's position, physics model, door
-//                        state and drawn position
+//   obj N                log the object's position, physics model (a
+//                        sphere's velocity, awake or asleep), door state
+//                        and drawn position
+//   push N X Y Z         give the object's model a velocity (it wakes up,
+//                        flies, falls, bounces and falls asleep, phcore.cpp)
+//   launch N X,Y,Z [P]   put the object's model there and launch it along
+//                        its facing with power P (0: it drops)
+//   phys                 log the awake models (position, velocity)
+//   phystrace N          log object N's simulation every physics frame
+//                        (sim time, position, velocity) and its falling
+//                        asleep; 0: off
 //   door N open|close|toggle
 //                        start the door moving (doorphys.cpp)
 //   frob N               the player frobs the object in the world

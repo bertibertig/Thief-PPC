@@ -31,8 +31,16 @@ list[3]: moving, stationary, inactive
                               s32 edge_trigger    (>= 16)
                               s32 climbable_sides (>= 20, bit per face)
 s32 deferred_count            (>= 23) and 20 bytes each
-contact links                 (>= 27; cPhysContactLinks::Read 0x005033F0)
-subscriptions                 (>= 17)
+contact links                 (>= 27; cPhysContactLinks::Read 0x005033F0):
+                              a list of records, each opened by s32 code
+                              1..4 (the kind of contact link), ended by
+                              code 5 (kDoneContactCode); the training's
+                              mission saves none (5 at once)
+subscriptions                 (>= 17; cSubscribeService::Read 0x004558A0)
+    s32 num_bits              (PhysInit makes the service with 3,
+                               Dromed.exe 0x0052967C)
+    s32 count
+    entry[count]: s32 obj, s16 bit_count[14]
 ```
 
 `cPhysModel` (version 29; the fields' first version in brackets):

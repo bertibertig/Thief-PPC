@@ -16,6 +16,8 @@
 #include "objpos.h"
 #include "osmmsgs.h"
 #include "phmod.h"
+#include "phmsg.h"
+#include "physapi.h"
 #include "playrobj.h"
 #include "room.h"
 #include "rooms.h"
@@ -186,6 +188,14 @@ static void LogObject(ObjID obj)
                        model->pos.loc.vec.x, model->pos.loc.vec.y, model->pos.loc.vec.z, model->pos.fac.tx,
                        model->pos.fac.ty, model->pos.fac.tz, model->flags, model->edgeLen.x, model->edgeLen.y,
                        model->edgeLen.z);
+    if (model != NULL && (model->type[0] == kPMT_Sphere || model->type[0] == kPMT_Point)) {
+        mxs_vector velocity;
+
+        PhysGetObjVelocity(obj, &velocity);
+        ThiefLogAlways("obj %d: %s, velocity %.2f %.2f %.2f, %d submodels, radius %.2f, mass %.2f, elasticity %.2f",
+                       obj, model->awake ? "awake" : "asleep", velocity.x, velocity.y, velocity.z,
+                       model->numSubModels, model->radius[0], model->mass, model->elasticity);
+    }
     if (IsDoor(obj)) {
         static const char *const kStatus[] = {"closed", "open", "closing", "opening", "halted"};
         const sDoorProp *door = GetDoorProperty(obj);
@@ -252,6 +262,62 @@ static int FrobCommand(const char *argument)
     return TRUE;
 }
 
+// "push N X Y Z": the object's velocity (PhysSetVelocity, as the Physics
+// script service's SetVelocity); its model wakes up.
+static int PushCommand(const char *argument)
+{
+    ObjID obj = OBJ_NULL;
+    mxs_vector v = { 0, 0, 0 };
+
+    if (sscanf(argument, "%d %f %f %f", &obj, &v.x, &v.y, &v.z) < 4) {
+        ThiefLogAlways("push: N X Y Z");
+        return TRUE;
+    }
+    PhysSetVelocity(obj, &v);
+    ThiefLogAlways("push %d: velocity %.2f %.2f %.2f, %s", obj, v.x, v.y, v.z,
+                   PhysModelsGet(obj) != NULL && PhysModelsGet(obj)->awake ? "awake" : "not moving");
+    return TRUE;
+}
+
+// "launch N X,Y,Z [POWER]": the object put there with its facing and
+// launched along it (PhysLaunchObject; power 0: it drops).
+static int LaunchCommand(const char *argument)
+{
+    ObjID obj = atoi(argument);
+    const char *at = strchr(argument, ' ');
+    const char *power = at != NULL ? strchr(at + 1, ' ') : NULL;
+    sPortDebugCamera camera;
+    sPhysObjModel *model = PhysModelsGet(obj);
+    mxs_vector zero = { 0, 0, 0 };
+
+    if (at == NULL || model == NULL || !PortDebugParseLocation(at + 1, &camera)) {
+        ThiefLogAlways("launch %d: no model or no position (launch N X,Y,Z [POWER])", obj);
+        return TRUE;
+    }
+    if (!PhysLaunchObject(obj, &camera.pos, &model->pos.fac, power != NULL ? (float)atof(power + 1) : 0.0f, &zero))
+        ThiefLogAlways("launch %d: its model cannot move", obj);
+    else
+        ThiefLogAlways("launch %d: at %.2f %.2f %.2f, power %.2f", obj, camera.pos.x, camera.pos.y, camera.pos.z,
+                       power != NULL ? (float)atof(power + 1) : 0.0f);
+    return TRUE;
+}
+
+// "phys": the awake models.
+static void LogPhysics(void)
+{
+    int i;
+
+    ThiefLogAlways("phys: %d models awake, %d objects subscribed", PhysNumAwakeObjModels(), PhysNumSubscriptions());
+    for (i = 0; i < g_nPhysObjModels; ++i) {
+        const sPhysObjModel *m = &g_aPhysObjModels[i];
+
+        if (m->awake)
+            ThiefLogAlways("phys: obj %d at %.2f %.2f %.2f velocity %.2f %.2f %.2f", (int)m->obj, m->pos.loc.vec.x,
+                           m->pos.loc.vec.y, m->pos.loc.vec.z, m->dyn->velocity.x, m->dyn->velocity.y,
+                           m->dyn->velocity.z);
+    }
+}
+
 static int GameCommand(const char *command, const char *argument)
 {
     sPortDebugCamera camera;
@@ -263,6 +329,19 @@ static int GameCommand(const char *command, const char *argument)
 
     if (strcmp(command, "obj") == 0) {
         LogObject(atoi(argument));
+        return TRUE;
+    }
+    if (strcmp(command, "push") == 0)
+        return PushCommand(argument);
+    if (strcmp(command, "launch") == 0)
+        return LaunchCommand(argument);
+    if (strcmp(command, "phystrace") == 0) {
+        PhysTraceObj(atoi(argument));
+        ThiefLogAlways("phystrace: obj %d", atoi(argument));
+        return TRUE;
+    }
+    if (strcmp(command, "phys") == 0) {
+        LogPhysics();
         return TRUE;
     }
 

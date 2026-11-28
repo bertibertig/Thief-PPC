@@ -1,7 +1,9 @@
 // Thief PPC: src\physics\physapi.cpp (Dromed.exe module physapi.obj), the
 // physics' interface, the part the player needs: the default player model,
 // its velocity controls, the friction under it and its camera position;
-// the PHYS_SYSTEM block's read and the models' bounding boxes.
+// the PHYS_SYSTEM block's read and the models' bounding boxes; by object
+// the velocity and gravity of the player's and the objects' models and
+// the physics' part of a launch.
 
 #include "phmod.h"
 
@@ -12,6 +14,7 @@
 
 #include "appagg.h"
 #include "objpos.h"
+#include "phmsg.h"
 #include "physapi.h"
 #include "playrobj.h"
 #include "propman.h"
@@ -26,10 +29,12 @@ sPhysModel *g_pPlayerModel;
 static const int kPhysCurrentVersion = 29;
 
 // Dromed.exe 0x00529BC0 (PhysRead, from the PhysType property's load
-// notify): the version, the models (cPhysModels::Read). The contact links
-// (version 27 on, cPhysContactLinks::Read) and the subscriptions (17 on)
-// that follow are not read: the objects keep no contacts yet (they do not
-// move) and nothing subscribes to the physics' messages yet.
+// notify): the version, the models (cPhysModels::Read), the contact
+// links (version 27 on, cPhysContactLinks::Read, Dromed.exe 0x005033F0:
+// records by code up to kDoneContactCode 5) and the subscriptions (17
+// on, cSubscribeService::Read). Port: only an empty contact list is read
+// (a mission file saves none; the contacts are made again in the first
+// frames).
 void PhysRead(PhysReadFunc read)
 {
     uchar b[4];
@@ -44,7 +49,25 @@ void PhysRead(PhysReadFunc read)
         return;
     }
     PhysModelsRead(read);
-    ThiefLog("physics: PHYS_SYSTEM version %d, %d models", g_PhysVersion, g_nPhysObjModels);
+    PhysSubscriptionsReset();
+    if (g_PhysVersion >= 27) {
+        int code;
+
+        read(b, 4, 1);
+        code = (int)ThiefReadLE32(b);
+        if (code != 5) {
+            // kDoneContactCode first: a mission file saves no contacts.
+            // Port: a saved game's (codes 1-4) are not read; the
+            // subscriptions behind them are lost with them.
+            ThiefLogAlways("physics: saved contacts (code %d) not read", code);
+            g_PhysVersion = kPhysCurrentVersion;
+            return;
+        }
+    }
+    if (g_PhysVersion >= 17)
+        PhysSubscriptionsRead(read);
+    ThiefLog("physics: PHYS_SYSTEM version %d, %d models, %d subscriptions", g_PhysVersion, g_nPhysObjModels,
+             PhysNumSubscriptions());
     g_PhysVersion = kPhysCurrentVersion;
 }
 
@@ -60,9 +83,10 @@ static int PropRelevant(IPropertyManager *propMan, const char *name, ObjID obj)
 // Dromed.exe 0x00529CA0 (PhysUpdateProperties, after a load): the models'
 // flags from the door and moving terrain properties (loaded after
 // PHYS_SYSTEM may have been). The physics properties' values (PhysState
-// and the others, UpdatePhysProperty) are not written back yet; nothing
-// reads them before the objects move. Port: and the refs, which 1.37's
-// database message rebuilds just before (PhysRefSystemRebuild).
+// and the others, UpdatePhysProperty) are not written back: the port's
+// models keep their saved values. Port: and the refs, which 1.37's
+// database message rebuilds just before (PhysRefSystemRebuild), and the
+// models' sleep (PhysInitObjModelSleep).
 void PhysUpdateProperties(void)
 {
     IPropertyManager *propMan = AppGetObj(IPropertyManager);
@@ -79,6 +103,7 @@ void PhysUpdateProperties(void)
     }
     propMan->Release();
     PhysRefSystemRebuild();
+    PhysInitObjModelSleep();
 }
 
 static void GrowBox(mxs_vector *bmin, mxs_vector *bmax, const mxs_vector &p, float r)
@@ -172,6 +197,8 @@ void PhysCreateDefaultPlayer(const mxs_vector &pos, float heading)
     SetSubModel(model, PLAYER_KNEE, PLAYER_KNEE_POS, 0.0f);
     SetSubModel(model, PLAYER_SHIN, PLAYER_SHIN_POS, 0.0f);
     SetSubModel(model, PLAYER_FOOT, PLAYER_FOOT_POS, 0.0f);
+    model->obj = gPlayerObj;
+    model->gravity = 1.0f;
     model->elasticity = 0.0f;
     model->mass = 180.0f;
     model->density = 0.9f;
@@ -350,19 +377,25 @@ static mxs_ang DegToAng(float degrees)
 // Dromed.exe 0x0052B250
 int PhysObjHasPhysics(ObjID obj)
 {
-    return ObjModel(obj) != NULL;
+    return ObjModel(obj) != NULL || (obj != OBJ_NULL && PhysModelsGet(obj) != NULL);
 }
 
 // Dromed.exe 0x0052A1A0
 void PhysGetSubModLocation(ObjID obj, int subModId, mxs_vector *loc)
 {
     sPhysModel *model = ObjModel(obj);
+    sPhysObjModel *objModel;
 
-    if (model == NULL || subModId < 0 || subModId >= model->numSubModels) {
-        loc->x = loc->y = loc->z = 0;
+    if (model != NULL && subModId >= 0 && subModId < model->numSubModels) {
+        *loc = model->sub[subModId].pos.loc.vec;
         return;
     }
-    *loc = model->sub[subModId].pos.loc.vec;
+    objModel = model == NULL && obj != OBJ_NULL ? PhysModelsGet(obj) : NULL;
+    if (objModel != NULL && subModId >= 0 && subModId < objModel->numSubModels) {
+        *loc = objModel->subLoc[subModId];
+        return;
+    }
+    loc->x = loc->y = loc->z = 0;
 }
 
 // Dromed.exe 0x0052A2A0: the body's facing.
@@ -401,13 +434,98 @@ void PhysSetSubModRotation(ObjID obj, int subModId, const mxs_angvec *ang)
     }
 }
 
-// Dromed.exe 0x0052A600: the model and every submodel.
+// Dromed.exe 0x0052A600: the model and every submodel; an object's model
+// wakes up (cPhysDynData::SetVelocity, then SetSleep(FALSE)).
 void PhysSetVelocity(ObjID obj, const mxs_vector *velocity)
 {
     sPhysModel *model = ObjModel(obj);
+    sPhysObjModel *objModel;
+    int i;
+
+    if (model != NULL) {
+        model->velocity = *velocity;
+        for (i = 0; i < model->numSubModels; ++i) {
+            if (model->sub[i].springTension <= 0.0f)
+                model->sub[i].velocity = *velocity;
+        }
+        return;
+    }
+    objModel = obj != OBJ_NULL ? PhysModelsGet(obj) : NULL;
+    if (objModel != NULL && !PhysSetObjModelVelocity(objModel, *velocity))
+        ThiefLog("physics: obj %ld cannot move by itself, velocity not set", (long)obj);
+}
+
+// Dromed.exe 0x0052A6F0: zero without a model.
+void PhysGetVelocity(ObjID obj, mxs_vector *velocity)
+{
+    sPhysModel *model = ObjModel(obj);
+
+    velocity->x = velocity->y = velocity->z = 0;
+    if (model != NULL)
+        *velocity = model->velocity;
+    else if (obj != OBJ_NULL)
+        PhysGetObjVelocity(obj, velocity);
+}
+
+int PhysGetObjVelocity(ObjID obj, mxs_vector *velocity)
+{
+    sPhysObjModel *objModel = PhysModelsGet(obj);
+
+    if (objModel == NULL)
+        return FALSE;
+    *velocity = objModel->dyn != NULL && objModel->awake ? objModel->dyn->velocity : objModel->velocity;
+    return TRUE;
+}
+
+// Dromed.exe 0x0052C630: the model's m_gravity (1 is kGravityAmt), then
+// UpdatePhysProperty (the PhysAttr property; port: not written back).
+void PhysSetGravity(ObjID obj, float gravity)
+{
+    sPhysModel *model = ObjModel(obj);
+    sPhysObjModel *objModel;
+
+    if (model != NULL) {
+        model->gravity = gravity;
+        return;
+    }
+    objModel = obj != OBJ_NULL ? PhysModelsGet(obj) : NULL;
+    if (objModel == NULL)
+        return;
+    objModel->gravity = gravity;
+    if (objModel->dyn != NULL)
+        objModel->dyn->gravity = gravity;
+}
+
+// Dromed.exe 0x0052C6A0: 0 without a model.
+float PhysGetGravity(ObjID obj)
+{
+    sPhysModel *model = ObjModel(obj);
+    sPhysObjModel *objModel;
 
     if (model != NULL)
-        model->velocity = *velocity;
+        return model->gravity;
+    objModel = obj != OBJ_NULL ? PhysModelsGet(obj) : NULL;
+    return objModel != NULL ? objModel->gravity : 0.0f;
+}
+
+// launchProjectile's physics (gunproj.cpp, Dromed.exe 0x004BF1D0): the
+// projectile at the launch point with the launcher's facing, its velocity
+// along the facing's x axis times power plus the added velocity. The
+// projectile's creation, the firer link and the weapon's properties are
+// step 5's.
+int PhysLaunchObject(ObjID obj, const mxs_vector *pos, const mxs_angvec *facing, float power, const mxs_vector *addVel)
+{
+    sPhysObjModel *objModel = obj != OBJ_NULL ? PhysModelsGet(obj) : NULL;
+    mxs_vector m[3], velocity;
+
+    if (objModel == NULL)
+        return FALSE;
+    PhysAngToMat(facing, m);
+    velocity.x = m[0].x * power + addVel->x;
+    velocity.y = m[0].y * power + addVel->y;
+    velocity.z = m[0].z * power + addVel->z;
+    PhysPlaceObjModel(objModel, *pos, facing);
+    return PhysSetObjModelVelocity(objModel, velocity);
 }
 
 void PhysCreateDefaultPlayerObj(ObjID obj)

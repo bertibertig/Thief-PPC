@@ -151,5 +151,29 @@ protected:
     virtual void VoiceFlush();                                      // miss01.osm 0x1002A0A0
 };
 
+// PhysReporter (base Physics; installer miss01.osm 0x100464D7, factory
+// 0x10046500, constructor 0x1002A1E0, GetClassName 0x1002A500): a
+// station's object that reports being touched to its coordinator (its
+// ScriptParams link "Coordinator"): subscribed to its contacts, it posts
+// "PhysContactCreate" for each contact made and "PokeStim" for a poke
+// stimulus (act/react, not ported yet).
+class cScr_PhysReporter : public cScr_Physics {
+public:
+    cScr_PhysReporter(const char *pszName, ObjID iHostObjId) : cScr_Physics(pszName, iHostObjId) {}
+
+    virtual const char *GetClassName() { return "PhysReporter"; }
+
+protected:
+    virtual void OnBeginScript_(sScrMsg &msg, cMultiParm *pReply);        // miss01.osm 0x1002A340
+    virtual void OnPhysContactCreate_(sPhysMsg &msg, cMultiParm *pReply); // miss01.osm 0x1002A390
+    virtual void DoAddMsgMaps();                                          // miss01.osm 0x1002A4A0
+    // Vtable 0xD8, 0xDC, the class's own.
+    virtual object GetCoordinator();                                      // miss01.osm 0x1002A210
+    virtual void OnPokeStimStimulus_(sStimMsg &msg, cMultiParm *pReply);  // miss01.osm 0x1002A420
+
+private:
+    void RoutePokeStimStimulus(sScrMsg *pMsg, cMultiParm *pReply);
+};
+
 #endif
 

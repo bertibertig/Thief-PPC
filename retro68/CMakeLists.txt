@@ -200,8 +200,10 @@ set(THIEF_GAME_SOURCES
     Dark/phmodsph.cpp
     Dark/phmodutl.cpp
     Dark/phmotion.cpp
+    Dark/phmsg.cpp
     Dark/phprop.cpp
     Dark/phref.cpp
+    Dark/phscrpt.cpp
     Dark/phutils.cpp
     Dark/physapi.cpp
     Dark/pickgame.cpp

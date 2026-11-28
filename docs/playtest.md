@@ -71,6 +71,15 @@ none of the items below has been ticked by hand yet.
       until frobbing exists), the player walks through it when open and
       is stopped by it when closed; the picture of the moving door has
       no gaps or jumps, no slowdown while it moves (502556d).
+- [ ] Loose objects: the balls in the training (the basketball room's
+      ball 162, the spheres 182 and 349) lie still after loading and do
+      not jump or roll by themselves. Walking into the basketball pushes
+      it along the floor; it rolls a little and stops. Script `push 349
+      0 0 20` throws sphere 349 up, it falls back, bounces slightly and
+      lies still; `launch 162 X,Y,Z 0` drops the basketball, it bounces
+      several times. Walking into an archery target (89) does not crash
+      and the target stays put. No slowdown with the balls asleep
+      (noch nicht committet).
 
 ## Renderers
 
