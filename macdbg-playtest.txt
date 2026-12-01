@@ -1,0 +1,31 @@
+# Thief PPC: game data needed for playtesting (German GOG install, game_data/)
+# Edit when the port starts needing more data: add it here (with the reason) in the same commit.
+# Format (macdbg project_playtest): one pattern per line, relative to the data root
+# (build bundle over the original game folder), case-insensitive; "Dir/" = whole folder;
+# "!" excludes; "#" comments. Every include line must match at least one file, otherwise
+# the playtest start reports the game data as incomplete.
+# The build command (macdbg project field build_cmd) runs tools/port_cfg.sh into
+# "retro68/build-german-debug/ThiefPPC Bundle", so the port's OldDark install.cfg,
+# cam.cfg, user.cfg and dark.cfg there replace game_data's NewDark versions.
+
+# Resources via resname_base .\res (UnportedMission.cpp:78-85, UnportedPanels.cpp:172,273,338)
+res/
+# DromEd-only archive, never opened by the game
+!res/editor.crf
+# movie_path .\movies, Indeo 5 AVIs (thief_movie.cpp, drkmislp.cpp:250,433)
+movies/
+# Missions "miss%d.mis" (UnportedMission.cpp:100), gamesys (127), motions (motdb.cpp:69)
+miss*.mis
+dark.gam
+motiondb.bin
+# Key bindings (gen_bind.cpp:513-526)
+default.bnd
+dark.bnd
+user.bnd
+# Configuration (port_cfg.sh versions from the bundle win; init.cpp:36-42)
+install.cfg
+cam.cfg
+user.cfg
+dark.cfg
+# Not yet available anywhere: ThiefCursors.dat and ThiefFonts.dat (Platform/cursor.c:49,
+# gdi_text.c:71) - add them here once generated.
